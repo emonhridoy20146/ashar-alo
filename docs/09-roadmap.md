@@ -14,9 +14,9 @@ MF-1 starts when **all** of these are true:
 
 | Gate item | Status |
 |---|---|
-| Howlader staff-app work finished (owner) | ☐ |
-| Blocking open questions answered / defaults accepted | ☐ |
-| staff-app copy commit chosen | ☐ |
+| Howlader staff-app work finished (owner) | ☑ 2026-12-03 (merged, APK built) |
+| Blocking open questions answered / defaults accepted | ☑ 2026-12-03 (all ★ defaults accepted) |
+| staff-app copy commit chosen | ☑ `fce4dfd8cd960f1b40b908ba9455e1f5fe559f3f` (staff-app main) |
 
 ## Phase MF-0 — Requirements (this PR)
 | PR | Repo | Content | Status |
