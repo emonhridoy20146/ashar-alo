@@ -5,7 +5,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ashar_alo/app/app.dart';
 import 'package:ashar_alo/app/router.dart';
-import 'package:ashar_alo/core/ui/refreshable.dart';
 import 'package:ashar_alo/features/collections/collections.dart';
 import 'package:ashar_alo/features/collections/src/application/record_collection.dart';
 
@@ -81,19 +80,11 @@ void main() {
     ('Attendance hub', (_, _) async => '/attendance', pull),
     ('Leave', (_, _) async => '/attendance/leave', 'GET /leave-requests'),
     ('Work calendar', (_, _) async => '/attendance/calendar', 'GET /attendance/me/shift'),
-    ('Cash in hand', (_, _) async => '/cash/in-hand', 'GET /cash/me/collections'),
-    ('Co-work', (_, _) async => '/cowork', 'GET /cowork/colleagues'),
-    ('Handovers', (_, _) async => '/handovers', pull),
     ('Notices', (_, _) async => '/notices', pull),
     ('Notice detail', (_, _) async => '/notices/bc-1', pull),
-    ('Prospects', (_, _) async => '/prospects', pull),
     ('Performance', (_, _) async => '/performance', 'GET /reports/me/performance'),
     ('Leaderboard (collection board tab)', (_, _) async => '/leaderboard', 'GET /reports/collection-board'),
-    ('Requests', (_, _) async => '/requests', pull),
-    ('Request detail', (_, _) async => '/requests/cl-rq-9', pull),
     ('Sync centre', (_, _) async => '/sync', pull),
-    ('Tasks', (_, _) async => '/tasks', pull),
-    ('Task detail', (_, _) async => '/tasks/tk-1', pull),
     ('Alerts', (_, _) async => '/alerts', pull),
     ("Today's work", (_, _) async => '/today-work', pull),
     ('Promises', (_, _) async => '/promises', pull),
@@ -129,27 +120,6 @@ void main() {
     });
   }
 
-  testWidgets('a short, empty screen can still be dragged down (always scrollable): Tasks with no task', (t) async {
-    final h = Harness();
-    await t.runAsync(h.signIn);
-    t.view.physicalSize = const Size(412, 892) * 2;
-    t.view.devicePixelRatio = 2;
-    addTearDown(t.view.reset);
-    await t.pumpWidget(UncontrolledProviderScope(container: h.container, child: const FieldApp(watchConnectivity: false)));
-    await settle(t);
-    await open(t, h, '/tasks');
-    expect(find.byType(PullableFill), findsOneWidget, reason: 'no task: the empty state');
-    await quietThenClear(t, h, pull);
-
-    await t.fling(find.byType(PullableFill), const Offset(0, 400), 1000);
-    await t.pump();
-    await t.pump(const Duration(milliseconds: 300)); // the indicator snaps and starts the refresh
-    expect(find.byType(RefreshProgressIndicator), findsOneWidget);
-    await settle(t, rounds: 12);
-    expect(h.api.requestLog, contains(pull));
-    expect(t.takeException(), isNull);
-    await finish(t);
-  });
 
   testWidgets('a short notice detail can be dragged down too', (t) async {
     final h = await start(t);

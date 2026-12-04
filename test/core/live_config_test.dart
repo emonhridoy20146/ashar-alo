@@ -42,7 +42,7 @@ void main() {
       });
 
       test('only public keys, nothing that looks like a secret', () {
-        const allowed = {'APP_ENV', 'API_BASE_URL', 'API_MODE'};
+        const allowed = {'APP_ENV', 'API_BASE_URL', 'API_MODE', 'BUSINESS'};
         expect(values.keys.toSet().difference(allowed), isEmpty, reason: 'secrets belong in git-ignored .env.* files or CI secrets');
         final text = f.readAsStringSync().split('\n').where((l) => !l.trimLeft().startsWith('#')).join('\n');
         expect(RegExp(r'token|secret|password|passwd|bearer|dsn|license|licence|key=', caseSensitive: false).hasMatch(text), isFalse);

@@ -122,35 +122,6 @@ void main() {
     await finish(t, h);
   });
 
-  testWidgets('an approver sees the request in Approvals and approves it; the customer shows the new text', (t) async {
-    final h = await start(t, setup: (h) async {
-      h.api.admin.enabled = true;
-      h.api.setSecondaryAddress('c-1003', 'পুরান ঠিকানা');
-      h.api.requestSecondaryAddress('c-1003', text: 'নতুন ঠিকানা, রেল গেটের পাশে', reason: 'বাসা বদলেছে');
-      await h.read(syncEngineProvider).syncNow();
-    });
-    h.read(routerProvider).go('/admin/approvals');
-    await settle(t);
-    final row = find.byKey(const Key('admin-address-ar-2'), skipOffstage: false);
-    await t.scrollUntilVisible(row, 300, scrollable: find.byType(Scrollable).last);
-    await settle(t);
-    expect(find.descendant(of: row, matching: find.text('নতুন ঠিকানা, রেল গেটের পাশে')), findsOneWidget);
-    expect(find.descendant(of: row, matching: find.text('এখন: পুরান ঠিকানা')), findsOneWidget);
-    expect(find.descendant(of: row, matching: find.textContaining('কারণ: বাসা বদলেছে')), findsOneWidget);
-    await t.tap(find.descendant(of: row, matching: find.byType(FilledButton)).first);
-    await settle(t);
-    await t.tap(find.byType(FilledButton).last);
-    await settle(t);
-    expect(h.api.addressDecisions, ['approve ar-2']);
-    h.read(routerProvider).go('/customers/c-1003');
-    await settle(t);
-    expect(find.text('নতুন ঠিকানা, রেল গেটের পাশে'), findsOneWidget);
-    // An office user changes it directly instead of asking.
-    expect(find.byKey(const Key('address-direct-edit')), findsOneWidget);
-    expect(find.byKey(const Key('address-request-edit')), findsNothing);
-    expect(t.takeException(), isNull);
-    await finish(t, h);
-  });
 
   testWidgets('a super admin adds, edits and removes it directly with a reason; it shows as saved, never pending', (t) async {
     final h = await start(t, setup: (h) async {

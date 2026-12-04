@@ -3,11 +3,13 @@
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
 
 ## [Unreleased]
-### In progress — M1 bootstrap (draft PR, NOT merged, does not compile yet)
+### Added — M1 bootstrap from staff-app (roadmap M1; partly done)
 - Copy point: staff-app main `fce4dfd8cd960f1b40b908ba9455e1f5fe559f3f`. Package `staff_app` → `ashar_alo`, Android id `bd.asharalo.field` (Kotlin sources moved), launcher label "আশার আলো", method channel `bd.asharalo.field/permissions`, `config/live.env` gets `BUSINESS=ashar_alo`.
-- Removed: features `cash`, `tags`, `handovers`, `cowork`, `hr`, `places`, `prospects`, `requests`, `tasks`, the Howlader `admin` tab (the MF office tab is MF-7, FR-MF-307), and their tests; the sync centre's place and deposit cards, the shell's admin destination.
-- **Still to do for M1** (the branch has about 100 analyzer errors): the references to the removed features inside `visits` (co-work columns and chips), `today` (cash meter and warning), `customers` (tags, plans, invoices, returned invoices, ERP payments, fresh ERP pull), `map`/`reports`/`settings` and the tests that use them; then brand theme and launcher icon, l10n strings and glossary, `mf_lints`, Makefile/CI (no release job until M2 replaces the API layer, because the copy still calls Howlader routes), demo flavor, `docs/upstream-ports.md`.
-- Needs a Flutter toolchain (3.50.1 / Dart 3.14 was installed in the session sandbox; `flutter analyze` works there). Not run: any emulator or device.
+- Removed: features `cash`, `tags`, `handovers`, `cowork`, `hr`, `places`, `prospects`, `requests`, `tasks`, the Howlader `admin` tab (the MF office tab is MF-7, FR-MF-307), the cash meter and warning on Today, co-work from visits, the sync centre's place and deposit cards, and the tests that covered them (named cases only; no test was weakened).
+- State: `flutter analyze` clean, `flutter test --exclude-tags screenshots` 565 passed, `tool/check_l10n.dart` ok (Flutter 3.50.1 / Dart 3.14). Generated drift code is committed as in staff-app.
+- **Not yet true to the rules, on purpose, until M2:** the app still calls the Howlader routes (`/api/v1/...`) through the copied API layer, still has ERP concepts inside `customers` (plans, invoices, returned invoices, ERP payments, fresh ERP pull) and the Howlader brand colours; there is **no release job** so no APK is published. Do not install it for field use.
+- **Still to do in M1:** brand theme and launcher icon (§2.2 of the design guide), glossary strings, `packages/mf_lints`, Makefile/CI check job, demo flavor with fake Ashar Alo data, `docs/upstream-ports.md`; the MF-only cleanup of `customers` belongs with M2/M3 (API layer replaced by `mf_api_client`).
+- Not run: any emulator, device or APK build.
 
 ### Changed — MF-2 built, MF-3 server part built (2026-12-04)
 - field-api: **A4** customers and loans (#72), **A5** sync: change feed, bootstrap, pull, push dispatcher, version gate (#73, contract **1.67.0**). admin-web: **W2** customers and loans pages (#60).

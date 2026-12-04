@@ -14,7 +14,6 @@ import 'package:ashar_alo/features/auth/auth.dart';
 import 'package:ashar_alo/features/collections/collections.dart';
 import 'package:ashar_alo/features/collections/src/application/record_collection.dart';
 import 'package:ashar_alo/features/collections/src/collection_providers.dart' show receiptAllocatorProvider;
-import 'package:ashar_alo/features/cowork/src/cowork_data.dart' show coworkServiceProvider;
 import 'package:ashar_alo/features/customers/customers.dart';
 import 'package:ashar_alo/features/map/src/map_screen.dart' show mapFiltersProvider, mapListModeProvider;
 
@@ -104,18 +103,6 @@ Future<void> _shot(WidgetTester t, Harness h, String name, {String? go, Future<v
   await _settle(t, rounds: 3);
 }
 
-/// Co-work demo state: I asked Sajib (accepted) and Mahmuda (not yet
-/// answered); two joint visits recorded by Sajib.
-Future<void> _coworkGroup(Harness h) async {
-  final svc = h.read(coworkServiceProvider);
-  await svc.request(clientId: svc.newRequestId(), toUserIds: ['u-fs-020', 'u-fs-022'], note: 'নথুল্লাবাদ এলাকা');
-  final db = h.read(databaseProvider);
-  final sid = (await db.select(db.coworkSessions).get()).single.id;
-  h.api.coworkMemberSets(sid, 'u-fs-020', 'accepted');
-  h.api.coworkPartnerVisit(sid, 'u-fs-020', 'c-1003');
-  h.api.coworkPartnerVisit(sid, 'u-fs-020', 'c-1005');
-  await h.read(syncEngineProvider).syncNow();
-}
 
 void main() {
   setUpAll(_loadFonts);
@@ -152,26 +139,12 @@ void main() {
     h.read(mapListModeProvider.notifier).state = true;
     await _shot(t, h, '17-map-list', go: '/map');
   });
-  testWidgets('18 today co-work group', (t) async {
-    final h = await _ready(t, setup: _coworkGroup);
-    await _shot(t, h, '18-today-cowork', go: '/today');
-  });
   testWidgets('19 today co-work invitation', (t) async {
     final h = await _ready(t, setup: (h) async {
       h.api.coworkInviteFrom('u-fs-021', note: 'বিকেলে বাজার এলাকা একসাথে');
       await h.read(syncEngineProvider).syncNow();
     });
     await _shot(t, h, '19-cowork-invite', go: '/today');
-  });
-  testWidgets('20 co-work screen', (t) async {
-    final h = await _ready(t, setup: _coworkGroup);
-    await _shot(t, h, '20-cowork-screen', go: '/cowork', then: () async {
-      await t.tap(find.text('তানভীর ইসলাম'));
-    });
-  });
-  testWidgets('21 joint visit', (t) async {
-    final h = await _ready(t, setup: _coworkGroup);
-    await _shot(t, h, '21-visit-cowork', go: '/visit/c-1002');
   });
   testWidgets('22 my performance', (t) async => _shot(t, await _ready(t), '22-performance', go: '/performance'));
   testWidgets('23 leaderboard', (t) async => _shot(t, await _ready(t), '23-leaderboard', go: '/leaderboard'));

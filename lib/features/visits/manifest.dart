@@ -7,7 +7,6 @@ import '../../core/permissions/permission_service.dart';
 import '../../core/providers.dart' show databaseProvider;
 import '../../core/settings/ui_prefs.dart';
 import '../auth/auth.dart' show sessionProvider;
-import '../cowork/cowork.dart';
 import '../../l10n/app_localizations.dart';
 import 'src/visits.dart';
 import 'src/work_log.dart';
@@ -40,8 +39,6 @@ final visitsManifest = FeatureManifest(
         final lang = Localizations.localeOf(context).languageCode;
         return combineLatest2(watchVisitsFor(ref, id), watchColleagueActivities(ref.read(databaseProvider), id, 'visit'), (rows, others) {
           final f = ref.read(fmtProvider);
-          final names = ref.read(coworkNamesProvider);
-          final me = ref.read(myUserIdProvider);
           final myName = ref.read(sessionProvider).user?.name.of(lang);
           return [
             for (final v in rows)
@@ -52,11 +49,8 @@ final visitsManifest = FeatureManifest(
                 subtitle: [
                   f.dateTime(v.checkInAt),
                   if (v.userName != null) v.userName! else if (myName != null) l.timelineVisitBy(myName),
-                  if (v.userId != null && v.userId != me && names[v.userId] != null) l.timelineRecordedBy(names[v.userId]!),
-                  if (v.coWorkSessionId != null) ?coworkWithText(l, v, names, me),
                   if (v.distanceToPinM != null) f.distance(v.distanceToPinM!),
                 ].join(' · '),
-                statusChip: v.coWorkSessionId != null ? const CoworkChip() : null,
               ),
             for (final o in others)
               TimelineEntry(

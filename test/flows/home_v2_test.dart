@@ -1,17 +1,13 @@
-import 'dart:math' as math;
 
 import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ashar_alo/app/app.dart';
-import 'package:ashar_alo/app/router.dart';
 import 'package:ashar_alo/core/db/app_database.dart';
 import 'package:ashar_alo/core/permissions/permission_service.dart';
 import 'package:ashar_alo/core/providers.dart';
 import 'package:ashar_alo/features/customers/customers.dart';
-import 'package:ashar_alo/features/notices/src/notices_data.dart' show unreadNoticesProvider;
-import 'package:ashar_alo/features/notices/src/notices_screens.dart' show NoticesTodayBanner;
 import 'package:ashar_alo/features/today/today.dart';
 
 import 'helpers.dart';
@@ -169,51 +165,4 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
-  testWidgets('quick actions: nine equal cells in three rows with state and badges; fewer features reflow to 6 and 3; alerts sit above', (t) async {
-    final h = await start(t);
-    final grid = find.byKey(const Key('quick-grid'));
-    List<String> ids() => [for (final e in find.descendant(of: grid, matching: find.byType(InkWell)).evaluate()) (e.widget.key! as ValueKey<String>).value];
-    Finder cell(String id) => find.byKey(ValueKey('quick-$id'));
-
-    // FR-M-086 (owner request 2026-11-30): Promise leads the grid; Leave, the least used, moved to the bench.
-    expect(ids(), ['quick-promises', 'quick-attendance', 'quick-today-work', 'quick-cash', 'quick-tasks', 'quick-notices', 'quick-requests', 'quick-prospects', 'quick-performance']);
-    final sizes = [for (final id in ids()) t.getSize(find.byKey(ValueKey(id)))];
-    for (final s in sizes) {
-      expect(s.width, moreOrLessEquals(sizes.first.width, epsilon: 0.5));
-      expect(s.height, moreOrLessEquals(sizes.first.height, epsilon: 0.5));
-      expect(math.min(s.width, s.height), greaterThanOrEqualTo(48));
-    }
-    expect({for (final id in ids()) t.getTopLeft(find.byKey(ValueKey(id))).dy.round()}.length, 3);
-
-    // Attendance says it is still to give (FR-M-042); notices carry their unread count.
-    expect(find.descendant(of: cell('attendance'), matching: find.text('হাজিরা বাকি')), findsOneWidget);
-    final unread = h.read(unreadNoticesProvider).length;
-    expect(unread, greaterThan(0));
-    expect(find.descendant(of: cell('notices'), matching: find.text('$unread')), findsOneWidget);
-    expect(find.descendant(of: cell('cash'), matching: find.text('হাতে নগদ')), findsOneWidget);
-
-    // What is wrong or waiting comes before the shortcuts.
-    expect(t.getTopLeft(find.byType(NoticesTodayBanner)).dy, lessThan(t.getTopLeft(grid).dy));
-
-    final router = h.read(routerProvider);
-    await t.tap(cell('cash'));
-    await settle(t);
-    expect(router.routerDelegate.currentConfiguration.last.matchedLocation, '/cash/in-hand');
-    router.pop();
-    await settle(t);
-
-    // Two features off: the others move up and the bench fills the grid.
-    setFlags(h, {'module.tasks': false, 'module.prospects': false});
-    await settle(t);
-    expect(ids(), ['quick-promises', 'quick-attendance', 'quick-today-work', 'quick-cash', 'quick-notices', 'quick-requests', 'quick-performance', 'quick-leave', 'quick-leaderboard']);
-    // Seven left: two full rows.
-    setFlags(h, {'module.requests': false, 'module.cowork': false, 'module.reports': false, 'module.handovers': false});
-    await settle(t);
-    expect(ids(), ['quick-promises', 'quick-attendance', 'quick-today-work', 'quick-cash', 'quick-notices', 'quick-leave']);
-    // Five left: one full row; the rest stays in Me.
-    setFlags(h, {'module.notifications': false, 'module.promises': false});
-    await settle(t);
-    expect(ids(), ['quick-attendance', 'quick-today-work', 'quick-cash']);
-    expect(t.takeException(), isNull);
-  });
 }

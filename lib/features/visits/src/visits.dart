@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../auth/auth.dart' show sessionProvider;
 import '../../../core/location/geofence.dart';
 import '../../../core/ui/far_confirm.dart';
 import '../../../core/api/api_models.dart';
@@ -24,7 +25,6 @@ import '../../../core/theme/tokens.dart';
 import '../../../core/ui/busy.dart';
 import '../../../core/ui/common.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../cowork/cowork.dart';
 import '../../customers/customers.dart';
 
 const visitOutcomes = ['paid', 'partial_paid', 'promised', 'not_home', 'refused', 'shifted_address', 'customer_dead', 'runaway', 'product_returned_request', 'other'];
@@ -129,16 +129,15 @@ Future<void> linkVisitPhotos(OutboxWriter outbox, AppDatabase db, String visitCl
   );
 }
 
-/// Saves a visit offline. [cowork] = the session it was made in (joint
-/// visit, FR-CW-003); the server works out who took part.
-Future<String> recordVisit(WidgetRef ref, {required Customer customer, required String outcome, required GeoFix? fix, Uint8List? photo, String? note, CoworkSession? cowork}) =>
-    ref.read(visitServiceProvider).record(customer: customer, outcome: outcome, fix: fix, photo: photo, note: note, cowork: cowork);
+/// Saves a visit offline (FR-MF-100). Joint visits (co-work) do not exist in Ashar Alo.
+Future<String> recordVisit(WidgetRef ref, {required Customer customer, required String outcome, required GeoFix? fix, Uint8List? photo, String? note}) =>
+    ref.read(visitServiceProvider).record(customer: customer, outcome: outcome, fix: fix, photo: photo, note: note);
 
 class VisitService {
   VisitService(this._ref);
   final Ref _ref;
 
-  Future<String> record({required Customer customer, required String outcome, required GeoFix? fix, Uint8List? photo, String? note, CoworkSession? cowork}) async {
+  Future<String> record({required Customer customer, required String outcome, required GeoFix? fix, Uint8List? photo, String? note}) async {
     final ref = _ref;
     final db = ref.read(databaseProvider);
     final clock = ref.read(clockProvider);
@@ -157,8 +156,6 @@ class VisitService {
             mock: Value(fix?.mock ?? false),
             distanceToPinM: Value(dist),
             note: Value(note),
-            coWorkSessionId: Value(cowork?.id),
-            coWorkParticipantIdsJson: Value(cowork == null ? null : jsonEncode([for (final m in cowork.partnersOf(ref.read(myUserIdProvider) ?? '')) m.userId])),
           ));
       await ref.read(outboxWriterProvider).enqueue(mutationId: id, entity: 'visit', payload: {
         'clientId': id,
@@ -168,7 +165,6 @@ class VisitService {
         'outcome': outcome,
         ...geoFields(fix, ref.read(locationEngineProvider).lastFailureReason),
         'source': 'manual',
-        'coWorkSessionId': ?cowork?.id,
       });
       await ref.read(customerRepositoryProvider).applyLocalVisit(customer.id, at);
     });
@@ -235,7 +231,7 @@ List<String> _ids(String? json) => json == null ? const [] : (jsonDecode(json) a
 
 final todayVisitSplitProvider = StreamProvider<VisitSplit>((ref) {
   final db = ref.watch(databaseProvider);
-  final me = ref.watch(myUserIdProvider);
+  final me = ref.watch(sessionProvider).user?.id;
   final start = parseBusinessDateUtcStart(ref.watch(clockProvider).businessDate());
   return (db.select(db.visits)..where((t) => t.checkInAt.isBiggerOrEqualValue(start) & t.userName.isNull())).watch().map((rows) => splitVisits(rows, me: me));
 });
@@ -271,7 +267,6 @@ class _VisitScreenState extends ConsumerState<VisitScreen> {
   final _note = TextEditingController();
   late Future<GeoFix?> _fix = ref.read(locationEngineProvider).currentFix();
   bool _busy = false;
-  bool _joint = true; // joint visit when I have an accepted partner today
 
   @override
   void dispose() {
@@ -320,10 +315,6 @@ class _VisitScreenState extends ConsumerState<VisitScreen> {
           if (sameDayVisits(ref.watch(visitsForCustomerProvider(widget.customerId)).value ?? const [], parseBusinessDateUtcStart(ref.watch(clockProvider).businessDate())) case final earlier?) ...[
             const SizedBox(height: Space.s12),
             InfoBanner(icon: Icons.event_repeat_rounded, text: l.visitAlreadyToday(f.time(earlier.checkInAt), f.num(earlier.count)), tone: BannerTone.warning),
-          ],
-          if (ref.watch(coworkForVisitProvider) != null) ...[
-            const SizedBox(height: Space.s12),
-            CoworkVisitSwitch(value: _joint, onChanged: (v) => setState(() => _joint = v)),
           ],
           const SizedBox(height: Space.s20),
           Text(l.visitOutcome, style: t.titleSmall),
@@ -392,8 +383,7 @@ class _VisitScreenState extends ConsumerState<VisitScreen> {
                         return;
                       }
                     }
-                    final cowork = _joint ? ref.read(coworkForVisitProvider) : null;
-                    await recordVisit(ref, customer: c, outcome: _outcome!, fix: fix, photo: _photo, note: _note.text, cowork: cowork);
+                    await recordVisit(ref, customer: c, outcome: _outcome!, fix: fix, photo: _photo, note: _note.text);
                     if (!context.mounted) return;
                     showAppSnack(context, l.visitSaved);
                     if (_outcome == 'paid' || _outcome == 'partial_paid') {
@@ -418,9 +408,3 @@ Stream<List<VisitRow>> watchVisitsFor(WidgetRef ref, String customerId) {
   return (db.select(db.visits)..where((t) => t.customerId.equals(customerId))..orderBy([(t) => OrderingTerm.desc(t.checkInAt)])).watch();
 }
 
-/// "with A, B" for a joint visit: partners other than me (the recorder is
-/// shown separately as "recorded by").
-String? coworkWithText(AppLocalizations l, VisitRow v, Map<String, String> names, String? me) {
-  final others = [for (final id in _ids(v.coWorkParticipantIdsJson)) if (id != me && id != v.userId) id].map((id) => names[id]).nonNulls.toSet().toList();
-  return others.isEmpty ? null : l.timelineCoworkWith(others.join(', '));
-}

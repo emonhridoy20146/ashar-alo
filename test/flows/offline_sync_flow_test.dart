@@ -156,13 +156,6 @@ void main() {
     expect(h.api.uploadedMedia, hasLength(1), reason: 'same bytes uploaded once');
   });
 
-  test('handover appears from a pull and accepting needs the network', () async {
-    await h.signIn();
-    h.api.addPendingHandover();
-    await h.read(syncEngineProvider).kick();
-    final db = h.read(databaseProvider);
-    expect((await db.select(db.handovers).get()).single.status, 'pending_acceptance');
-  });
 
   test('a retryable rejection keeps the collection queued and the same id goes through later', () async {
     await h.signIn();

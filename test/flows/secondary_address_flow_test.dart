@@ -5,8 +5,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ashar_alo/core/db/app_database.dart';
 import 'package:ashar_alo/core/providers.dart';
 import 'package:ashar_alo/features/customers/src/domain/customer.dart';
-import 'package:ashar_alo/features/admin/src/admin_ops_data.dart' show adminOpsServiceProvider;
-import 'package:ashar_alo/features/customers/src/domain/secondary_address.dart';
 import 'package:ashar_alo/features/customers/src/secondary_address_service.dart';
 
 import 'helpers.dart';
@@ -55,35 +53,6 @@ void main() {
     expect(c.row.searchText, contains('মসজিদের'));
   });
 
-  test('ask to change offline: the current address stays with the request under it; approved, the new text shows', () async {
-    await h.signIn();
-    h.api.setSecondaryAddress('c-1002', 'স্কুলের পেছনে');
-    await h.read(syncEngineProvider).syncNow();
-    expect((await customer('c-1002')).secondaryAddress!.by!.name, 'তানভীর ইসলাম');
-
-    h.api.offline = true;
-    expect(await svc().request(customerId: 'c-1002', text: 'নতুন বাজার রোড', reason: 'abc'), isFalse, reason: 'a reason needs 5 characters');
-    expect(await svc().request(customerId: 'c-1002', text: 'নতুন বাজার রোড', reason: 'বাসা বদলেছে'), isTrue);
-    var c = await customer('c-1002');
-    expect([c.secondaryAddress!.text, c.secondaryAddressPending!.text, c.secondaryAddressPending!.local], ['স্কুলের পেছনে', 'নতুন বাজার রোড', true]);
-    expect(jsonDecode((await outbox()).single.payloadJson), containsPair('action', 'edit'));
-    expect((await outbox()).single.op, 'update');
-
-    h.api.offline = false;
-    await h.read(syncEngineProvider).syncNow();
-    c = await customer('c-1002');
-    final rid = c.secondaryAddressPending!.requestId!;
-    expect([c.secondaryAddress!.text, c.secondaryAddressPending!.local, c.secondaryAddressPending!.reason], ['স্কুলের পেছনে', false, 'বাসা বদলেছে']);
-
-    // The approver decides (admin-web or the app); the customer comes back changed.
-    h.api.admin.enabled = true;
-    final ops = h.read(adminOpsServiceProvider);
-    final req = AddressChange(id: rid, customerId: 'c-1002', kind: 'edit', mode: 'request', status: 'pending', text: 'নতুন বাজার রোড');
-    expect(await ops.decideAddress(req, approve: true), isNull);
-    c = await customer('c-1002');
-    expect([c.secondaryAddress!.text, c.secondaryAddress!.updatedBy!.name, c.secondaryAddressPending], ['নতুন বাজার রোড', 'রাকিব হাসান', null]);
-    expect(await ops.decideAddress(req, approve: true), isNotNull, reason: 'already decided (409)');
-  });
 
   test('added offline after a colleague added one: kept as a request (offline conflict), nothing to retry', () async {
     await h.signIn();

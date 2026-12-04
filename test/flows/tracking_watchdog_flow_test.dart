@@ -11,7 +11,6 @@ import 'package:ashar_alo/core/time/clock.dart';
 import 'package:ashar_alo/features/attendance/attendance.dart';
 import 'package:ashar_alo/features/location/location.dart';
 import 'package:ashar_alo/features/promises/promises.dart';
-import 'package:ashar_alo/features/prospects/prospects.dart';
 import 'package:ashar_alo/l10n/app_localizations_bn.dart';
 import 'package:ashar_alo/l10n/app_localizations_en.dart';
 
@@ -217,26 +216,5 @@ void main() {
       expect(p2['geoUnavailableReason'], 'location_off');
     });
 
-    test('prospect on duty without a location says why; off duty nothing about location is sent', () async {
-      await h.signIn();
-      const draft = (name: 'রহিম', phones: ['01711223344'], address: '', note: '');
-      final db = h.read(databaseProvider);
-      Future<Map<String, dynamic>> payloadOf(String id) async {
-        final ob = await (db.select(db.outbox)..where((t) => t.mutationId.equals(id))).getSingle();
-        return jsonDecode(ob.payloadJson) as Map<String, dynamic>;
-      }
-
-      final off = await h.read(prospectServiceProvider).create(draft, noFixReason: 'timeout');
-      expect((await payloadOf(off)).containsKey('geoUnavailableReason'), isFalse, reason: 'off duty');
-
-      await h.read(attendanceServiceProvider).record(AttendanceEventType.workIn, fix: await h.read(locationEngineProvider).currentFix(), selfie: testJpeg());
-      final sub = h.container.listen(todayAttendanceProvider, (_, _) {});
-      addTearDown(sub.close);
-      await idle();
-      final on = await h.read(prospectServiceProvider).create((name: 'করিম', phones: ['01811223344'], address: '', note: ''), noFixReason: 'timeout');
-      final p = await payloadOf(on);
-      expect(p['geoUnavailableReason'], 'timeout');
-      expect(p.containsKey('location'), isFalse);
-    });
   });
 }

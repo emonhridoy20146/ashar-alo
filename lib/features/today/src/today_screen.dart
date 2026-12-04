@@ -20,7 +20,6 @@ import '../../../core/ui/money_text.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../attendance/attendance.dart';
 import '../../auth/auth.dart';
-import '../../cash/cash.dart';
 import '../../collections/collections.dart';
 import '../../customers/customers.dart';
 import '../../visits/visits.dart';
@@ -100,7 +99,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                 // v2: what is wrong or waiting comes before the shortcuts, so nine tiles never push it under the fold.
                 for (final c in cards)
                   if (c.alert) _Gap(child: c.builder(context)),
-                const _CashWarning(),
                 const _Gap(child: _QuickGrid()),
                 for (final c in cards)
                   if (!c.alert) _Gap(child: c.builder(context)),
@@ -735,7 +733,6 @@ class _ProgressCardState extends ConsumerState<_ProgressCard> {
     final credit = ref.watch(todayVisitCreditProvider);
     final visitRatio = visitTarget <= 0 ? 0.0 : (credit / visitTarget).clamp(0.0, 1.0);
     final offDay = mine != null && !mine.workingDay;
-    final showCash = access.flag('module.cash') && access.can(Perm.cashView);
     final done = context.semanticColors.success.fg;
     final p = widget.priorities;
     final st = context.statusColors;
@@ -777,10 +774,6 @@ class _ProgressCardState extends ConsumerState<_ProgressCard> {
               ),
             ),
           ]),
-          if (showCash) ...[
-            const Divider(height: Space.s32),
-            const CashMeter(compact: true),
-          ],
         ]),
       ),
     ];
@@ -1019,23 +1012,3 @@ class _Metric extends StatelessWidget {
   }
 }
 
-class _CashWarning extends ConsumerWidget {
-  const _CashWarning();
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final cash = ref.watch(cashOnHandProvider).value;
-    final access = ref.watch(accessProvider);
-    if (cash == null || cash.limit <= 0 || !access.flag('module.cash')) return const SizedBox.shrink();
-    final s = cashState(cash.onHand, cash.limit);
-    if (s == CashState.ok) return const SizedBox.shrink();
-    final pct = (cash.onHand * 100 ~/ cash.limit);
-    return _Gap(
-      child: InfoBanner(
-        icon: Icons.account_balance_wallet_rounded,
-        tone: s == CashState.exceeded ? BannerTone.danger : BannerTone.warning,
-        text: AppLocalizations.of(context).todayCashWarning(ref.watch(fmtProvider).num(pct)),
-        onTap: () => showDepositSheet(context),
-      ),
-    );
-  }
-}

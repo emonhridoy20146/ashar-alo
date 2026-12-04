@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ashar_alo/features/attendance/attendance.dart';
 import 'package:ashar_alo/features/collections/src/domain/collection_rules.dart';
-import 'package:ashar_alo/features/tags/tags.dart';
 
 void main() {
   group('collection rules', () {
@@ -61,8 +60,4 @@ void main() {
     });
   });
 
-  test('tag reason needs at least 10 characters', () {
-    expect(isValidTagReason('short'), isFalse);
-    expect(isValidTagReason('  ১০ অক্ষরের বেশি কারণ  '), isTrue);
-  });
 }
