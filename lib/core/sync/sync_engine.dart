@@ -1,0 +1,642 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:drift/drift.dart';
+
+import '../api/api_models.dart';
+import '../api/field_api.dart';
+import '../db/app_database.dart';
+import '../time/clock.dart';
+import 'backoff.dart';
+import 'device_state.dart';
+import 'fresh_pull.dart';
+import 'sync_handlers.dart';
+
+/// Snapshot of what the server sends alongside pull pages.
+class ServerSnapshot {
+  const ServerSnapshot({this.permissions, this.flags, this.settings, this.cash, this.target, this.attendanceRequired});
+  final List<String>? permissions;
+  final bool? attendanceRequired;
+  final Map<String, bool>? flags;
+  final Json? settings;
+  final CashPositionDto? cash;
+  final MyTarget? target;
+}
+
+enum SyncPhase { idle, bootstrapping, pushing, pulling }
+
+/// What a snapshot (first login, full resync) has downloaded so far (FR-M-094). Honest by construction: the server
+/// sends no totals, so the fraction is the share of the snapshot's entity stages already passed, in the order the
+/// contract fixes for GET /sync/bootstrap, and the counts are the records actually stored. 1 only on the last page.
+class BootstrapProgress {
+  const BootstrapProgress({this.counts = const {}, this.current, this.done = false});
+
+  /// The snapshot's entities in the order the server sends them (contract 1.9.1 + task since 1.20.0).
+  static const stages = ['attendance_day', 'cowork_session', 'customer', 'location_proposal', 'promise', 'visit', 'task'];
+
+  /// Records stored per entity, in the order they arrived.
+  final Map<String, int> counts;
+
+  /// The entity of the last page (being loaded); null before the first page.
+  final String? current;
+  final bool done;
+
+  double get fraction {
+    if (done) return 1;
+    final i = current == null ? -1 : stages.indexOf(current!);
+    return i <= 0 ? 0 : i / stages.length;
+  }
+
+  /// The records stored so far, every entity together ("ডাউনলোড চলছে 1,240").
+  int get total => counts.values.fold(0, (a, b) => a + b);
+
+  Json toJson() => {'counts': counts, 'current': current};
+
+  static BootstrapProgress fromJson(Object? j) {
+    if (j is! Map) return const BootstrapProgress();
+    return BootstrapProgress(
+      counts: {for (final e in ((j['counts'] as Map?) ?? const {}).entries) '${e.key}': (e.value as num?)?.toInt() ?? 0},
+      current: j['current'] as String?,
+    );
+  }
+
+  BootstrapProgress add(Iterable<String> entities, {required bool last}) {
+    final next = Map<String, int>.of(counts);
+    String? cur = current;
+    for (final e in entities) {
+      next[e] = (next[e] ?? 0) + 1;
+      // Only a later stage moves the bar on; an entity outside the known order only adds to its count.
+      final i = stages.indexOf(e);
+      if (i >= 0 && (cur == null || i > stages.indexOf(cur))) cur = e;
+    }
+    return BootstrapProgress(counts: next, current: cur, done: last);
+  }
+}
+
+class SyncStatus {
+  const SyncStatus({
+    this.phase = SyncPhase.idle,
+    this.online = true,
+    this.lastSuccessAt,
+    this.lastErrorCode,
+    this.bootstrapProgress,
+    this.bootstrap,
+    this.lastErrorKind,
+  });
+  final SyncPhase phase;
+  final bool online;
+  final DateTime? lastSuccessAt;
+  final String? lastErrorCode;
+
+  /// Why the last run failed (no connection, the server too slow, a server problem, a refusal); null when it did not.
+  final ApiFailureKind? lastErrorKind;
+
+  /// 0..1 while bootstrapping ([BootstrapProgress.fraction]), else null.
+  final double? bootstrapProgress;
+
+  /// FR-M-094: what the snapshot has stored so far, while bootstrapping; else null.
+  final BootstrapProgress? bootstrap;
+
+  bool get running => phase != SyncPhase.idle;
+
+  SyncStatus copyWith({
+    SyncPhase? phase,
+    bool? online,
+    DateTime? lastSuccessAt,
+    String? lastErrorCode,
+    ApiFailureKind? lastErrorKind,
+    bool clearError = false,
+    double? bootstrapProgress,
+    BootstrapProgress? bootstrap,
+  }) =>
+      SyncStatus(
+        bootstrap: bootstrap,
+        lastErrorKind: clearError ? null : (lastErrorKind ?? this.lastErrorKind),
+        phase: phase ?? this.phase,
+        online: online ?? this.online,
+        lastSuccessAt: lastSuccessAt ?? this.lastSuccessAt,
+        lastErrorCode: clearError ? null : (lastErrorCode ?? this.lastErrorCode),
+        bootstrapProgress: bootstrapProgress,
+      );
+}
+
+/// Offline sync engine (04-architecture §5).
+///
+/// * Push: outbox FIFO by createdAt, honouring `dependsOn`, batches ≤ 50.
+///   applied/replayed → done; conflict → done + entity shows conflict;
+///   rejected → failed (stays visible in Problems, never deleted);
+///   rejected + retryable → pending again with backoff (1.5.0);
+///   network/5xx → pending with exponential backoff.
+/// * Pull: cursor loop until hasMore=false; one transaction per page;
+///   cursor saved after commit; 410 → bootstrap (outbox untouched).
+class SyncEngine {
+  SyncEngine({
+    required AppDatabase db,
+    required FieldApi api,
+    required Clock clock,
+    required SyncHandlerRegistry handlers,
+    required String deviceId,
+    required void Function(ServerSnapshot) onSnapshot,
+    Backoff? backoff,
+    Future<DeviceState> Function()? deviceState,
+    this.batchSize = 50,
+    this.snapshotRetryDelays = const [Duration(seconds: 2), Duration(seconds: 5), Duration(seconds: 10)],
+  })  : _db = db,
+        _deviceState = deviceState,
+        _api = api,
+        _clock = clock,
+        _handlers = handlers,
+        _deviceId = deviceId,
+        _onSnapshot = onSnapshot,
+        _backoff = backoff ?? Backoff();
+
+  final AppDatabase _db;
+  final FieldApi _api;
+  final Clock _clock;
+  final SyncHandlerRegistry _handlers;
+  final String _deviceId;
+  final void Function(ServerSnapshot) _onSnapshot;
+  final Backoff _backoff;
+  final int batchSize;
+
+  /// Waits before each retry of a snapshot page that timed out, met a 5xx or had no connection (then the run
+  /// stops and the next kick continues from the saved cursor).
+  final List<Duration> snapshotRetryDelays;
+
+  /// The phone's state, reported with every push and pull (contract 1.57.0, FR-M-089). Never fails a sync.
+  final Future<DeviceState> Function()? _deviceState;
+
+  Future<DeviceState?> _readDeviceState() async {
+    final f = _deviceState;
+    if (f == null) return null;
+    try {
+      return await f();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  final _status = StreamController<SyncStatus>.broadcast();
+  SyncStatus _current = const SyncStatus();
+  Future<void>? _running;
+  bool _again = false;
+
+  /// FR-M-088: the next pull asks the server for a short ERP sync first (`fresh=true`); set only by [freshSync].
+  bool _freshWanted = false;
+  ErpSyncOutcome? _freshOutcome;
+
+  Stream<SyncStatus> get status => _status.stream;
+  SyncStatus get current => _current;
+
+  void _emit(SyncStatus s) {
+    _current = s;
+    if (!_status.isClosed) _status.add(s);
+  }
+
+  /// Completes when the run under way (if any) has finished, without asking for another one.
+  Future<void> get idle async {
+    while (_running != null) {
+      await _running;
+    }
+  }
+
+  /// Request a sync. Coalesces concurrent requests into one run (+1 rerun).
+  Future<void> kick({String reason = 'manual'}) {
+    if (_disposed) return Future<void>.value();
+    if (_running != null) {
+      _again = true;
+      return _running!;
+    }
+    final run = _run().whenComplete(() => _running = null);
+    _running = run;
+    return run;
+  }
+
+  Future<void> _run() async {
+    do {
+      _again = false;
+      try {
+        final meta = await _meta();
+        if (!meta.bootstrapDone || await _db.kvGet(_snapshotKey) != _snapshotFormat) {
+          // What the user did goes up before any snapshot, whether it is the first, a paused one or a fresh one
+          // after an app update: money never waits behind a download (owner report 2026-12-03, a collection
+          // "waiting to upload" while the phone only said "syncing"). Nothing in the outbox → no request.
+          if (await _hasDuePending()) {
+            _emit(_current.copyWith(phase: SyncPhase.pushing));
+            await pushAll();
+          }
+          await bootstrap();
+        }
+        _emit(_current.copyWith(phase: SyncPhase.pushing));
+        await pushAll();
+        _emit(_current.copyWith(phase: SyncPhase.pulling));
+        await pullAll();
+        if (_disposed) return;
+        final now = _clock.nowUtc();
+        await _updateMeta(SyncMetaCompanion(lastSuccessAt: Value(now), lastError: const Value(null)));
+        _emit(_current.copyWith(phase: SyncPhase.idle, online: true, lastSuccessAt: now, clearError: true));
+      } on ApiException catch (e) {
+        await _updateMeta(SyncMetaCompanion(lastError: Value(e.code)));
+        // Only a missing connection is "offline": a timeout or a 5xx means the server was reached (or is just slow)
+        // and the outbox retries it anyway (owner report 2026-12-03, mobile data shown as offline).
+        _emit(_current.copyWith(phase: SyncPhase.idle, online: !e.isOffline, lastErrorCode: e.code, lastErrorKind: e.kind));
+        return;
+      }
+    } while (_again && !_disposed);
+  }
+
+  Future<SyncMetaRow> _meta() async {
+    final row = await (_db.select(_db.syncMeta)..where((t) => t.id.equals(1))).getSingleOrNull();
+    if (row != null) return row;
+    await _db.into(_db.syncMeta).insert(SyncMetaCompanion.insert());
+    return (await (_db.select(_db.syncMeta)..where((t) => t.id.equals(1))).getSingle());
+  }
+
+  Future<void> _updateMeta(SyncMetaCompanion c) async {
+    await _meta();
+    await (_db.update(_db.syncMeta)..where((t) => t.id.equals(1))).write(c);
+  }
+
+  // ── push ────────────────────────────────────────────────────────────────
+
+  /// Sends all eligible pending mutations. Returns number of items sent.
+  Future<int> pushAll() async {
+    var sent = 0;
+    while (true) {
+      final batch = await _nextBatch();
+      if (batch.isEmpty) break;
+      await _pushBatch(batch);
+      sent += batch.length;
+      if (batch.length < batchSize) break;
+    }
+    if (sent > 0) await _updateMeta(SyncMetaCompanion(lastPushAt: Value(_clock.nowUtc())));
+    return sent;
+  }
+
+  Future<List<OutboxRow>> _nextBatch() async {
+    final now = _clock.nowUtc();
+    final candidates = await (_db.select(_db.outbox)
+          ..where((t) => t.state.equals('pending') & (t.nextAttemptAt.isNull() | t.nextAttemptAt.isSmallerOrEqualValue(now)))
+          ..orderBy([(t) => OrderingTerm.asc(t.createdAt), (t) => OrderingTerm.asc(t.mutationId)])
+          ..limit(batchSize * 4))
+        .get();
+    if (candidates.isEmpty) return const [];
+
+    // dependsOn: a mutation waits until each dependency is done (or not in
+    // the outbox at all, e.g. already purged). Items in the same batch are
+    // allowed if the dependency comes earlier in it (server applies in order).
+    final depIds = <String>{for (final c in candidates) ...(jsonDecode(c.dependsOnJson) as List).cast<String>()};
+    final notDone = depIds.isEmpty
+        ? <String>{}
+        : (await (_db.select(_db.outbox)..where((t) => t.mutationId.isIn(depIds) & t.state.isNotValue('done'))).get())
+            .map((r) => r.mutationId)
+            .toSet();
+    final out = <OutboxRow>[];
+    final inBatch = <String>{};
+    for (final c in candidates) {
+      final deps = (jsonDecode(c.dependsOnJson) as List).cast<String>();
+      final ok = deps.every((d) => !notDone.contains(d) || inBatch.contains(d));
+      if (!ok) continue;
+      out.add(c);
+      inBatch.add(c.mutationId);
+      if (out.length == batchSize) break;
+    }
+    return out;
+  }
+
+  Future<void> _pushBatch(List<OutboxRow> batch) async {
+    final ids = batch.map((b) => b.mutationId).toList();
+    await (_db.update(_db.outbox)..where((t) => t.mutationId.isIn(ids))).write(const OutboxCompanion(state: Value('sending')));
+    final meta = await _meta();
+    final state = await _readDeviceState();
+    SyncPushResponse res;
+    try {
+      res = await _api.syncPush(
+        deviceId: _deviceId,
+        lastPullCursor: meta.pullCursor,
+        deviceState: state?.toJson(),
+        mutations: [
+          for (final m in batch)
+            SyncMutation(
+              mutationId: m.mutationId,
+              entity: m.entity,
+              op: m.op,
+              payload: jsonDecode(m.payloadJson) as Json,
+              createdAt: m.createdAt,
+            ),
+        ],
+      );
+    } on ApiException catch (e) {
+      // Whole request failed: nothing is lost, everything goes back to
+      // pending with backoff. Same ids are re-sent → server dedupes.
+      await _db.transaction(() async {
+        for (final m in batch) {
+          final attempts = m.attempts + 1;
+          await (_db.update(_db.outbox)..where((t) => t.mutationId.equals(m.mutationId))).write(
+            OutboxCompanion(
+              state: const Value('pending'),
+              attempts: Value(attempts),
+              nextAttemptAt: Value(_clock.nowUtc().add(_backoff.delayFor(attempts))),
+              lastError: Value(e.code),
+            ),
+          );
+        }
+      });
+      rethrow;
+    }
+    if (res.serverTime != null) _clock.syncWithServer(res.serverTime!);
+
+    final byId = {for (final r in res.results) r.mutationId: r};
+    await _db.transaction(() async {
+      for (final m in batch) {
+        final r = byId[m.mutationId];
+        if (r == null) {
+          // Server did not answer for this item: retry later.
+          final attempts = m.attempts + 1;
+          await (_db.update(_db.outbox)..where((t) => t.mutationId.equals(m.mutationId))).write(
+            OutboxCompanion(
+              state: const Value('pending'),
+              attempts: Value(attempts),
+              nextAttemptAt: Value(_clock.nowUtc().add(_backoff.delayFor(attempts))),
+              lastError: const Value('NO_RESULT'),
+            ),
+          );
+          continue;
+        }
+        if (r.result == 'rejected' && r.retryable) {
+          // Transient server failure (1.5.0): stays pending, same id later.
+          final attempts = m.attempts + 1;
+          await (_db.update(_db.outbox)..where((t) => t.mutationId.equals(m.mutationId))).write(
+            OutboxCompanion(
+              state: const Value('pending'),
+              attempts: Value(attempts),
+              nextAttemptAt: Value(_clock.nowUtc().add(_backoff.delayFor(attempts))),
+              lastError: Value(r.error?.code ?? 'RETRYABLE'),
+            ),
+          );
+          continue;
+        }
+        final done = r.result == 'applied' || r.result == 'replayed' || r.result == 'conflict';
+        if (r.entityId != null) {
+          await _db.into(_db.idMap).insertOnConflictUpdate(
+                IdMapCompanion.insert(clientId: m.mutationId, entity: m.entity, serverId: r.entityId!),
+              );
+        }
+        await (_db.update(_db.outbox)..where((t) => t.mutationId.equals(m.mutationId))).write(
+          OutboxCompanion(
+            state: Value(done ? 'done' : 'failed'),
+            attempts: Value(m.attempts + 1),
+            result: Value(r.result),
+            doneAt: Value(done ? _clock.nowUtc() : null),
+            lastError: Value(r.error == null ? r.conflictCode : '${r.error!.code}: ${r.error!.detail ?? r.error!.title}'),
+          ),
+        );
+        await _handlers.pushFor(m.entity)?.onResult(_db, m, r);
+      }
+    });
+  }
+
+  /// Puts a failed (rejected) mutation back in the queue — used by
+  /// edit-and-resubmit for non-money items. Money items stay failed until a
+  /// manager acts (never silently retried with changed content).
+  Future<void> retryFailed(String mutationId) async {
+    await (_db.update(_db.outbox)..where((t) => t.mutationId.equals(mutationId) & t.state.equals('failed'))).write(
+      const OutboxCompanion(state: Value('pending'), nextAttemptAt: Value(null)),
+    );
+    unawaited(kick(reason: 'retry'));
+  }
+
+  /// Retry everything now (manual "Sync now" clears backoff).
+  Future<void> syncNow() async {
+    await (_db.update(_db.outbox)..where((t) => t.state.equals('pending'))).write(const OutboxCompanion(nextAttemptAt: Value(null)));
+    await kick(reason: 'manual');
+  }
+
+  /// Pull-to-refresh on Home and the customer list (FR-M-088, contract 1.56.0): "Sync now", but the first pull
+  /// page carries `fresh=true`, so the server syncs from the ERP before answering. Only for the user's pull
+  /// gesture; the periodic and push-started syncs never send it. Never blocks: the phone's data stays usable,
+  /// offline answers [FreshPullKind.offline], and the ERP being down still brings the normal pull.
+  Future<FreshPullResult> freshSync() async {
+    _freshWanted = true;
+    _freshOutcome = null;
+    try {
+      await syncNow();
+    } finally {
+      _freshWanted = false;
+    }
+    return classifyFreshPull(erp: _freshOutcome, online: _current.online, errorCode: _current.lastErrorCode);
+  }
+
+  /// When the server last finished an ERP sync, as the last fresh pull said (FR-M-088; Home header).
+  Stream<DateTime?> watchErpLastSyncAt() => _db.kvWatch(erpLastSyncKey).map(_decodeTime);
+
+  Future<DateTime?> erpLastSyncAt() async => _decodeTime(await _db.kvGet(erpLastSyncKey));
+
+  static const erpLastSyncKey = 'sync.erpLastSyncAt';
+
+  static DateTime? _decodeTime(String? json) {
+    final v = json == null ? null : jsonDecode(json);
+    return v is String ? DateTime.tryParse(v)?.toUtc() : null;
+  }
+
+  // ── pull ────────────────────────────────────────────────────────────────
+
+  Future<void> pullAll() async {
+    var meta = await _meta();
+    var cursor = meta.pullCursor;
+    if (cursor == null) {
+      await bootstrap();
+      return;
+    }
+    // Only the first page of the pull asks for the ERP sync; the rest is the normal change feed.
+    var fresh = _freshWanted;
+    _freshWanted = false;
+    final state = (await _readDeviceState())?.toQuery() ?? const <String, String>{};
+    while (!_disposed) {
+      SyncPullResponse page;
+      try {
+        page = await _api.syncPull(cursor!, fresh: fresh, deviceState: state);
+      } on ApiException catch (e) {
+        if (e.statusCode == 410) {
+          await bootstrap(restart: true);
+          return;
+        }
+        rethrow;
+      }
+      await _applyPage(page);
+      if (fresh) {
+        fresh = false;
+        final erp = page.erpSync;
+        _freshOutcome = erp;
+        if (erp?.lastSyncAt case final at?) await _db.kvSet(erpLastSyncKey, jsonEncode(at.toIso8601String()));
+      }
+      cursor = page.nextCursor;
+      if (!page.hasMore) break;
+    }
+    meta = await _meta();
+  }
+
+  /// Paged snapshot of the whole scope (first login, 410). Keeps the outbox.
+  ///
+  /// Owner report 2026-12-03 (first login stuck on "connecting", then a network error): each page is retried with
+  /// [snapshotRetryDelays] on a timeout, a 5xx or a lost connection; the cursor and the counts are saved after
+  /// every page, so a retry, a killed app or the next kick continue where the download stopped instead of
+  /// starting again. After the first page (permissions, flags, settings, today's attendance) the app may be used
+  /// ([snapshotEssentialsIn]); the rest continues in the background. [restart] (a 410) starts over.
+  Future<void> bootstrap({bool restart = false}) async {
+    if (restart) await _clearSnapshotResume();
+    String? cursor = await _savedSnapshotCursor();
+    var progress = cursor == null ? const BootstrapProgress() : BootstrapProgress.fromJson(_decode(await _db.kvGet(_snapshotProgressKey)));
+    _emit(_current.copyWith(phase: SyncPhase.bootstrapping, bootstrapProgress: progress.fraction, bootstrap: progress));
+    var resumed = cursor != null;
+    while (!_disposed) {
+      SyncPullResponse page;
+      try {
+        page = await _snapshotPage(cursor);
+      } on ApiException catch (e) {
+        // A saved cursor the server no longer takes (a new server, an old format): start over once.
+        if (resumed && e.statusCode == 400) {
+          resumed = false;
+          await _clearSnapshotResume();
+          cursor = null;
+          progress = const BootstrapProgress();
+          continue;
+        }
+        rethrow;
+      }
+      resumed = false;
+      await _applyPage(page, bootstrap: true);
+      await _pushDuringSnapshot();
+      final last = !page.hasMore || page.bootstrapCursor == null;
+      progress = progress.add([for (final c in page.changes) if (c.op != 'delete') c.entity], last: last);
+      cursor = page.bootstrapCursor;
+      if (!last) {
+        await _db.kvSet(_snapshotCursorKey, jsonEncode(cursor));
+        await _db.kvSet(_snapshotProgressKey, jsonEncode(progress.toJson()));
+        await _db.kvSet(snapshotEssentialsKey, 'true');
+      }
+      _emit(_current.copyWith(phase: SyncPhase.bootstrapping, bootstrapProgress: progress.fraction, bootstrap: progress));
+      if (last) break;
+    }
+    // Stopped part-way (disposed): the saved cursor stays, so the next run continues; never marked done here.
+    if (_disposed) return;
+    await _updateMeta(const SyncMetaCompanion(bootstrapDone: Value(true)));
+    await _db.kvSet(_snapshotKey, _snapshotFormat);
+    await _clearSnapshotResume();
+  }
+
+  Future<bool> _hasDuePending() async {
+    final now = _clock.nowUtc();
+    final row = await (_db.select(_db.outbox)
+          ..where((t) => t.state.equals('pending') & (t.nextAttemptAt.isNull() | t.nextAttemptAt.isSmallerOrEqualValue(now)))
+          ..limit(1))
+        .getSingleOrNull();
+    return row != null;
+  }
+
+  /// A long snapshot (thousands of customers) takes minutes: a collection saved meanwhile goes up after the
+  /// current page instead of after the whole download. A failed push is already back in the outbox with backoff
+  /// ([_pushBatch]), so the download carries on.
+  Future<void> _pushDuringSnapshot() async {
+    if (_disposed || !await _hasDuePending()) return;
+    try {
+      await pushAll();
+    } on ApiException {
+      // Kept pending with backoff; the next run sends it.
+    }
+  }
+
+  Future<SyncPullResponse> _snapshotPage(String? cursor) async {
+    for (var attempt = 0;; attempt++) {
+      try {
+        return await _api.syncBootstrap(cursor: cursor);
+      } on ApiException catch (e) {
+        if (!e.isNetwork || attempt >= snapshotRetryDelays.length) rethrow;
+        await Future<void>.delayed(snapshotRetryDelays[attempt]);
+      }
+    }
+  }
+
+  /// True while a snapshot is under way and its first page is in: the app can be used, the rest is downloading.
+  Future<bool> snapshotEssentialsIn() async => await _db.kvGet(snapshotEssentialsKey) == 'true';
+
+  /// Watches [snapshotEssentialsIn] (the Home download chip).
+  Stream<bool> watchSnapshotUnderWay() => _db.kvWatch(snapshotEssentialsKey).map((v) => v == 'true');
+
+  /// What the unfinished snapshot has stored so far (saved after each page).
+  Stream<BootstrapProgress> watchSnapshotProgress() => _db.kvWatch(_snapshotProgressKey).map((v) => BootstrapProgress.fromJson(_decode(v)));
+
+  Future<String?> _savedSnapshotCursor() async {
+    final v = _decode(await _db.kvGet(_snapshotCursorKey));
+    return v is String && v.isNotEmpty ? v : null;
+  }
+
+  Future<void> _clearSnapshotResume() async {
+    await _db.kvDelete(_snapshotCursorKey);
+    await _db.kvDelete(_snapshotProgressKey);
+    await _db.kvDelete(snapshotEssentialsKey);
+  }
+
+  static Object? _decode(String? json) {
+    if (json == null) return null;
+    try {
+      return jsonDecode(json);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static const _snapshotCursorKey = 'sync.snapshotCursor';
+  static const _snapshotProgressKey = 'sync.snapshotProgress';
+
+  /// Set after the snapshot's first page, removed when it is complete (session: the app may be used).
+  static const snapshotEssentialsKey = 'sync.snapshotEssentials';
+
+  /// Until 0.12.4 a snapshot page was read like a pull page and its customers were never stored, so a phone
+  /// held only customers that changed later (an assignment, a pin). A phone without this mark takes one fresh
+  /// snapshot; bootstrap only upserts, so the outbox and everything unsynced stay as they are.
+  static const _snapshotKey = 'sync.snapshotFormat';
+  static const _snapshotFormat = '"2"';
+
+  Future<void> _applyPage(SyncPullResponse page, {bool bootstrap = false}) async {
+    if (page.serverTime != null) _clock.syncWithServer(page.serverTime!);
+    await _db.transaction(() async {
+      for (final c in page.changes) {
+        final h = _handlers.pullFor(c.entity);
+        if (h == null) continue; // entity of a disabled / unknown feature
+        if (c.op == 'delete') {
+          await h.delete(_db, c.id, reason: c.reason);
+        } else if (c.data != null) {
+          await h.upsert(_db, c.id, c.data!);
+        }
+      }
+      await _updateMeta(
+        SyncMetaCompanion(
+          pullCursor: Value(page.nextCursor.isEmpty ? null : page.nextCursor),
+          lastPullAt: Value(_clock.nowUtc()),
+          serverOffsetMs: Value(_clock.serverOffset.inMilliseconds),
+        ),
+      );
+    });
+    if (_disposed) return;
+    if (page.permissions != null || page.flags != null || page.settings != null || page.cash != null || page.target != null || page.attendanceRequired != null) {
+      _onSnapshot(ServerSnapshot(permissions: page.permissions, flags: page.flags, settings: page.settings, cash: page.cash, target: page.target, attendanceRequired: page.attendanceRequired));
+    }
+  }
+
+  /// Purges `done` outbox rows older than 7 days (docs/06 §2).
+  Future<int> purgeDone() => (_db.delete(_db.outbox)
+        ..where((t) => t.state.equals('done') & t.doneAt.isSmallerThanValue(_clock.nowUtc().subtract(const Duration(days: 7)))))
+      .go();
+
+  void markOffline() => _emit(_current.copyWith(online: false));
+
+  /// Stops the engine: no new run starts, a run under way stops before its next page and nothing more is reported
+  /// (the first download goes on in the background, ADR-M56, and may outlive the provider that made the engine).
+  Future<void> dispose() {
+    _disposed = true;
+    return _status.close();
+  }
+
+  bool _disposed = false;
+}
