@@ -25,4 +25,65 @@ jobs:
       - run: dart run tool/check_boundaries.dart
       - run: flutter analyze
       - run: flutter test --exclude-tags screenshots
-  # The release job (signed APK + GitHub Release on main, docs/04 §8) is added with M2, once the API layer talks only to /mf.
+  # docs/04 §8: signed APK + GitHub Release on main. The API layer talks only to /api/v1/mf since M2. Secrets (owner sets them once,
+  # tool/make_release_keystore.sh): AA_KEYSTORE_B64, AA_KEYSTORE_PASSWORD, AA_KEY_ALIAS, AA_KEY_PASSWORD, GOOGLE_SERVICES_JSON.
+  # Without the release key main still builds, but only uploads the APK as a workflow artifact (a debug key changes every run, so such an
+  # APK cannot update an installed app); a GitHub Release is published only when the key is there.
+  apk:
+    needs: [check]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.1
+          cache: true
+      - run: flutter pub get
+      - run: dart run build_runner build --delete-conflicting-outputs
+      - run: flutter gen-l10n
+      - name: Release key and Firebase config (when present)
+        env:
+          KEYSTORE_B64: ${{ secrets.AA_KEYSTORE_B64 }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/aa.jks"
+            echo "AA_KEYSTORE_PATH=$RUNNER_TEMP/aa.jks" >> "$GITHUB_ENV"
+            echo "SIGNED=true" >> "$GITHUB_ENV"
+          else
+            echo "::warning title=No release key::AA_KEYSTORE_B64 is not set: the APK is debug-signed and is not published as a release."
+            echo "SIGNED=false" >> "$GITHUB_ENV"
+          fi
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then printf '%s' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json; else echo "::warning title=No Firebase config::GOOGLE_SERVICES_JSON is not set: this build has no push notifications."; fi
+      - name: Build live APK
+        env:
+          AA_KEYSTORE_PASSWORD: ${{ secrets.AA_KEYSTORE_PASSWORD }}
+          AA_KEY_ALIAS: ${{ secrets.AA_KEY_ALIAS }}
+          AA_KEY_PASSWORD: ${{ secrets.AA_KEY_PASSWORD }}
+        run: |
+          NAME=$(grep '^version:' pubspec.yaml | sed -E 's/version: *([0-9.]+).*/\1/')
+          echo "APP_VERSION=$NAME+${{ github.run_number }}" >> "$GITHUB_ENV"
+          flutter build apk --release --dart-define-from-file=config/live.env --build-name="$NAME" --build-number=${{ github.run_number }}
+          cp build/app/outputs/flutter-apk/app-release.apk "build/app/outputs/flutter-apk/ashar-alo-$NAME-${{ github.run_number }}.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ashar-alo-live-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+      - name: Publish release
+        if: env.SIGNED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v${APP_VERSION/+/-build.}"
+          gh release create "$TAG" build/app/outputs/flutter-apk/ashar-alo-*.apk \
+            --title "Ashar Alo $APP_VERSION" --prerelease --target "${{ github.sha }}" \
+            --notes "Build from main ($(git log -1 --format=%s)). What changed: docs/CHANGELOG.md."

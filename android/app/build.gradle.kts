@@ -41,15 +41,15 @@ android {
     }
 
     // Release signing comes ONLY from CI secrets / local env (never the repo):
-    // STAFF_KEYSTORE_PATH, STAFF_KEYSTORE_PASSWORD, STAFF_KEY_ALIAS, STAFF_KEY_PASSWORD.
-    val ks = System.getenv("STAFF_KEYSTORE_PATH")
+    // AA_KEYSTORE_PATH, AA_KEYSTORE_PASSWORD, AA_KEY_ALIAS, AA_KEY_PASSWORD.
+    val ks = System.getenv("AA_KEYSTORE_PATH")
     signingConfigs {
         if (ks != null) {
             create("release") {
                 storeFile = file(ks)
-                storePassword = System.getenv("STAFF_KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("STAFF_KEY_ALIAS")
-                keyPassword = System.getenv("STAFF_KEY_PASSWORD")
+                storePassword = System.getenv("AA_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("AA_KEY_ALIAS")
+                keyPassword = System.getenv("AA_KEY_PASSWORD")
             }
         }
     }
