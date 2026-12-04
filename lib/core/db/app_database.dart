@@ -52,13 +52,14 @@ part 'app_database.g.dart';
     StaffRequests,
     RequestComments,
     AdminCache,
+    MfLoans,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 26;
+  int get schemaVersion => 27;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -271,6 +272,15 @@ class AppDatabase extends _$AppDatabase {
             await _ensureColumn(m, customers, customers.secondaryAddressJson);
             await _ensureColumn(m, customers, customers.secondaryAddressPendingJson);
             await _ensureColumn(m, adminCache, adminCache.etag);
+          }
+          // v27 (M3, MF contract): pay state and member fields on the customer cache, and the loans table. The
+          // next pull fills them; nothing unsynced is touched.
+          if (from < 27) {
+            await _ensureColumn(m, customers, customers.payState);
+            await _ensureColumn(m, customers, customers.memberNo);
+            await _ensureColumn(m, customers, customers.fatherName);
+            await _ensureColumn(m, customers, customers.nidLast4);
+            if (!await _hasTable('mf_loans')) await m.createTable(mfLoans);
           }
         },
         beforeOpen: (details) async {

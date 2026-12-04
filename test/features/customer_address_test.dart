@@ -12,6 +12,7 @@ void main() {
         nameBn: 'ক',
         phonesJson: '[]',
         returnedInvoiceCount: 0,
+        payState: 'none',
         onlyReturned: false,
         promiseState: 'none',
         address: address,

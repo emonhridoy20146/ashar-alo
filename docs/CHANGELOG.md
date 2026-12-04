@@ -3,6 +3,10 @@
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
 
 ## [Unreleased]
+### Added — M3a MF customers and loans on the phone (partly done)
+- Schema 27 (migration test from 26): `customers.pay_state/member_no/father_name/nid_last4` and table `mf_loans` (loan as sent, server outstanding/arrears, instalment, maturity).
+- `MfCustomerPullHandler` maps the MF `customer` entity (totals, pay state, location point, phones without the guarantor's, loans) onto the existing customer cache, so list, search (loan number finds the member), map and detail read MF data; `MfLoanPullHandler` stores `loan`. A payload without `payState`/`totals` still goes to the old Howlader handler until the fake API and the ERP concepts are removed (next M3 step). Tests `mf_customer_pull_test.dart`, `migration_test.dart`.
+- Still open in M3: Home work list with pay-state chips, customer page loans section, branch switch, pay-state pins, removal of plans/invoices/returned/ERP payment concepts, fake API with MF data.
 ### Changed — M2a auth on the MF contract (partly done)
 - Pinned `contract/openapi.yaml` (MF tags only, `tool/filter_mf_openapi.py`) and generated `packages/mf_api_client` (`tool/gen_api.sh`; never hand-edit). Analysis excludes `packages/**`.
 - Login sends `{login, password}`; `LoginResponse`/`ApiUser` read `MfAuthResponse` (permissions and flags inside `user`, `branches`). `X-Client: ashar-alo/…`; base URL `/api/v1/mf` (`config/live.env`, test updated).

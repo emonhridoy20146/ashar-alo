@@ -39,6 +39,7 @@ void main() {
         nameBn: id,
         phonesJson: '[]',
         returnedInvoiceCount: 0,
+        payState: 'none',
         onlyReturned: false,
         promiseState: 'none',
         locationStatus: 'ok',

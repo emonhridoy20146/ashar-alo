@@ -53,6 +53,12 @@ class Customers extends Table {
   TextColumn get branchNameEn => text().nullable()();
   TextColumn get assigneeName => text().nullable()();
   TextColumn get searchText => text().withDefault(const Constant(''))();
+  // v27 (M3, MF contract): pay state (bad | missedMany | missedOne | dueToday | onTrack | paidOff | none), the
+  // member number, father's name and the last four NID digits as the server sent them.
+  TextColumn get payState => text().withDefault(const Constant('none'))();
+  TextColumn get memberNo => text().nullable()();
+  TextColumn get fatherName => text().nullable()();
+  TextColumn get nidLast4 => text().nullable()();
   IntColumn get version => integer().withDefault(const Constant(0))();
   // v16 (contract 1.44.0, FR-M-068): the server's `CustomerActivity` as sent (who visited, paid and
   // promised this month), plus `lastVisitByName` of the list row. Null until a 1.44.0 server sends it.
@@ -939,4 +945,28 @@ class RequestComments extends Table {
 
   @override
   Set<Column> get primaryKey => {clientId};
+}
+
+// ── loans (feature: customers; M3, contract MfLoan) ──────────────────────────
+/// A member's loan as the server sent it. The server's figures (`outstandingPoisha`, `arrearsPoisha`, lines) are
+/// official; a figure computed on the phone is always an estimate (CLAUDE.md §2.5). Rows go with their customer.
+@DataClassName('MfLoanRow')
+class MfLoans extends Table {
+  TextColumn get id => text()();
+  TextColumn get customerId => text()();
+  TextColumn get branchId => text()();
+  TextColumn get loanNo => text()();
+  TextColumn get bookLoanNo => text().nullable()();
+  /// active | paid_off | closed | written_off | cancelled
+  TextColumn get status => text()();
+  IntColumn get outstandingPoisha => integer().withDefault(const Constant(0))();
+  IntColumn get arrearsPoisha => integer().withDefault(const Constant(0))();
+  IntColumn get instalmentPoisha => integer().nullable()();
+  TextColumn get maturityDate => text().nullable()();
+  IntColumn get version => integer().withDefault(const Constant(0))();
+  /// The whole `MfLoan` as sent (plan, lines, adjustments).
+  TextColumn get dataJson => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
 }
