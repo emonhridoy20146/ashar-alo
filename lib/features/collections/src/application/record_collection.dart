@@ -135,7 +135,7 @@ class RecordCollection {
         payload: {
           'clientId': clientId,
           'customerId': input.customerId,
-          'erpPlanId': ?input.erpPlanId,
+          'loanId': ?input.erpPlanId, // the loan this pays (field kept under its ERP-era name until M3 removes plans)
           'amountPoisha': input.amountPoisha,
           'method': input.method.wire,
           'transactionRef': ?txn,
@@ -144,7 +144,7 @@ class RecordCollection {
           'physicalReceiptNo': ?input.physicalReceiptNo,
           'recordedAt': recordedAt.toIso8601String(),
           'deviceTime': deviceTime.toIso8601String(),
-          ...geoFields(fix, noFixReason),
+          ..._mfGeo(fix, noFixReason),
           'visitClientId': ?input.visitClientId,
           'note': ?input.note,
         },
@@ -154,4 +154,11 @@ class RecordCollection {
     _kick();
     return CollectionResult(clientId: clientId, receiptNo: receipt.receiptNo, offlineReceipt: receipt.offline, fix: fix);
   }
+}
+
+/// MF contract `MfGeoFix` (`at`, not `fixAt`) or the reason there is none.
+Map<String, dynamic> _mfGeo(GeoFix? fix, String? reason) {
+  if (fix == null) return {'geoUnavailableReason': reason ?? 'no_fix'};
+  final j = fix.toJson();
+  return {'geo': {'lat': j['lat'], 'lng': j['lng'], 'accuracyM': j['accuracyM'], 'mock': j['mock'], 'at': j['fixAt']}};
 }

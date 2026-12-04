@@ -95,6 +95,13 @@ class MfCustomerPullHandler implements PullHandler {
         ));
     if (d['loans'] is List) {
       await (db.delete(db.mfLoans)..where((t) => t.customerId.equals(id))).go();
+      final keep = {for (final l in loans) l['id'] as String};
+      for (final p in await (db.select(db.plans)..where((t) => t.customerId.equals(id))).get()) {
+        if (!keep.contains(p.erpPlanId)) {
+          await (db.delete(db.scheduleLines)..where((t) => t.erpPlanId.equals(p.erpPlanId))).go();
+          await (db.delete(db.plans)..where((t) => t.erpPlanId.equals(p.erpPlanId))).go();
+        }
+      }
       for (final l in loans) {
         await MfLoanPullHandler.write(db, l);
       }
@@ -106,6 +113,10 @@ class MfCustomerPullHandler implements PullHandler {
   @override
   Future<void> delete(AppDatabase db, String id, {String? reason}) async {
     await legacy.delete(db, id, reason: reason);
+    for (final p in await (db.select(db.plans)..where((t) => t.customerId.equals(id))).get()) {
+      await (db.delete(db.scheduleLines)..where((t) => t.erpPlanId.equals(p.erpPlanId))).go();
+    }
+    await (db.delete(db.plans)..where((t) => t.customerId.equals(id))).go();
     await (db.delete(db.mfLoans)..where((t) => t.customerId.equals(id))).go();
     await (db.delete(db.customers)..where((t) => t.serverId.equals(id))).go();
   }
@@ -133,9 +144,50 @@ class MfLoanPullHandler implements PullHandler {
   Future<void> upsert(AppDatabase db, String id, Json d) => write(db, {...d, 'id': id});
 
   @override
-  Future<void> delete(AppDatabase db, String id, {String? reason}) => (db.delete(db.mfLoans)..where((t) => t.id.equals(id))).go();
+  Future<void> delete(AppDatabase db, String id, {String? reason}) async {
+    await (db.delete(db.scheduleLines)..where((t) => t.erpPlanId.equals(id))).go();
+    await (db.delete(db.plans)..where((t) => t.erpPlanId.equals(id))).go();
+    await (db.delete(db.mfLoans)..where((t) => t.id.equals(id))).go();
+  }
 
-  static Future<void> write(AppDatabase db, Json l) => db.into(db.mfLoans).insertOnConflictUpdate(MfLoansCompanion.insert(
+  /// Stores the loan and bridges it onto the plan tables the collect flow, the schedule and the Home row already
+  /// read (`plans.erp_plan_id` = loan id, `invoice_no` = loan number), until M3's last step replaces them.
+  static Future<void> write(AppDatabase db, Json l) async {
+    await _writeLoan(db, l);
+    final id = l['id'] as String;
+    final lines = [for (final x in ((l['lines'] as List?) ?? const [])) if (x is Json) x];
+    final status = l['status'] as String? ?? 'active';
+    await (db.delete(db.scheduleLines)..where((t) => t.erpPlanId.equals(id))).go();
+    await db.into(db.plans).insertOnConflictUpdate(PlansCompanion.insert(
+          erpPlanId: id,
+          customerId: l['customerId'] as String,
+          product: 'ঋণ',
+          startDate: (l['takenOn'] as String?) ?? '',
+          finalDueDate: (l['maturityDate'] as String?) ?? '',
+          installmentCount: lines.length,
+          totalPayablePoisha: ((l['openingReceivablePoisha'] as num?)?.toInt() ?? 0) + ((l['adjustmentsPoisha'] as num?)?.toInt() ?? 0),
+          paidPoisha: (l['paidPoisha'] as num?)?.toInt() ?? 0,
+          outstandingPoisha: (l['outstandingPoisha'] as num?)?.toInt() ?? 0,
+          status: status == 'active' ? 'active' : (status == 'paid_off' ? 'closed' : 'cancelled'),
+          kind: const Value('installment'),
+          invoiceNo: Value(l['loanNo'] as String?),
+          saleDate: Value(l['takenOn'] as String?),
+          frequency: Value((l['plan'] as Json?)?['frequency'] as String?),
+          writtenOffPoisha: Value((l['writtenOffPoisha'] as num?)?.toInt() ?? 0),
+        ));
+    for (final x in lines) {
+      await db.into(db.scheduleLines).insertOnConflictUpdate(ScheduleLinesCompanion.insert(
+            erpPlanId: id,
+            seq: (x['seq'] as num).toInt(),
+            dueDate: x['dueDate'] as String,
+            amountPoisha: (x['amountPoisha'] as num).toInt(),
+            paidPoisha: (x['paidPoisha'] as num?)?.toInt() ?? 0,
+            status: (x['status'] as String?) ?? 'upcoming',
+          ));
+    }
+  }
+
+  static Future<void> _writeLoan(AppDatabase db, Json l) => db.into(db.mfLoans).insertOnConflictUpdate(MfLoansCompanion.insert(
         id: l['id'] as String,
         customerId: l['customerId'] as String,
         branchId: (l['branchId'] as String?) ?? '',

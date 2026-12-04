@@ -1457,11 +1457,11 @@ class FakeFieldApi implements HttpClientAdapter {
         pushDeviceStates.add((body as Json)['deviceState'] as Json?);
         syncClientHeaders.add(o.headers['X-Client'] as String?);
         return _json(200, _push(body));
-      case ('POST', '/receipts/blocks'):
+      case ('POST', '/receipt-blocks'):
         final b = body as Json;
         final from = _receiptSeq + 1;
         _receiptSeq += (b['size'] as int?) ?? 200;
-        return _json(201, {'prefix': 'BRL01-FS014', 'businessDate': b['businessDate'], 'from': from, 'to': _receiptSeq});
+        return _json(200, {'prefix': 'BRL01-FS014-${(b['businessDate'] as String).replaceAll('-', '').substring(2)}', 'fromSeq': from, 'toSeq': _receiptSeq});
       case ('POST', '/devices/push-token'):
         if (pushTokenFails) return _json(503, _problem(503, 'UNAVAILABLE', 'Unavailable'));
         pushTokens.add(Map<String, dynamic>.from(body as Json));
@@ -1967,7 +1967,7 @@ class FakeFieldApi implements HttpClientAdapter {
       }
       appliedPayloads[id] = payload;
       Json r;
-      if (entity == 'collection' && _returnedPlans.contains(payload['erpPlanId'])) {
+      if (entity == 'collection' && _returnedPlans.contains(payload['loanId'] ?? payload['erpPlanId'])) {
         // FR-CUS-023: a collection recorded offline against an invoice that was returned meanwhile.
         r = {
           'mutationId': id,

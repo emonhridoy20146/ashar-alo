@@ -3,6 +3,12 @@
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
 
 ## [Unreleased]
+### Changed — M4a collections on the MF contract (roadmap M4, FR-MF-070…074)
+- The collect flow, receipt numbers, Problems and the Today totals keep working; underneath they now speak MF: the mutation sends `loanId` and `geo{lat,lng,accuracyM,mock,at}` (or `geoUnavailableReason`); receipt blocks come from `POST /mf/receipt-blocks` (`fromSeq/toSeq`, the day is cut from the server prefix and appended on the phone); a push answer `applied`/`replayed` is "received", a `conflict` keeps its code (LOAN_CLOSED, LOAN_NOT_FOUND, CUSTOMER_CLOSED, NOT_IN_SCOPE_AT_RECORD_TIME) in Problems.
+- Pull of `collection` reads the MF shape (collector name, `conflictCode`, `resolution.note`, `void{by,reason}`) and a phone without the row (reinstall) takes its own collections from the server.
+- Each MF loan is also written as a plan with its schedule lines (loan id = plan id, loan number = invoice number) so the collect flow, the schedule and the Home rows read it until the ERP concepts are removed (M3 last step).
+- Tests: `mf_collection_sync_test.dart`, bridge assertions in `mf_customer_pull_test.dart`.
+- Still open in M4: receipt image/PDF share with org details (FR-MF-079), amount-in-words + hold-to-confirm review, "আনুমানিক" label audit, FLAG_SECURE (NFR-MF-SEC-006).
 ### Added — M3b loans on the customer page, matured-unpaid badge
 - Customer page gets a "ঋণ / Loans" section (extension point `customerSections`): loan number, status, server outstanding (labelled "সার্ভার অনুযায়ী"), arrears, instalment, maturity date and the next unpaid instalments, from the local `mf_loans` table (offline). `Customer.maturedUnpaid` (pay state `bad`) shows the "মেয়াদোত্তীর্ণ বকেয়া" badge on the list row. Tests: `loans_section_test.dart` (bn/en, font scale 1.3).
 - Still open in M3: branch switch check, pay-state pins on the map, Home work list chips, removal of the ERP concepts and the legacy customer handler, fake API with MF data.

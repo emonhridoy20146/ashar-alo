@@ -72,7 +72,7 @@ class CollectionPushHandler implements PushResultHandler {
     final c = switch (r.result) {
       'applied' || 'replayed' => CollectionsCompanion(
           serverId: Value(r.entityId),
-          status: Value(r.status ?? 'received'),
+          status: const Value('received'),
           syncState: const Value('synced'),
         ),
       'conflict' => CollectionsCompanion(
@@ -104,7 +104,11 @@ class CollectionPullHandler implements PullHandler {
     final clientId = d['clientId'] as String?;
     if (clientId == null) return;
     final conflict = d['conflict'] as Json?;
+    final conflictCode = (d['conflictCode'] as String?) ?? (conflict?['code'] as String?);
     final resolution = d['resolution'] as Json?;
+    // MF contract (`MfCollection`): `void` {by, at, reason}; the older shape had `voided` {kind, byName, reason}.
+    final voided = (d['void'] as Json?) ?? (d['voided'] as Json?);
+    String? nameOf(Object? n) => n is Json ? (n['bn'] ?? n['en']) as String? : n as String?;
     // A colleague's collection (FR-M-057): kept apart so cash in hand and Today totals stay mine.
     final collector = d['collector'] as Json?;
     final staffId = collector?['id'] as String?;
@@ -114,14 +118,14 @@ class CollectionPullHandler implements PullHandler {
         db,
         kind: 'collection',
         serverId: id,
-        customerId: (customer?['id'] as String?) ?? '',
+        customerId: (customer?['id'] as String?) ?? (d['customerId'] as String?) ?? '',
         staffId: staffId!,
-        staffName: (collector?['name'] as String?) ?? '',
+        staffName: nameOf(collector?['name']) ?? '',
         at: DateTime.parse((d['recordedAt'] as String?) ?? (d['receivedAt'] as String)).toUtc(),
         amountPoisha: (d['amountPoisha'] as num?)?.toInt(),
         method: d['method'] as String?,
         status: d['status'] as String?,
-        voidedKind: (d['voided'] as Json?)?['kind'] as String?,
+        voidedKind: voided == null ? null : ((voided['kind'] as String?) ?? 'admin'),
       );
       return;
     }
@@ -131,20 +135,38 @@ class CollectionPullHandler implements PullHandler {
     final local = serverDepositId != null ? null : await (db.select(db.collections)..where((t) => t.clientId.equals(clientId))).getSingleOrNull();
     final keepLocalLock = local?.depositId != null &&
         await (db.select(db.deposits)..where((t) => t.clientId.equals(local!.depositId!) & t.syncState.isIn(['queued', 'sending']))).getSingleOrNull() != null;
+    // A phone with no copy of its own collection (reinstall, new phone) takes it from the server.
+    if (local == null && serverDepositId == null && await (db.select(db.collections)..where((t) => t.clientId.equals(clientId))).getSingleOrNull() == null) {
+      final cust = await (db.select(db.customers)..where((t) => t.serverId.equals((d['customerId'] as String?) ?? ''))).getSingleOrNull();
+      await db.into(db.collections).insert(CollectionsCompanion.insert(
+            clientId: clientId,
+            customerId: (d['customerId'] as String?) ?? '',
+            customerName: cust?.nameBn ?? '',
+            customerCode: cust?.code ?? '',
+            erpPlanId: Value(d['loanId'] as String?),
+            amountPoisha: (d['amountPoisha'] as num).toInt(),
+            method: d['method'] as String,
+            transactionRef: Value(d['transactionRef'] as String?),
+            receiptNo: d['receiptNo'] as String,
+            recordedAt: DateTime.parse(d['recordedAt'] as String).toUtc(),
+            deviceTime: DateTime.parse((d['deviceTime'] as String?) ?? (d['recordedAt'] as String)).toUtc(),
+            businessDate: (d['businessDate'] as String?) ?? (d['recordedAt'] as String).substring(0, 10),
+            syncState: const Value('synced'),
+          ));
+    }
     await (db.update(db.collections)..where((t) => t.clientId.equals(clientId))).write(
       CollectionsCompanion(
         depositId: keepLocalLock ? const Value.absent() : Value(serverDepositId),
         depositedAt: keepLocalLock ? const Value.absent() : Value(DateTime.tryParse((d['depositedAt'] as String?) ?? '')?.toUtc()),
         serverId: Value(id),
         status: Value((d['status'] as String?) ?? 'received'),
-        erpReceiptNo: Value(d['erpReceiptNo'] as String?),
         previousAmountPoisha: Value(((d['edited'] as Json?)?['previousAmountPoisha'] as num?)?.toInt()),
-        voidedKind: Value((d['voided'] as Json?)?['kind'] as String?),
-        voidedByName: Value((d['voided'] as Json?)?['byName'] as String?),
-        voidedReason: Value((d['voided'] as Json?)?['reason'] as String?),
-        conflictCode: Value(conflict?['code'] as String?),
+        voidedKind: Value(voided == null ? null : ((voided['kind'] as String?) ?? (voided['by'] is Json && (voided['by'] as Json)['id'] == staffId ? 'withdrawn' : 'admin'))),
+        voidedByName: Value((voided?['byName'] as String?) ?? nameOf((voided?['by'] as Json?)?['name'])),
+        voidedReason: Value(voided?['reason'] as String?),
+        conflictCode: Value(conflictCode),
         conflictMessage: Value(conflict == null ? null : jsonEncode(conflict['message'])),
-        resolutionText: Value(resolution == null ? null : '${resolution['action']}: ${resolution['reason'] ?? ''}'),
+        resolutionText: Value(resolution == null ? null : '${resolution['action']}: ${resolution['note'] ?? resolution['reason'] ?? ''}'),
         flagsJson: Value(jsonEncode(d['flags'] ?? const [])),
         syncState: const Value('synced'),
       ),

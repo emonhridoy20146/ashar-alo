@@ -36,6 +36,14 @@ Map<String, dynamic> _customer({String payState = 'missedOne'}) => {
           'arrearsPoisha': 200000,
           'maturityDate': '2027-03-01',
           'plan': {'frequency': 'weekly', 'firstDueDate': '2026-12-06', 'instalmentAmountPoisha': 100000},
+          'openingReceivablePoisha': 1500000,
+          'adjustmentsPoisha': 0,
+          'paidPoisha': 300000,
+          'takenOn': '2026-08-01',
+          'lines': [
+            {'seq': 1, 'dueDate': '2026-11-29', 'amountPoisha': 100000, 'paidPoisha': 100000, 'status': 'paid'},
+            {'seq': 2, 'dueDate': '2026-12-06', 'amountPoisha': 100000, 'paidPoisha': 0, 'status': 'due'},
+          ],
           'version': 2,
         },
       ],
@@ -59,6 +67,10 @@ void main() {
     expect(c.searchText, contains('mir2600001'), reason: 'the loan number finds the member');
     final l = await db.select(db.mfLoans).getSingle();
     expect([l.id, l.loanNo, l.outstandingPoisha, l.instalmentPoisha, l.version], ['l-1', 'MIR-26-00001', 1200000, 100000, 2]);
+    // the loan is also a plan with its schedule, so the collect flow and the schedule screen work on it
+    final plan = await db.select(db.plans).getSingle();
+    expect([plan.erpPlanId, plan.invoiceNo, plan.status, plan.outstandingPoisha, plan.installmentCount, plan.frequency], ['l-1', 'MIR-26-00001', 'active', 1200000, 2, 'weekly']);
+    expect((await db.select(db.scheduleLines).get()).map((x) => [x.seq, x.status]), [[1, 'paid'], [2, 'due']]);
   });
 
   test('a customer change replaces its loans; delete removes the member and loans, never the outbox', () async {
@@ -66,6 +78,7 @@ void main() {
     await db.customStatement("INSERT INTO outbox (mutation_id, entity, op, payload_json, created_at, state) VALUES ('m-1', 'collection', 'create', '{}', 0, 'pending')");
     await h.upsert(db, 'c-1', {..._customer(payState: 'onTrack'), 'loans': <Object>[]});
     expect(await db.select(db.mfLoans).get(), isEmpty);
+    expect(await db.select(db.plans).get(), isEmpty, reason: 'a loan that left the payload leaves the plan tables too');
     expect((await db.select(db.customers).getSingle()).payState, 'onTrack');
     await h.delete(db, 'c-1');
     expect(await db.select(db.customers).get(), isEmpty);

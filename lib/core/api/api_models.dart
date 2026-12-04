@@ -478,11 +478,13 @@ class MyTarget {
 
 class ReceiptBlockDto {
   const ReceiptBlockDto({required this.prefix, required this.businessDate, required this.from, required this.to});
-  factory ReceiptBlockDto.fromJson(Json j) => ReceiptBlockDto(
-        prefix: j['prefix'] as String,
-        businessDate: j['businessDate'] as String,
-        from: (j['from'] as num).toInt(),
-        to: (j['to'] as num).toInt(),
+  /// MF contract `MfReceiptBlock` (`prefix`, `fromSeq`, `toSeq`): the server's prefix already ends with the day
+  /// (`AA-GLC-FSA-261115`) and the phone appends it when it formats a number, so the day is cut off here.
+  factory ReceiptBlockDto.fromJson(Json j, {String? businessDate}) => ReceiptBlockDto(
+        prefix: (j['prefix'] as String).replaceFirst(RegExp(r'-\d{6}$'), ''),
+        businessDate: (j['businessDate'] as String?) ?? businessDate!,
+        from: ((j['fromSeq'] ?? j['from']) as num).toInt(),
+        to: ((j['toSeq'] ?? j['to']) as num).toInt(),
       );
   final String prefix;
   final String businessDate;
