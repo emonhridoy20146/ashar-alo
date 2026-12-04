@@ -300,10 +300,12 @@ class MediaService {
           );
           final j = r.data as Map<String, dynamic>;
           final mediaId = j['mediaId'] as String;
-          if (j['alreadyExists'] != true) {
+          // MF contract `MfMediaUpload`: `url` (empty when the file is already there); the older answer had `uploadUrl` + `alreadyExists`.
+          final putUrl = ((j['url'] ?? j['uploadUrl']) as String?) ?? '';
+          if (j['alreadyExists'] != true && putUrl.isNotEmpty) {
             step = 'upload';
             await dio.put<dynamic>(
-              resolveUploadUrl(dio.options.baseUrl, j['uploadUrl'] as String),
+              resolveUploadUrl(dio.options.baseUrl, putUrl),
               data: bytes,
               options: Options(
                 headers: {
