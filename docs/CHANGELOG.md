@@ -3,6 +3,9 @@
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
 
 ## [Unreleased]
+### Added — release job (acceptance MF-3 #1)
+- CI job `apk` on push to main: builds the live APK (`config/live.env`, base URL `/api/v1/mf`; every call is under `/mf`), uploads it as an artifact and, when the release key is present, publishes a GitHub pre-release `ashar-alo-<version>-<run>.apk`. Owner secrets (once, `tool/make_release_keystore.sh`): `AA_KEYSTORE_B64`, `AA_KEYSTORE_PASSWORD`, `AA_KEY_ALIAS`, `AA_KEY_PASSWORD`, `GOOGLE_SERVICES_JSON`. Without the key main stays green and publishes no release (a debug key cannot update an installed app); without `GOOGLE_SERVICES_JSON` the build has no push.
+- Gradle signing env renamed `STAFF_*` → `AA_*`. Not run here: no Android SDK in this environment, so the first main push is the first real APK build; check the job log.
 ### Changed — M4b receipt wording (FR-MF-079, CLAUDE.md §2.5)
 - Receipt header shows the society's full name; "ফোনে আছে · সিঙ্ক হয়নি" until the server answered; `received`/`verified`/`resolved_applied` are the official states (badge "গৃহীত"), `resolved_refunded` counts as voided. No ERP wording left on the receipt.
 ### Changed — M4a collections on the MF contract (roadmap M4, FR-MF-070…074)
