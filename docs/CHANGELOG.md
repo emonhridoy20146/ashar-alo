@@ -3,6 +3,9 @@
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
 
 ## [Unreleased]
+### Added — M3b loans on the customer page, matured-unpaid badge
+- Customer page gets a "ঋণ / Loans" section (extension point `customerSections`): loan number, status, server outstanding (labelled "সার্ভার অনুযায়ী"), arrears, instalment, maturity date and the next unpaid instalments, from the local `mf_loans` table (offline). `Customer.maturedUnpaid` (pay state `bad`) shows the "মেয়াদোত্তীর্ণ বকেয়া" badge on the list row. Tests: `loans_section_test.dart` (bn/en, font scale 1.3).
+- Still open in M3: branch switch check, pay-state pins on the map, Home work list chips, removal of the ERP concepts and the legacy customer handler, fake API with MF data.
 ### Added — M3a MF customers and loans on the phone (partly done)
 - Schema 27 (migration test from 26): `customers.pay_state/member_no/father_name/nid_last4` and table `mf_loans` (loan as sent, server outstanding/arrears, instalment, maturity).
 - `MfCustomerPullHandler` maps the MF `customer` entity (totals, pay state, location point, phones without the guarantor's, loans) onto the existing customer cache, so list, search (loan number finds the member), map and detail read MF data; `MfLoanPullHandler` stores `loan`. A payload without `payState`/`totals` still goes to the old Howlader handler until the fake API and the ERP concepts are removed (next M3 step). Tests `mf_customer_pull_test.dart`, `migration_test.dart`.
