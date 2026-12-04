@@ -103,7 +103,7 @@ class CustomerTile extends ConsumerWidget {
                             StatusBadge(
                               b,
                               dense: true,
-                              label: b == AppStatus.overdue ? l.statusOverdueDays(f.daySpan(customer.row.daysOverdue)) : null,
+                              label: b == AppStatus.overdue ? (customer.maturedUnpaid ? l.payStateMaturedUnpaid : l.statusOverdueDays(f.daySpan(customer.row.daysOverdue))) : null,
                             ),
                         ],
                       ),

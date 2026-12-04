@@ -7513,4 +7513,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addrDecidedNotice => 'Your address request was decided';
+
+  @override
+  String get payStateMaturedUnpaid => 'Matured unpaid';
+
+  @override
+  String get loansTitle => 'Loans';
+
+  @override
+  String get loanOutstanding => 'Outstanding (as per server)';
+
+  @override
+  String get loanArrears => 'Arrears';
+
+  @override
+  String get loanInstalment => 'Instalment';
+
+  @override
+  String get loanMaturity => 'Maturity date';
+
+  @override
+  String get loanStatusActive => 'Active';
+
+  @override
+  String get loanStatusPaidOff => 'Paid off';
+
+  @override
+  String get loanStatusClosed => 'Closed';
+
+  @override
+  String get loanStatusWrittenOff => 'Written off';
+
+  @override
+  String get loanStatusCancelled => 'Cancelled';
+
+  @override
+  String get loanNextInstalments => 'Next instalments';
 }

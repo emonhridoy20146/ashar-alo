@@ -2323,5 +2323,17 @@
   "adminAddressErp": "ERP: {text}",
   "@adminAddressErp": {"placeholders": {"text": {"type": "String"}}},
   "syncEntityAddress": "দ্বিতীয় ঠিকানা",
-  "addrDecidedNotice": "আপনার ঠিকানার অনুরোধের সিদ্ধান্ত হয়েছে"
+  "addrDecidedNotice": "আপনার ঠিকানার অনুরোধের সিদ্ধান্ত হয়েছে",
+  "payStateMaturedUnpaid": "মেয়াদোত্তীর্ণ বকেয়া",
+  "loansTitle": "ঋণ",
+  "loanOutstanding": "বকেয়া (সার্ভার অনুযায়ী)",
+  "loanArrears": "বকেয়া কিস্তি",
+  "loanInstalment": "কিস্তি",
+  "loanMaturity": "মেয়াদ শেষের তারিখ",
+  "loanStatusActive": "চলমান",
+  "loanStatusPaidOff": "পরিশোধিত",
+  "loanStatusClosed": "বন্ধ",
+  "loanStatusWrittenOff": "অবলোপন",
+  "loanStatusCancelled": "বাতিল",
+  "loanNextInstalments": "আসন্ন কিস্তি"
 }

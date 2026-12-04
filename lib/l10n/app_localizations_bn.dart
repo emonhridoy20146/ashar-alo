@@ -7458,4 +7458,40 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get addrDecidedNotice => 'আপনার ঠিকানার অনুরোধের সিদ্ধান্ত হয়েছে';
+
+  @override
+  String get payStateMaturedUnpaid => 'মেয়াদোত্তীর্ণ বকেয়া';
+
+  @override
+  String get loansTitle => 'ঋণ';
+
+  @override
+  String get loanOutstanding => 'বকেয়া (সার্ভার অনুযায়ী)';
+
+  @override
+  String get loanArrears => 'বকেয়া কিস্তি';
+
+  @override
+  String get loanInstalment => 'কিস্তি';
+
+  @override
+  String get loanMaturity => 'মেয়াদ শেষের তারিখ';
+
+  @override
+  String get loanStatusActive => 'চলমান';
+
+  @override
+  String get loanStatusPaidOff => 'পরিশোধিত';
+
+  @override
+  String get loanStatusClosed => 'বন্ধ';
+
+  @override
+  String get loanStatusWrittenOff => 'অবলোপন';
+
+  @override
+  String get loanStatusCancelled => 'বাতিল';
+
+  @override
+  String get loanNextInstalments => 'আসন্ন কিস্তি';
 }

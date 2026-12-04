@@ -137,6 +137,9 @@ class Customer {
         if (outstanding > 0 && row.daysOverdue == 0 && !row.dueToday && !promisedOn(today)) AppStatus.current,
       ];
 
+  /// MF pay state `bad`: the loan is past its maturity date and still owes (shown as "মেয়াদোত্তীর্ণ বকেয়া").
+  bool get maturedUnpaid => row.payState == 'bad';
+
   /// Single status used to tint avatar / map pin.
   AppStatus primaryStatus(String today) {
     if (tagged) return AppStatus.tagged;

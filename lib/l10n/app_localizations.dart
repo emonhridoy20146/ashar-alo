@@ -13006,6 +13006,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your address request was decided'**
   String get addrDecidedNotice;
+
+  /// No description provided for @payStateMaturedUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Matured unpaid'**
+  String get payStateMaturedUnpaid;
+
+  /// No description provided for @loansTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Loans'**
+  String get loansTitle;
+
+  /// No description provided for @loanOutstanding.
+  ///
+  /// In en, this message translates to:
+  /// **'Outstanding (as per server)'**
+  String get loanOutstanding;
+
+  /// No description provided for @loanArrears.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrears'**
+  String get loanArrears;
+
+  /// No description provided for @loanInstalment.
+  ///
+  /// In en, this message translates to:
+  /// **'Instalment'**
+  String get loanInstalment;
+
+  /// No description provided for @loanMaturity.
+  ///
+  /// In en, this message translates to:
+  /// **'Maturity date'**
+  String get loanMaturity;
+
+  /// No description provided for @loanStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get loanStatusActive;
+
+  /// No description provided for @loanStatusPaidOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid off'**
+  String get loanStatusPaidOff;
+
+  /// No description provided for @loanStatusClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get loanStatusClosed;
+
+  /// No description provided for @loanStatusWrittenOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Written off'**
+  String get loanStatusWrittenOff;
+
+  /// No description provided for @loanStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get loanStatusCancelled;
+
+  /// No description provided for @loanNextInstalments.
+  ///
+  /// In en, this message translates to:
+  /// **'Next instalments'**
+  String get loanNextInstalments;
 }
 
 class _AppLocalizationsDelegate

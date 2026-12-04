@@ -3615,5 +3615,17 @@
   "adminAddressErp": "ERP: {text}",
   "@adminAddressErp": {"placeholders": {"text": {"type": "String"}}},
   "syncEntityAddress": "Second address",
-  "addrDecidedNotice": "Your address request was decided"
+  "addrDecidedNotice": "Your address request was decided",
+  "payStateMaturedUnpaid": "Matured unpaid",
+  "loansTitle": "Loans",
+  "loanOutstanding": "Outstanding (as per server)",
+  "loanArrears": "Arrears",
+  "loanInstalment": "Instalment",
+  "loanMaturity": "Maturity date",
+  "loanStatusActive": "Active",
+  "loanStatusPaidOff": "Paid off",
+  "loanStatusClosed": "Closed",
+  "loanStatusWrittenOff": "Written off",
+  "loanStatusCancelled": "Cancelled",
+  "loanNextInstalments": "Next instalments"
 }
