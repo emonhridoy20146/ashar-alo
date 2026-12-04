@@ -3,6 +3,11 @@
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
 
 ## [Unreleased]
+### Changed — MF-1 built (2026-12-04)
+- field-api: **A1** core refactor (#69, contract 1.65.1: token audience, store parameters, `core/push`, `shared/domain`, dependency rules), **A2** `/mf/*` contract (#70, **1.66.0**: 139 operations, 118 `Mf*` schemas, FR-MF catalog, ADRs mirrored), **A3** `microfinance` module skeleton (#71: own database, MF identity, RBAC, branches, users, settings, flags, audit chain, isolation suite, `pnpm seed:mf`). admin-web: **W1** (#59: MF session, section, badge `biz.mf.*`, nine administration pages).
+- Pinned contract for the app: field-api **1.66.0**.
+- Not done by the agent (owner's, row Ops): deploy field-api and admin-web, set `microfinance.legalApproved` + reference and turn `module.microfinance` on in staging, back up the `ashar_alo` database, run `pnpm seed:mf` with a password of your choice (not committed).
+
 ### Changed — gate met (owner decision 2026-12-03)
 - Roadmap §0 gate passed: staff-app work finished, all ★ open-question defaults accepted, copy point = staff-app main commit `fce4dfd8cd960f1b40b908ba9455e1f5fe559f3f`. MF-1 (A1 → A2 → A3 → W1) may start.
 
