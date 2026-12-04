@@ -199,6 +199,7 @@ class AttendanceService {
           'type': type.wire,
           'at': at.toIso8601String(),
           'deviceTime': device.toIso8601String(),
+          'mock': fix?.mock ?? false, // MF contract: required
           // Never an app event without `geo`: null + the reason when there is no fix (1.2.0).
           ...geoFields(fix, _ref.read(locationEngineProvider).lastFailureReason),
           if (processed != null) 'selfiePending': true,

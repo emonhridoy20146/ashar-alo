@@ -3,6 +3,8 @@
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
 
 ## [Unreleased]
+### Changed — M6a attendance events on the MF contract
+- The `attendance_event` mutation now carries the required `mock` flag (with `geo` and, when there is a photo, `selfieMediaId`); points, state events and the heartbeat already used the MF shapes. The phone still holds points back while a work-in is unsent, so `OFF_DUTY` is not hit by ordering.
 ### Changed — M5b photo upload on the MF media contract
 - The media queue reads `MfMediaUpload` (`url`, empty when the file is already on the server) next to the older `uploadUrl`/`alreadyExists`; the presign and confirm paths are `/mf/media/upload-url` and `/mf/media/{id}/confirm` through the `/api/v1/mf` base. Camera photos only, kinds unchanged (`visit_photo`, `location_proof`, `selfie`).
 ### Changed — M5a visits, notes, promises, pins and contact attempts speak the MF contract
