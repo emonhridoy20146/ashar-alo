@@ -28,7 +28,7 @@ void main() {
     await t.pumpWidget(UncontrolledProviderScope(container: h.container, child: const FieldApp(watchConnectivity: false)));
     await settle(t);
     expect(find.byType(LoginScreen), findsOneWidget);
-    expect(find.text('হাওলাদার ইলেকট্রনিক্স'), findsOneWidget);
+    expect(find.text('আশার আলো'), findsOneWidget);
     expect(find.text('লগইন করুন'), findsWidgets); // hero title (the button says the same)
     expect(find.text('ব্রাঞ্চ ম্যানেজারের দেওয়া ফোন নম্বর ও পাসওয়ার্ড দিন'), findsOneWidget, reason: 'the hint once, in the hero');
 
@@ -48,7 +48,7 @@ void main() {
     h.read(sessionProvider.notifier).lock();
     await settle(t);
     expect(find.byType(PinScreen), findsOneWidget);
-    expect(find.text('হাওলাদার ইলেকট্রনিক্স'), findsOneWidget);
+    expect(find.text('আশার আলো'), findsOneWidget);
     expect(t.takeException(), isNull);
     await t.pumpWidget(const SizedBox.shrink());
     h.container.dispose();

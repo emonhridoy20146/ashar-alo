@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 /// verifies this in CI. Hidden ≠ secure: the server re-checks every call.
 abstract final class Perm {
   // Transitional (removed in M3 with the ERP secondary address): the closest MF key, never a Howlader one.
-  static const customerAddressRequest = 'mf.customer.edit';
+  static const customerAddressRequest = 'mf.customer.view';
   static const customerAddressManage = 'mf.customer.edit';
 
   static const customerView = 'mf.customer.view';
