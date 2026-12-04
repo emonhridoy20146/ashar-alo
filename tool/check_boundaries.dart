@@ -12,7 +12,7 @@ void main() {
     final lines = f.readAsLinesSync();
     for (final (i, line) in lines.indexed) {
       final at = '$path:${i + 1}';
-      if (line.contains("package:dio/") && !(path.startsWith('lib/core/') || path.contains('/data/') || path.contains('/src/data'))) problems.add('$at: dio outside core/data layers');
+      if (line.contains('package:dio/') && !(path.startsWith('lib/core/') || path.contains('/data/') || path.contains('/src/data'))) problems.add('$at: dio outside core/data layers');
       if (line.contains('image_picker') || line.contains('file_picker')) problems.add('$at: gallery/file picker is forbidden (camera only)');
       if (line.contains('DateTime.now()') && !path.startsWith('lib/core/time/') && !path.contains('demoFix')) {
         if (!line.trimLeft().startsWith('//') && !line.contains('demoFix')) problems.add('$at: DateTime.now() outside lib/core/time (use the clock)');
