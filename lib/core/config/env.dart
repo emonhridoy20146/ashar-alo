@@ -35,7 +35,7 @@ class Env {
     return Env(environment: e, apiBaseUrl: base, apiMode: m, devTools: tools && e != AppEnvironment.prod);
   }
 
-  static const _defaultBaseUrl = 'http://10.0.2.2:4000/api/v1';
+  static const _defaultBaseUrl = 'http://10.0.2.2:4000/api/v1/mf';
 
   final AppEnvironment environment;
   final String apiBaseUrl;

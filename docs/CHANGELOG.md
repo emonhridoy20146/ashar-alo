@@ -3,6 +3,10 @@
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
 
 ## [Unreleased]
+### Changed — M2a auth on the MF contract (partly done)
+- Pinned `contract/openapi.yaml` (MF tags only, `tool/filter_mf_openapi.py`) and generated `packages/mf_api_client` (`tool/gen_api.sh`; never hand-edit). Analysis excludes `packages/**`.
+- Login sends `{login, password}`; `LoginResponse`/`ApiUser` read `MfAuthResponse` (permissions and flags inside `user`, `branches`). `X-Client: ashar-alo/…`; base URL `/api/v1/mf` (`config/live.env`, test updated).
+- **Still open in M2:** sync engine against `/mf/sync` shapes, app-config via `/mf/meta`, device-approval states, onboarding MF text, release job (only once the app calls `/mf` alone).
 ### Added — M1 bootstrap from staff-app (roadmap M1; partly done)
 - Copy point: staff-app main `fce4dfd8cd960f1b40b908ba9455e1f5fe559f3f`. Package `staff_app` → `ashar_alo`, Android id `bd.asharalo.field` (Kotlin sources moved), launcher label "আশার আলো", method channel `bd.asharalo.field/permissions`, `config/live.env` gets `BUSINESS=ashar_alo`.
 - Removed: features `cash`, `tags`, `handovers`, `cowork`, `hr`, `places`, `prospects`, `requests`, `tasks`, the Howlader `admin` tab (the MF office tab is MF-7, FR-MF-307), the cash meter and warning on Today, co-work from visits, the sync centre's place and deposit cards, and the tests that covered them (named cases only; no test was weakened).

@@ -52,7 +52,7 @@ void main() {
         final url = Uri.parse(values['API_BASE_URL'] ?? '');
         expect(url.scheme, 'https');
         expect(url.host, isNotEmpty);
-        expect(url.path, endsWith('/api/v1'));
+        expect(url.path, endsWith('/api/v1/mf'));
         expect(url.userInfo, isEmpty);
         expect(url.hasQuery, isFalse);
         // The ERP (Laravel) has its own prototype API under /api/field/v1 on
