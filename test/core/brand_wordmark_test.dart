@@ -19,7 +19,7 @@ void main() {
           builder: (c, child) => MediaQuery(data: MediaQuery.of(c).copyWith(textScaler: const TextScaler.linear(1.3)), child: child!),
           home: Scaffold(body: Padding(padding: const EdgeInsets.all(24), child: Center(child: BrandMark(size: size)))),
         ));
-        final name = lang == 'bn' ? 'হাওলাদার ইলেকট্রনিক্স' : 'Howlader Electronics';
+        final name = lang == 'bn' ? 'আশার আলো' : 'Ashar Alo';
         expect(find.text(name), findsOneWidget);
         expect(find.text('হ'), findsNothing);
         expect(t.takeException(), isNull);

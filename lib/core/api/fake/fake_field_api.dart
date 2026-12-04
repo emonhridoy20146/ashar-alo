@@ -137,7 +137,7 @@ class FakeFieldApi implements HttpClientAdapter {
   bool pinApprover = false;
   /// Signed-in user holds `place.manage` (super admin, branch manager): moves places at once.
   bool placeManager = false;
-  List<String> get _permissions => [...permissions, if (pinApprover) 'customer.location.approve', if (placeManager) 'place.manage', if (admin.enabled) ...FakeAdmin.keys.where((k) => !admin.denied.contains(k))];
+  List<String> get _permissions => [...permissions, if (addressManager) 'mf.customer.edit', if (pinApprover) 'mf.pin.approve', if (placeManager) 'mf.place.manage', if (admin.enabled) ...FakeAdmin.keys.where((k) => !admin.denied.contains(k))];
 
   /// The office routes of the Admin tab (FR-M-098); `admin.enabled` makes the signed-in user an office user.
   late final admin = FakeAdmin(clock);
@@ -225,12 +225,12 @@ class FakeFieldApi implements HttpClientAdapter {
     'locale': 'bn',
   };
 
+  /// The demo/test session holds the MF keys the app uses (docs/mf-permission-catalog.json); Howlader-only keys are gone.
   static const permissions = [
-    'branch.view', 'customer.view', 'customer.location.propose', 'customer.phone.manage', 'tag.view', 'tag.set', //
-    'collection.record', 'collection.view', 'cash.view', 'cash.deposit.record', 'assignment.view',
-    'visit.record', 'visit.view', 'note.create', 'note.view', 'promise.create', 'promise.view',
-    'attendance.record', 'leave.request', 'cowork.use', 'task.work', 'place.view', 'place.create', 'prospect.create', 'request.create',
-    'customer.address.request', // 1.65.0
+    'mf.branch.view', 'mf.customer.view', 'mf.pin.propose', 'mf.customer.phone.manage', //
+    'mf.collection.record', 'mf.collection.view', 'mf.cash.view', 'mf.cash.deposit.record',
+    'mf.visit.record', 'mf.visit.view', 'mf.note.create', 'mf.note.view', 'mf.promise.create', 'mf.promise.view',
+    'mf.attendance.record', 'mf.leave.request',
   ];
 
   static const flags = {
@@ -922,7 +922,7 @@ class FakeFieldApi implements HttpClientAdapter {
   /// Tests: the office user may change addresses at once (`customer.address.manage`).
   bool addressManager = false;
 
-  bool get _canManageAddress => addressManager || (admin.enabled && !admin.denied.contains('customer.address.manage'));
+  bool get _canManageAddress => addressManager || (admin.enabled && !admin.denied.contains('mf.customer.edit'));
 
   Json _person(String userId) => {'id': userId, 'name': _nameOf(userId), 'branchCode': 'BR01'};
 
@@ -1074,7 +1074,7 @@ class FakeFieldApi implements HttpClientAdapter {
   (int, Object)? _addressRoute(String method, String path, Map<String, dynamic> q, Object? body) {
     final b = (body as Json?) ?? const {};
     if (method == 'GET' && path == '/customers/address-requests') {
-      if (!_permissions.contains('customer.address.approve')) return (403, _problem(403, 'FORBIDDEN', 'customer.address.approve'));
+      if (!_permissions.contains('mf.customer.edit')) return (403, _problem(403, 'FORBIDDEN', 'mf.customer.edit'));
       final status = (q['status'] as String?) ?? 'pending';
       return (200, {
         'items': [
@@ -1095,7 +1095,7 @@ class FakeFieldApi implements HttpClientAdapter {
     }
     final d = RegExp(r'^/customers/address-requests/([^/]+)/(approve|reject)$').firstMatch(path);
     if (d != null && method == 'POST') {
-      if (!_permissions.contains('customer.address.approve')) return (403, _problem(403, 'FORBIDDEN', 'customer.address.approve'));
+      if (!_permissions.contains('mf.customer.edit')) return (403, _problem(403, 'FORBIDDEN', 'mf.customer.edit'));
       final row = addressChanges.where((r) => r['id'] == d.group(1)).firstOrNull;
       if (row == null) return (404, _problem(404, 'NOT_FOUND', 'No such request'));
       if (row['status'] != 'pending') return (409, {..._problem(409, 'INVALID_STATE', 'ALREADY_DECIDED'), 'details': {'reason': 'ALREADY_DECIDED'}});

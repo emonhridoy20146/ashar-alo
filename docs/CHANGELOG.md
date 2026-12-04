@@ -11,6 +11,13 @@ All notable changes. Format: Keep a Changelog. Contract version = field-api `doc
 - **Still to do in M1:** brand theme and launcher icon (§2.2 of the design guide), glossary strings, `packages/mf_lints`, Makefile/CI check job, demo flavor with fake Ashar Alo data, `docs/upstream-ports.md`; the MF-only cleanup of `customers` belongs with M2/M3 (API layer replaced by `mf_api_client`).
 - Not run: any emulator, device or APK build.
 
+### Added — M1 brand, checks and CI (2026-12-04)
+- **Brand:** Ashar Alo ramp (design guide §2.2) in `Brand`, dark primary `#6FD3A0`, brand action tone, `docs/design-tokens.json`; app name "আশার আলো"/"Ashar Alo"; a **placeholder launcher icon** (sunrise on green) until the owner's logo (OQ-18); receipt PDF author and map user-agent renamed.
+- **Permissions:** every `Perm` key is now an `mf.*` key (`mf.pin.propose/approve`, `mf.notice.broadcast`, …), Howlader-only keys removed; `docs/mf-permission-catalog.json` (47 keys) is the catalog, `tool/check_permissions.dart` fails on any key outside it. Two transitional constants for the ERP secondary address map to `mf.customer.edit` and go away in M3.
+- **Checks:** `tool/check_boundaries.dart` (no dio outside core/data, no gallery/file picker, no `DateTime.now()` outside `core/time`), `make check` runs l10n, permissions, boundaries, analyze and tests; **CI** workflow `check` job (generated code must be committed; analyze; tests). No release job yet.
+- `docs/upstream-ports.md` created. A custom-lint package `packages/mf_lints` is replaced by the boundary script for now (simpler, same rules).
+- Still open in M1: the demo flavor with fake Ashar Alo data (its fake API adapter returns Howlader-shaped data until M2 replaces the API layer).
+
 ### Changed — MF-2 built, MF-3 server part built (2026-12-04)
 - field-api: **A4** customers and loans (#72), **A5** sync: change feed, bootstrap, pull, push dispatcher, version gate (#73, contract **1.67.0**). admin-web: **W2** customers and loans pages (#60).
 - Pinned contract for the app: field-api **1.67.0** (first pull starts at `feedSeq` of the first bootstrap page).

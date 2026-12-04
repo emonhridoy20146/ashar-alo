@@ -1,0 +1,28 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.1
+          cache: true
+      - run: flutter pub get
+      - run: dart run build_runner build --delete-conflicting-outputs
+      - run: flutter gen-l10n
+      - name: Generated code is committed
+        run: |
+          git diff --exit-code -- lib/l10n lib/core/db || (echo "generated code is out of date, run make gen and commit" && exit 1)
+      - run: dart run tool/check_l10n.dart
+      - run: dart run tool/check_permissions.dart
+      - run: dart run tool/check_boundaries.dart
+      - run: flutter analyze
+      - run: flutter test --exclude-tags screenshots
+  # The release job (signed APK + GitHub Release on main, docs/04 §8) is added with M2, once the API layer talks only to /mf.

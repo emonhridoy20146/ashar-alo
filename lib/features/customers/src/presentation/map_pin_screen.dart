@@ -174,7 +174,7 @@ class _MapPinScreenState extends ConsumerState<MapPinScreen> {
                         },
                       ),
                       children: [
-                        if (tilesOn) TileLayer(urlTemplate: tiles.urlTemplate, subdomains: tiles.subdomains, userAgentPackageName: 'bd.howlader.field.staff'),
+                        if (tilesOn) TileLayer(urlTemplate: tiles.urlTemplate, subdomains: tiles.subdomains, userAgentPackageName: 'bd.asharalo.field'),
                         // Landmarks of other features (map places) help find the spot; reference only, so a tap still moves the pin.
                         for (final x in ref.watch(mapLayersProvider)) x.layer(context, ref, MapLayerMode.reference),
                         MarkerLayer(

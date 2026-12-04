@@ -135,7 +135,7 @@ void main() {
     h.api.offline = true;
     expect(await svc().manage(customerId: 'c-1006', reason: 'ভুল ঠিকানা ছিল'), isTrue);
     expect((await customer('c-1006')).secondaryAddress, isNull);
-    h.api.admin.denied.add('customer.address.manage'); // the key was taken away meanwhile: a request now…
+    h.api.admin.denied.add('mf.customer.edit'); // the key was taken away meanwhile: a request now…
     h.api.requestSecondaryAddress('c-1006', text: 'অন্যের অনুরোধ'); // …and someone else's is open: refused
     h.api.offline = false;
     await h.read(syncEngineProvider).syncNow();
