@@ -97,24 +97,22 @@ class PinCorrectionService {
 
 final pinCorrectionServiceProvider = Provider<PinCorrectionService>(PinCorrectionService.new);
 
-/// Body of the `location_proposal` mutation. Rows from before 0.8.0 are
-/// GPS proposals and keep their old shape (no `method`: the server reads
-/// that as `gps`).
+/// Body of the `pin_proposal` mutation (MF contract `MfPinProposalCreate`; the server adds the customer from the
+/// payload). A pin from the map has no GPS accuracy (`method` map).
 Json locationProposalPayload(LocationProposalRow p, List<String> mediaIds) {
   final device = p.deviceGeoJson == null ? null : jsonDecode(p.deviceGeoJson!) as Json;
   return {
-    'clientId': p.clientId,
-    'customerId': p.customerId,
-    'geo': {'lat': p.lat, 'lng': p.lng, 'accuracyM': p.accuracyM, 'mock': false},
-    if (p.method == 'map') ...{
-      'method': 'map',
-      'deviceGeo': device == null
-          ? null
-          : {'lat': device['lat'], 'lng': device['lng'], 'accuracyM': device['accuracyM'], 'mock': device['mock'] ?? false, if (device['fixAt'] != null) 'capturedAt': device['fixAt']},
-    },
-    if (mediaIds.isNotEmpty) 'photoMediaId': mediaIds.first,
-    'note': ?p.note,
-  };
+      'clientId': p.clientId,
+      'customerId': p.customerId,
+      'method': p.method == 'map' ? 'map' : 'gps',
+      'lat': p.lat,
+      'lng': p.lng,
+      // the server refuses a mock location; the phone says so honestly and the refusal shows in Problems
+      'mock': device?['mock'] == true,
+      if (p.method != 'map') 'accuracyM': p.accuracyM,
+      if (mediaIds.isNotEmpty) 'photoMediaId': mediaIds.first,
+      'note': ?p.note,
+    };
 }
 
 /// Media hook: the photo is on the server → queue the proposal itself.
@@ -123,7 +121,7 @@ Future<void> submitLocationProposal(OutboxWriter outbox, AppDatabase db, String 
   final p = await (db.select(db.locationProposals)..where((t) => t.clientId.equals(proposalClientId))).getSingleOrNull();
   if (p == null) return;
   await db.transaction(() async {
-    await outbox.enqueue(mutationId: p.clientId, entity: 'location_proposal', payload: locationProposalPayload(p, mediaIds));
+    await outbox.enqueue(mutationId: p.clientId, entity: 'pin_proposal', payload: locationProposalPayload(p, mediaIds));
     if (p.syncState == 'waiting_photo') {
       await (db.update(db.locationProposals)..where((t) => t.clientId.equals(p.clientId))).write(const LocationProposalsCompanion(syncState: Value('queued')));
     }
@@ -132,7 +130,7 @@ Future<void> submitLocationProposal(OutboxWriter outbox, AppDatabase db, String 
 
 class LocationProposalPushHandler implements PushResultHandler {
   @override
-  Set<String> get mutationTypes => const {'location_proposal'};
+  Set<String> get mutationTypes => const {'pin_proposal'};
   @override
   Future<void> onResult(AppDatabase db, OutboxRow m, SyncPushResult r) => (db.update(db.locationProposals)..where((t) => t.clientId.equals(m.mutationId))).write(
     LocationProposalsCompanion(
@@ -148,14 +146,14 @@ class LocationProposalPushHandler implements PushResultHandler {
 /// approved pin itself arrives separately as a customer change.
 class LocationProposalPullHandler implements PullHandler {
   @override
-  String get entity => 'location_proposal';
+  String get entity => 'pin_proposal';
   @override
   Future<void> upsert(AppDatabase db, String id, Json d) async {
     final clientId = (d['clientId'] as String?) ?? id;
     final status = (d['status'] as String?) ?? 'pending';
-    final reason = d['decisionReason'] as String?;
+    final reason = (d['reason'] ?? d['decisionReason']) as String?;
     // Since 1.31.0 the feed carries the whole branch's pins: a colleague's goes to the colleague table (FR-M-057).
-    final proposer = d['proposer'] as Json?;
+    final proposer = ((d['proposedBy'] ?? d['proposer']) as Json?);
     if (isColleague(me: await savedUserId(db), staffId: proposer?['id'] as String?) && d['customerId'] != null) {
       await upsertColleagueActivity(
         db,
@@ -163,7 +161,7 @@ class LocationProposalPullHandler implements PullHandler {
         serverId: id,
         customerId: d['customerId'] as String,
         staffId: proposer!['id'] as String,
-        staffName: (proposer['name'] as String?) ?? '',
+        staffName: proposer['name'] is Json ? ((proposer['name'] as Json)['bn'] ?? '') as String : (proposer['name'] as String?) ?? '',
         at: DateTime.tryParse('${d['createdAt']}')?.toUtc() ?? DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
         status: status,
         note: reason,
@@ -173,7 +171,10 @@ class LocationProposalPullHandler implements PullHandler {
     final updated = await (db.update(
       db.locationProposals,
     )..where((t) => t.clientId.equals(clientId))).write(LocationProposalsCompanion(status: Value(status), decisionReason: Value(reason), syncState: const Value('synced')));
-    if (updated == 0 && d['customerId'] != null && d['lat'] != null && d['lng'] != null) {
+    final point = d['point'] as Json?;
+    final plat = (point?['lat'] ?? d['lat']) as num?;
+    final plng = (point?['lng'] ?? d['lng']) as num?;
+    if (updated == 0 && d['customerId'] != null && plat != null && plng != null) {
       // Not on this phone (reinstall): keep the server's copy.
       await db
           .into(db.locationProposals)
@@ -181,8 +182,8 @@ class LocationProposalPullHandler implements PullHandler {
             LocationProposalsCompanion.insert(
               clientId: clientId,
               customerId: d['customerId'] as String,
-              lat: (d['lat'] as num).toDouble(),
-              lng: (d['lng'] as num).toDouble(),
+              lat: plat.toDouble(),
+              lng: plng.toDouble(),
               accuracyM: ((d['accuracyM'] as num?) ?? 0).toDouble(),
               note: Value(d['note'] as String?),
               method: Value((d['method'] as String?) ?? 'gps'),

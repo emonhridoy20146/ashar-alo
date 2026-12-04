@@ -41,7 +41,7 @@ void main() {
     expect(p.syncState, 'waiting_photo');
     expect(p.method, 'map');
     expect(p.photoMediaClientId, isNotNull);
-    expect((await db.select(db.outbox).get()).where((o) => o.entity == 'location_proposal'), isEmpty);
+    expect((await db.select(db.outbox).get()).where((o) => o.entity == 'pin_proposal'), isEmpty);
 
     // Back online after the photo's retry delay.
     await Future<void>.delayed(const Duration(milliseconds: 50));
@@ -55,10 +55,8 @@ void main() {
     final sent = h.api.appliedPayloads[id]!;
     expect(sent['customerId'], c.id);
     expect(sent['method'], 'map');
-    expect(sent['geo'], {'lat': 22.7055, 'lng': 90.3604, 'accuracyM': 0.0, 'mock': false});
-    expect(sent['deviceGeo'], containsPair('accuracyM', 9.0));
-    expect((sent['deviceGeo'] as Map)['mock'], false);
-    expect((sent['deviceGeo'] as Map)['capturedAt'], isNotNull);
+    expect([sent['lat'], sent['lng'], sent['mock']], [22.7055, 90.3604, false]);
+    expect(sent.containsKey('accuracyM'), isFalse, reason: 'a map pin has no GPS accuracy');
     expect(sent['photoMediaId'], isNotNull);
     expect(sent['note'], 'Blue gate');
 
@@ -81,7 +79,7 @@ void main() {
     var p = await proposal(id);
     expect(p.syncState, 'queued');
     expect(p.photoMediaClientId, isNull);
-    final queued = (await db.select(db.outbox).get()).where((o) => o.entity == 'location_proposal').toList();
+    final queued = (await db.select(db.outbox).get()).where((o) => o.entity == 'pin_proposal').toList();
     expect(queued.single.mutationId, id, reason: 'the mutation id is the proposal client id, made once');
     final body = jsonDecode(queued.single.payloadJson) as Map;
     expect(body.containsKey('photoMediaId'), isFalse);
@@ -110,8 +108,8 @@ void main() {
     final mocked = await h.read(pinCorrectionServiceProvider).record(customer: pinless, lat: 22.7101, lng: 90.3502, phone: GeoFix(lat: 22.7101, lng: 90.3502, accuracyM: 3, mock: true, fixAt: h.clock.nowUtc()));
     await h.read(syncEngineProvider).syncNow();
     expect((await proposal(moved)).status, 'pending');
-    expect((await proposal(mocked)).status, 'pending');
-    expect((h.api.appliedPayloads[mocked]!['deviceGeo'] as Map)['mock'], isTrue);
+    expect((await proposal(mocked)).syncState, 'failed', reason: 'the server refuses a mock location; it stays visible, never dropped');
+    expect(h.api.appliedPayloads[mocked]!['mock'], isTrue);
     expect((await h.read(customerRepositoryProvider).getOne(pinned.id))!.row.lat, pinned.row.lat, reason: 'unchanged until approved');
     expect((await h.read(customerRepositoryProvider).getOne(pinless.id))!.hasPin, isFalse);
 
@@ -121,12 +119,16 @@ void main() {
     expect((await h.read(customerRepositoryProvider).getOne(pinned.id))!.row.lat, closeTo(pinned.row.lat! + 0.001, 1e-9));
   });
 
-  test('GPS proposals saved before 0.8.0 keep their old body', () {
+  test('GPS proposals saved before 0.8.0 go up in the MF body', () {
     const row = LocationProposalRow(clientId: 'p-1', customerId: 'c-1', lat: 22.7, lng: 90.35, accuracyM: 9, note: 'Gate', status: 'pending', syncState: 'queued', method: 'gps');
     expect(locationProposalPayload(row, const ['m-1']), {
       'clientId': 'p-1',
       'customerId': 'c-1',
-      'geo': {'lat': 22.7, 'lng': 90.35, 'accuracyM': 9.0, 'mock': false},
+      'method': 'gps',
+      'lat': 22.7,
+      'lng': 90.35,
+      'mock': false,
+      'accuracyM': 9.0,
       'photoMediaId': 'm-1',
       'note': 'Gate',
     });

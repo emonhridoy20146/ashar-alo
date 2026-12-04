@@ -848,8 +848,8 @@ class FakeFieldApi implements HttpClientAdapter {
 
   /// Tests / demo: a manager decides a pin proposal (contract 1.7.0).
   void decideProposal(String clientId, String status, {String? reason}) {
-    final last = _log.lastWhere((c) => c.entity == 'location_proposal' && c.data?['clientId'] == clientId);
-    serverChange('location_proposal', last.id, {...last.data!, 'status': status, 'decisionReason': reason, 'decidedAt': clock.nowUtc().toIso8601String()});
+    final last = _log.lastWhere((c) => c.entity == 'pin_proposal' && c.data?['clientId'] == clientId);
+    serverChange('pin_proposal', last.id, {...last.data!, 'status': status, 'decisionReason': reason, 'decidedAt': clock.nowUtc().toIso8601String()});
     if (status == 'approved') _applyPin(last.data!['customerId'] as String, (last.data!['lat'] as num).toDouble(), (last.data!['lng'] as num).toDouble());
   }
 
@@ -2092,20 +2092,25 @@ class FakeFieldApi implements HttpClientAdapter {
           }
           r = {...r, 'entityId': cid};
         }
-        if (entity == 'location_proposal') {
+        if (entity == 'pin_proposal') {
           // Server rules (1.11.0): a pin for a customer without a usable pin
           // applies at once under `when_missing`, unless the phone is mocked.
           // 1.39.0: a caller with `customer.location.approve` sets it at once
           // whatever the policy (a mock deviceGeo still waits).
-          final geo = (payload['geo'] as Json?) ?? const {};
+          // MF shape: lat/lng/accuracyM sit in the payload itself
+          final geo = <String, dynamic>{'lat': payload['lat'], 'lng': payload['lng'], 'accuracyM': payload['accuracyM']};
           final method = (payload['method'] as String?) ?? 'gps';
-          final deviceMock = (payload['deviceGeo'] as Json?)?['mock'] == true;
+          final deviceMock = payload['mock'] == true;
+          if (deviceMock) {
+            results.add({'mutationId': id, 'result': 'rejected', 'error': _problem(400, 'VALIDATION_FAILED', 'a mock location cannot be proposed')});
+            continue;
+          }
           final loc = (_customer(payload['customerId'] as String)?['location'] as Json?) ?? const {};
           final usable = loc['status'] == 'ok' || loc['status'] == 'overridden';
           final auto = !deviceMock && (pinApprover || (staffPinApproval == 'when_missing' && !usable));
           final status = auto ? 'approved' : 'pending';
           r = {...r, 'status': status};
-          serverChange('location_proposal', '$entity-$id', {
+          serverChange('pin_proposal', '$entity-$id', {
             'id': '$entity-$id',
             'clientId': payload['clientId'] ?? id,
             'customerId': payload['customerId'],
