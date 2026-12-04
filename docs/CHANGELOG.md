@@ -1,6 +1,8 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Changed — location upload follows the MF contract (M6, FR-MF-170)
+- `POST /location/state` sends `states` (was `events`); the native service does the same. A batch refused with 422 `OFF_DUTY` is dropped on the phone (the server stores nothing off duty) instead of being re-queued for ever. Not verified on a device.
 
 ## [Unreleased]
 ### Changed — M6a attendance events on the MF contract
