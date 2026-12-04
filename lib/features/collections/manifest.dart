@@ -26,10 +26,10 @@ Widget collectionStatusChip(BuildContext context, String status, String syncStat
   // FR-M-059: handed in by a deposit, not yet posted: locked, on its way to the ERP.
   if (depositId != null && inHandStatuses.contains(status)) return StatusBadge(AppStatus.pending, label: l.statusDeposited, dense: true);
   return switch (status) {
-    'posted' || 'resolved_posted' => StatusBadge(AppStatus.paid, label: l.statusPosted, dense: true),
+    'posted' || 'resolved_posted' || 'received' || 'verified' || 'resolved_applied' => StatusBadge(AppStatus.paid, label: l.statusPosted, dense: true),
     'conflict' => StatusBadge(AppStatus.overdue, label: l.statusConflict, dense: true),
     'rejected' || 'posting_failed' => StatusBadge(AppStatus.overdue, label: l.statusRejected, dense: true),
-    'voided' || 'resolved_voided' || 'resolved_refund' => StatusBadge(AppStatus.pending, label: voidedKind == 'admin' ? l.statusVoidedByOffice : (voidedKind == 'withdrawn' ? l.statusDeletedByYou : l.statusVoided), dense: true),
+    'voided' || 'resolved_voided' || 'resolved_refund' || 'resolved_refunded' => StatusBadge(AppStatus.pending, label: voidedKind == 'admin' ? l.statusVoidedByOffice : (voidedKind == 'withdrawn' ? l.statusDeletedByYou : l.statusVoided), dense: true),
     _ => syncState == 'synced'
         ? StatusBadge(AppStatus.pending, label: l.statusSent, dense: true)
         : StatusBadge(AppStatus.pending, label: l.statusQueued, dense: true),

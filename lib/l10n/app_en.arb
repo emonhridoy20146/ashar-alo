@@ -358,7 +358,7 @@
   "statusMock": "Fake GPS",
   "statusQueued": "On phone",
   "statusSent": "Waiting for ERP",
-  "statusPosted": "Posted",
+  "statusPosted": "Recorded",
   "statusConflict": "Manager is reviewing",
   "statusRejected": "Not accepted",
   "statusDeleted": "Deleted by office",
@@ -559,7 +559,7 @@
   "collectNoReceipts": "No receipt numbers left. Connect to the internet once.",
   "collectOfflineReceipt": "Offline receipt number used. It will be reviewed.",
   "receiptTitle": "Field receipt",
-  "receiptPendingErp": "Waiting to post in ERP",
+  "receiptPendingErp": "On this phone · not synced yet",
   "receiptCollector": "Collected by",
   "receiptHotline": "Hotline",
   "visitTitle": "Visit check-in",
@@ -3627,5 +3627,6 @@
   "loanStatusClosed": "Closed",
   "loanStatusWrittenOff": "Written off",
   "loanStatusCancelled": "Cancelled",
-  "loanNextInstalments": "Next instalments"
+  "loanNextInstalments": "Next instalments",
+  "receiptOrgName": "Ashar Alo Integrated Village Development Cooperative Society Ltd."
 }

@@ -1253,7 +1253,7 @@ abstract class AppLocalizations {
   /// No description provided for @statusPosted.
   ///
   /// In en, this message translates to:
-  /// **'Posted'**
+  /// **'Recorded'**
   String get statusPosted;
 
   /// No description provided for @statusConflict.
@@ -1703,7 +1703,7 @@ abstract class AppLocalizations {
   /// No description provided for @receiptPendingErp.
   ///
   /// In en, this message translates to:
-  /// **'Waiting to post in ERP'**
+  /// **'On this phone · not synced yet'**
   String get receiptPendingErp;
 
   /// No description provided for @receiptCollector.
@@ -13078,6 +13078,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next instalments'**
   String get loanNextInstalments;
+
+  /// No description provided for @receiptOrgName.
+  ///
+  /// In en, this message translates to:
+  /// **'Ashar Alo Integrated Village Development Cooperative Society Ltd.'**
+  String get receiptOrgName;
 }
 
 class _AppLocalizationsDelegate

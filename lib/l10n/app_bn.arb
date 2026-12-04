@@ -220,7 +220,7 @@
   "statusMock": "নকল জিপিএস",
   "statusQueued": "ফোনে আছে",
   "statusSent": "ইআরপি-তে অপেক্ষমাণ",
-  "statusPosted": "পোস্ট হয়েছে",
+  "statusPosted": "গৃহীত",
   "statusConflict": "ম্যানেজার দেখছেন",
   "statusRejected": "গৃহীত হয়নি",
   "statusDeleted": "অফিস মুছে দিয়েছে",
@@ -295,7 +295,7 @@
   "collectNoReceipts": "রসিদ নম্বর শেষ। একবার ইন্টারনেটে যুক্ত হোন।",
   "collectOfflineReceipt": "অফলাইন রসিদ নম্বর ব্যবহার হয়েছে। এটি যাচাই হবে।",
   "receiptTitle": "মাঠ রসিদ",
-  "receiptPendingErp": "ইআরপি-তে পোস্টের অপেক্ষায়",
+  "receiptPendingErp": "ফোনে আছে · সিঙ্ক হয়নি",
   "receiptCollector": "আদায়কারী",
   "receiptHotline": "হটলাইন",
   "visitTitle": "ভিজিট চেক-ইন",
@@ -2335,5 +2335,6 @@
   "loanStatusClosed": "বন্ধ",
   "loanStatusWrittenOff": "অবলোপন",
   "loanStatusCancelled": "বাতিল",
-  "loanNextInstalments": "আসন্ন কিস্তি"
+  "loanNextInstalments": "আসন্ন কিস্তি",
+  "receiptOrgName": "আশার আলো সার্বিক গ্রাম উন্নয়ন সমবায় সমিতি লিঃ"
 }
