@@ -176,8 +176,8 @@ class FieldApi {
 
   Future<ReceiptBlockDto> allocateReceiptBlock({required String deviceId, required String businessDate, int size = 200}) =>
       _call(
-        () => _dio.post<dynamic>('/receipts/blocks', data: {'deviceId': deviceId, 'businessDate': businessDate, 'size': size}),
-        (d) => ReceiptBlockDto.fromJson(d as Json),
+        () => _dio.post<dynamic>('/receipt-blocks', data: {'deviceId': deviceId, 'businessDate': businessDate, 'size': size}),
+        (d) => ReceiptBlockDto.fromJson(d as Json, businessDate: businessDate),
       );
 
   /// Online-only (ADR-M08): handover decision changes scope.
