@@ -161,8 +161,6 @@ class FieldApi {
   Future<SyncPushResponse> syncPush({required String deviceId, required List<SyncMutation> mutations, String? lastPullCursor, Map<String, Object>? deviceState}) =>
       _call(
         () => _dio.post<dynamic>('/sync/push', data: {
-          'deviceId': deviceId,
-          'lastPullCursor': ?lastPullCursor,
           if (deviceState != null && deviceState.isNotEmpty) 'deviceState': deviceState,
           'mutations': mutations.map((m) => m.toJson()).toList(),
         }),

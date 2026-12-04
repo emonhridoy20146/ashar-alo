@@ -178,11 +178,11 @@ class AppConfig {
     this.serverTime,
   });
   factory AppConfig.fromJson(Json j) => AppConfig(
-        minAppVersion: (j['minAppVersion'] as String?) ?? '0.0.0',
-        latestAppVersion: j['latestAppVersion'] as String?,
-        storeUrl: j['storeUrl'] as String?,
-        killSwitch: (j['killSwitch'] as bool?) ?? false,
-        tileProvider: j['tileProvider'] == null ? null : TileProviderConfig.fromJson(j['tileProvider'] as Json),
+        minAppVersion: (j['minVersion'] ?? j['minAppVersion'] ?? '0.0.0') as String,
+        latestAppVersion: (j['latestVersion'] ?? j['latestAppVersion']) as String?,
+        storeUrl: (j['downloadUrl'] ?? j['storeUrl']) as String?,
+        killSwitch: j['enabled'] == false || ((j['killSwitch'] as bool?) ?? false),
+        tileProvider: j['tileProvider'] is Json ? TileProviderConfig.fromJson(j['tileProvider'] as Json) : null,
         privacyNoticeVersion: j['privacyNoticeVersion'] as String?,
         serverTime: _date(j['serverTime']),
       );
@@ -209,7 +209,7 @@ class SyncMutation {
         'entity': entity,
         'op': op,
         'payload': payload,
-        if (createdAt != null) 'createdAt': createdAt!.toUtc().toIso8601String(),
+        if (createdAt != null) 'clientTime': createdAt!.toUtc().toIso8601String(),
       };
 
   /// Contract enum `SyncMutation.entity`. Pushing anything else is a bug.
@@ -244,11 +244,14 @@ class SyncPushResult {
     final c = j['conflict'] as Json?;
     return SyncPushResult(
       mutationId: j['mutationId'] as String,
-      result: j['result'] as String,
+      // MF contract: `status` is applied | replayed | conflict | rejected with flat `code`/`message`.
+      result: (j['result'] ?? j['status']) as String,
       entityId: j['entityId'] as String?,
       status: j['status'] as String?,
-      conflictCode: c?['code'] as String?,
-      conflictMessage: c == null ? null : I18nText.fromJson(c['message']),
+      conflictCode: c?['code'] as String? ?? (j['result'] == null ? j['code'] as String? : null),
+      conflictMessage: c != null
+          ? I18nText.fromJson(c['message'])
+          : (j['result'] == null && j['message'] is String ? I18nText.fromJson(j['message']) : null),
       error: j['error'] == null ? null : Problem.fromJson(j['error'] as Json),
       retryable: j['retryable'] == true,
       outcome: j['outcome'] as String?,
@@ -346,25 +349,34 @@ class SyncPullResponse {
   /// Until 0.12.4 the app read it like a pull page and stored nothing of the snapshot (FR-M-032).
   factory SyncPullResponse.fromBootstrapJson(Json j) {
     final page = j['nextCursor'] as String?;
+    // MF contract: `done` + `feedSeq` (where the first pull starts); the older shape used `pullCursor`.
+    final done = j['done'] as bool?;
     return SyncPullResponse._from(
       j,
       changes: (j['items'] as List?) ?? (j['changes'] as List?) ?? const [],
-      nextCursor: (j['pullCursor'] as String?) ?? '',
-      hasMore: page != null && page.isNotEmpty,
+      nextCursor: (j['pullCursor'] as String?) ?? (j['feedSeq'] == null ? '' : '${j['feedSeq']}'),
+      hasMore: done != null ? !done : (page != null && page.isNotEmpty),
       bootstrapCursor: page,
     );
   }
 
   factory SyncPullResponse._from(Json j, {required List<dynamic> changes, required String nextCursor, required bool hasMore, String? bootstrapCursor}) {
-    final perms = j['permissions'] as Json?;
+    final perms = j['permissions'];
+    final me = j['me'] as Json?;
     return SyncPullResponse(
       changes: changes.map((e) => SyncChange.fromJson(e as Json)).toList(),
       nextCursor: nextCursor,
       hasMore: hasMore,
       bootstrapCursor: bootstrapCursor,
-      permissions: perms == null ? null : ((perms['keys'] as List?) ?? const []).cast<String>(),
-      attendanceRequired: attendanceRequiredIn(j),
-      flags: (j['flags'] as Json?)?.map((k, v) => MapEntry(k, v as bool)),
+      permissions: perms is Json
+          ? ((perms['keys'] as List?) ?? const []).cast<String>()
+          : perms is List
+              ? perms.cast<String>()
+              : me == null
+                  ? null
+                  : ((me['permissions'] as List?) ?? const []).cast<String>(),
+      attendanceRequired: attendanceRequiredIn(j) ?? (me?['attendanceRequired'] as bool?),
+      flags: ((j['flags'] ?? me?['flags']) as Json?)?.map((k, v) => MapEntry(k, v as bool)),
       settings: _opt<Json>(j, 'settings'),
       cash: j['cash'] == null ? null : CashPositionDto.fromJson(j['cash'] as Json),
       target: j['target'] == null ? null : MyTarget.fromJson(j['target'] as Json),
