@@ -661,7 +661,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get statusSent => 'ইআরপি-তে অপেক্ষমাণ';
 
   @override
-  String get statusPosted => 'পোস্ট হয়েছে';
+  String get statusPosted => 'গৃহীত';
 
   @override
   String get statusConflict => 'ম্যানেজার দেখছেন';
@@ -923,7 +923,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get receiptTitle => 'মাঠ রসিদ';
 
   @override
-  String get receiptPendingErp => 'ইআরপি-তে পোস্টের অপেক্ষায়';
+  String get receiptPendingErp => 'ফোনে আছে · সিঙ্ক হয়নি';
 
   @override
   String get receiptCollector => 'আদায়কারী';
@@ -7494,4 +7494,8 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get loanNextInstalments => 'আসন্ন কিস্তি';
+
+  @override
+  String get receiptOrgName =>
+      'আশার আলো সার্বিক গ্রাম উন্নয়ন সমবায় সমিতি লিঃ';
 }

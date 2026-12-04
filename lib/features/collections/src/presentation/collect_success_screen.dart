@@ -246,7 +246,8 @@ class ReceiptCard extends ConsumerWidget {
     final cs = Theme.of(context).colorScheme;
     final settings = ref.watch(serverSettingsProvider);
     final method = PaymentMethodX.fromWire(row.method);
-    final posted = row.status == 'posted' || row.status == 'resolved_posted';
+    // Official only once the server answered applied/replayed (CLAUDE.md §2.5): received, verified, applied after a conflict.
+    final posted = const {'received', 'verified', 'resolved_applied', 'posted', 'resolved_posted'}.contains(row.status);
     final user = ref.watch(_collectorProvider);
     return Container(
       decoration: BoxDecoration(color: Neutral.c0, borderRadius: Radii.brXl, border: Border.all(color: cs.outlineVariant)),
@@ -265,7 +266,7 @@ class ReceiptCard extends ConsumerWidget {
                   // The company name below is the brand wordmark here (the "হ" monogram is gone, owner 2026-12-02).
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(l.appName, style: t.titleMedium!.copyWith(color: Neutral.c0)),
+                      Text(l.receiptOrgName, style: t.titleSmall!.copyWith(color: Neutral.c0)),
                       Text(l.receiptTitle, style: t.bodySmall!.copyWith(color: Brand.c100)),
                     ]),
                   ),

@@ -3,6 +3,8 @@
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
 
 ## [Unreleased]
+### Changed — M4b receipt wording (FR-MF-079, CLAUDE.md §2.5)
+- Receipt header shows the society's full name; "ফোনে আছে · সিঙ্ক হয়নি" until the server answered; `received`/`verified`/`resolved_applied` are the official states (badge "গৃহীত"), `resolved_refunded` counts as voided. No ERP wording left on the receipt.
 ### Changed — M4a collections on the MF contract (roadmap M4, FR-MF-070…074)
 - The collect flow, receipt numbers, Problems and the Today totals keep working; underneath they now speak MF: the mutation sends `loanId` and `geo{lat,lng,accuracyM,mock,at}` (or `geoUnavailableReason`); receipt blocks come from `POST /mf/receipt-blocks` (`fromSeq/toSeq`, the day is cut from the server prefix and appended on the phone); a push answer `applied`/`replayed` is "received", a `conflict` keeps its code (LOAN_CLOSED, LOAN_NOT_FOUND, CUSTOMER_CLOSED, NOT_IN_SCOPE_AT_RECORD_TIME) in Problems.
 - Pull of `collection` reads the MF shape (collector name, `conflictCode`, `resolution.note`, `void{by,reason}`) and a phone without the row (reinstall) takes its own collections from the server.

@@ -662,7 +662,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusSent => 'Waiting for ERP';
 
   @override
-  String get statusPosted => 'Posted';
+  String get statusPosted => 'Recorded';
 
   @override
   String get statusConflict => 'Manager is reviewing';
@@ -924,7 +924,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get receiptTitle => 'Field receipt';
 
   @override
-  String get receiptPendingErp => 'Waiting to post in ERP';
+  String get receiptPendingErp => 'On this phone · not synced yet';
 
   @override
   String get receiptCollector => 'Collected by';
@@ -7549,4 +7549,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loanNextInstalments => 'Next instalments';
+
+  @override
+  String get receiptOrgName =>
+      'Ashar Alo Integrated Village Development Cooperative Society Ltd.';
 }
