@@ -11,17 +11,17 @@ import 'package:flutter/painting.dart';
 /// docs/design-tokens.json. Values here MUST stay identical; the token test
 /// (`test/core/theme/tokens_test.dart`) compares them with the JSON file.
 abstract final class Brand {
-  static const c50 = Color(0xFFEEF3FF);
-  static const c100 = Color(0xFFDCE5FF);
-  static const c200 = Color(0xFFBACBFF);
-  static const c300 = Color(0xFF8EA8FF);
-  static const c400 = Color(0xFF5F7DF7);
-  static const c500 = Color(0xFF3D5AE8);
-  static const c600 = Color(0xFF2C44CC);
-  static const c700 = Color(0xFF2437A6);
-  static const c800 = Color(0xFF1F3085);
-  static const c900 = Color(0xFF1C2B6B);
-  static const c950 = Color(0xFF121A42);
+  static const c50 = Color(0xFFEAF7F0);
+  static const c100 = Color(0xFFD2EFDF);
+  static const c200 = Color(0xFFA6DFC0);
+  static const c300 = Color(0xFF72C99C);
+  static const c400 = Color(0xFF3FAE78);
+  static const c500 = Color(0xFF1F925E);
+  static const c600 = Color(0xFF13784C);
+  static const c700 = Color(0xFF0F603D);
+  static const c800 = Color(0xFF0D4C31);
+  static const c900 = Color(0xFF0B3E29);
+  static const c950 = Color(0xFF062317);
 }
 
 abstract final class Neutral {

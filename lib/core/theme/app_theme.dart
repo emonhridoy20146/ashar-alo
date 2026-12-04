@@ -54,8 +54,8 @@ abstract final class AppTheme {
 
   static final ColorScheme _darkScheme =
       ColorScheme.fromSeed(seedColor: Brand.c600, brightness: Brightness.dark).copyWith(
-    primary: const Color(0xFFB9C6FF),
-    onPrimary: const Color(0xFF0F1F7A),
+    primary: const Color(0xFF6FD3A0),
+    onPrimary: const Color(0xFF062317),
     primaryContainer: Brand.c700,
     onPrimaryContainer: Brand.c100,
     secondary: Neutral.c300,

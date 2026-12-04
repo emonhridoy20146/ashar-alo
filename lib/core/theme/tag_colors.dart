@@ -97,7 +97,7 @@ class ActionColors extends ThemeExtension<ActionColors> {
   StatusStyle of(ActionTone t) => _map[t]!;
 
   static const light = ActionColors({
-    ActionTone.brand: StatusStyle(fg: Color(0xFF2437A6), bg: Color(0xFFDCE5FF)),
+    ActionTone.brand: StatusStyle(fg: Color(0xFF0F603D), bg: Color(0xFFD2EFDF)),
     ActionTone.teal: StatusStyle(fg: Color(0xFF115E59), bg: Color(0xFFD5F3F0)),
     ActionTone.green: StatusStyle(fg: Color(0xFF166534), bg: Color(0xFFDDF3E4)),
     ActionTone.violet: StatusStyle(fg: Color(0xFF5B21B6), bg: Color(0xFFEBE5FD)),
@@ -105,7 +105,7 @@ class ActionColors extends ThemeExtension<ActionColors> {
   });
 
   static const dark = ActionColors({
-    ActionTone.brand: StatusStyle(fg: Color(0xFFB9C6FF), bg: Color(0xFF1B2757)),
+    ActionTone.brand: StatusStyle(fg: Color(0xFF6FD3A0), bg: Color(0xFF0F2A1A)),
     ActionTone.teal: StatusStyle(fg: Color(0xFF5EEAD4), bg: Color(0xFF0E2F2D)),
     ActionTone.green: StatusStyle(fg: Color(0xFF4ADE80), bg: Color(0xFF0F2A1A)),
     ActionTone.violet: StatusStyle(fg: Color(0xFFC4B5FD), bg: Color(0xFF251A45)),

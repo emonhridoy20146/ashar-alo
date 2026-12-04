@@ -4,7 +4,7 @@ import '../../l10n/app_localizations.dart';
 import '../theme/tokens.dart';
 
 /// Brand wordmark (owner 2026-12-02, replaces the "হ" monogram): the company name ([AppLocalizations.appName],
-/// "হাওলাদার ইলেকট্রনিক্স" / "Howlader Electronics") in white on a brand.600 rounded plate, or brand.600 on white
+/// "আশার আলো" / "Ashar Alo") in white on a brand.600 rounded plate, or brand.600 on white
 /// when [inverted]. [size] is the plate's height. The name never wraps and is scaled down to fit the width it is
 /// given (320 dp, font scale 1.3). TalkBack reads the name.
 class BrandMark extends StatelessWidget {

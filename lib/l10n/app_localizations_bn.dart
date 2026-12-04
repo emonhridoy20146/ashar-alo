@@ -10,7 +10,7 @@ class AppLocalizationsBn extends AppLocalizations {
   AppLocalizationsBn([String locale = 'bn']) : super(locale);
 
   @override
-  String get appName => 'হাওলাদার ইলেকট্রনিক্স';
+  String get appName => 'আশার আলো';
 
   @override
   String get appTagline => 'মাঠের আদায় ও ভিজিট';

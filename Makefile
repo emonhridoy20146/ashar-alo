@@ -6,6 +6,8 @@ gen:
 
 check: gen
 	dart run tool/check_l10n.dart
+	dart run tool/check_permissions.dart
+	dart run tool/check_boundaries.dart
 	flutter analyze
 	flutter test --exclude-tags screenshots
 

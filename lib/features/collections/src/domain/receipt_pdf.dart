@@ -11,7 +11,7 @@ Future<Uint8List> receiptPdfBytes({required Uint8List png, required int widthPx,
   const margin = 4 * PdfPageFormat.mm;
   final imageWidth = pageWidth - 2 * margin;
   final imageHeight = imageWidth * heightPx / widthPx;
-  final doc = pw.Document(title: receiptNo, author: 'Howlader Electronics');
+  final doc = pw.Document(title: receiptNo, author: 'Ashar Alo');
   doc.addPage(pw.Page(
     pageFormat: PdfPageFormat(pageWidth, imageHeight + 2 * margin, marginAll: margin),
     build: (_) => pw.Image(pw.MemoryImage(png), width: imageWidth, height: imageHeight),
