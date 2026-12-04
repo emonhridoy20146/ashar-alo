@@ -116,7 +116,7 @@ class FieldApi {
       _call(() => _dio.get<dynamic>('/meta/app-config'), (d) => AppConfig.fromJson(d as Json));
 
   Future<LoginResponse> login({required String phone, required String password}) => _call(
-        () => _dio.post<dynamic>('/auth/login', data: {'phone': phone, 'password': password, 'client': 'app'}),
+        () => _dio.post<dynamic>('/auth/login', data: {'login': phone, 'password': password}),
         (d) => LoginResponse.fromJson(d as Json),
       );
 

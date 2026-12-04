@@ -116,7 +116,7 @@ void main() {
       expect(q['cursor'], isNotNull);
 
       expect(h.api.syncClientHeaders, isNotEmpty);
-      expect(h.api.syncClientHeaders, everyElement(startsWith('staff-app/')));
+      expect(h.api.syncClientHeaders, everyElement(startsWith('ashar-alo/')));
     });
 
     test('real platform probe: Geolocator permission and GPS; unknown battery is left out', () async {

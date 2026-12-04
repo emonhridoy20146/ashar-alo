@@ -55,7 +55,7 @@ class ClientHeadersInterceptor extends Interceptor {
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
-    options.headers['X-Client'] = 'staff-app/${info.appVersion} (${info.deviceLabel})';
+    options.headers['X-Client'] = 'ashar-alo/${info.appVersion} (${info.deviceLabel})';
     options.headers['X-Device-Id'] = info.deviceId;
     options.headers['Accept-Language'] = info.language();
     options.headers['X-Request-Id'] = _uuid.v7();

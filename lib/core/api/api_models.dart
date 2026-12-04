@@ -60,7 +60,9 @@ class ApiUser {
         id: j['id'] as String,
         name: I18nText.fromJson(j['name']),
         role: (j['role'] as String?) ?? 'field_staff',
-        branchIds: ((j['branchIds'] as List?) ?? const []).cast<String>(),
+        branchIds: j['branches'] is List
+            ? [for (final b in j['branches'] as List) (b as Json)['id'] as String]
+            : ((j['branchIds'] as List?) ?? const []).cast<String>(),
         employeeCode: (j['employeeCode'] as String?) ?? '',
         phone: j['phone'] as String?,
         mustChangePassword: (j['mustChangePassword'] as bool?) ?? false,
@@ -117,16 +119,21 @@ class LoginResponse {
     this.serverTime,
     this.attendanceRequired,
   });
-  factory LoginResponse.fromJson(Json j) => LoginResponse(
-        accessToken: j['accessToken'] as String,
-        refreshToken: (j['refreshToken'] as String?) ?? '',
-        accessTokenExpiresAt: _date(j['accessTokenExpiresAt']),
-        user: ApiUser.fromJson(j['user'] as Json),
-        permissions: ((j['permissions'] as List?) ?? const []).cast<String>(),
-        flags: ((j['flags'] as Json?) ?? const {}).map((k, v) => MapEntry(k, v as bool)),
-        serverTime: _date(j['serverTime']),
-        attendanceRequired: attendanceRequiredIn(j),
-      );
+  /// Accepts the MF contract (`MfAuthResponse`: `expiresIn` seconds, permissions/flags inside `user`) and the
+  /// older flat shape the fake API still uses.
+  factory LoginResponse.fromJson(Json j) {
+    final u = j['user'] as Json;
+    return LoginResponse(
+      accessToken: j['accessToken'] as String,
+      refreshToken: (j['refreshToken'] as String?) ?? '',
+      accessTokenExpiresAt: _date(j['accessTokenExpiresAt']),
+      user: ApiUser.fromJson(u),
+      permissions: ((j['permissions'] ?? u['permissions']) as List? ?? const []).cast<String>(),
+      flags: ((j['flags'] ?? u['flags']) as Json? ?? const {}).map((k, v) => MapEntry(k, v as bool)),
+      serverTime: _date(j['serverTime']),
+      attendanceRequired: attendanceRequiredIn(j) ?? (u['attendanceRequired'] as bool?),
+    );
+  }
   final String accessToken;
   final String refreshToken;
   final DateTime? accessTokenExpiresAt;

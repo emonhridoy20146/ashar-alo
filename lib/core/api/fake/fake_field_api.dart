@@ -1390,7 +1390,7 @@ class FakeFieldApi implements HttpClientAdapter {
         });
       case ('POST', '/auth/login'):
         final b = body as Json;
-        if (b['password'] != _password || (b['phone'] as String?)?.replaceAll(RegExp(r'\D'), '') != '01712345678') {
+        if (b['password'] != _password || ((b['login'] ?? b['phone']) as String?)?.replaceAll(RegExp(r'\D'), '') != '01712345678') {
           return _json(401, _problem(401, 'INVALID_CREDENTIALS', 'Phone or password is wrong'));
         }
         if (loginRefusal case final r?) return _json(r.status, r.body);
