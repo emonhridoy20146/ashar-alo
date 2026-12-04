@@ -466,6 +466,51 @@ class $CustomersTable extends Customers
     requiredDuringInsert: false,
     defaultValue: const Constant(''),
   );
+  static const VerificationMeta _payStateMeta = const VerificationMeta(
+    'payState',
+  );
+  @override
+  late final GeneratedColumn<String> payState = GeneratedColumn<String>(
+    'pay_state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('none'),
+  );
+  static const VerificationMeta _memberNoMeta = const VerificationMeta(
+    'memberNo',
+  );
+  @override
+  late final GeneratedColumn<String> memberNo = GeneratedColumn<String>(
+    'member_no',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _fatherNameMeta = const VerificationMeta(
+    'fatherName',
+  );
+  @override
+  late final GeneratedColumn<String> fatherName = GeneratedColumn<String>(
+    'father_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _nidLast4Meta = const VerificationMeta(
+    'nidLast4',
+  );
+  @override
+  late final GeneratedColumn<String> nidLast4 = GeneratedColumn<String>(
+    'nid_last4',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _versionMeta = const VerificationMeta(
     'version',
   );
@@ -614,6 +659,10 @@ class $CustomersTable extends Customers
     branchNameEn,
     assigneeName,
     searchText,
+    payState,
+    memberNo,
+    fatherName,
+    nidLast4,
     version,
     activityJson,
     tagReasonCode,
@@ -954,6 +1003,30 @@ class $CustomersTable extends Customers
         searchText.isAcceptableOrUnknown(data['search_text']!, _searchTextMeta),
       );
     }
+    if (data.containsKey('pay_state')) {
+      context.handle(
+        _payStateMeta,
+        payState.isAcceptableOrUnknown(data['pay_state']!, _payStateMeta),
+      );
+    }
+    if (data.containsKey('member_no')) {
+      context.handle(
+        _memberNoMeta,
+        memberNo.isAcceptableOrUnknown(data['member_no']!, _memberNoMeta),
+      );
+    }
+    if (data.containsKey('father_name')) {
+      context.handle(
+        _fatherNameMeta,
+        fatherName.isAcceptableOrUnknown(data['father_name']!, _fatherNameMeta),
+      );
+    }
+    if (data.containsKey('nid_last4')) {
+      context.handle(
+        _nidLast4Meta,
+        nidLast4.isAcceptableOrUnknown(data['nid_last4']!, _nidLast4Meta),
+      );
+    }
     if (data.containsKey('version')) {
       context.handle(
         _versionMeta,
@@ -1205,6 +1278,22 @@ class $CustomersTable extends Customers
         DriftSqlType.string,
         data['${effectivePrefix}search_text'],
       )!,
+      payState: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pay_state'],
+      )!,
+      memberNo: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}member_no'],
+      ),
+      fatherName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}father_name'],
+      ),
+      nidLast4: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}nid_last4'],
+      ),
       version: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}version'],
@@ -1292,6 +1381,10 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
   final String? branchNameEn;
   final String? assigneeName;
   final String searchText;
+  final String payState;
+  final String? memberNo;
+  final String? fatherName;
+  final String? nidLast4;
   final int version;
   final String? activityJson;
   final String? tagReasonCode;
@@ -1343,6 +1436,10 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
     this.branchNameEn,
     this.assigneeName,
     required this.searchText,
+    required this.payState,
+    this.memberNo,
+    this.fatherName,
+    this.nidLast4,
     required this.version,
     this.activityJson,
     this.tagReasonCode,
@@ -1451,6 +1548,16 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
       map['assignee_name'] = Variable<String>(assigneeName);
     }
     map['search_text'] = Variable<String>(searchText);
+    map['pay_state'] = Variable<String>(payState);
+    if (!nullToAbsent || memberNo != null) {
+      map['member_no'] = Variable<String>(memberNo);
+    }
+    if (!nullToAbsent || fatherName != null) {
+      map['father_name'] = Variable<String>(fatherName);
+    }
+    if (!nullToAbsent || nidLast4 != null) {
+      map['nid_last4'] = Variable<String>(nidLast4);
+    }
     map['version'] = Variable<int>(version);
     if (!nullToAbsent || activityJson != null) {
       map['activity_json'] = Variable<String>(activityJson);
@@ -1568,6 +1675,16 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
           ? const Value.absent()
           : Value(assigneeName),
       searchText: Value(searchText),
+      payState: Value(payState),
+      memberNo: memberNo == null && nullToAbsent
+          ? const Value.absent()
+          : Value(memberNo),
+      fatherName: fatherName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(fatherName),
+      nidLast4: nidLast4 == null && nullToAbsent
+          ? const Value.absent()
+          : Value(nidLast4),
       version: Value(version),
       activityJson: activityJson == null && nullToAbsent
           ? const Value.absent()
@@ -1640,6 +1757,10 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
       branchNameEn: serializer.fromJson<String?>(json['branchNameEn']),
       assigneeName: serializer.fromJson<String?>(json['assigneeName']),
       searchText: serializer.fromJson<String>(json['searchText']),
+      payState: serializer.fromJson<String>(json['payState']),
+      memberNo: serializer.fromJson<String?>(json['memberNo']),
+      fatherName: serializer.fromJson<String?>(json['fatherName']),
+      nidLast4: serializer.fromJson<String?>(json['nidLast4']),
       version: serializer.fromJson<int>(json['version']),
       activityJson: serializer.fromJson<String?>(json['activityJson']),
       tagReasonCode: serializer.fromJson<String?>(json['tagReasonCode']),
@@ -1702,6 +1823,10 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
       'branchNameEn': serializer.toJson<String?>(branchNameEn),
       'assigneeName': serializer.toJson<String?>(assigneeName),
       'searchText': serializer.toJson<String>(searchText),
+      'payState': serializer.toJson<String>(payState),
+      'memberNo': serializer.toJson<String?>(memberNo),
+      'fatherName': serializer.toJson<String?>(fatherName),
+      'nidLast4': serializer.toJson<String?>(nidLast4),
       'version': serializer.toJson<int>(version),
       'activityJson': serializer.toJson<String?>(activityJson),
       'tagReasonCode': serializer.toJson<String?>(tagReasonCode),
@@ -1758,6 +1883,10 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
     Value<String?> branchNameEn = const Value.absent(),
     Value<String?> assigneeName = const Value.absent(),
     String? searchText,
+    String? payState,
+    Value<String?> memberNo = const Value.absent(),
+    Value<String?> fatherName = const Value.absent(),
+    Value<String?> nidLast4 = const Value.absent(),
     int? version,
     Value<String?> activityJson = const Value.absent(),
     Value<String?> tagReasonCode = const Value.absent(),
@@ -1826,6 +1955,10 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
     branchNameEn: branchNameEn.present ? branchNameEn.value : this.branchNameEn,
     assigneeName: assigneeName.present ? assigneeName.value : this.assigneeName,
     searchText: searchText ?? this.searchText,
+    payState: payState ?? this.payState,
+    memberNo: memberNo.present ? memberNo.value : this.memberNo,
+    fatherName: fatherName.present ? fatherName.value : this.fatherName,
+    nidLast4: nidLast4.present ? nidLast4.value : this.nidLast4,
     version: version ?? this.version,
     activityJson: activityJson.present ? activityJson.value : this.activityJson,
     tagReasonCode: tagReasonCode.present
@@ -1941,6 +2074,12 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
       searchText: data.searchText.present
           ? data.searchText.value
           : this.searchText,
+      payState: data.payState.present ? data.payState.value : this.payState,
+      memberNo: data.memberNo.present ? data.memberNo.value : this.memberNo,
+      fatherName: data.fatherName.present
+          ? data.fatherName.value
+          : this.fatherName,
+      nidLast4: data.nidLast4.present ? data.nidLast4.value : this.nidLast4,
       version: data.version.present ? data.version.value : this.version,
       activityJson: data.activityJson.present
           ? data.activityJson.value
@@ -2013,6 +2152,10 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
           ..write('branchNameEn: $branchNameEn, ')
           ..write('assigneeName: $assigneeName, ')
           ..write('searchText: $searchText, ')
+          ..write('payState: $payState, ')
+          ..write('memberNo: $memberNo, ')
+          ..write('fatherName: $fatherName, ')
+          ..write('nidLast4: $nidLast4, ')
           ..write('version: $version, ')
           ..write('activityJson: $activityJson, ')
           ..write('tagReasonCode: $tagReasonCode, ')
@@ -2069,6 +2212,10 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
     branchNameEn,
     assigneeName,
     searchText,
+    payState,
+    memberNo,
+    fatherName,
+    nidLast4,
     version,
     activityJson,
     tagReasonCode,
@@ -2124,6 +2271,10 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
           other.branchNameEn == this.branchNameEn &&
           other.assigneeName == this.assigneeName &&
           other.searchText == this.searchText &&
+          other.payState == this.payState &&
+          other.memberNo == this.memberNo &&
+          other.fatherName == this.fatherName &&
+          other.nidLast4 == this.nidLast4 &&
           other.version == this.version &&
           other.activityJson == this.activityJson &&
           other.tagReasonCode == this.tagReasonCode &&
@@ -2178,6 +2329,10 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
   final Value<String?> branchNameEn;
   final Value<String?> assigneeName;
   final Value<String> searchText;
+  final Value<String> payState;
+  final Value<String?> memberNo;
+  final Value<String?> fatherName;
+  final Value<String?> nidLast4;
   final Value<int> version;
   final Value<String?> activityJson;
   final Value<String?> tagReasonCode;
@@ -2230,6 +2385,10 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
     this.branchNameEn = const Value.absent(),
     this.assigneeName = const Value.absent(),
     this.searchText = const Value.absent(),
+    this.payState = const Value.absent(),
+    this.memberNo = const Value.absent(),
+    this.fatherName = const Value.absent(),
+    this.nidLast4 = const Value.absent(),
     this.version = const Value.absent(),
     this.activityJson = const Value.absent(),
     this.tagReasonCode = const Value.absent(),
@@ -2283,6 +2442,10 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
     this.branchNameEn = const Value.absent(),
     this.assigneeName = const Value.absent(),
     this.searchText = const Value.absent(),
+    this.payState = const Value.absent(),
+    this.memberNo = const Value.absent(),
+    this.fatherName = const Value.absent(),
+    this.nidLast4 = const Value.absent(),
     this.version = const Value.absent(),
     this.activityJson = const Value.absent(),
     this.tagReasonCode = const Value.absent(),
@@ -2338,6 +2501,10 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
     Expression<String>? branchNameEn,
     Expression<String>? assigneeName,
     Expression<String>? searchText,
+    Expression<String>? payState,
+    Expression<String>? memberNo,
+    Expression<String>? fatherName,
+    Expression<String>? nidLast4,
     Expression<int>? version,
     Expression<String>? activityJson,
     Expression<String>? tagReasonCode,
@@ -2393,6 +2560,10 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
       if (branchNameEn != null) 'branch_name_en': branchNameEn,
       if (assigneeName != null) 'assignee_name': assigneeName,
       if (searchText != null) 'search_text': searchText,
+      if (payState != null) 'pay_state': payState,
+      if (memberNo != null) 'member_no': memberNo,
+      if (fatherName != null) 'father_name': fatherName,
+      if (nidLast4 != null) 'nid_last4': nidLast4,
       if (version != null) 'version': version,
       if (activityJson != null) 'activity_json': activityJson,
       if (tagReasonCode != null) 'tag_reason_code': tagReasonCode,
@@ -2451,6 +2622,10 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
     Value<String?>? branchNameEn,
     Value<String?>? assigneeName,
     Value<String>? searchText,
+    Value<String>? payState,
+    Value<String?>? memberNo,
+    Value<String?>? fatherName,
+    Value<String?>? nidLast4,
     Value<int>? version,
     Value<String?>? activityJson,
     Value<String?>? tagReasonCode,
@@ -2505,6 +2680,10 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
       branchNameEn: branchNameEn ?? this.branchNameEn,
       assigneeName: assigneeName ?? this.assigneeName,
       searchText: searchText ?? this.searchText,
+      payState: payState ?? this.payState,
+      memberNo: memberNo ?? this.memberNo,
+      fatherName: fatherName ?? this.fatherName,
+      nidLast4: nidLast4 ?? this.nidLast4,
       version: version ?? this.version,
       activityJson: activityJson ?? this.activityJson,
       tagReasonCode: tagReasonCode ?? this.tagReasonCode,
@@ -2647,6 +2826,18 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
     if (searchText.present) {
       map['search_text'] = Variable<String>(searchText.value);
     }
+    if (payState.present) {
+      map['pay_state'] = Variable<String>(payState.value);
+    }
+    if (memberNo.present) {
+      map['member_no'] = Variable<String>(memberNo.value);
+    }
+    if (fatherName.present) {
+      map['father_name'] = Variable<String>(fatherName.value);
+    }
+    if (nidLast4.present) {
+      map['nid_last4'] = Variable<String>(nidLast4.value);
+    }
     if (version.present) {
       map['version'] = Variable<int>(version.value);
     }
@@ -2728,6 +2919,10 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
           ..write('branchNameEn: $branchNameEn, ')
           ..write('assigneeName: $assigneeName, ')
           ..write('searchText: $searchText, ')
+          ..write('payState: $payState, ')
+          ..write('memberNo: $memberNo, ')
+          ..write('fatherName: $fatherName, ')
+          ..write('nidLast4: $nidLast4, ')
           ..write('version: $version, ')
           ..write('activityJson: $activityJson, ')
           ..write('tagReasonCode: $tagReasonCode, ')
@@ -27949,6 +28144,735 @@ class AdminCacheCompanion extends UpdateCompanion<AdminCacheRow> {
   }
 }
 
+class $MfLoansTable extends MfLoans with TableInfo<$MfLoansTable, MfLoanRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MfLoansTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _customerIdMeta = const VerificationMeta(
+    'customerId',
+  );
+  @override
+  late final GeneratedColumn<String> customerId = GeneratedColumn<String>(
+    'customer_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _branchIdMeta = const VerificationMeta(
+    'branchId',
+  );
+  @override
+  late final GeneratedColumn<String> branchId = GeneratedColumn<String>(
+    'branch_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _loanNoMeta = const VerificationMeta('loanNo');
+  @override
+  late final GeneratedColumn<String> loanNo = GeneratedColumn<String>(
+    'loan_no',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _bookLoanNoMeta = const VerificationMeta(
+    'bookLoanNo',
+  );
+  @override
+  late final GeneratedColumn<String> bookLoanNo = GeneratedColumn<String>(
+    'book_loan_no',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _outstandingPoishaMeta = const VerificationMeta(
+    'outstandingPoisha',
+  );
+  @override
+  late final GeneratedColumn<int> outstandingPoisha = GeneratedColumn<int>(
+    'outstanding_poisha',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _arrearsPoishaMeta = const VerificationMeta(
+    'arrearsPoisha',
+  );
+  @override
+  late final GeneratedColumn<int> arrearsPoisha = GeneratedColumn<int>(
+    'arrears_poisha',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _instalmentPoishaMeta = const VerificationMeta(
+    'instalmentPoisha',
+  );
+  @override
+  late final GeneratedColumn<int> instalmentPoisha = GeneratedColumn<int>(
+    'instalment_poisha',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _maturityDateMeta = const VerificationMeta(
+    'maturityDate',
+  );
+  @override
+  late final GeneratedColumn<String> maturityDate = GeneratedColumn<String>(
+    'maturity_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _versionMeta = const VerificationMeta(
+    'version',
+  );
+  @override
+  late final GeneratedColumn<int> version = GeneratedColumn<int>(
+    'version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _dataJsonMeta = const VerificationMeta(
+    'dataJson',
+  );
+  @override
+  late final GeneratedColumn<String> dataJson = GeneratedColumn<String>(
+    'data_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    customerId,
+    branchId,
+    loanNo,
+    bookLoanNo,
+    status,
+    outstandingPoisha,
+    arrearsPoisha,
+    instalmentPoisha,
+    maturityDate,
+    version,
+    dataJson,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'mf_loans';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MfLoanRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('customer_id')) {
+      context.handle(
+        _customerIdMeta,
+        customerId.isAcceptableOrUnknown(data['customer_id']!, _customerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_customerIdMeta);
+    }
+    if (data.containsKey('branch_id')) {
+      context.handle(
+        _branchIdMeta,
+        branchId.isAcceptableOrUnknown(data['branch_id']!, _branchIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_branchIdMeta);
+    }
+    if (data.containsKey('loan_no')) {
+      context.handle(
+        _loanNoMeta,
+        loanNo.isAcceptableOrUnknown(data['loan_no']!, _loanNoMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_loanNoMeta);
+    }
+    if (data.containsKey('book_loan_no')) {
+      context.handle(
+        _bookLoanNoMeta,
+        bookLoanNo.isAcceptableOrUnknown(
+          data['book_loan_no']!,
+          _bookLoanNoMeta,
+        ),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('outstanding_poisha')) {
+      context.handle(
+        _outstandingPoishaMeta,
+        outstandingPoisha.isAcceptableOrUnknown(
+          data['outstanding_poisha']!,
+          _outstandingPoishaMeta,
+        ),
+      );
+    }
+    if (data.containsKey('arrears_poisha')) {
+      context.handle(
+        _arrearsPoishaMeta,
+        arrearsPoisha.isAcceptableOrUnknown(
+          data['arrears_poisha']!,
+          _arrearsPoishaMeta,
+        ),
+      );
+    }
+    if (data.containsKey('instalment_poisha')) {
+      context.handle(
+        _instalmentPoishaMeta,
+        instalmentPoisha.isAcceptableOrUnknown(
+          data['instalment_poisha']!,
+          _instalmentPoishaMeta,
+        ),
+      );
+    }
+    if (data.containsKey('maturity_date')) {
+      context.handle(
+        _maturityDateMeta,
+        maturityDate.isAcceptableOrUnknown(
+          data['maturity_date']!,
+          _maturityDateMeta,
+        ),
+      );
+    }
+    if (data.containsKey('version')) {
+      context.handle(
+        _versionMeta,
+        version.isAcceptableOrUnknown(data['version']!, _versionMeta),
+      );
+    }
+    if (data.containsKey('data_json')) {
+      context.handle(
+        _dataJsonMeta,
+        dataJson.isAcceptableOrUnknown(data['data_json']!, _dataJsonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dataJsonMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MfLoanRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MfLoanRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      customerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}customer_id'],
+      )!,
+      branchId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}branch_id'],
+      )!,
+      loanNo: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}loan_no'],
+      )!,
+      bookLoanNo: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}book_loan_no'],
+      ),
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      outstandingPoisha: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}outstanding_poisha'],
+      )!,
+      arrearsPoisha: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}arrears_poisha'],
+      )!,
+      instalmentPoisha: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}instalment_poisha'],
+      ),
+      maturityDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}maturity_date'],
+      ),
+      version: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}version'],
+      )!,
+      dataJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}data_json'],
+      )!,
+    );
+  }
+
+  @override
+  $MfLoansTable createAlias(String alias) {
+    return $MfLoansTable(attachedDatabase, alias);
+  }
+}
+
+class MfLoanRow extends DataClass implements Insertable<MfLoanRow> {
+  final String id;
+  final String customerId;
+  final String branchId;
+  final String loanNo;
+  final String? bookLoanNo;
+
+  /// active | paid_off | closed | written_off | cancelled
+  final String status;
+  final int outstandingPoisha;
+  final int arrearsPoisha;
+  final int? instalmentPoisha;
+  final String? maturityDate;
+  final int version;
+
+  /// The whole `MfLoan` as sent (plan, lines, adjustments).
+  final String dataJson;
+  const MfLoanRow({
+    required this.id,
+    required this.customerId,
+    required this.branchId,
+    required this.loanNo,
+    this.bookLoanNo,
+    required this.status,
+    required this.outstandingPoisha,
+    required this.arrearsPoisha,
+    this.instalmentPoisha,
+    this.maturityDate,
+    required this.version,
+    required this.dataJson,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['customer_id'] = Variable<String>(customerId);
+    map['branch_id'] = Variable<String>(branchId);
+    map['loan_no'] = Variable<String>(loanNo);
+    if (!nullToAbsent || bookLoanNo != null) {
+      map['book_loan_no'] = Variable<String>(bookLoanNo);
+    }
+    map['status'] = Variable<String>(status);
+    map['outstanding_poisha'] = Variable<int>(outstandingPoisha);
+    map['arrears_poisha'] = Variable<int>(arrearsPoisha);
+    if (!nullToAbsent || instalmentPoisha != null) {
+      map['instalment_poisha'] = Variable<int>(instalmentPoisha);
+    }
+    if (!nullToAbsent || maturityDate != null) {
+      map['maturity_date'] = Variable<String>(maturityDate);
+    }
+    map['version'] = Variable<int>(version);
+    map['data_json'] = Variable<String>(dataJson);
+    return map;
+  }
+
+  MfLoansCompanion toCompanion(bool nullToAbsent) {
+    return MfLoansCompanion(
+      id: Value(id),
+      customerId: Value(customerId),
+      branchId: Value(branchId),
+      loanNo: Value(loanNo),
+      bookLoanNo: bookLoanNo == null && nullToAbsent
+          ? const Value.absent()
+          : Value(bookLoanNo),
+      status: Value(status),
+      outstandingPoisha: Value(outstandingPoisha),
+      arrearsPoisha: Value(arrearsPoisha),
+      instalmentPoisha: instalmentPoisha == null && nullToAbsent
+          ? const Value.absent()
+          : Value(instalmentPoisha),
+      maturityDate: maturityDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(maturityDate),
+      version: Value(version),
+      dataJson: Value(dataJson),
+    );
+  }
+
+  factory MfLoanRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MfLoanRow(
+      id: serializer.fromJson<String>(json['id']),
+      customerId: serializer.fromJson<String>(json['customerId']),
+      branchId: serializer.fromJson<String>(json['branchId']),
+      loanNo: serializer.fromJson<String>(json['loanNo']),
+      bookLoanNo: serializer.fromJson<String?>(json['bookLoanNo']),
+      status: serializer.fromJson<String>(json['status']),
+      outstandingPoisha: serializer.fromJson<int>(json['outstandingPoisha']),
+      arrearsPoisha: serializer.fromJson<int>(json['arrearsPoisha']),
+      instalmentPoisha: serializer.fromJson<int?>(json['instalmentPoisha']),
+      maturityDate: serializer.fromJson<String?>(json['maturityDate']),
+      version: serializer.fromJson<int>(json['version']),
+      dataJson: serializer.fromJson<String>(json['dataJson']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'customerId': serializer.toJson<String>(customerId),
+      'branchId': serializer.toJson<String>(branchId),
+      'loanNo': serializer.toJson<String>(loanNo),
+      'bookLoanNo': serializer.toJson<String?>(bookLoanNo),
+      'status': serializer.toJson<String>(status),
+      'outstandingPoisha': serializer.toJson<int>(outstandingPoisha),
+      'arrearsPoisha': serializer.toJson<int>(arrearsPoisha),
+      'instalmentPoisha': serializer.toJson<int?>(instalmentPoisha),
+      'maturityDate': serializer.toJson<String?>(maturityDate),
+      'version': serializer.toJson<int>(version),
+      'dataJson': serializer.toJson<String>(dataJson),
+    };
+  }
+
+  MfLoanRow copyWith({
+    String? id,
+    String? customerId,
+    String? branchId,
+    String? loanNo,
+    Value<String?> bookLoanNo = const Value.absent(),
+    String? status,
+    int? outstandingPoisha,
+    int? arrearsPoisha,
+    Value<int?> instalmentPoisha = const Value.absent(),
+    Value<String?> maturityDate = const Value.absent(),
+    int? version,
+    String? dataJson,
+  }) => MfLoanRow(
+    id: id ?? this.id,
+    customerId: customerId ?? this.customerId,
+    branchId: branchId ?? this.branchId,
+    loanNo: loanNo ?? this.loanNo,
+    bookLoanNo: bookLoanNo.present ? bookLoanNo.value : this.bookLoanNo,
+    status: status ?? this.status,
+    outstandingPoisha: outstandingPoisha ?? this.outstandingPoisha,
+    arrearsPoisha: arrearsPoisha ?? this.arrearsPoisha,
+    instalmentPoisha: instalmentPoisha.present
+        ? instalmentPoisha.value
+        : this.instalmentPoisha,
+    maturityDate: maturityDate.present ? maturityDate.value : this.maturityDate,
+    version: version ?? this.version,
+    dataJson: dataJson ?? this.dataJson,
+  );
+  MfLoanRow copyWithCompanion(MfLoansCompanion data) {
+    return MfLoanRow(
+      id: data.id.present ? data.id.value : this.id,
+      customerId: data.customerId.present
+          ? data.customerId.value
+          : this.customerId,
+      branchId: data.branchId.present ? data.branchId.value : this.branchId,
+      loanNo: data.loanNo.present ? data.loanNo.value : this.loanNo,
+      bookLoanNo: data.bookLoanNo.present
+          ? data.bookLoanNo.value
+          : this.bookLoanNo,
+      status: data.status.present ? data.status.value : this.status,
+      outstandingPoisha: data.outstandingPoisha.present
+          ? data.outstandingPoisha.value
+          : this.outstandingPoisha,
+      arrearsPoisha: data.arrearsPoisha.present
+          ? data.arrearsPoisha.value
+          : this.arrearsPoisha,
+      instalmentPoisha: data.instalmentPoisha.present
+          ? data.instalmentPoisha.value
+          : this.instalmentPoisha,
+      maturityDate: data.maturityDate.present
+          ? data.maturityDate.value
+          : this.maturityDate,
+      version: data.version.present ? data.version.value : this.version,
+      dataJson: data.dataJson.present ? data.dataJson.value : this.dataJson,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MfLoanRow(')
+          ..write('id: $id, ')
+          ..write('customerId: $customerId, ')
+          ..write('branchId: $branchId, ')
+          ..write('loanNo: $loanNo, ')
+          ..write('bookLoanNo: $bookLoanNo, ')
+          ..write('status: $status, ')
+          ..write('outstandingPoisha: $outstandingPoisha, ')
+          ..write('arrearsPoisha: $arrearsPoisha, ')
+          ..write('instalmentPoisha: $instalmentPoisha, ')
+          ..write('maturityDate: $maturityDate, ')
+          ..write('version: $version, ')
+          ..write('dataJson: $dataJson')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    customerId,
+    branchId,
+    loanNo,
+    bookLoanNo,
+    status,
+    outstandingPoisha,
+    arrearsPoisha,
+    instalmentPoisha,
+    maturityDate,
+    version,
+    dataJson,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MfLoanRow &&
+          other.id == this.id &&
+          other.customerId == this.customerId &&
+          other.branchId == this.branchId &&
+          other.loanNo == this.loanNo &&
+          other.bookLoanNo == this.bookLoanNo &&
+          other.status == this.status &&
+          other.outstandingPoisha == this.outstandingPoisha &&
+          other.arrearsPoisha == this.arrearsPoisha &&
+          other.instalmentPoisha == this.instalmentPoisha &&
+          other.maturityDate == this.maturityDate &&
+          other.version == this.version &&
+          other.dataJson == this.dataJson);
+}
+
+class MfLoansCompanion extends UpdateCompanion<MfLoanRow> {
+  final Value<String> id;
+  final Value<String> customerId;
+  final Value<String> branchId;
+  final Value<String> loanNo;
+  final Value<String?> bookLoanNo;
+  final Value<String> status;
+  final Value<int> outstandingPoisha;
+  final Value<int> arrearsPoisha;
+  final Value<int?> instalmentPoisha;
+  final Value<String?> maturityDate;
+  final Value<int> version;
+  final Value<String> dataJson;
+  final Value<int> rowid;
+  const MfLoansCompanion({
+    this.id = const Value.absent(),
+    this.customerId = const Value.absent(),
+    this.branchId = const Value.absent(),
+    this.loanNo = const Value.absent(),
+    this.bookLoanNo = const Value.absent(),
+    this.status = const Value.absent(),
+    this.outstandingPoisha = const Value.absent(),
+    this.arrearsPoisha = const Value.absent(),
+    this.instalmentPoisha = const Value.absent(),
+    this.maturityDate = const Value.absent(),
+    this.version = const Value.absent(),
+    this.dataJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MfLoansCompanion.insert({
+    required String id,
+    required String customerId,
+    required String branchId,
+    required String loanNo,
+    this.bookLoanNo = const Value.absent(),
+    required String status,
+    this.outstandingPoisha = const Value.absent(),
+    this.arrearsPoisha = const Value.absent(),
+    this.instalmentPoisha = const Value.absent(),
+    this.maturityDate = const Value.absent(),
+    this.version = const Value.absent(),
+    required String dataJson,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       customerId = Value(customerId),
+       branchId = Value(branchId),
+       loanNo = Value(loanNo),
+       status = Value(status),
+       dataJson = Value(dataJson);
+  static Insertable<MfLoanRow> custom({
+    Expression<String>? id,
+    Expression<String>? customerId,
+    Expression<String>? branchId,
+    Expression<String>? loanNo,
+    Expression<String>? bookLoanNo,
+    Expression<String>? status,
+    Expression<int>? outstandingPoisha,
+    Expression<int>? arrearsPoisha,
+    Expression<int>? instalmentPoisha,
+    Expression<String>? maturityDate,
+    Expression<int>? version,
+    Expression<String>? dataJson,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (customerId != null) 'customer_id': customerId,
+      if (branchId != null) 'branch_id': branchId,
+      if (loanNo != null) 'loan_no': loanNo,
+      if (bookLoanNo != null) 'book_loan_no': bookLoanNo,
+      if (status != null) 'status': status,
+      if (outstandingPoisha != null) 'outstanding_poisha': outstandingPoisha,
+      if (arrearsPoisha != null) 'arrears_poisha': arrearsPoisha,
+      if (instalmentPoisha != null) 'instalment_poisha': instalmentPoisha,
+      if (maturityDate != null) 'maturity_date': maturityDate,
+      if (version != null) 'version': version,
+      if (dataJson != null) 'data_json': dataJson,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MfLoansCompanion copyWith({
+    Value<String>? id,
+    Value<String>? customerId,
+    Value<String>? branchId,
+    Value<String>? loanNo,
+    Value<String?>? bookLoanNo,
+    Value<String>? status,
+    Value<int>? outstandingPoisha,
+    Value<int>? arrearsPoisha,
+    Value<int?>? instalmentPoisha,
+    Value<String?>? maturityDate,
+    Value<int>? version,
+    Value<String>? dataJson,
+    Value<int>? rowid,
+  }) {
+    return MfLoansCompanion(
+      id: id ?? this.id,
+      customerId: customerId ?? this.customerId,
+      branchId: branchId ?? this.branchId,
+      loanNo: loanNo ?? this.loanNo,
+      bookLoanNo: bookLoanNo ?? this.bookLoanNo,
+      status: status ?? this.status,
+      outstandingPoisha: outstandingPoisha ?? this.outstandingPoisha,
+      arrearsPoisha: arrearsPoisha ?? this.arrearsPoisha,
+      instalmentPoisha: instalmentPoisha ?? this.instalmentPoisha,
+      maturityDate: maturityDate ?? this.maturityDate,
+      version: version ?? this.version,
+      dataJson: dataJson ?? this.dataJson,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (customerId.present) {
+      map['customer_id'] = Variable<String>(customerId.value);
+    }
+    if (branchId.present) {
+      map['branch_id'] = Variable<String>(branchId.value);
+    }
+    if (loanNo.present) {
+      map['loan_no'] = Variable<String>(loanNo.value);
+    }
+    if (bookLoanNo.present) {
+      map['book_loan_no'] = Variable<String>(bookLoanNo.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (outstandingPoisha.present) {
+      map['outstanding_poisha'] = Variable<int>(outstandingPoisha.value);
+    }
+    if (arrearsPoisha.present) {
+      map['arrears_poisha'] = Variable<int>(arrearsPoisha.value);
+    }
+    if (instalmentPoisha.present) {
+      map['instalment_poisha'] = Variable<int>(instalmentPoisha.value);
+    }
+    if (maturityDate.present) {
+      map['maturity_date'] = Variable<String>(maturityDate.value);
+    }
+    if (version.present) {
+      map['version'] = Variable<int>(version.value);
+    }
+    if (dataJson.present) {
+      map['data_json'] = Variable<String>(dataJson.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MfLoansCompanion(')
+          ..write('id: $id, ')
+          ..write('customerId: $customerId, ')
+          ..write('branchId: $branchId, ')
+          ..write('loanNo: $loanNo, ')
+          ..write('bookLoanNo: $bookLoanNo, ')
+          ..write('status: $status, ')
+          ..write('outstandingPoisha: $outstandingPoisha, ')
+          ..write('arrearsPoisha: $arrearsPoisha, ')
+          ..write('instalmentPoisha: $instalmentPoisha, ')
+          ..write('maturityDate: $maturityDate, ')
+          ..write('version: $version, ')
+          ..write('dataJson: $dataJson, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -27995,6 +28919,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     this,
   );
   late final $AdminCacheTable adminCache = $AdminCacheTable(this);
+  late final $MfLoansTable mfLoans = $MfLoansTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -28035,6 +28960,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     staffRequests,
     requestComments,
     adminCache,
+    mfLoans,
   ];
 }
 
@@ -28080,6 +29006,10 @@ typedef $$CustomersTableCreateCompanionBuilder = CustomersCompanion Function({
   Value<String?> branchNameEn,
   Value<String?> assigneeName,
   Value<String> searchText,
+  Value<String> payState,
+  Value<String?> memberNo,
+  Value<String?> fatherName,
+  Value<String?> nidLast4,
   Value<int> version,
   Value<String?> activityJson,
   Value<String?> tagReasonCode,
@@ -28133,6 +29063,10 @@ typedef $$CustomersTableUpdateCompanionBuilder = CustomersCompanion Function({
   Value<String?> branchNameEn,
   Value<String?> assigneeName,
   Value<String> searchText,
+  Value<String> payState,
+  Value<String?> memberNo,
+  Value<String?> fatherName,
+  Value<String?> nidLast4,
   Value<int> version,
   Value<String?> activityJson,
   Value<String?> tagReasonCode,
@@ -28356,6 +29290,26 @@ class $$CustomersTableFilterComposer
 
   ColumnFilters<String> get searchText => $composableBuilder(
     column: $table.searchText,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payState => $composableBuilder(
+    column: $table.payState,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get memberNo => $composableBuilder(
+    column: $table.memberNo,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fatherName => $composableBuilder(
+    column: $table.fatherName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get nidLast4 => $composableBuilder(
+    column: $table.nidLast4,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -28619,6 +29573,26 @@ class $$CustomersTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get payState => $composableBuilder(
+    column: $table.payState,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get memberNo => $composableBuilder(
+    column: $table.memberNo,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fatherName => $composableBuilder(
+    column: $table.fatherName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get nidLast4 => $composableBuilder(
+    column: $table.nidLast4,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get version => $composableBuilder(
     column: $table.version,
     builder: (column) => ColumnOrderings(column),
@@ -28851,6 +29825,20 @@ class $$CustomersTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<String> get payState =>
+      $composableBuilder(column: $table.payState, builder: (column) => column);
+
+  GeneratedColumn<String> get memberNo =>
+      $composableBuilder(column: $table.memberNo, builder: (column) => column);
+
+  GeneratedColumn<String> get fatherName => $composableBuilder(
+    column: $table.fatherName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get nidLast4 =>
+      $composableBuilder(column: $table.nidLast4, builder: (column) => column);
+
   GeneratedColumn<int> get version =>
       $composableBuilder(column: $table.version, builder: (column) => column);
 
@@ -28967,6 +29955,10 @@ class $$CustomersTableTableManager
                 Value<String?> branchNameEn = const Value.absent(),
                 Value<String?> assigneeName = const Value.absent(),
                 Value<String> searchText = const Value.absent(),
+                Value<String> payState = const Value.absent(),
+                Value<String?> memberNo = const Value.absent(),
+                Value<String?> fatherName = const Value.absent(),
+                Value<String?> nidLast4 = const Value.absent(),
                 Value<int> version = const Value.absent(),
                 Value<String?> activityJson = const Value.absent(),
                 Value<String?> tagReasonCode = const Value.absent(),
@@ -29020,6 +30012,10 @@ class $$CustomersTableTableManager
                 branchNameEn: branchNameEn,
                 assigneeName: assigneeName,
                 searchText: searchText,
+                payState: payState,
+                memberNo: memberNo,
+                fatherName: fatherName,
+                nidLast4: nidLast4,
                 version: version,
                 activityJson: activityJson,
                 tagReasonCode: tagReasonCode,
@@ -29074,6 +30070,10 @@ class $$CustomersTableTableManager
                 Value<String?> branchNameEn = const Value.absent(),
                 Value<String?> assigneeName = const Value.absent(),
                 Value<String> searchText = const Value.absent(),
+                Value<String> payState = const Value.absent(),
+                Value<String?> memberNo = const Value.absent(),
+                Value<String?> fatherName = const Value.absent(),
+                Value<String?> nidLast4 = const Value.absent(),
                 Value<int> version = const Value.absent(),
                 Value<String?> activityJson = const Value.absent(),
                 Value<String?> tagReasonCode = const Value.absent(),
@@ -29127,6 +30127,10 @@ class $$CustomersTableTableManager
                 branchNameEn: branchNameEn,
                 assigneeName: assigneeName,
                 searchText: searchText,
+                payState: payState,
+                memberNo: memberNo,
+                fatherName: fatherName,
+                nidLast4: nidLast4,
                 version: version,
                 activityJson: activityJson,
                 tagReasonCode: tagReasonCode,
@@ -41260,6 +42264,352 @@ typedef $$AdminCacheTableProcessedTableManager =
       AdminCacheRow,
       PrefetchHooks Function()
     >;
+typedef $$MfLoansTableCreateCompanionBuilder = MfLoansCompanion Function({
+  required String id,
+  required String customerId,
+  required String branchId,
+  required String loanNo,
+  Value<String?> bookLoanNo,
+  required String status,
+  Value<int> outstandingPoisha,
+  Value<int> arrearsPoisha,
+  Value<int?> instalmentPoisha,
+  Value<String?> maturityDate,
+  Value<int> version,
+  required String dataJson,
+  Value<int> rowid,
+});
+typedef $$MfLoansTableUpdateCompanionBuilder = MfLoansCompanion Function({
+  Value<String> id,
+  Value<String> customerId,
+  Value<String> branchId,
+  Value<String> loanNo,
+  Value<String?> bookLoanNo,
+  Value<String> status,
+  Value<int> outstandingPoisha,
+  Value<int> arrearsPoisha,
+  Value<int?> instalmentPoisha,
+  Value<String?> maturityDate,
+  Value<int> version,
+  Value<String> dataJson,
+  Value<int> rowid,
+});
+
+class $$MfLoansTableFilterComposer
+    extends Composer<_$AppDatabase, $MfLoansTable> {
+  $$MfLoansTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get customerId => $composableBuilder(
+    column: $table.customerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get branchId => $composableBuilder(
+    column: $table.branchId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get loanNo => $composableBuilder(
+    column: $table.loanNo,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get bookLoanNo => $composableBuilder(
+    column: $table.bookLoanNo,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get outstandingPoisha => $composableBuilder(
+    column: $table.outstandingPoisha,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get arrearsPoisha => $composableBuilder(
+    column: $table.arrearsPoisha,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get instalmentPoisha => $composableBuilder(
+    column: $table.instalmentPoisha,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get maturityDate => $composableBuilder(
+    column: $table.maturityDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dataJson => $composableBuilder(
+    column: $table.dataJson,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$MfLoansTableOrderingComposer
+    extends Composer<_$AppDatabase, $MfLoansTable> {
+  $$MfLoansTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get customerId => $composableBuilder(
+    column: $table.customerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get branchId => $composableBuilder(
+    column: $table.branchId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get loanNo => $composableBuilder(
+    column: $table.loanNo,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get bookLoanNo => $composableBuilder(
+    column: $table.bookLoanNo,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get outstandingPoisha => $composableBuilder(
+    column: $table.outstandingPoisha,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get arrearsPoisha => $composableBuilder(
+    column: $table.arrearsPoisha,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get instalmentPoisha => $composableBuilder(
+    column: $table.instalmentPoisha,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get maturityDate => $composableBuilder(
+    column: $table.maturityDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dataJson => $composableBuilder(
+    column: $table.dataJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$MfLoansTableAnnotationComposer
+    extends Composer<_$AppDatabase, $MfLoansTable> {
+  $$MfLoansTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get customerId => $composableBuilder(
+    column: $table.customerId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get branchId =>
+      $composableBuilder(column: $table.branchId, builder: (column) => column);
+
+  GeneratedColumn<String> get loanNo =>
+      $composableBuilder(column: $table.loanNo, builder: (column) => column);
+
+  GeneratedColumn<String> get bookLoanNo => $composableBuilder(
+    column: $table.bookLoanNo,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<int> get outstandingPoisha => $composableBuilder(
+    column: $table.outstandingPoisha,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get arrearsPoisha => $composableBuilder(
+    column: $table.arrearsPoisha,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get instalmentPoisha => $composableBuilder(
+    column: $table.instalmentPoisha,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get maturityDate => $composableBuilder(
+    column: $table.maturityDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get version =>
+      $composableBuilder(column: $table.version, builder: (column) => column);
+
+  GeneratedColumn<String> get dataJson =>
+      $composableBuilder(column: $table.dataJson, builder: (column) => column);
+}
+
+class $$MfLoansTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $MfLoansTable,
+          MfLoanRow,
+          $$MfLoansTableFilterComposer,
+          $$MfLoansTableOrderingComposer,
+          $$MfLoansTableAnnotationComposer,
+          $$MfLoansTableCreateCompanionBuilder,
+          $$MfLoansTableUpdateCompanionBuilder,
+          (MfLoanRow, BaseReferences<_$AppDatabase, $MfLoansTable, MfLoanRow>),
+          MfLoanRow,
+          PrefetchHooks Function()
+        > {
+  $$MfLoansTableTableManager(_$AppDatabase db, $MfLoansTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MfLoansTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MfLoansTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MfLoansTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> customerId = const Value.absent(),
+                Value<String> branchId = const Value.absent(),
+                Value<String> loanNo = const Value.absent(),
+                Value<String?> bookLoanNo = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<int> outstandingPoisha = const Value.absent(),
+                Value<int> arrearsPoisha = const Value.absent(),
+                Value<int?> instalmentPoisha = const Value.absent(),
+                Value<String?> maturityDate = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                Value<String> dataJson = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MfLoansCompanion(
+                id: id,
+                customerId: customerId,
+                branchId: branchId,
+                loanNo: loanNo,
+                bookLoanNo: bookLoanNo,
+                status: status,
+                outstandingPoisha: outstandingPoisha,
+                arrearsPoisha: arrearsPoisha,
+                instalmentPoisha: instalmentPoisha,
+                maturityDate: maturityDate,
+                version: version,
+                dataJson: dataJson,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String customerId,
+                required String branchId,
+                required String loanNo,
+                Value<String?> bookLoanNo = const Value.absent(),
+                required String status,
+                Value<int> outstandingPoisha = const Value.absent(),
+                Value<int> arrearsPoisha = const Value.absent(),
+                Value<int?> instalmentPoisha = const Value.absent(),
+                Value<String?> maturityDate = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                required String dataJson,
+                Value<int> rowid = const Value.absent(),
+              }) => MfLoansCompanion.insert(
+                id: id,
+                customerId: customerId,
+                branchId: branchId,
+                loanNo: loanNo,
+                bookLoanNo: bookLoanNo,
+                status: status,
+                outstandingPoisha: outstandingPoisha,
+                arrearsPoisha: arrearsPoisha,
+                instalmentPoisha: instalmentPoisha,
+                maturityDate: maturityDate,
+                version: version,
+                dataJson: dataJson,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MfLoansTable, MfLoanRow>(table),
+                  BaseReferences<_$AppDatabase, $MfLoansTable, MfLoanRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$MfLoansTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $MfLoansTable,
+      MfLoanRow,
+      $$MfLoansTableFilterComposer,
+      $$MfLoansTableOrderingComposer,
+      $$MfLoansTableAnnotationComposer,
+      $$MfLoansTableCreateCompanionBuilder,
+      $$MfLoansTableUpdateCompanionBuilder,
+      (MfLoanRow, BaseReferences<_$AppDatabase, $MfLoansTable, MfLoanRow>),
+      MfLoanRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -41334,4 +42684,6 @@ class $AppDatabaseManager {
       $$RequestCommentsTableTableManager(_db, _db.requestComments);
   $$AdminCacheTableTableManager get adminCache =>
       $$AdminCacheTableTableManager(_db, _db.adminCache);
+  $$MfLoansTableTableManager get mfLoans =>
+      $$MfLoansTableTableManager(_db, _db.mfLoans);
 }

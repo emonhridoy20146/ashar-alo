@@ -14,6 +14,7 @@ import 'src/pin_correction.dart';
 import 'src/secondary_address_service.dart';
 import 'src/work_log.dart';
 import 'src/data/customer_repository.dart';
+import 'src/data/mf_pull.dart';
 import 'src/presentation/customer_detail_screen.dart';
 import 'src/presentation/map_pin_screen.dart';
 import 'src/presentation/secondary_address_ui.dart';
@@ -29,7 +30,7 @@ FeatureManifest customersManifest(SyncHandlerRegistry Function() registry) => Fe
         GoRoute(path: '/customers/:id/pin', builder: (_, s) => MapPinScreen(customerId: s.pathParameters['id']!)),
         GoRoute(path: '/customers/:id', builder: (_, s) => CustomerDetailScreen(customerId: s.pathParameters['id']!, initialAction: s.uri.queryParameters['action'])),
       ],
-      pullHandlers: [CustomerPullHandler(registry), ContactAttemptPullHandler(), LocationProposalPullHandler()],
+      pullHandlers: [MfCustomerPullHandler(CustomerPullHandler(registry)), MfLoanPullHandler(), ContactAttemptPullHandler(), LocationProposalPullHandler()],
       pushHandlers: [ContactAttemptPushHandler(), LocationProposalPushHandler(), CustomerPhonePushHandler(), SecondaryAddressPushHandler()],
       pushMessages: const [PushMessageDef(id: addressDecidedType, handle: handleAddressDecidedPush, openRoute: addressDecidedRoute)],
       customerActions: [
