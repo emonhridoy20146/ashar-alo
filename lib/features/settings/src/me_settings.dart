@@ -444,7 +444,7 @@ void _showPrivacy(BuildContext context) {
         children: [
           Text(l.consentTitle, style: t.titleLarge),
           const SizedBox(height: Space.s12),
-          for (final s in [l.consentIntro, l.consentDutyOnly, l.consentWhy, l.consentVisible, l.consentPhotos, l.consentRetention])
+          for (final s in [l.consentIntro, l.consentDutyOnly, l.consentWhy, l.consentVisible, l.consentPhotos, l.consentRetention, l.consentMembers])
             Padding(padding: const EdgeInsets.only(bottom: Space.s12), child: Text(s, style: t.bodyLarge)),
         ],
       ),

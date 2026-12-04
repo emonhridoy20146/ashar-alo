@@ -31,6 +31,7 @@ class ConsentScreen extends ConsumerWidget {
       (Icons.visibility_rounded, l.consentVisible),
       (Icons.photo_camera_rounded, l.consentPhotos),
       (Icons.auto_delete_rounded, l.consentRetention),
+      (Icons.lock_person_rounded, l.consentMembers),
     ];
     return Scaffold(
       backgroundColor: cs.surface,

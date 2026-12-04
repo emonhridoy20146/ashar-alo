@@ -190,7 +190,14 @@ class SessionController extends Notifier<SessionState> {
     final store = ref.read(secureStoreProvider);
     LoginResponse r;
     try {
-      r = await api.login(phone: phone.trim(), password: password);
+      final device = ref.read(deviceIdentityProvider);
+      r = await api.login(
+        phone: phone.trim(),
+        password: password,
+        deviceId: device.deviceId,
+        appVersion: device.appVersion,
+        deviceLabel: device.label,
+      );
     } on ApiException catch (e) {
       throw LoginFailure.fromApi(e, now: ref.read(clockProvider).nowUtc());
     }

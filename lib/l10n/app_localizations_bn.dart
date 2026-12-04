@@ -263,6 +263,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get consentRetention => 'লোকেশনের তথ্য ৯০ দিন পরে মুছে ফেলা হয়।';
 
   @override
+  String get consentMembers =>
+      'সদস্যের এনআইডি, ফোন ও জামিনদারের তথ্য ব্যক্তিগত। এগুলো শুধু কাজের জন্য দেখুন; অন্য কাউকে দেখাবেন বা পাঠাবেন না।';
+
+  @override
   String get consentAgree => 'আমি বুঝেছি ও সম্মত';
 
   @override
