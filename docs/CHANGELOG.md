@@ -3,6 +3,11 @@
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
 
 ## [Unreleased]
+### Changed — MF-2 built, MF-3 server part built (2026-12-04)
+- field-api: **A4** customers and loans (#72), **A5** sync: change feed, bootstrap, pull, push dispatcher, version gate (#73, contract **1.67.0**). admin-web: **W2** customers and loans pages (#60).
+- Pinned contract for the app: field-api **1.67.0** (first pull starts at `feedSeq` of the first bootstrap page).
+- Open for MF-2: map page and bulk import (A4b/W2b, OQ-25). Open for MF-3: the Flutter app (M1–M3), which needs a machine with the Flutter toolchain; nothing of it is started.
+
 ### Changed — MF-1 built (2026-12-04)
 - field-api: **A1** core refactor (#69, contract 1.65.1: token audience, store parameters, `core/push`, `shared/domain`, dependency rules), **A2** `/mf/*` contract (#70, **1.66.0**: 139 operations, 118 `Mf*` schemas, FR-MF catalog, ADRs mirrored), **A3** `microfinance` module skeleton (#71: own database, MF identity, RBAC, branches, users, settings, flags, audit chain, isolation suite, `pnpm seed:mf`). admin-web: **W1** (#59: MF session, section, badge `biz.mf.*`, nine administration pages).
 - Pinned contract for the app: field-api **1.66.0**.

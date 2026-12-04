@@ -44,8 +44,8 @@ MF-1 starts when **all** of these are true:
 ## Phase MF-2 — Customers and loans (≈ 2 weeks)
 | PR | Repo | Content | FRs | Status |
 |---|---|---|---|---|
-| A4 | A | Customers (create with first loan, duplicates check, edit with history, close/reopen, transfer, phones API, assignee, list/filters/sort/offset/total, map, timeline), loans (create, plan, derived schedule, adjustments, status changes, loan numbers), pay state domain (≥ 90 % coverage), NID hash/mask + audit of full views, admin pin set/delete. | 040–053 (not 050), 060–067, 143, 144 | ☐ |
-| W2 | W | Customers list (+ map), customer drawer/detail tabs, New customer form with review + duplicate warnings, Loans list/detail, adjustment/close/write-off dialogs, assignee bulk assign. | 404, 405 + above | ☐ |
+| A4 | A | Customers (create with first loan, duplicates check, edit with history, close/reopen, transfer, phones API, assignee, list/filters/sort/offset/total, map, timeline), loans (create, plan, derived schedule, adjustments, status changes, loan numbers), pay state domain (≥ 90 % coverage), NID hash/mask + audit of full views, admin pin set/delete. | 040–053 (not 050), 060–067, 143, 144 | ☑ (field-api #72) |
+| W2 | W | Customers list (+ map), customer drawer/detail tabs, New customer form with review + duplicate warnings, Loans list/detail, adjustment/close/write-off dialogs, assignee bulk assign. | 404, 405 + above | ☑ (admin-web #60) |
 | A4b/W2b | A W | Bulk import (proposed, only if OQ-25 = yes). | 050 | ☐ |
 
 **Acceptance (MF-2):**
@@ -58,7 +58,7 @@ MF-1 starts when **all** of these are true:
 | PR | Repo | Content | FRs | Status |
 |---|---|---|---|---|
 | M1 | M | Bootstrap: copy staff-app at the gate commit; rename package/app id (`ashar_alo`, `bd.asharalo.field`); remove excluded features; brand theme (§2.2), launcher icon/splash, l10n bn/en with glossary; `config/live.env`; Makefile; `mf_lints`; CI (check + APK + GitHub Release), release keystore secrets; demo flavor with fake Ashar Alo data; `docs/upstream-ports.md`; `docs/CHANGELOG.md`. | 312, NFR-MF-MNT | ☐ |
-| A5 | A | MF sync: change feed writes from every MF write path, `/mf/sync/bootstrap`, `/mf/sync/pull` (settings/permissions/flags/me), `/mf/sync/push` dispatcher (entity registry), device sync state, version gate, `/mf/meta/app-config`. | 017, 180–184 | ☐ |
+| A5 | A | MF sync: change feed writes from every MF write path, `/mf/sync/bootstrap`, `/mf/sync/pull` (settings/permissions/flags/me), `/mf/sync/push` dispatcher (entity registry), device sync state, version gate, `/mf/meta/app-config`. | 017, 180–184 | ☑ (field-api #73) |
 | M2 | M | Generated `mf_api_client`; auth (MF login, refresh, device approval states, forced password change), PIN/biometric, onboarding with MF privacy text, sync engine against `/mf/sync`, sync centre, logout safety, settings screen, version gate. | 020, 025, 032, 300, 301, 308, 309, 311 | ☐ |
 | M3 | M | Local tables customers/loans/lines/branches/staff; Home work list with chips; Customers tab with offline search and branch switch; customer page (profile, guarantor, loans, timeline); call customer/guarantor; navigate; read-only map with pay-state pins. | 044, 045, 047, 302–304 | ☐ |
 
