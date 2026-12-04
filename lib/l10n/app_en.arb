@@ -1,0 +1,3618 @@
+{
+  "@@locale": "en",
+  "appName": "Howlader Electronics",
+  "appTagline": "Field collection & visits",
+  "navToday": "Today",
+  "navCustomers": "Customers",
+  "navMap": "Map",
+  "navMe": "Me",
+  "actionCollect": "Collect",
+  "actionVisit": "Visit",
+  "actionPromise": "Promise",
+  "actionNote": "Note",
+  "actionCall": "Call",
+  "actionNavigate": "Navigate",
+  "actionDetails": "Details",
+  "actionSave": "Save",
+  "actionCancel": "Cancel",
+  "actionContinue": "Continue",
+  "actionBack": "Back",
+  "actionDone": "Done",
+  "actionRetry": "Try again",
+  "actionSyncNow": "Sync now",
+  "actionAccept": "Accept",
+  "actionReject": "Reject",
+  "actionUndo": "Undo",
+  "actionChange": "Change",
+  "actionSeeAll": "See all",
+  "actionReceiptPdf": "Receipt as PDF (print or save)",
+  "actionShareReceipt": "Share receipt",
+  "actionNewPromise": "New promise",
+  "loginTitle": "Sign in",
+  "loginSubtitle": "Use the phone number and password from your branch manager",
+  "loginPhone": "Phone number",
+  "loginPassword": "Password",
+  "loginButton": "Sign in",
+  "loginErrorInvalid": "Phone number or password is wrong",
+  "loginErrorNetwork": "No internet. The first sign-in needs internet.",
+  "loginErrorLocked": "Too many wrong passwords. Try again after {time}.",
+  "@loginErrorLocked": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "loginErrorLockedNoTime": "Too many wrong passwords. Try again a little later.",
+  "loginErrorLockedIp": "Too many wrong attempts from this network. Try again after {time}.",
+  "@loginErrorLockedIp": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "loginErrorLockedIpNoTime": "Too many wrong attempts from this network. Try again a little later.",
+  "loginDeviceRequestId": "Request number: {id}",
+  "@loginDeviceRequestId": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "loginDeviceNotApproved": "This phone is new. An approval request has been sent to the office. Sign in again once your manager approves it.",
+  "loginRetry": "Try again",
+  "loginErrorOtherUserUnsynced": "This phone still has data from the previous user that hasn't been sent to the office. Ask that user to sign in on this phone and send everything, then sign in again.",
+  "loginErrorForbidden": "Can't sign in (code: {code}). Tell your branch manager this code.",
+  "@loginErrorForbidden": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "loginDemoHint": "Demo: 01712345678 / demo1234",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "changePasswordTitle": "Set a new password",
+  "changePasswordBody": "For your security, choose a new password before you start.",
+  "changePasswordCurrent": "Current password",
+  "changePasswordNew": "New password (at least 8 characters)",
+  "changePasswordConfirm": "Confirm new password",
+  "changePasswordMismatch": "The two passwords do not match",
+  "changePasswordTooShort": "Use at least 8 characters",
+  "changePasswordWrong": "Current password is wrong",
+  "changePasswordOnline": "Changing the password needs internet",
+  "pinSetupTitle": "Set a 4-digit PIN",
+  "pinSetupBody": "You will use this PIN to open the app quickly. It stays on this phone.",
+  "pinConfirmTitle": "Enter the PIN again",
+  "pinMismatch": "PINs did not match. Try again.",
+  "pinWeak": "Too easy to guess. Avoid 1234 or 1111.",
+  "pinUnlockTitle": "Enter your PIN",
+  "pinChecking": "Checking your PIN and signing you in…",
+  "pinUnlockGreeting": "Welcome back, {name}",
+  "@pinUnlockGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pinWrong": "Wrong PIN. {left} tries left.",
+  "@pinWrong": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "pinLockedOut": "Too many wrong PINs. Sign in with your password. Your saved work is safe.",
+  "pinForgot": "Forgot PIN? Sign in with password",
+  "keypadBackspace": "Delete",
+  "keypadClear": "Clear",
+  "consentTitle": "What this app records",
+  "consentIntro": "Please read this before you start work.",
+  "consentDutyOnly": "Location is recorded only while you are on duty (from work-in to work-out). Never outside duty hours.",
+  "consentWhy": "It is used to show visits on the map, confirm collections and plan routes.",
+  "consentVisible": "When tracking is on you will always see a notification and a status chip.",
+  "consentPhotos": "Photos are taken only with the camera, with date, time and place.",
+  "consentRetention": "Location points are deleted after 90 days.",
+  "consentAgree": "I understand and agree",
+  "consentVersion": "Privacy notice {version}",
+  "@consentVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "primerTitle": "Allow these on your phone",
+  "primerBody": "The app needs a few permissions to work in the field.",
+  "primerLocation": "Location",
+  "primerLocationBody": "To attach your position to collections and visits, and to share it while you are on duty. \"While using the app\" is enough: a visible notification keeps tracking on with the screen off.",
+  "primerCamera": "Camera",
+  "primerCameraBody": "For visit and deposit-slip photos. The gallery is never used.",
+  "primerNotifications": "Notifications",
+  "primerNotificationsBody": "For promise reminders and messages from your manager.",
+  "primerBattery": "Battery optimisation",
+  "primerBatteryBody": "Some phones stop apps in the background. We will show you how to keep this app running during duty.",
+  "primerAllow": "Allow",
+  "primerAllowed": "Allowed",
+  "primerLater": "Later",
+  "bootstrapTitle": "Getting your customers",
+  "bootstrapBody": "Downloading your assigned customers so you can work offline.",
+  "bootstrapFailed": "Could not download. Check internet and try again.",
+  "greetingMorning": "Good morning, {name}",
+  "@greetingMorning": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingAfternoon": "Good afternoon, {name}",
+  "@greetingAfternoon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingEvening": "Good evening, {name}",
+  "@greetingEvening": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "syncSynced": "Synced",
+  "syncSyncing": "Syncing…",
+  "syncQueued": "{count} waiting",
+  "@syncQueued": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "syncProblems": "{count} problems",
+  "@syncProblems": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "syncOffline": "Offline",
+  "networkOnline": "Online",
+  "savedOnPhone": "Saved on phone · will sync",
+  "reachedServer": "Reached the server",
+  "dutyOff": "Off duty",
+  "dutyOn": "On duty",
+  "dutyOnSince": "On duty · since {time}",
+  "@dutyOnSince": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dutyOnBreak": "On break",
+  "dutyBreakSince": "On break · {duration}",
+  "@dutyBreakSince": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "dutyTracking": "Tracking on",
+  "dutyStartWork": "Start work",
+  "dutyEndWork": "End work",
+  "dutyStartBreak": "Start break",
+  "dutyEndBreak": "End break",
+  "dutyDetails": "Today's duty details",
+  "expandShow": "Details",
+  "expandHide": "Hide",
+  "todayCollectedDetails": "Today's collection details",
+  "dutyRowShift": "Office time",
+  "dutyRowIn": "Attendance",
+  "dutyRowBreak": "Break",
+  "dutyRowOut": "Work end",
+  "dutyRowOvertime": "Overtime",
+  "dutyOnTime": "On time",
+  "dutyNotYet": "Not yet",
+  "dutyBreakOf": "{taken} of {limit}",
+  "@dutyBreakOf": {
+    "placeholders": { "taken": { "type": "String" }, "limit": { "type": "String" } }
+  },
+  "dutyOfficeOver": "Office time is over. You can end work now.",
+  "dutyEndBreakFirst": "End your break first, then you can end work.",
+  "dutyNotStarted": "You have not started work today",
+  "dutyEnded": "Work ended at {time}",
+  "@dutyEnded": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "todayCollected": "Collected today",
+  "todayOfTarget": "of {target}",
+  "@todayOfTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "todayVisits": "Visits",
+  "todayCashOnHand": "Cash on hand",
+  "todayProblemsBanner": "{count} problems need your attention",
+  "@todayProblemsBanner": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "todayHandoverBanner": "{name} is handing customers to you",
+  "@todayHandoverBanner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayPromisedSection": "Promised today",
+  "todayDueSection": "Due today",
+  "todayOverdueSection": "Overdue · nearest first",
+  "todayAllDone": "All caught up",
+  "todayAllDoneBody": "No promises or dues left for today.",
+  "homeKpiPromised": "Promised",
+  "homeKpiDue": "Due today",
+  "homeKpiOverdue": "Overdue",
+  "homeKpiLabel": "{label}: {count} customers",
+  "@homeKpiLabel": {"placeholders": {"label": {"type": "String"}, "count": {"type": "String"}}},
+  "homeWorkListTitle": "Today's work list",
+  "homeWorkListBody": "Promised, due today, then nearest overdue",
+  "homeLoading": "Loading…",
+  "homeTargetPct": "{pct}% done",
+  "@homeTargetPct": {"placeholders": {"pct": {"type": "String"}}},
+  "todayCashWarning": "Cash on hand is {pct}% of your limit. Please deposit soon.",
+  "@todayCashWarning": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "customersTitle": "Customers",
+  "customersSearch": "Name, code, mobile or invoice no.",
+  "filterAll": "All",
+  "filterDueToday": "Due today",
+  "filterOverdue": "Overdue",
+  "filterPromisedToday": "Promised today",
+  "filterMine": "Mine",
+  "filterBadSuggested": "Possibly bad",
+  "filterTagged": "Tagged",
+  "filterNoPin": "No pin",
+  "filterPaidThisMonth": "Paid this month",
+  "filterNotPaidThisMonth": "Not paid this month",
+  "sortBy": "Sort",
+  "sortDistance": "Nearest",
+  "sortDaysOverdue": "Most overdue",
+  "sortAmount": "Highest balance",
+  "sortName": "Name",
+  "customersEmpty": "No customers match",
+  "customersEmptyBody": "Try another filter or search.",
+  "customersReload": "Reload customers",
+  "customersLoadingCount": "Loading customers… ({count} so far)",
+  "@customersLoadingCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "customersLoading": "Loading your branch's customers…",
+  "customersLoadingBody": "The first load can take a minute. Keep the internet on.",
+  "customersNone": "No customers on this phone yet",
+  "customersNoneBody": "Pull down or tap Reload to load your branch's customers.",
+  "customersLoadFailed": "Couldn't load customers",
+  "customersLoadFailedBody": "Check the internet, then pull down or tap Reload. Code: {code}",
+  "@customersLoadFailedBody": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "customersCount": "{count} customers",
+  "@customersCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "statusOverdue": "Overdue",
+  "statusOverdueDays": "{days} overdue",
+  "@statusOverdueDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "statusDueToday": "Due today",
+  "statusPromised": "Promised",
+  "statusCurrent": "Current",
+  "statusPaid": "Paid up",
+  "statusBadSuggested": "Possibly bad",
+  "statusTagged": "Tagged",
+  "statusPending": "Pending",
+  "statusMock": "Fake GPS",
+  "statusQueued": "On phone",
+  "statusSent": "Waiting for ERP",
+  "statusPosted": "Posted",
+  "statusConflict": "Manager is reviewing",
+  "statusRejected": "Not accepted",
+  "statusDeleted": "Deleted by office",
+  "statusResolved": "Resolved",
+  "statusVoided": "Voided",
+  "statusVoidedByOffice": "Voided by office",
+  "statusDeletedByYou": "Deleted by you",
+  "collectionVoidedBy": "by {name}",
+  "@collectionVoidedBy": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "detailOutstanding": "Total outstanding",
+  "detailAsOfErp": "As per ERP · {time}",
+  "@detailAsOfErp": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "detailPendingField": "Your {amount} is waiting to post in ERP",
+  "@detailPendingField": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "detailPlans": "Plans",
+  "detailInstallment": "Installment",
+  "detailInstallments": "{paid} of {total} paid",
+  "@detailInstallments": {
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "detailFinalDue": "Final due {date}",
+  "@detailFinalDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "detailSchedule": "Schedule",
+  "detailTimeline": "Timeline",
+  "detailNotes": "Notes",
+  "detailVisits": "Visits",
+  "detailPromises": "Promises",
+  "detailGuarantor": "Guarantor",
+  "detailNoPin": "No map pin for this customer",
+  "detailBadSuggestion": "Possibly bad customer",
+  "detailBadSuggestionBody": "Final due date passed on {date} with {amount} outstanding. This is only a suggestion.",
+  "@detailBadSuggestionBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "detailTaggedBy": "Tagged by {name}: {reason}",
+  "@detailTaggedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "detailOpenPromise": "Promised {amount} on {date}",
+  "@detailOpenPromise": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "detailNothingYet": "Nothing here yet",
+  "scheduleDue": "Due",
+  "schedulePaid": "Paid",
+  "scheduleOverdue": "Overdue",
+  "scheduleUpcoming": "Upcoming",
+  "schedulePartial": "Partly paid",
+  "timelineErpPayment": "Paid {amount} at {source}",
+  "@timelineErpPayment": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineOffice": "office",
+  "timelineField": "field",
+  "timelineCollection": "Collected {amount}",
+  "@timelineCollection": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineVisit": "Visit · {outcome}",
+  "@timelineVisit": {
+    "placeholders": {
+      "outcome": {
+        "type": "String"
+      }
+    }
+  },
+  "timelinePromise": "Promise {amount} for {date}",
+  "@timelinePromise": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "collectTitle": "Collect payment",
+  "collectStepAmount": "Amount",
+  "collectStepMethod": "Method",
+  "collectStepReview": "Review",
+  "collectChipInstallment": "Installment {amount}",
+  "@collectChipInstallment": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "collectChipOverdue": "Overdue {amount}",
+  "@collectChipOverdue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "collectChipPromise": "Promise {amount}",
+  "@collectChipPromise": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "collectOverOutstanding": "More than the outstanding balance. It will be flagged for review.",
+  "collectEnterAmount": "Enter amount",
+  "collectMethodCash": "Cash",
+  "collectMethodBkash": "bKash",
+  "collectMethodNagad": "Nagad",
+  "collectMethodRocket": "Rocket",
+  "collectMethodBank": "Bank",
+  "collectMethodOther": "Other",
+  "collectTxnId": "Transaction ID",
+  "collectTxnInvalid": "Check the transaction ID: bKash 10, Nagad/Rocket 8–12, others 8–20 letters and numbers",
+  "collectPhysicalReceipt": "Paper receipt no. (optional)",
+  "collectPayerName": "Paid by (if not the customer)",
+  "collectNote": "Note (optional)",
+  "collectReviewCustomer": "Customer",
+  "collectReviewPlan": "Plan",
+  "collectReviewAmount": "Amount",
+  "collectReviewMethod": "Method",
+  "collectReviewReceipt": "Receipt no.",
+  "collectGpsAccurate": "Location {meters} m accurate",
+  "@collectGpsAccurate": {
+    "placeholders": {
+      "meters": {
+        "type": "String"
+      }
+    }
+  },
+  "collectGpsSearching": "Finding location…",
+  "collectGpsNone": "No location. It will be saved and flagged.",
+  "collectGpsMock": "Fake location detected. It will be flagged.",
+  "collectHoldToConfirm": "Hold to confirm",
+  "collectHoldHint": "Keep holding…",
+  "collectSuccessTitle": "Collection saved",
+  "collectCashLimitBlocked": "Cash on hand is over your limit. Deposit cash before collecting more.",
+  "collectNoReceipts": "No receipt numbers left. Connect to the internet once.",
+  "collectOfflineReceipt": "Offline receipt number used. It will be reviewed.",
+  "receiptTitle": "Field receipt",
+  "receiptPendingErp": "Waiting to post in ERP",
+  "receiptCollector": "Collected by",
+  "receiptHotline": "Hotline",
+  "visitTitle": "Visit check-in",
+  "visitOutcome": "What happened?",
+  "visitOutcomePaid": "Paid",
+  "visitOutcomePartial": "Paid part",
+  "visitOutcomePromised": "Promised",
+  "visitOutcomeNotHome": "Not at home",
+  "visitOutcomeRefused": "Refused",
+  "visitOutcomeShifted": "Moved address",
+  "visitOutcomeDead": "Customer died",
+  "visitOutcomeRunaway": "Runaway",
+  "visitOutcomeReturn": "Wants to return product",
+  "visitOutcomeOther": "Other",
+  "visitTakePhoto": "Take photo",
+  "visitRetake": "Retake",
+  "visitPhotoAdded": "Photo added",
+  "visitCameraOnly": "Camera only. The gallery cannot be used.",
+  "visitSaved": "Visit saved",
+  "visitFar": "You are {distance} from the customer pin",
+  "@visitFar": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "promiseTitle": "Promise to pay",
+  "promiseDate": "Date",
+  "promiseAmount": "Amount",
+  "promiseToday": "Today",
+  "promiseTomorrow": "Tomorrow",
+  "promiseIn3": "In 3 days",
+  "promiseIn7": "In 7 days",
+  "promisePickDate": "Pick date",
+  "promiseReminder": "You will get a reminder at 9:00 AM that day.",
+  "promiseSaved": "Promise saved",
+  "noteTitle": "Add note",
+  "noteHint": "Write what happened…",
+  "noteCategory": "Type",
+  "noteCatGeneral": "General",
+  "noteCatAddress": "Address",
+  "noteCatFamily": "Family",
+  "noteCatPayment": "Payment",
+  "noteSaved": "Note saved",
+  "tagTitle": "Tag as bad customer",
+  "untagTitle": "Remove tag",
+  "tagReason": "Reason",
+  "tagReasonLongOverdue": "Long overdue",
+  "tagReasonAbsconded": "Absconded",
+  "tagReasonRefuses": "Refuses to pay",
+  "tagReasonOther": "Other",
+  "tagReasonHint": "Explain (at least 10 characters)",
+  "tagSaved": "Tag saved · manager will review",
+  "meTitle": "Me",
+  "meAttendance": "Attendance",
+  "meCash": "Cash",
+  "meHandovers": "Handovers",
+  "meSyncCentre": "Sync centre",
+  "meSettings": "Settings",
+  "meLogout": "Sign out",
+  "meInToday": "In {time}",
+  "@meInToday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "meBreakTotal": "Break {duration}",
+  "@meBreakTotal": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "meLate": "Late {minutes}",
+  "@meLate": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "cashOnHand": "On hand",
+  "cashLimit": "Limit {amount}",
+  "@cashLimit": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cashDeposit": "Deposit everything",
+  "cashDepositTitle": "Deposit everything in hand",
+  "cashDepositTo": "Deposited to",
+  "cashDestCashier": "Branch cashier",
+  "cashDestBank": "Bank",
+  "cashDestManager": "Manager",
+  "cashReference": "Reference / slip no.",
+  "cashDepositSaved": "Deposited · it goes to the ERP",
+  "cashDeposits": "Deposits",
+  "cashNoDeposits": "No deposits yet",
+  "cashTodayCash": "Cash today",
+  "cashTodayMobile": "Mobile today",
+  "syncCentreTitle": "Sync centre",
+  "syncLastSuccess": "Last synced {time}",
+  "@syncLastSuccess": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncNever": "Not synced yet",
+  "syncOldest": "Oldest waiting item: {time}",
+  "@syncOldest": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncWaitingTitle": "Waiting to upload",
+  "syncNothingWaiting": "Everything is uploaded",
+  "syncProblemsTitle": "Problems",
+  "syncNoProblems": "No problems",
+  "syncProblemManager": "Your manager has been notified.",
+  "syncProblemMoneyHint": "Money items are never deleted. Contact your manager.",
+  "syncEntityCollection": "Collections",
+  "syncEntityVisit": "Visits",
+  "syncEntityNote": "Notes",
+  "syncEntityPromise": "Promises",
+  "syncEntityDeposit": "Deposits",
+  "syncEntityAttendance": "Attendance",
+  "syncEntityTag": "Tags",
+  "syncEntityOther": "Other",
+  "syncDetails": "Details",
+  "settingsTitle": "Settings",
+  "settingsLanguage": "Language",
+  "settingsDigits": "Numbers",
+  "settingsDigitsBn": "বাংলা ১২৩",
+  "settingsDigitsEn": "English 123",
+  "settingsTheme": "Theme",
+  "settingsThemeSystem": "System",
+  "settingsThemeLight": "Light",
+  "settingsThemeDark": "Dark",
+  "settingsPrivacy": "Privacy notice",
+  "settingsAbout": "About",
+  "logoutTitle": "Sign out?",
+  "logoutBlocked": "{count} items are not uploaded yet. Connect to the internet and sync first. Nothing will be deleted.",
+  "@logoutBlocked": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "logoutConfirm": "All data on this phone will be removed.",
+  "handoverTitle": "Handover",
+  "handoverFrom": "From {name}",
+  "@handoverFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "handoverCustomers": "Customers",
+  "handoverOutstanding": "Outstanding",
+  "handoverOverdue": "Overdue",
+  "handoverOpenPromises": "Open promises",
+  "handoverExpires": "Respond by {time}",
+  "@handoverExpires": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "handoverNeedsInternet": "Internet is needed to accept or reject",
+  "handoverAccepted": "Handover accepted",
+  "handoverRejected": "Handover rejected",
+  "handoverNone": "No handovers",
+  "workInTitle": "Start your day",
+  "workInBody": "Your location is recorded from now until you end work.",
+  "workOutTitle": "End of day",
+  "workOutUnsynced": "{count} items not uploaded yet. They are safe on your phone and will upload when online.",
+  "@workOutUnsynced": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "workOutCollections": "Collections",
+  "workOutCash": "Cash",
+  "workOutMobile": "Mobile",
+  "workOutVisits": "Visits",
+  "workOutPromises": "Promises made",
+  "attHubTitle": "Attendance",
+  "attHubHistory": "Attendance history",
+  "attHubWorkTime": "Work time",
+  "attHubLateWarning": "Late by {minutes}",
+  "@attHubLateWarning": {
+    "placeholders": { "minutes": { "type": "String" } }
+  },
+  "attHubOverBreak": "Break over by {minutes}",
+  "@attHubOverBreak": {
+    "placeholders": { "minutes": { "type": "String" } }
+  },
+  "attHubOvertime": "Overtime {minutes}",
+  "@attHubOvertime": {
+    "placeholders": { "minutes": { "type": "String" } }
+  },
+  "attHubOffDayWork": "Worked on a day off: {minutes}",
+  "@attHubOffDayWork": {
+    "placeholders": { "minutes": { "type": "String" } }
+  },
+  "attHubNoHistory": "No attendance history yet",
+  "attHubStatusOnDuty": "On duty",
+  "attHubStatusOnBreak": "On break",
+  "attHubStatusOffDuty": "Clocked out",
+  "attHubStatusNotStarted": "Not started",
+  "attHubOut": "Out at {time}",
+  "@attHubOut": {
+    "placeholders": { "time": { "type": "String" } }
+  },
+  "todayWorkBtn": "Today's work",
+  "performanceBtn": "Performance",
+  "attendanceBtn": "Attendance",
+  "updateTitle": "Update required",
+  "updateBody": "A newer version is needed. Your saved work stays on the phone and will upload after the update.",
+  "updateButton": "Update",
+  "errorGeneric": "Something went wrong",
+  "errorNeedsInternet": "Internet required",
+  "offlineSaved": "No internet — saved on phone",
+  "demoBanner": "Demo mode · sample data",
+  "required": "Required",
+  "actionTag": "Tag",
+  "actionUntag": "Remove tag",
+  "tagSeverity": "Level",
+  "tagSeverityWatch": "Watch",
+  "tagSeverityBad": "Bad",
+  "tagSeverityLegal": "Legal action",
+  "tagReasonBrokenPromise": "Broke promises again and again",
+  "tagReasonFraud": "Fraud suspected",
+  "tagReasonCleared": "Has paid up",
+  "tagReasonMistake": "Tagged by mistake",
+  "tagReasonTooShort": "Write at least 10 characters",
+  "untagSaved": "Tag removal sent · manager will review",
+  "tagPendingReview": "Waiting for manager review",
+  "promiseCancel": "Cancel promise",
+  "promiseCancelled": "Promise cancelled",
+  "promiseNote": "Note (optional)",
+  "promiseReplaces": "This replaces the current promise of {amount} on {date}.",
+  "@promiseReplaces": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "promiseStatusOpen": "Open",
+  "promiseStatusKept": "Kept",
+  "promiseStatusPartial": "Partly kept",
+  "promiseStatusBroken": "Broken",
+  "promiseStatusCancelled": "Cancelled",
+  "promiseStatusSuperseded": "Replaced",
+  "reminderTitle": "Promise today: {name}",
+  "@reminderTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderBody": "{amount} promised for today.",
+  "@reminderBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "handoverReasonHint": "Why are you rejecting? (at least 10 characters)",
+  "handoverReason": "Reason: {reason}",
+  "@handoverReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "handoverStatusPending": "Waiting for you",
+  "handoverStatusAccepted": "Accepted",
+  "handoverStatusRejected": "Rejected",
+  "handoverStatusOther": "Closed",
+  "handoverOpenConflicts": "Open problems",
+  "syncProblemRejected": "Not accepted: {reason}",
+  "@syncProblemRejected": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "syncProblemConflict": "Needs office check: {reason}",
+  "@syncProblemConflict": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "syncWaitingSince": "{count} items · since {time}",
+  "@syncWaitingSince": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncMediaTitle": "Photos waiting",
+  "syncMediaCount": "{count} photos",
+  "@syncMediaCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "syncRetryAll": "Retry problems",
+  "syncBlockedUpgrade": "Update the app to continue syncing",
+  "settingsLanguageBn": "বাংলা",
+  "settingsLanguageEn": "English",
+  "meStaffCode": "Staff code {code}",
+  "@meStaffCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "meBranch": "{branch} branch",
+  "@meBranch": {
+    "placeholders": {
+      "branch": {
+        "type": "String"
+      }
+    }
+  },
+  "logoutButton": "Sign out and remove data",
+  "mapNoPins": "No customers with a map pin",
+  "mapTilesOffline": "Map needs internet · pins still shown",
+  "mapMyLocation": "My location",
+  "mapPinsCount": "{count} on map",
+  "@mapPinsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "mapAttribution": "Map data © OpenStreetMap contributors",
+  "todayNotifications": "Notifications",
+  "todayProgressTitle": "Today's progress",
+  "todayNoTarget": "No target set",
+  "todayMore": "{count} more",
+  "@todayMore": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "todayReceiptsLow": "Only {count} receipt numbers left. Connect to get more.",
+  "@todayReceiptsLow": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "actionMore": "More",
+  "callHowWasIt": "How did the call go?",
+  "callConnected": "Talked",
+  "callNoAnswer": "No answer",
+  "callBusy": "Busy",
+  "callSwitchedOff": "Phone off",
+  "callWrongNumber": "Wrong number",
+  "callUnknown": "Called",
+  "callSaved": "Call saved",
+  "timelineCall": "Call · {outcome}",
+  "@timelineCall": {
+    "placeholders": {
+      "outcome": {
+        "type": "String"
+      }
+    }
+  },
+  "trackingNotificationTitle": "On duty · location shared",
+  "trackingNotificationText": "Stops when you end work.",
+  "trackingTitle": "Location tracking",
+  "trackingOn": "On · {provider}",
+  "@trackingOn": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "trackingOff": "Off (only while on duty)",
+  "trackingProviderFree": "standard",
+  "trackingProviderPaid": "premium",
+  "trackingFallback": "Premium tracking is not in this app version; using standard.",
+  "trackingLastPoint": "Last point {time}",
+  "@trackingLastPoint": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trackingPending": "{count} points waiting",
+  "@trackingPending": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "oemGuideTitle": "Battery & Background Settings",
+  "oemGuideSubtitle": "Some phones stop GPS when the screen turns off. Follow the steps for your phone brand to keep tracking on while on duty.",
+  "oemGuideDone": "Got it",
+  "trackNotifReauth": "Live location can't be sent. Please open the app once.",
+  "trackHealthOff": "You are on duty, but live location is not running. Tap to fix.",
+  "trackHealthAuth": "Live location was paused and is reconnecting. Keep the internet on.",
+  "trackHealthBattery": "Battery saver may stop live location. Tap to allow.",
+  "trackSetupTitle": "Background location",
+  "trackSetupEntry": "Background setup",
+  "trackSetupWhy": "On duty, the office sees your live location even when the app is closed. Many phones stop apps to save battery, so please allow the settings below. Location is never collected off duty.",
+  "trackSetupBatteryTitle": "1. Turn off battery optimisation",
+  "trackSetupBatteryBody": "Let the app run in the background so the phone does not stop it. On the next screen tap “Allow”.",
+  "trackSetupAllow": "Allow",
+  "trackSetupAllowed": "Allowed",
+  "trackSetupNotAllowed": "Not allowed",
+  "trackSetupUnknown": "Unknown",
+  "trackSetupAutostartTitle": "2. Allow autostart and background running",
+  "trackSetupAutostartBody": "Your phone: {brand}. Follow the steps below; “Open settings” goes straight to that screen where possible.",
+  "@trackSetupAutostartBody": {"placeholders": {"brand": {"type": "String"}}},
+  "trackSetupOpenSettings": "Open settings",
+  "trackSetupOpenFailed": "Could not open the settings. Please follow the steps by hand.",
+  "trackSetupAllBrands": "Steps for other phones",
+  "trackSetupStatusTitle": "3. Right now",
+  "trackSetupRunning": "Live location is running",
+  "trackSetupNotRunning": "On duty, but live location is not running",
+  "trackSetupOffDuty": "Off duty — location is not collected",
+  "trackSetupAuthFailed": "The server is not taking location; it fixes itself while the app is open",
+  "oemGuideXiaomiName": "Xiaomi / Redmi / POCO (MIUI)",
+  "oemGuideXiaomiStep1": "Settings → Apps → Manage apps → [this app] → Battery saver → No restrictions",
+  "oemGuideXiaomiStep2": "Settings → Apps → Manage apps → [this app] → Autostart → turn ON",
+  "oemGuideXiaomiStep3": "Settings → Battery & performance → App battery saver → find this app → No restrictions",
+  "oemGuideSamsungName": "Samsung (One UI)",
+  "oemGuideSamsungStep1": "Settings → Apps → [this app] → Battery → Unrestricted",
+  "oemGuideSamsungStep2": "Settings → Device care → Battery → App power management → Sleeping apps → remove this app",
+  "oemGuideSamsungStep3": "Settings → Apps → [this app] → Mobile data → Allow background data usage",
+  "oemGuideOppoName": "Oppo / Realme (ColorOS)",
+  "oemGuideOppoStep1": "Settings → Battery → App power saving → find this app → turn OFF",
+  "oemGuideOppoStep2": "Settings → Apps → [this app] → Battery usage → Allow background activity",
+  "oemGuideOppoStep3": "Settings → Battery → More → App quick freeze → exclude this app",
+  "oemGuideVivoName": "Vivo (Funtouch OS)",
+  "oemGuideVivoStep1": "Settings → Battery → Background app power management → turn OFF for this app",
+  "oemGuideVivoStep2": "iManager → App Management → [this app] → Background run → Allow",
+  "oemGuideVivoStep3": "Settings → Apps → [this app] → Battery → Unrestricted",
+  "oemGuideHuaweiName": "Huawei / Honor (EMUI / MagicUI)",
+  "oemGuideHuaweiStep1": "Phone Manager → Launch manager → find this app → Manage manually",
+  "oemGuideHuaweiStep2": "Turn on Auto-launch, Secondary launch, and Run in background",
+  "oemGuideHuaweiStep3": "Settings → Battery → App launch → find this app → Manage manually → allow all three",
+  "oemGuideOneplusName": "OnePlus / Nothing (OxygenOS)",
+  "oemGuideOneplusStep1": "Settings → Apps → [this app] → Battery → Allow background activity",
+  "oemGuideOneplusStep2": "Settings → Battery → Battery optimization → All apps → [this app] → Don't optimize",
+  "oemGuideOtherName": "Other Android phones",
+  "oemGuideOtherStep1": "Settings → Apps → [this app] → Battery → Unrestricted (or Don't optimize)",
+  "oemGuideOtherStep2": "Settings → Battery → Battery optimization → find this app → Don't optimize",
+  "visitSuggestTitle": "Near {name}?",
+  "@visitSuggestTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "visitSuggestBody": "You have been here {minutes}. Record a visit?",
+  "@visitSuggestBody": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "visitSuggestNo": "Not now",
+  "visitSuggestYes": "Record visit",
+  "actionSetLocation": "Set location",
+  "actionCorrectLocation": "Correct location",
+  "pinIntro": "Move the map until the pin sits on the customer's door. Tap a spot to bring it under the pin.",
+  "pinOutside": "This position is outside Bangladesh.",
+  "pinNoteHint": "Landmark, gate colour, floor…",
+  "pinSubmit": "Send for approval",
+  "pinSent": "Sent. The pin changes after a manager approves it.",
+  "pinPending": "New location sent · waiting for manager approval",
+  "pinFailed": "The server refused this location. Open the map and send it again.",
+  "pinDistanceFromOld": "{distance} from the current pin",
+  "@pinDistanceFromOld": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "pinMapLabel": "Map. Drag it to put the pin on the customer's door.",
+  "pinAt": "Pin at",
+  "pinPhoneDistance": "You are {distance} from the pin",
+  "@pinPhoneDistance": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "pinPhoneFar": "You are {distance} from the pin. Check it is the right house: the manager sees this distance.",
+  "@pinPhoneFar": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "pinPhoneUnknown": "Your own location is not known yet.",
+  "pinPhoneMock": "Your phone reports a fake location, so a manager checks this pin.",
+  "pinWillApply": "This customer has no location yet: the pin is set as soon as it is sent.",
+  "pinWillApplyApprover": "You can approve pins: the pin is set as soon as it is sent.",
+  "pinNeedsManager": "A manager checks the new pin before it changes.",
+  "pinPhotoOptional": "Photo of the house or shop (optional)",
+  "pinSubmitApply": "Set pin",
+  "pinSentApplied": "Saved. The pin is set as soon as it is sent.",
+  "pinApplyWhenSent": "New location saved · it is set as soon as it is sent",
+  "pinTypeCoords": "Type or paste coordinates",
+  "pinTypeCoordsHelp": "For example 22.70123, 90.37011, or a map link",
+  "pinTypeCoordsError": "Could not read these coordinates.",
+  "pinGo": "Go",
+  "mapNoPinCount": "{count} without location",
+  "@mapNoPinCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "mapNoPinTitle": "Customers without location",
+  "pinRejected": "Location not approved: {reason}. Tap to send a new one.",
+  "@pinRejected": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "attendanceSelfieNeeded": "Attendance needs a photo of you. Tap again and take the photo.",
+  "attendanceSelfieHint": "The front camera opens to take your photo. Camera only.",
+  "mapViewMap": "Map",
+  "mapViewList": "List",
+  "mapFilterClear": "Clear",
+  "mapListEmpty": "No customers match these filters",
+  "mapListNoFix": "No GPS yet · distances appear when the phone finds you",
+  "coworkTitle": "Co-work",
+  "coworkInviteFrom": "{name} wants to work with you today",
+  "@coworkInviteFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "coworkWith": "With: {names}",
+  "@coworkWith": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "coworkActiveTitle": "Working together today",
+  "coworkYou": "{name} (you)",
+  "@coworkYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "coworkWaiting": "Waiting",
+  "coworkNoPartnerYet": "Visits count as co-work once someone accepts",
+  "coworkVisitsToday": "{n} co-work visits",
+  "@coworkVisitsToday": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "coworkAdd": "Ask more",
+  "coworkLeave": "Leave group",
+  "coworkLeaveConfirm": "After you leave, your next visits count as single visits. Earlier co-work visits stay as they are.",
+  "coworkLeaveEndsConfirm": "Only two of you are in the group, so it ends when you leave. Earlier co-work visits stay as they are.",
+  "coworkCancelRequest": "Cancel request",
+  "coworkCancelConfirm": "Nobody has accepted yet. The request is withdrawn for everyone you asked.",
+  "coworkCancelled": "Request cancelled",
+  "coworkStartTitle": "Work with a colleague",
+  "coworkStartBody": "Visits made together count for everyone",
+  "coworkNeedsInternet": "Sending and answering need internet",
+  "coworkInviteSection": "Whom to ask?",
+  "coworkSeatsLeft": "You can ask {n} more",
+  "@coworkSeatsLeft": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "coworkFull": "The group is full",
+  "coworkOnDuty": "On duty",
+  "coworkOffDuty": "Not on duty",
+  "coworkInOtherGroup": "In another group",
+  "coworkInThisGroup": "In this group",
+  "coworkNoteHint": "e.g. which area you will cover",
+  "coworkSend": "Send request ({n})",
+  "@coworkSend": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "coworkSent": "Request sent",
+  "coworkJoined": "You joined the group",
+  "coworkDeclined": "You declined",
+  "coworkLeft": "You left the group",
+  "coworkOffline": "No internet. Try again when connected.",
+  "coworkErrAlreadyIn": "You are already in another group today. Leave it first.",
+  "coworkErrEnded": "This group has ended",
+  "coworkErrNotInvited": "This invitation is no longer open",
+  "coworkErrTooMany": "The group has reached its member limit",
+  "coworkErrInvitee": "This colleague can't be asked",
+  "coworkNoColleagues": "No colleagues in your branch to ask",
+  "coworkVisitToggle": "Co-work visit",
+  "coworkVisitWith": "With {names} · counts for everyone",
+  "@coworkVisitWith": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "coworkVisitSingle": "Off: a single visit, yours only",
+  "coworkBadge": "Co-work",
+  "timelineCoworkWith": "with {names}",
+  "@timelineCoworkWith": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineRecordedBy": "recorded by {name}",
+  "@timelineRecordedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayVisitsJoint": "{n} co-work",
+  "@todayVisitsJoint": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "coworkAsked": "Asked",
+  "todayTargetMet": "Target met",
+  "todayTargetPersonal": "My target",
+  "todayOffDay": "Day off, no target today",
+  "todayVisitTarget": "Visit target",
+  "todayVisitTargetOf": "{done} / {target}",
+  "@todayVisitTargetOf": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "perfTitle": "My performance",
+  "perfMeSubtitle": "This month's collections, visits, target",
+  "perfPrevMonth": "Previous month",
+  "perfNextMonth": "Next month",
+  "perfCachedAt": "No internet. Showing figures from {time}.",
+  "@perfCachedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "perfCollected": "Collected this month",
+  "perfTargetToDate": "Target to date {toDate} · whole month {month}",
+  "@perfTargetToDate": {
+    "placeholders": {
+      "toDate": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "perfPosted": "Posted in ERP",
+  "perfPendingErp": "Pending in ERP",
+  "perfVisitCredit": "Visit credit (against target to date)",
+  "perfSoloVisits": "Single visits",
+  "perfCoWorkVisits": "Co-work visits",
+  "perfPromisesKept": "Promises kept",
+  "perfOf": "{a}/{b}",
+  "@perfOf": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "perfPresentDays": "Days present",
+  "perfLateDays": "Late days",
+  "perfRank": "Your place in the branch: {rank} of {of}",
+  "@perfRank": {
+    "placeholders": {
+      "rank": {
+        "type": "String"
+      },
+      "of": {
+        "type": "String"
+      }
+    }
+  },
+  "perfRankBy": "By collections · see leaderboard",
+  "perfDaily": "Collections by day",
+  "perfLegendCollected": "Collected",
+  "perfLegendMet": "Target met",
+  "perfLegendTarget": "Target",
+  "perfDailySemantics": "Daily collections chart for this month, total {total}",
+  "@perfDailySemantics": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "reportOffline": "Needs internet. Try again when connected.",
+  "leaderboardTitle": "Leaderboard",
+  "leaderboardHidden": "The leaderboard is off",
+  "leaderboardHiddenBody": "It shows here when the office turns it on",
+  "leaderToday": "Today",
+  "leaderMonth": "This month",
+  "leaderMetricCollected": "Collected",
+  "leaderMetricVisits": "Visit credit",
+  "leaderMetricPromises": "Promises kept",
+  "leaderMetricTarget": "Target achieved",
+  "leaderNotRanked": "Not ranked (too few days present)",
+  "leaderNotRankedMe": "You have too few days present in this period to be ranked",
+  "leaderFootnote": "Collected counts money taken in the field (posted and pending in ERP). Co-work visits add to everyone's credit.",
+  "noticesTitle": "Notices",
+  "noticeTitle": "Notice",
+  "noticesEmpty": "No notices",
+  "noticesEmptyBody": "Notices from the office show here",
+  "noticeRead": "Read",
+  "noticeMustRead": "Confirm reading",
+  "noticeUnread": "New",
+  "noticeFrom": "From {name}",
+  "@noticeFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeMarkRead": "I have read it",
+  "noticeThanks": "Thanks, the office will see it",
+  "noticeReadAt": "Read at {time}",
+  "@noticeReadAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeReadQueued": "Read at {time} · reaches the office when online",
+  "@noticeReadQueued": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeReadFailed": "Could not be sent to the office. See the sync centre.",
+  "todayNoticeOne": "New notice: {title}",
+  "@todayNoticeOne": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "todayNoticeMany": "{n} notices to read and confirm",
+  "@todayNoticeMany": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "noticesUnreadCount": "{n} new",
+  "@noticesUnreadCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "noticesAllRead": "All read",
+  "leaveTitle": "Leave",
+  "leaveMeSubtitle": "Ask for leave and see the answer",
+  "leaveNew": "Ask for leave",
+  "leaveTypeCasual": "Casual",
+  "leaveTypeSick": "Sick",
+  "leaveTypeOther": "Other",
+  "leavePending": "Pending",
+  "leaveApproved": "Approved",
+  "leaveRejected": "Not approved",
+  "leaveCancelled": "Withdrawn",
+  "leaveCancelDone": "Request withdrawn",
+  "leaveDays": "{n} days",
+  "@leaveDays": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveTotalDays": "{n} days in total",
+  "@leaveTotalDays": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveAskedAt": "Asked {time}",
+  "@leaveAskedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveManagerSaid": "Manager: {reason}",
+  "@leaveManagerSaid": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveCancelAction": "Withdraw",
+  "leaveCancelTitle": "Withdraw this request?",
+  "leaveCancelBody": "The request for {from} – {to} will be withdrawn. You can ask again if needed.",
+  "@leaveCancelBody": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveCancelConfirm": "Yes, withdraw",
+  "leaveEmpty": "No leave requests",
+  "leaveEmptyBody": "Tap the button below to ask",
+  "leaveCachedAt": "Offline · showing what the phone had at {time}",
+  "@leaveCachedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveNeedsInternet": "Needs internet. Try again when connected.",
+  "leaveType": "Type of leave",
+  "leaveFrom": "From",
+  "leaveTo": "To",
+  "leaveReason": "Reason (optional)",
+  "leaveReasonHint": "e.g. sister's wedding",
+  "leaveOnlineNote": "Sending needs internet. The manager's answer shows here.",
+  "leaveSend": "Send request",
+  "leaveSent": "Request sent",
+  "leaveErrToBeforeFrom": "The end date cannot be before the start",
+  "leaveErrTooLong": "At most 31 days in one request",
+  "leaveErrOverlaps": "You already have a request for some of these days",
+  "leaveErrDecided": "The manager has already decided",
+  "calendarTitle": "Holidays and shift",
+  "calendarMeSubtitle": "Holidays, weekly off and duty hours",
+  "calendarMyShift": "My shift",
+  "calendarDefaultShift": "Branch default shift",
+  "calendarShiftHours": "{start} – {end}",
+  "@calendarShiftHours": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarWeeklyOff": "Weekly off: {days}",
+  "@calendarWeeklyOff": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarNoWeeklyOff": "No weekly off",
+  "calendarLateGrace": "Late after {grace} · break {brk}",
+  "@calendarLateGrace": {
+    "placeholders": {
+      "grace": {
+        "type": "String"
+      },
+      "brk": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarMyLeave": "My approved leave",
+  "calendarHolidays": "Holidays",
+  "calendarNoHolidays": "No holidays entered for this year",
+  "calendarNoHolidaysBody": "They show here once the office adds them",
+  "calendarNational": "National",
+  "calendarBranch": "Branch",
+  "weekdaySun": "Sunday",
+  "weekdayMon": "Monday",
+  "weekdayTue": "Tuesday",
+  "weekdayWed": "Wednesday",
+  "weekdayThu": "Thursday",
+  "weekdayFri": "Friday",
+  "weekdaySat": "Saturday",
+  "timelineGuarantorCall": "Guarantor call · {outcome}",
+  "@timelineGuarantorCall": {
+    "placeholders": {
+      "outcome": {
+        "type": "String"
+      }
+    }
+  },
+  "guarantorNoName": "No name",
+  "guarantorCall": "Call the guarantor",
+  "guarantorCallShort": "Call",
+  "guarantorNoPhone": "No phone number",
+  "planCreditSale": "Credit sale",
+  "planPayBy": "Pay by {date}",
+  "@planPayBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "planReturned": "Returned in the ERP · not collectable",
+  "planCancelled": "Cancelled in the ERP · not collectable",
+  "planFreqMonthly": "Monthly",
+  "planFreqWeekly": "Weekly",
+  "planFreqDaily": "Daily",
+  "planFreqEveryNDays": "Every {n} days",
+  "@planFreqEveryNDays": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "planFreqCustom": "Custom dates",
+  "planProducts": "Products",
+  "planSerials": "Serial: {list}",
+  "@planSerials": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "planGuarantor": "Guarantor for this plan",
+  "planWrittenOff": "Written off {amount}",
+  "@planWrittenOff": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduleLateFee": "incl. late fee {amount}",
+  "@scheduleLateFee": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduleLinePaidOn": "Paid on {date}",
+  "@scheduleLinePaidOn": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "scheduleDaysLate": "{days} days late",
+  "@scheduleDaysLate": {
+    "placeholders": { "days": { "type": "String" } }
+  },
+  "scheduleMissed": "Missed",
+  "scheduleLinePayments": "Payments for installment {seq}",
+  "@scheduleLinePayments": {
+    "placeholders": { "seq": { "type": "String" } }
+  },
+  "scheduleReceiptNo": "Receipt {no}",
+  "@scheduleReceiptNo": {
+    "placeholders": { "no": { "type": "String" } }
+  },
+  "schedulePaidOf": "Paid {paid} · left {left}",
+  "@schedulePaidOf": {
+    "placeholders": {
+      "paid": { "type": "String" },
+      "left": { "type": "String" }
+    }
+  },
+  "planTotal": "Invoice total",
+  "planPaidSoFar": "Paid so far",
+  "planLeft": "Outstanding",
+  "planRemainingInstallments": "{n} remaining",
+  "@planRemainingInstallments": {
+    "placeholders": {
+      "n": { "type": "String" }
+    }
+  },
+  "phoneErpPrimary": "ERP",
+  "phoneAdded": "Added",
+  "phoneAddNumber": "Add number",
+  "phoneAddTitle": "Add phone numbers",
+  "phoneAddHint": "You can add several numbers at once. The ERP number stays as it is.",
+  "phoneNumberN": "Number {n}",
+  "@phoneNumberN": {
+    "placeholders": {
+      "n": { "type": "String" }
+    }
+  },
+  "phoneWhose": "Whose number",
+  "phoneWhoseHint": "wife, shop, son",
+  "phoneDropRow": "Drop number {n}",
+  "@phoneDropRow": {
+    "placeholders": {
+      "n": { "type": "String" }
+    }
+  },
+  "phoneAnother": "Another number",
+  "phoneErrInvalid": "Enter a Bangladesh mobile number (01XXXXXXXXX)",
+  "phoneErrDuplicate": "The customer already has this number",
+  "phoneErrRepeated": "This number is typed twice",
+  "phoneErrEmpty": "Type at least one number",
+  "phoneKeptHere": "These numbers stay in the field system. They are not sent to the ERP.",
+  "phoneSave": "Save numbers",
+  "phoneSavedN": "Numbers added: {n}",
+  "@phoneSavedN": {
+    "placeholders": {
+      "n": { "type": "String" }
+    }
+  },
+  "phonePending": "Waiting to be sent to the server",
+  "phoneRemove": "Remove number",
+  "phoneRemoveTitle": "Remove this number?",
+  "phoneRemoveBody": "{number} will be removed from the customer. Only numbers added in the field can be removed; the office's numbers stay.",
+  "@phoneRemoveBody": {
+    "placeholders": { "number": { "type": "String" } }
+  },
+  "phoneRemoved": "Number removed",
+  "phoneRemoveOffline": "Internet is needed to remove a number. Try again when online.",
+  "phoneRemoveNotAllowed": "This number cannot be removed.",
+  "receiptView": "Receipt",
+  "receiptOpenCustomer": "Open customer",
+  "receiptNotOnPhone": "This receipt is not on this phone",
+  "cashInHandOpen": "Which collections is this cash from?",
+  "cashInHandTitle": "Cash on hand, by collection",
+  "cashInHandInvoice": "Invoice {no}",
+  "@cashInHandInvoice": {
+    "placeholders": {
+      "no": { "type": "String" }
+    }
+  },
+  "cashInHandPartOf": "left of {amount}",
+  "@cashInHandPartOf": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "cashInHandPendingDeposits": "{amount} handed in by earlier deposits",
+  "@cashInHandPendingDeposits": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "cashInHandUnsent": "Some collections on this phone have not reached the server yet; they are counted in your cash on hand and will go when there is a network.",
+  "cashInHandEmpty": "No cash on hand.",
+  "cashInHandMore": "{n} older collections are not listed; the total above includes them.",
+  "@cashInHandMore": {
+    "placeholders": {
+      "n": { "type": "String" }
+    }
+  },
+  "cashInHandHow": "A deposit hands in all the cash and every mobile or bank collection you hold at once, and they then go to the ERP. Until you deposit, each line can be changed or deleted; after it, nothing can. Tap a line to open the customer.",
+  "cashActionEdit": "Change",
+  "cashActionDelete": "Delete",
+  "cashEditTitle": "Change this collection",
+  "cashEditAmount": "Amount (৳)",
+  "cashEditNote": "Note",
+  "cashEditPayer": "Paid by",
+  "cashEditSave": "Save",
+  "cashDeleteTitle": "Delete this collection?",
+  "cashDeleteBody": "{amount} from {customer} will be removed from your cash in hand. The receipt number stays used and the line stays in the history as deleted.",
+  "@cashDeleteBody": {
+    "placeholders": { "amount": { "type": "String" }, "customer": { "type": "String" } }
+  },
+  "cashDeleteReason": "Reason (optional)",
+  "cashDeleteConfirm": "Delete",
+  "cashActionDone": "Done",
+  "cashActionOffline": "This needs internet. Try again when you are online.",
+  "cashActionCovered": "This collection is already deposited, so it cannot be changed or deleted.",
+  "cashActionNotEditable": "This collection is already with the ERP and cannot be changed here. Ask the office.",
+  "cashActionPosted": "This collection is already posted to the ERP. Ask the office.",
+  "cashActionBusy": "It is being sent to the ERP right now. Try again in a minute.",
+  "cashActionNotAllowed": "You cannot change this collection.",
+  "cashActionFailed": "Could not do it. Try again.",
+  "collectionEditedWas": "edited · was {amount}",
+  "@collectionEditedWas": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "collectionDeletedTag": "deleted",
+  "cashInHandOffline": "No internet — showing what this phone holds. A deposit needs the internet.",
+  "cashInHandServerFailed": "Could not get the server's list — showing what this phone holds.",
+  "boardTabCollection": "Collection board",
+  "boardTabBranch": "Branch ranking",
+  "boardAllTime": "All time",
+  "boardMyRank": "You are {rank} of {of} · verified {amount}",
+  "@boardMyRank": {
+    "placeholders": {
+      "rank": { "type": "String" },
+      "of": { "type": "String" },
+      "amount": { "type": "String" }
+    }
+  },
+  "boardNotRankedMe": "Nothing of yours is verified in this period yet.",
+  "boardCount": "{n} collections",
+  "@boardCount": {
+    "placeholders": {
+      "n": { "type": "String" }
+    }
+  },
+  "boardRoleManager": "Manager",
+  "boardRoleAdmin": "Admin",
+  "boardRoleOffice": "Office",
+  "boardNoPosted": "Nothing verified yet",
+  "boardEmpty": "Nobody has a verified collection in this period yet.",
+  "boardFootnoteAll": "Only collections the ERP has accepted are counted; money still waiting for the ERP is not. Every branch is on this board.",
+  "boardFootnoteBranch": "Only collections the ERP has accepted are counted; money still waiting for the ERP is not. This board shows your branch.",
+  "boardCrown": "First place",
+  "alertsTitle": "Notifications",
+  "alertsEmptyTitle": "Nothing is waiting for you",
+  "alertsEmptyBody": "Promises due today, new tasks, co-work requests and notices from the office show here.",
+  "alertPromiseToday": "Promised {amount} for today",
+  "@alertPromiseToday": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "alertNewTask": "New task: {title}",
+  "@alertNewTask": {
+    "placeholders": {
+      "title": { "type": "String" }
+    }
+  },
+  "alertCoworkInvite": "{name} asks you to work together",
+  "@alertCoworkInvite": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "alertNoticeUnread": "Notice from the office, not read yet",
+  "alertNoticeMustRead": "Notice from the office: please confirm you read it",
+  "alertHandoverWaiting": "Handover waiting for your answer",
+  "filterAllBranches": "All branches",
+  "farTitle": "Far from the customer's pin",
+  "farBody": "You are {distance} from the customer's pin. You can still record it; the office will see the distance.",
+  "@farBody": {
+    "placeholders": {
+      "distance": { "type": "String" }
+    }
+  },
+  "farConfirm": "Record anyway",
+  "attTilePending": "Not given yet",
+  "attTileDone": "Given",
+  "perfWorkHistory": "Work of each day",
+  "workPosted": "Posted in ERP",
+  "workPromises": "Promises",
+  "workEmptyTitle": "No work recorded on this day",
+  "workTabMine": "My work",
+  "workTabTeam": "Other staff",
+  "teamEmptyTitle": "No work by other staff on this day",
+  "teamEmptyBody": "Visits, promises, collections and pins of your branch colleagues show here with their names.",
+  "alertsTeamSection": "Other staff today",
+  "alertsTeamMore": "See all",
+  "workEmptyBody": "Visits, collections, promises, notes, pins, calls and finished tasks show here.",
+  "workPrevDay": "Previous day",
+  "workNextDay": "Next day",
+  "workPin": "Map pin sent",
+  "workTaskDone": "Reported done: {title}",
+  "@workTaskDone": {
+    "placeholders": {
+      "title": { "type": "String" }
+    }
+  },
+  "marksVisitToday": "Visited today",
+  "marksVisitMonth": "Visited this month",
+  "marksVisitNone": "Not visited this month",
+  "marksPaid": "Money in the ERP this month",
+  "marksPending": "Collected, pending in ERP",
+  "marksPaidNone": "Nothing paid this month",
+  "marksPromiseOpen": "Has an open promise",
+  "marksPromiseNone": "No open promise",
+  "marksPinSet": "Map pin set",
+  "marksPinMissing": "No map pin",
+  "monthTitle": "This month",
+  "monthLastVisit": "Last visit {date}",
+  "@monthLastVisit": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "monthPaid": "In the ERP: {amount}",
+  "@monthPaid": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "monthPending": "Pending in ERP: {amount}",
+  "@monthPending": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "monthPromise": "Promise on {date}",
+  "@monthPromise": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "monthInvoices": "Invoices: {total} · with a balance: {open}",
+  "@monthInvoices": {
+    "placeholders": {
+      "total": { "type": "String" },
+      "open": { "type": "String" }
+    }
+  },
+  "planRolledHidden": "{n} unpaid installments were moved to a later one in the ERP and are hidden",
+  "@planRolledHidden": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "detailDirections": "Directions",
+  "detailNoAddress": "No address in the ERP",
+  "erpRiskBadge": "ERP grade {grade}",
+  "@erpRiskBadge": {
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "erpRiskLow": "low risk",
+  "erpRiskMedium": "medium risk",
+  "erpRiskHigh": "high risk",
+  "timelineCollector": "by {name}",
+  "@timelineCollector": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineVisitBy": "visited by {name}",
+  "@timelineVisitBy": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "timelinePromiseBy": "promise taken by {name}",
+  "@timelinePromiseBy": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "timelinePinBy": "pin set by {name}",
+  "@timelinePinBy": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "timelinePinSet": "Customer pin set",
+  "timelinePinPending": "Customer pin proposed · waiting for approval",
+  "timelinePinRejected": "Customer pin not approved",
+  "timelineAdvance": "advance",
+  "timelineRemoved": "removed in the ERP",
+  "collectSameDayWarning": "This invoice already has a payment today. The ERP takes one a day, so the office may need to decide on this one.",
+  "customerAssignedToMe": "Your customer",
+  "customerUnassigned": "Not assigned to anyone",
+  "customerAssignedTo": "{name}'s customer",
+  "@customerAssignedTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "customerBranch": "{branch} branch",
+  "@customerBranch": {
+    "placeholders": {
+      "branch": {
+        "type": "String"
+      }
+    }
+  },
+  "tasksTitle": "My tasks",
+  "taskTitle": "Task",
+  "tasksEmpty": "No tasks",
+  "tasksEmptyBody": "Tasks the office gives you show here",
+  "tasksSectionActive": "To do",
+  "tasksSectionWaiting": "Waiting for the office",
+  "tasksSectionClosed": "Finished",
+  "taskStatusOpen": "To do",
+  "taskStatusQueued": "Will be sent",
+  "taskStatusWaiting": "Office is checking",
+  "taskStatusResolved": "Done",
+  "taskStatusCancelled": "Cancelled",
+  "taskStatusOverdue": "Overdue",
+  "taskNew": "New",
+  "taskDue": "Due {date}",
+  "@taskDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "taskNoDue": "No due date",
+  "taskFrom": "From {name}",
+  "@taskFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "taskNoteNone": "No note",
+  "taskMarkDone": "The work is done",
+  "taskDoneTitle": "Tell the office it is done",
+  "taskDoneBody": "The office checks it and then marks it resolved.",
+  "taskDoneNoteHint": "What did you do? (optional)",
+  "taskDoneSend": "Send to the office",
+  "taskDoneSent": "Saved. The office will check it",
+  "taskQueuedBanner": "Saved on this phone at {time}. It goes to the office when there is a network.",
+  "@taskQueuedBanner": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "taskWaitingBanner": "Sent at {time}. The office will check it.",
+  "@taskWaitingBanner": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "taskResolvedBanner": "The office marked it done at {time}",
+  "@taskResolvedBanner": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "taskCancelledBanner": "The office cancelled this task",
+  "taskRejectedBanner": "The office sent it back: {reason}",
+  "@taskRejectedBanner": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "taskFailedBanner": "Your last request was not accepted. You can send it again.",
+  "taskMyNote": "Your note",
+  "taskOfficeNote": "Office note",
+  "taskDetails": "Details",
+  "taskHistory": "History",
+  "taskEventCreated": "Task given",
+  "taskEventEdited": "Changed",
+  "taskEventResolveRequested": "Marked as done",
+  "taskEventVerified": "Office verified",
+  "taskEventRejected": "Sent back",
+  "taskEventCancelled": "Cancelled",
+  "todayTasksOverdue": "Overdue tasks: {n}",
+  "@todayTasksOverdue": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "todayTasksNew": "New tasks from the office: {n}",
+  "@todayTasksNew": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "todayTasksOpen": "Tasks to do: {n}",
+  "@todayTasksOpen": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "tasksOpenCount": "{n} to do",
+  "@tasksOpenCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "tasksNothingOpen": "Nothing to do",
+  "exitAppTitle": "Close the app?",
+  "exitAppBody": "Work that is not sent yet stays safe on this phone.",
+  "exitAppStay": "Stay",
+  "exitAppConfirm": "Close the app",
+  "visitAlreadyToday": "This customer was already visited {count} time(s) today (last at {time}). You can still record another visit.",
+  "@visitAlreadyToday": {"placeholders": {"time": {"type": "String"}, "count": {"type": "String"}}},
+  "primerRequired": "All permissions are needed to use this app",
+  "primerDeniedLocation": "Location is required so your manager can track your field work. Tap to allow.",
+  "primerDeniedCamera": "Camera is required for visit photos and selfies. Tap to allow.",
+  "primerDeniedNotifications": "Notifications are needed for reminders and messages. Tap to allow.",
+  "primerDeniedBattery": "Battery optimisation must be turned off so tracking keeps running. Tap to allow.",
+  "primerOpenSettings": "Open settings",
+  "primerDeniedForever": "You blocked this permission. Open phone settings to allow it.",
+  "locationGateTitle": "Turn on location",
+  "locationGateBody": "Location must be on to use this app. Your manager needs to see where you are during work hours.",
+  "locationGatePermission": "Allow location permission",
+  "locationGateService": "Turn on GPS / location",
+  "locationGateOpenSettings": "Open location settings",
+  "locationGateRetry": "Check again",
+  "attendanceNeedsLocation": "Location is required to record attendance. Turn on GPS and try again.",
+  "locationGateBackground": "Allow \"All the time\" location so tracking works even when the screen is off.",
+  "locationGateBackgroundSettings": "Open permission settings",
+  "gpsStatusOn": "GPS is on",
+  "gpsStatusOff": "GPS is off",
+  "gpsStatusMock": "Fake GPS detected!",
+  "gpsTurnOn": "Turn on GPS",
+  "gpsMockWarning": "Fake/mock location is not allowed. Disable mock locations to continue.",
+  "gpsRequiredForAttendance": "GPS must be turned on to record attendance.",
+  "gpsRequiredForBreak": "GPS must be turned on to start or end break.",
+  "gpsRequiredForWorkOut": "GPS must be turned on to end work.",
+  "statusDeposited": "Deposited",
+  "statusDepositFailed": "Not deposited",
+  "cashDepositCash": "Cash (all you hold)",
+  "cashDepositNonCash": "Mobile / bank",
+  "cashDepositNonCashCount": "{count} collections",
+  "@cashDepositNonCashCount": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "cashDepositTotalCount": "{count} collections in all",
+  "@cashDepositTotalCount": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "cashDepositAllHint": "No part deposits: all the cash you hold and every mobile or bank collection go together, and then go to the ERP.",
+  "cashDepositNothing": "Nothing in hand to deposit.",
+  "cashDepositSubmit": "Deposit",
+  "cashDepositConfirmTitle": "Confirm the deposit",
+  "cashDepositConfirmOnline": "Depositing {cash} cash and {nonCash} mobile/bank ({count} collections) sends them to the ERP as payments right away when online. After the deposit they cannot be changed or deleted.",
+  "@cashDepositConfirmOnline": {
+    "placeholders": {
+      "cash": { "type": "String" },
+      "nonCash": { "type": "String" },
+      "count": { "type": "String" }
+    }
+  },
+  "cashDepositConfirmOffline": "There is no internet now. Depositing {cash} cash and {nonCash} mobile/bank ({count} collections) sends them to the ERP as payments as soon as the phone is online. After the deposit they cannot be changed or deleted.",
+  "@cashDepositConfirmOffline": {
+    "placeholders": {
+      "cash": { "type": "String" },
+      "nonCash": { "type": "String" },
+      "count": { "type": "String" }
+    }
+  },
+  "cashDepositChanged": "The money in hand just changed. Check it and deposit again.",
+  "cashDepositLine": "{count} collections · mobile/bank {amount}",
+  "@cashDepositLine": {
+    "placeholders": {
+      "count": { "type": "String" },
+      "amount": { "type": "String" }
+    }
+  },
+  "cashDepositWaitingLock": "A deposit is still waiting to be sent, so nothing in hand can be changed or deleted now.",
+  "cashSlipTitle": "Bank deposit slip",
+  "cashSlipNeeded": "A bank deposit needs a photo of the deposit slip. Camera only.",
+  "cashSlipTake": "Take a photo of the slip",
+  "cashSlipRetake": "Retake",
+  "cashSlipUploading": "The deposit is sent once its slip photo is uploaded.",
+  "cashInHandNonCashTitle": "Mobile / bank collections (go with the deposit)",
+  "cashInHandNotSent": "Not sent yet; it can be changed once it is sent",
+  "depositFailedMustBeAll": "Not deposited: the server says you hold more cash than this deposit (something changed meanwhile). A deposit must take all of it.",
+  "depositFailedExceeds": "Not deposited: the server says you hold less cash than this deposit (a collection was left out or changed).",
+  "depositFailedNothing": "Not deposited: there was nothing in hand to deposit.",
+  "depositFailedSlip": "Not deposited: the server got no slip photo for this bank deposit. Deposit again and take a photo of the slip, or deposit to the branch cashier or the manager.",
+  "depositFailedChanged": "Not deposited: a collection was changed or cancelled while it was being deposited.",
+  "depositFailedOther": "Not deposited ({code}).",
+  "@depositFailedOther": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "depositFailedBack": "The collections are back in your hand and can be changed. Deposit again.",
+  "depositAgain": "Deposit again",
+  "collectWhichInvoice": "Which invoice",
+  "collectInvoiceCount": "{count} open invoices for this customer — pick the right one",
+  "@collectInvoiceCount": {"placeholders": {"count": {"type": "String"}}},
+  "customerRefresh": "Reload from server",
+  "customerRefreshDone": "Updated from the server",
+  "customerRefreshOffline": "Needs internet. Showing the data saved on this phone.",
+  "customerRefreshBusy": "The ERP is busy. Try again in a minute.",
+  "customerRefreshNotFound": "The server no longer has this customer for you. The data on this phone is kept.",
+  "customerRefreshDenied": "You don't have permission to reload this customer.",
+  "customerRefreshFailed": "Couldn't reload. Showing the saved data. Code: {code}",
+  "@customerRefreshFailed": {"placeholders": {"code": {"type": "String"}}},
+  "placeIconShop": "Shop",
+  "placeIconMarket": "Market",
+  "placeIconMosque": "Mosque",
+  "placeIconSchool": "School",
+  "placeIconBank": "Bank",
+  "placeIconHospital": "Hospital",
+  "placeIconBusStop": "Bus stop",
+  "placeIconOffice": "Office",
+  "placeIconLandmark": "Landmark",
+  "placeIconOther": "Other",
+  "placeNewTitle": "New place on the map",
+  "placeEditTitle": "Change this place",
+  "placeNewHint": "Everyone in your branch sees the name next to the marker.",
+  "placeName": "Name",
+  "placeNameHint": "e.g. Karim Store",
+  "placeNameRequired": "Write a name",
+  "placeKind": "Kind of place",
+  "placeNote": "Note (optional)",
+  "placeNoteHint": "e.g. Blue gate, next to the tea stall",
+  "placeAdd": "Add to the map",
+  "placeSave": "Save",
+  "placeSavedNew": "{name} is on the map",
+  "@placeSavedNew": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "placeSaved": "Saved",
+  "placeGone": "This place is no longer on the map.",
+  "placeAddedByMe": "You added this place",
+  "placeAddedBy": "Added by {name}",
+  "@placeAddedBy": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "placeWaitingToSend": "Saved on the phone; it is sent when there is internet.",
+  "placeMoveQueued": "Your move request is saved and is sent when there is internet. The marker stays until the office approves.",
+  "placeMovePending": "{name} asked to move it; waiting for the office.",
+  "@placeMovePending": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "placeMoveApproved": "The office moved it as asked.",
+  "placeMoveRejected": "The office did not move it: {reason}",
+  "@placeMoveRejected": {
+    "placeholders": {
+      "reason": { "type": "String" }
+    }
+  },
+  "placeEdit": "Edit",
+  "placeRequestMove": "Ask to move",
+  "placeUpdatedAt": "Last change {at}",
+  "@placeUpdatedAt": {
+    "placeholders": {
+      "at": { "type": "String" }
+    }
+  },
+  "placeErrMovePending": "Someone else already asked to move it.",
+  "placeErrMoveTooShort": "The new point is almost the same as the old one.",
+  "placeErrOutside": "This point is outside Bangladesh.",
+  "placeErrNotOwner": "Only the person who added it or the office can change it.",
+  "placeErrGeneric": "The server did not accept this change.",
+  "placeMoveTitle": "Move {name}",
+  "@placeMoveTitle": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "placeMoveHint": "Move the map until the pin sits on the right spot.",
+  "placeMoveDistance": "{n} m from where it is now",
+  "@placeMoveDistance": {
+    "placeholders": {
+      "n": { "type": "String" }
+    }
+  },
+  "placeMoveReason": "Why? (optional)",
+  "placeMoveSent": "Sent to the office. The marker moves when they approve.",
+  "placeMoveDragFirst": "Move the map first",
+  "placeMoveSend": "Send to the office",
+  "placeMoveNow": "Move",
+  "placeMoveNowHint": "Move the map until the pin sits on the right spot. The marker moves as soon as you save, even without internet.",
+  "placeMoveNowSave": "Move here",
+  "placeMovedNow": "Moved. It is sent to the server when there is internet.",
+  "syncEntityPlace": "Map place",
+  "placeProblem": "{name}: {reason}",
+  "@placeProblem": {
+    "placeholders": { "name": { "type": "String" }, "reason": { "type": "String" } }
+  },
+  "placeProblemMoveBack": "The move was refused, so the marker is back where the server has it.",
+  "placeErrMoveNeedsManage": "Only the office can move a place directly.",
+  "filterInstallment": "Installment",
+  "filterCredit": "Credit sale",
+  "kindInstallment": "Installment",
+  "kindCredit": "Credit",
+  "kindInstallmentCount": "{n} installment",
+  "@kindInstallmentCount": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "kindCreditCount": "{n} credit",
+  "@kindCreditCount": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "kindLabelA11y": "Open invoices: {kinds}",
+  "@kindLabelA11y": {
+    "placeholders": { "kinds": { "type": "String" } }
+  },
+  "monthVisitWho": "Visit: {name}",
+  "@monthVisitWho": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "monthToday": "today",
+  "monthPaidAmount": "Paid: {amount}",
+  "@monthPaidAmount": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "monthPromiseAmount": "Promise: {amount}",
+  "@monthPromiseAmount": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "promisedBy": "Promised by {name}",
+  "@promisedBy": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "kindCash": "Cash",
+  "kindCashCount": "{n} cash",
+  "@kindCashCount": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "planCashSale": "Cash sale",
+  "monthOffice": "office",
+  "monthMore": "+{n}",
+  "@monthMore": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "mediaQueueHint": "Photos go to the server on their own, separately from the other work. Nothing is deleted from this phone until the server has the photo.",
+  "mediaStuckHint": "These photos keep failing. The phone still tries them on its own; tap Retry to try now. Nothing is deleted from this phone until the server has the photo.",
+  "mediaKindSelfie": "Attendance photo",
+  "mediaKindVisit": "Visit photo",
+  "mediaKindSlip": "Deposit slip",
+  "mediaKindPin": "Map pin photo",
+  "mediaKindOther": "Photo",
+  "mediaStateWaiting": "Waiting to upload",
+  "mediaStateFailed": "Not uploaded yet: {reason}",
+  "@mediaStateFailed": {
+    "placeholders": { "reason": { "type": "String" } }
+  },
+  "mediaNextTry": "Tried {tries} times · tries again at {time}",
+  "@mediaNextTry": {
+    "placeholders": { "tries": { "type": "String" }, "time": { "type": "String" } }
+  },
+  "mediaRetryAll": "Upload all now",
+  "mediaReasonNetwork": "no connection to the server",
+  "mediaReasonTimeout": "the network was too slow",
+  "mediaReasonMissing": "the photo file is no longer on this phone",
+  "mediaReasonDeleted": "the office deleted this photo on the server",
+  "mediaReasonInvalid": "the server did not accept the photo's details",
+  "mediaReasonSignature": "the upload link was refused or had expired",
+  "mediaReasonNotUploaded": "the server did not receive the photo",
+  "mediaReasonServer": "the server is not answering right now",
+  "mediaReasonCode": "the server answered {code}",
+  "@mediaReasonCode": {
+    "placeholders": { "code": { "type": "String" } }
+  },
+  "mediaStepPresign": "{reason} (getting the upload link)",
+  "@mediaStepPresign": {
+    "placeholders": { "reason": { "type": "String" } }
+  },
+  "mediaStepUpload": "{reason} (sending the photo)",
+  "@mediaStepUpload": {
+    "placeholders": { "reason": { "type": "String" } }
+  },
+  "mediaStepConfirm": "{reason} (confirming)",
+  "@mediaStepConfirm": {
+    "placeholders": { "reason": { "type": "String" } }
+  },
+  "attNotRequired": "Your account does not give attendance. There is nothing to do here.",
+  "leaderboardMeSubtitle": "Who collected the most this month",
+  "promiseFollowUpAction": "New promise (follow-up)",
+  "promiseFollowUpOf": "Follow-up of the broken promise of {amount} for {date}",
+  "@promiseFollowUpOf": {
+    "placeholders": { "amount": { "type": "String" }, "date": { "type": "String" } }
+  },
+  "promiseAttempt": "Attempt {n}",
+  "@promiseAttempt": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "todayBrokenTitle": "Broken promises to follow up",
+  "todayBrokenRow": "{amount} · was due {date}",
+  "@todayBrokenRow": {
+    "placeholders": { "amount": { "type": "String" }, "date": { "type": "String" } }
+  },
+  "prospectsTitle": "Possible customers",
+  "prospectsMeSubtitle": "People who may buy: note them, the office follows up",
+  "prospectAdd": "Add",
+  "prospectsEmpty": "No possible customers yet",
+  "prospectsEmptyBody": "Met someone who may buy? Add them here, even without internet.",
+  "prospectStatusNew": "New",
+  "prospectStatusContacted": "Contacted",
+  "prospectStatusConverted": "Became a customer",
+  "prospectStatusClosed": "Dropped",
+  "prospectByMe": "you",
+  "prospectAddedBy": "Added by {name} · {time}",
+  "@prospectAddedBy": {
+    "placeholders": { "name": { "type": "String" }, "time": { "type": "String" } }
+  },
+  "prospectHasLocation": "Location saved",
+  "prospectWaiting": "Waiting to be sent",
+  "prospectRefused": "Not accepted by the server: {code}",
+  "@prospectRefused": {
+    "placeholders": { "code": { "type": "String" } }
+  },
+  "prospectEdit": "Change",
+  "prospectNewTitle": "New possible customer",
+  "prospectEditTitle": "Change possible customer",
+  "prospectName": "Name",
+  "prospectPhone": "Mobile number",
+  "prospectPhoneMore": "Another mobile number (optional)",
+  "prospectAddPhone": "Add a number",
+  "prospectAddress": "Address (optional)",
+  "prospectNote": "Note (optional)",
+  "prospectLocation": "Save where I am now",
+  "prospectLocationHint": "Only if you are with the person now",
+  "prospectLocationOffDuty": "Location is used only while you are on duty",
+  "prospectSaved": "Saved. It goes to the office when there is internet.",
+  "prospectOfflineHint": "Works without internet. You can change it until it is sent.",
+  "prospectErrName": "Write a name",
+  "prospectErrNameLong": "The name is too long (at most 120 letters)",
+  "prospectErrPhone": "Write at least one mobile number",
+  "prospectErrPhoneInvalid": "A mobile number is not valid (01XXXXXXXXX)",
+  "prospectErrPhoneRepeated": "The same number is written twice",
+  "prospectErrAddressLong": "The address is too long (at most 500 letters)",
+  "prospectErrNoteLong": "The note is too long (at most 1000 letters)",
+  "prospectErrNotEditable": "It has been sent; only the office can change it now",
+  "prospectRefusedInvalid": "The server did not accept the name or a number",
+  "prospectRefusedNotAllowed": "Your account may not add possible customers",
+  "requestsTitle": "My requests",
+  "requestsMeSubtitle": "Report, inform or ask the office",
+  "requestNew": "New request",
+  "requestNewTitle": "New request or report",
+  "requestDetailTitle": "Request",
+  "requestTypeLabel": "What kind",
+  "requestTypeRequest": "Request",
+  "requestTypeReport": "Report",
+  "requestTypeInform": "Information",
+  "requestTypeComplaint": "Complaint",
+  "requestSendTo": "Send to",
+  "requestToAreaManager": "To the area manager",
+  "requestToAreaManagerHint": "Regular matters",
+  "requestToSuperAdmin": "To the super admin — very important",
+  "requestToSuperAdminHint": "Only for very important matters",
+  "requestPriorityNormalShort": "Area manager",
+  "requestPriorityImportantShort": "Super admin · very important",
+  "requestTitleField": "Subject",
+  "requestDetailsField": "Details",
+  "requestCustomer": "Customer",
+  "requestCustomerRemove": "Remove the customer",
+  "requestCustomerAction": "Tell the office",
+  "requestPhotos": "Photos (optional, at most {max})",
+  "@requestPhotos": {
+    "placeholders": { "max": { "type": "String" } }
+  },
+  "requestPhotosShort": "Photos",
+  "requestAddPhoto": "Take a photo",
+  "requestRemovePhoto": "Remove photo",
+  "requestSend": "Send",
+  "requestSaved": "Saved. It goes to the office when online.",
+  "requestOfflineHint": "Works without internet: it is kept on the phone and goes by itself when online.",
+  "requestErrTitle": "Write a subject",
+  "requestErrTitleLong": "The subject is too long (at most 160 letters)",
+  "requestErrDetails": "Write the details",
+  "requestErrDetailsLong": "The details are too long (at most 4000 letters)",
+  "requestErrPhotos": "At most 5 photos",
+  "requestErrComment": "Write a comment",
+  "requestErrCommentLong": "The comment is too long (at most 2000 letters)",
+  "requestErrNotOpen": "This request takes no more comments",
+  "requestRefused": "The server did not accept it: {code}",
+  "@requestRefused": {
+    "placeholders": { "code": { "type": "String" } }
+  },
+  "requestRefusedInvalid": "The server did not accept the subject or details",
+  "requestRefusedNotAllowed": "Your account may not send requests",
+  "requestFilterOpen": "Open",
+  "requestFilterResolved": "Resolved",
+  "requestsAssignedToMe": "Assigned to me",
+  "requestsMine": "Sent by me",
+  "requestsEmpty": "No requests",
+  "requestsEmptyBody": "Tap \"New request\" to tell or ask the office something",
+  "requestStatusOpen": "Open",
+  "requestStatusForwarded": "Forwarded",
+  "requestStatusAssigned": "Assigned",
+  "requestStatusInProgress": "In progress",
+  "requestStatusResolved": "Resolved",
+  "requestStatusClosed": "Closed",
+  "requestStatusReopened": "Reopened",
+  "requestStatusQueued": "Waiting to send",
+  "requestStatusRefused": "Not accepted",
+  "requestFrom": "From {name}",
+  "@requestFrom": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "requestNewsMark": "New update",
+  "requestHolder": "Now with",
+  "requestSentBy": "Sent by",
+  "requestCreatedAt": "Sent at",
+  "requestPhotosWaiting": "Waiting for the photos to upload; then it is sent",
+  "requestTimeline": "History",
+  "requestByMe": "Me",
+  "requestEventCreated": "Sent",
+  "requestEventForwarded": "Forwarded to {name}",
+  "@requestEventForwarded": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "requestEventForwardedNoName": "Forwarded",
+  "requestEventAssigned": "Assigned to {name}",
+  "@requestEventAssigned": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "requestEventAssignedNoName": "Assigned",
+  "requestEventComment": "Comment",
+  "requestEventResolved": "Resolved",
+  "requestEventReopened": "Reopened",
+  "requestCommentHint": "Write a comment",
+  "requestCommentSend": "Send comment",
+  "requestCommentSaved": "Comment saved. It goes when online.",
+  "requestCommentPending": "Waiting to send",
+  "requestCommentFailed": "The server did not accept this comment",
+  "requestClosedNoComment": "This is closed. Reopen it to comment.",
+  "alertRequestChanged": "Update on your request: {title}",
+  "@alertRequestChanged": {
+    "placeholders": { "title": { "type": "String" } }
+  },
+  "alertRequestAssigned": "Assigned to you: {title}",
+  "@alertRequestAssigned": {
+    "placeholders": { "title": { "type": "String" } }
+  },
+  "alertRequestResolved": "Resolved: {title}",
+  "@alertRequestResolved": {
+    "placeholders": { "title": { "type": "String" } }
+  },
+  "alertRequestComment": "New comment: {title}",
+  "@alertRequestComment": {
+    "placeholders": { "title": { "type": "String" } }
+  },
+  "requestQueueAreaManager": "Area manager",
+  "requestQueueSuperAdmin": "Super admin",
+  "requestEventStatusChanged": "Status changed: {status}",
+  "@requestEventStatusChanged": {
+    "placeholders": { "status": { "type": "String" } }
+  },
+  "requestEventClosed": "Closed",
+  "requestResolution": "Resolution",
+  "requestReopen": "Reopen",
+  "requestReopenTitle": "Reopen this request?",
+  "requestReopenBody": "Say why you reopen it. This needs the internet.",
+  "requestReopenNoteHint": "Reason",
+  "requestReopenDone": "Reopened",
+  "requestReopenOffline": "No internet. Try again when online.",
+  "requestReopenFailed": "Could not reopen: {code}",
+  "@requestReopenFailed": {
+    "placeholders": { "code": { "type": "String" } }
+  },
+  "requestErrNote": "Write the reason",
+  "requestErrNoteLong": "The reason is too long (at most 1000 letters)",
+  "tagKindAbsconded": "Runaway",
+  "tagKindLegal": "Legal action",
+  "tagKindRefused": "Refuses to pay",
+  "tagKindOther": "Bad tag",
+  "tagKindFraud": "Fraud suspected",
+  "tagKindBrokenPromise": "Broken promises",
+  "tagKindPlanEnded": "Long overdue",
+  "tagA11y": "Bad tag: {kind}",
+  "@tagA11y": {"placeholders": {"kind": {"type": "String"}}},
+  "tagVisitA11y": "Last visit: {kind}",
+  "@tagVisitA11y": {"placeholders": {"kind": {"type": "String"}}},
+  "tagRowPreview": "How the customer's row will look",
+  "tagWatchPreview": "Watch only: the list shows \"Tagged\", without a coloured frame.",
+  "detailRunawayVisit": "The last visit says runaway · {when}",
+  "@detailRunawayVisit": {"placeholders": {"when": {"type": "String"}}},
+  "homeFilterBroken": "Broken promise",
+  "homeFilterEmpty": "Nobody in this list",
+  "homeFilterEmptyBody": "Pick another list above.",
+  "homeFilterShowAll": "Show all",
+  "homeFiltersA11y": "Work list filters",
+  "quickCash": "Cash in hand",
+  "quickActionsA11y": "Shortcuts",
+  "quickBadgeA11y": "{label}: {count} waiting",
+  "@quickBadgeA11y": {"placeholders": {"label": {"type": "String"}, "count": {"type": "String"}}},
+  "settingsSectionAccount": "Account",
+  "settingsSectionWork": "Work",
+  "settingsSectionLocation": "Location & battery",
+  "settingsSectionDisplay": "Display & language",
+  "settingsSectionPrivacy": "Privacy",
+  "settingsSectionAbout": "Help & about",
+  "roleFieldStaff": "Field staff",
+  "roleBranchManager": "Branch manager",
+  "roleAreaManager": "Area manager",
+  "roleSuperAdmin": "Super admin",
+  "roleViewer": "Viewer",
+  "settingsLogoutHint": "Everything must be synced first",
+  "settingsSyncHint": "Sending status",
+  "settingsTrackingHint": "Only while on duty",
+  "settingsTrackingOn": "On",
+  "settingsTrackingOff": "Off",
+  "settingsTrackingProblem": "Needs attention",
+  "settingsBatteryGuideHint": "Steps for your phone brand",
+  "settingsLanguageHint": "The language of the app",
+  "settingsDigitsHint": "Digit style",
+  "settingsThemeHint": "Light or dark screen",
+  "settingsHighContrastTitle": "High contrast",
+  "settingsHighContrastHint": "Easier to read in sunlight",
+  "settingsDeviceTitle": "Device ID",
+  "settingsDeviceHint": "For the office, if asked",
+  "settingsServerTitle": "Server",
+  "settingsServerHint": "Where the app sends its work",
+  "settingsServerLive": "Live",
+  "settingsServerDemo": "Demo",
+  "settingsMeHint": "Language, theme, location, privacy",
+  "settingsCalendarHint": "Holidays and duty hours",
+  "statusReturned": "Returned",
+  "returnedCustomerMark": "Returned product customer",
+  "returnedCustomerOnlyA11y": "Returned product customer, every invoice returned, cannot be opened",
+  "returnedInvoicesTitle": "Returned invoices",
+  "returnedInvoicesNote": "Returned in the ERP. Counted in no total and nothing can be collected on them.",
+  "returnedInvoiceNoPayments": "No payments on this invoice",
+  "returnedPaymentsTitle": "Payments ({count})",
+  "returnedPaymentMark": "Payment to a returned invoice · not counted",
+  "@returnedPaymentsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lateSmall": "Small late",
+  "lateBig": "Big late",
+  "lateHalfDay": "Half duty",
+  "lateToday": "{time} late today",
+  "@lateToday": {"placeholders": {"time": {"type": "String"}}},
+  "lateTodayHalf": "{time} late today · half duty",
+  "@lateTodayHalf": {"placeholders": {"time": {"type": "String"}}},
+  "lateDay": "{time} late",
+  "@lateDay": {"placeholders": {"time": {"type": "String"}}},
+  "lateDayHalf": "{time} late · half duty",
+  "@lateDayHalf": {"placeholders": {"time": {"type": "String"}}},
+  "lateMakesAbsent": "This late made 1 absent day",
+  "lateSummaryTitle": "Late this month",
+  "lateSmallProgress": "Small late {n}/{per}",
+  "@lateSmallProgress": {"placeholders": {"n": {"type": "String"}, "per": {"type": "String"}}},
+  "lateSmallCount": "Small late {n}",
+  "@lateSmallCount": {"placeholders": {"n": {"type": "String"}}},
+  "lateBigProgress": "Big late {n}/{per}",
+  "@lateBigProgress": {"placeholders": {"n": {"type": "String"}, "per": {"type": "String"}}},
+  "lateDeduct": "{days} days deducted",
+  "@lateDeduct": {"placeholders": {"days": {"type": "String"}}},
+  "lateNoneThisMonth": "No late days this month",
+  "lateTotals": "In all: small late {small} · big late {big}",
+  "@lateTotals": {"placeholders": {"small": {"type": "String"}, "big": {"type": "String"}}},
+  "lateRuleGrace": "Up to {grace} is not late",
+  "@lateRuleGrace": {"placeholders": {"grace": {"type": "String"}}},
+  "lateRuleSmall": "Late under {big}: every {n} = 1 absent day",
+  "@lateRuleSmall": {"placeholders": {"big": {"type": "String"}, "n": {"type": "String"}}},
+  "lateRuleSmallOff": "Late under {big}: no day deducted",
+  "@lateRuleSmallOff": {"placeholders": {"big": {"type": "String"}}},
+  "lateRuleAll": "Late: every {n} = 1 absent day",
+  "@lateRuleAll": {"placeholders": {"n": {"type": "String"}}},
+  "lateRuleAllOff": "Late days are not deducted",
+  "lateRuleBig": "{big} or more late: half duty that day (½ day deducted)",
+  "@lateRuleBig": {"placeholders": {"big": {"type": "String"}}},
+  "lateRuleReset": "Counting starts again every month",
+  "attMonthTitle": "My month",
+  "monthOpen": "My month",
+  "monthPrev": "Previous month",
+  "monthNext": "Next month",
+  "monthNoDays": "No days of this month on this phone",
+  "monthEstimate": "Offline: worked out from the days on this phone. The server's count comes when online.",
+  "monthSavedAt": "Saved count · {time}",
+  "@monthSavedAt": {"placeholders": {"time": {"type": "String"}}},
+  "marksPaidEarlier": "paid earlier, not for the current promise",
+  "marksPromiseBroken": "Latest promise broken",
+  "marksPromisePartial": "Latest promise partly kept",
+  "promiseMarkBroken": "Promise broken · {days}",
+  "@promiseMarkBroken": {
+    "placeholders": { "days": { "type": "String" } }
+  },
+  "promiseMarkBrokenTimes": "Promise broken ×{n} · {days}",
+  "@promiseMarkBrokenTimes": {
+    "placeholders": { "n": { "type": "String" }, "days": { "type": "String" } }
+  },
+  "promiseMarkPartial": "Partly kept {paid} of {total} · {days}",
+  "@promiseMarkPartial": {
+    "placeholders": { "paid": { "type": "String" }, "total": { "type": "String" }, "days": { "type": "String" } }
+  },
+  "promiseMarkPaidOpen": "Paid · promise open {date}",
+  "@promiseMarkPaidOpen": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "promiseMarkPaidOpenNoDate": "Paid · promise open",
+  "promiseMarkAgain": "Promised again {date}",
+  "@promiseMarkAgain": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "promiseMarkAgainNoDate": "Promised again",
+  "promiseMarkOpen": "Promise open {date}",
+  "@promiseMarkOpen": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "promiseMarkOpenNoDate": "Promise open",
+  "homeKpiBroken": "Broken promise",
+  "quickPromises": "Promise",
+  "promiseScreenTitle": "Promises",
+  "promiseTabBroken": "Broken",
+  "promiseTabToday": "Today",
+  "promiseTabUpcoming": "Upcoming",
+  "promiseTabAll": "All",
+  "promiseTabA11y": "{tab}: {count}",
+  "@promiseTabA11y": {
+    "placeholders": { "tab": { "type": "String" }, "count": { "type": "String" } }
+  },
+  "promiseTabEmpty": "No promises here",
+  "promiseBrokenEmpty": "No broken promises",
+  "promiseBrokenEmptyBody": "Everyone kept their promise or has paid since.",
+  "promiseResolvedKept": "Promise kept",
+  "promiseResolvedPaid": "Paid after the promise broke",
+  "promiseForDate": "for {date}",
+  "@promiseForDate": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "promiseHistoryTitle": "Promise history",
+  "promiseHistorySeeAll": "See all",
+  "promiseHistoryEmpty": "No promises yet",
+  "promiseHistoryRow": "{amount} for {date}",
+  "@promiseHistoryRow": {
+    "placeholders": { "amount": { "type": "String" }, "date": { "type": "String" } }
+  },
+  "promiseHistoryMadeOn": "made {date}",
+  "@promiseHistoryMadeOn": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "promiseHistoryPaidTowards": "Paid towards it {paid} of {total}",
+  "@promiseHistoryPaidTowards": {
+    "placeholders": { "paid": { "type": "String" }, "total": { "type": "String" } }
+  },
+  "promiseHistoryOffline": "No internet: these are the promises on this phone. Pull down to load the full history.",
+  "promiseHistoryNotFound": "The server does not have this customer in your list. These are the promises on this phone.",
+  "promiseHistoryFailed": "Could not load the full history. These are the promises on this phone.",
+  "promiseHistoryMore": "Show more",
+  "promiseMonthNone": "No promises this month",
+  "promiseMonthMade": "Promises this month: {n}",
+  "@promiseMonthMade": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "promiseMonthKept": "{n} kept",
+  "@promiseMonthKept": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "promiseMonthBroken": "{n} broken",
+  "@promiseMonthBroken": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "promiseMonthPartial": "{n} partly kept",
+  "@promiseMonthPartial": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "erpAgeJustNow": "just now",
+  "erpAgeMinutes": "{n} min ago",
+  "@erpAgeMinutes": {"placeholders": {"n": {"type": "String"}}},
+  "erpAgeHours": "{n} h ago",
+  "@erpAgeHours": {"placeholders": {"n": {"type": "String"}}},
+  "erpAgeDays": "{n} days ago",
+  "@erpAgeDays": {"placeholders": {"n": {"type": "String"}}},
+  "freshPullUpdated": "Updated from the ERP · {age}",
+  "@freshPullUpdated": {"placeholders": {"age": {"type": "String"}}},
+  "freshPullPartial": "Partly updated from the ERP; the rest comes with the next sync",
+  "freshPullRecent": "ERP data is up to date · updated {age}",
+  "@freshPullRecent": {"placeholders": {"age": {"type": "String"}}},
+  "freshPullBusy": "The ERP update is running, last update {age}",
+  "@freshPullBusy": {"placeholders": {"age": {"type": "String"}}},
+  "freshPullErpDown": "The ERP didn't answer, last update {age}",
+  "@freshPullErpDown": {"placeholders": {"age": {"type": "String"}}},
+  "freshPullErpDownNoTime": "The ERP didn't answer. Showing the office's latest data.",
+  "freshPullSynced": "Synced with the server",
+  "freshPullOffline": "No internet. Showing the data saved on this phone.",
+  "freshPullFailed": "Couldn't sync. Showing the saved data. Code: {code}",
+  "@freshPullFailed": {"placeholders": {"code": {"type": "String"}}},
+  "homeErpUpdated": "ERP update {age}",
+  "@homeErpUpdated": {"placeholders": {"age": {"type": "String"}}},
+  "homeErpUpdatedLabel": "Last update from the ERP: {age}",
+  "@homeErpUpdatedLabel": {"placeholders": {"age": {"type": "String"}}},
+  "customerFreshErp": "From the ERP · {age}",
+  "@customerFreshErp": {"placeholders": {"age": {"type": "String"}}},
+  "customerFreshNotInErp": "Not found in the ERP, last update {age}",
+  "@customerFreshNotInErp": {"placeholders": {"age": {"type": "String"}}},
+  "locationGateDutyTitle": "Location is needed for duty",
+  "locationGateDutyBody": "Your work is recorded with your location, also while the app is closed. Do the steps below; the app opens again by itself.",
+  "locationGateStepPermission": "1. Allow location",
+  "locationGateStepPermissionHint": "Press the button and choose \"While using the app\".",
+  "locationGateStepAlways": "2. Choose \"Allow all the time\"",
+  "locationGateStepAlwaysHint": "On the screen that opens: Permissions → Location → \"Allow all the time\". Then come back to the app.",
+  "locationGateStepGps": "3. Turn on GPS",
+  "locationGateStepGpsHint": "Press the button, then \"OK\" in the box that appears.",
+  "locationGateAllowAlways": "Allow all the time",
+  "locationGateStepDone": "Done",
+  "locationGateStepTodo": "Still to do",
+  "actionLocationTitle": "Location needed",
+  "actionLocationOff": "GPS is off. Turn it on, then save again.",
+  "actionLocationPermission": "The app may not use your location. Allow it, then save again.",
+  "actionLocationNoFix": "Your location is not found yet. Stand in the open for a moment and save again.",
+  "prospectLocationRequired": "Your location is saved with it (office rule).",
+  "trackingAlertGpsOffTitle": "GPS is off — turn it on now",
+  "trackingAlertGpsOffBody": "You are on duty: location is needed. Tap to turn it on.",
+  "trackingAlertLostTitle": "Your location is not arriving — open the app",
+  "trackingAlertLostBody": "Open the app once so your location is sent again.",
+  "trackingAlertChannel": "Location alerts",
+  "pushChannelPromises": "Promise reminders",
+  "pushChannelGeneral": "Messages and notices",
+
+  "hrAttendanceTitle": "My attendance (ERP)",
+  "hrOffDayTitle": "My weekly off",
+  "hrPayslipTitle": "My salary",
+  "hrAdvanceTitle": "My advance",
+  "hrTargetTitle": "My target",
+  "hrSettingsTitle": "The office's records (ERP)",
+  "hrMeSubtitle": "Attendance, salary, advance, target",
+  "hrSourceErp": "as the office counts it",
+  "hrSourceLocal": "as the app counts it",
+  "hrStale": "Last ERP data · {at}",
+  "@hrStale": {"placeholders": {"at": {"type": "String"}}},
+  "hrSavedAt": "Saved on the phone · {at}",
+  "@hrSavedAt": {"placeholders": {"at": {"type": "String"}}},
+  "hrLocked": "payroll finalized",
+  "hrReasonSyncOff": "ERP link off",
+  "hrReasonNotLinked": "no ERP employee",
+  "hrReasonErpHrOff": "HR off in the ERP",
+  "hrReasonErpDown": "the ERP did not answer",
+  "hrReasonUnknown": "reason not known",
+  "hrOffline": "Offline — look again when there is network",
+  "hrOfflineShowingSaved": "Offline: you are seeing what was saved on the phone.",
+  "hrFeatureOff": "The office has not turned the ERP records on yet.",
+  "hrNotLinked": "Your account is not linked to an ERP employee — tell the office",
+  "hrNotLinkedBody": "Once the office links it, your attendance, salary and target will show here.",
+  "hrErpDown": "The ERP is not answering right now.",
+  "hrMonthSummaryTitle": "The month",
+  "hrNoSummary": "The month's figures have not come yet.",
+  "hrNoDays": "No days in this month",
+  "hrDays": "{days} days",
+  "@hrDays": {"placeholders": {"days": {"type": "String"}}},
+  "hrPayableDays": "Days payable",
+  "hrDeductionDays": "Days deducted",
+  "hrPresentDays": "Present",
+  "hrAbsentDays": "Absent",
+  "hrHalfDays": "Half days",
+  "hrLates": "Late",
+  "hrLateCounts": "small {small} · big {big}",
+  "@hrLateCounts": {"placeholders": {"small": {"type": "String"}, "big": {"type": "String"}}},
+  "hrOffDayDuties": "Off-day duty",
+  "hrOffDayDutyWithPay": "{days} days · {money}",
+  "@hrOffDayDutyWithPay": {"placeholders": {"days": {"type": "String"}, "money": {"type": "String"}}},
+  "hrOvertime": "Overtime",
+  "hrOvertimeOf": "overtime {dur}",
+  "@hrOvertimeOf": {"placeholders": {"dur": {"type": "String"}}},
+  "hrOffDaysLabel": "Off days",
+  "hrOffsAndHolidays": "weekly off {offs} · holidays {holidays}",
+  "@hrOffsAndHolidays": {"placeholders": {"offs": {"type": "String"}, "holidays": {"type": "String"}}},
+  "hrPendingDays": "Pending",
+  "hrHalfDay": "Half duty",
+  "hrOffDayDutyBadge": "off-day duty",
+  "hrDayLate": "{dur} late",
+  "@hrDayLate": {"placeholders": {"dur": {"type": "String"}}},
+  "hrCorrected": "The office corrected it",
+  "hrCorrectedBy": "The office corrected it: {reason}",
+  "@hrCorrectedBy": {"placeholders": {"reason": {"type": "String"}}},
+  "hrStatusPresent": "Present",
+  "hrStatusHalfDay": "Half duty",
+  "hrStatusAbsent": "Absent",
+  "hrStatusHoliday": "Holiday",
+  "hrStatusWeeklyOff": "Weekly off",
+  "hrStatusOffDayDuty": "Off-day duty",
+  "hrStatusPending": "Pending",
+  "hrStatusNotEmployed": "Not employed",
+  "hrRulesTitle": "The rules",
+  "hrRulePerDay": "One day's pay = the month's gross ÷ 30",
+  "hrRuleAbsent": "One absent day = one day's pay cut",
+  "hrRuleBigLate": "A big late = half duty (half a day's pay cut)",
+  "hrRuleSmallLate": "3 small lates = one day's pay cut",
+  "hrRuleOffDayDuty": "Attendance before 4 pm on a weekly off is off-day duty: 300 taka (or your own rate)",
+  "hrRuleOffDayDutyPaid": "Attendance before 4 pm on a weekly off is off-day duty; {money} this month",
+  "@hrRuleOffDayDutyPaid": {"placeholders": {"money": {"type": "String"}}},
+  "hrRuleOvertime": "On an off day, overtime counts after 9 pm",
+  "hrOffDayDutyHint": "Give attendance before 4 pm and off-day duty pays 300 taka",
+  "hrOffDayChooseWork": "I will work",
+  "hrOffDayChooseOff": "I will stay off",
+  "hrOffDayWillWork": "Working",
+  "hrOffDayWillRest": "Off",
+  "hrOffDayWindowOpen": "You can choose until 12 noon",
+  "hrOffDayTimeLeft": "{dur} left",
+  "@hrOffDayTimeLeft": {"placeholders": {"dur": {"type": "String"}}},
+  "hrOffDayOpensOn": "You can choose from {date}",
+  "@hrOffDayOpensOn": {"placeholders": {"date": {"type": "String"}}},
+  "hrOffDayWindowClosed": "The time is over — it cannot be changed now",
+  "hrOffDaySavedWork": "Saved: you will work",
+  "hrOffDaySavedOff": "Saved: you will stay off",
+  "hrOffDayNeedsNet": "This needs the internet. Try again when there is network.",
+  "hrOffDayWindowRefused": "The time is over; it cannot be changed.",
+  "hrOffDayErpRefused": "The office's records refused it. Tell the branch office.",
+  "hrOffDayOfflineBanner": "Offline: the saved list. Choosing needs network.",
+  "hrNoOffDays": "No weekly off is coming",
+  "hrNoOffDaysBody": "No off day is left in this month.",
+  "hrHolidayOn": "{weekday} · holiday",
+  "@hrHolidayOn": {"placeholders": {"weekday": {"type": "String"}}},
+  "hrOffDayCardTitle": "Weekly off on {date} — will you work?",
+  "@hrOffDayCardTitle": {"placeholders": {"date": {"type": "String"}}},
+  "hrPayNet": "Net pay",
+  "hrPayDraft": "draft",
+  "hrPayFinalized": "final",
+  "hrPayDraftHint": "The office has not finalized it yet; it can still change.",
+  "hrPayPaid": "Paid",
+  "hrPayUnpaid": "Unpaid",
+  "hrPayComponents": "What the salary is made of",
+  "hrPayGross": "Gross",
+  "hrPayPerDay": "One day is {money} (gross ÷ 30)",
+  "@hrPayPerDay": {"placeholders": {"money": {"type": "String"}}},
+  "hrPayBasic": "Basic salary",
+  "hrPayHouseRent": "House rent",
+  "hrPayMedical": "Medical",
+  "hrPayTransport": "Transport",
+  "hrPayMobile": "Mobile allowance",
+  "hrPayOther": "Other allowance",
+  "hrPayDeductions": "What was taken off",
+  "hrPayNoDeductions": "Nothing was taken off this month",
+  "hrPayDeductAbsent": "Absent",
+  "hrPayDeductHalfDay": "Half days",
+  "hrPayDeductLate": "Late",
+  "hrPayDeductNotEmployed": "Not employed",
+  "hrPayExplain": "{money} × {days} days",
+  "@hrPayExplain": {"placeholders": {"money": {"type": "String"}, "days": {"type": "String"}}},
+  "hrPayDeductionTotal": "Taken off in all",
+  "hrPayCapped": "Capped: the full amount was {money}",
+  "@hrPayCapped": {"placeholders": {"money": {"type": "String"}}},
+  "hrPayAdditions": "What was added",
+  "hrPayNoAdditions": "Nothing was added this month",
+  "hrPayOffDayPay": "Off-day duty pay",
+  "hrPayOffDayPayExplain": "worked {days} off days",
+  "@hrPayOffDayPayExplain": {"placeholders": {"days": {"type": "String"}}},
+  "hrPayPerformanceBonus": "Performance bonus",
+  "hrPayOvertimeBonus": "Overtime bonus",
+  "hrPayAdditionTotal": "Added in all",
+  "hrPayNone": "This month's salary is not made yet",
+  "hrPayNoneBody": "It will show here once the office has made it.",
+  "hrAdvanceOutstanding": "Still owed",
+  "hrAdvanceTaken": "Taken in all",
+  "hrAdvanceRecovered": "Recovered",
+  "hrAdvanceNextDeduction": "The next salary will take",
+  "hrAdvanceDeductedThisMonth": "Taken off this month",
+  "hrAdvanceLeftAfter": "Owed after this",
+  "hrAdvanceItems": "The advances",
+  "hrAdvanceMonthly": "{money} a month",
+  "@hrAdvanceMonthly": {"placeholders": {"money": {"type": "String"}}},
+  "hrAdvanceNone": "You have no advance",
+  "hrTargetCollection": "Collection target",
+  "hrTargetSales": "Sales target",
+  "hrTargetOf": "Target",
+  "hrTargetLeft": "Left",
+  "hrTargetMet": "The target is met",
+  "hrTargetPerDay": "{money} a day needed ({days} working days left)",
+  "@hrTargetPerDay": {"placeholders": {"money": {"type": "String"}, "days": {"type": "String"}}},
+  "hrTargetMonthOver": "The month is over",
+  "hrTargetNone": "No target this month",
+  "hrTargetNoneBody": "It will show here once the office sets one.",
+  "hrTargetBranches": "By branch",
+  "hrTargetBranchLine": "collected {collection} · sales {sales} ({count})",
+  "@hrTargetBranchLine": {"placeholders": {"collection": {"type": "String"}, "sales": {"type": "String"}, "count": {"type": "String"}}},
+  "hrTargetErpNote": "This is the ERP's monthly target. The app's daily target is separate.",
+  "attOverrideBadge": "Changed by admin",
+  "attOverrideStatus": "Changed by admin: {status}",
+  "@attOverrideStatus": {"placeholders": {"status": {"type": "String"}}},
+  "attOverrideReason": "Reason: {reason}",
+  "@attOverrideReason": {"placeholders": {"reason": {"type": "String"}}},
+  "attOverrideBy": "{name} · {at}",
+  "@attOverrideBy": {"placeholders": {"name": {"type": "String"}, "at": {"type": "String"}}},
+  "attOverridePresent": "Present",
+  "attOverrideHalfDay": "Half day present",
+  "attOverrideAbsent": "Absent",
+  "attOverrideLeave": "On leave",
+  "attOverrideHoliday": "Holiday",
+  "attOverrideWeeklyOff": "Weekly off",
+  "attOverrideLate": "Late",
+  "attMonthPresent": "Present: {days} days",
+  "@attMonthPresent": {"placeholders": {"days": {"type": "String"}}},
+  "syncEntityCowork": "Joint work",
+  "syncEntityCustomers": "Customers",
+  "syncEntityPins": "Location proposals",
+  "syncEntityPromises": "Promises",
+  "syncEntityVisits": "Visits",
+  "syncEntityTasks": "Tasks",
+  "syncProgressStarting": "Connecting…",
+  "syncProgressLoading": "Loading {what}: {count}",
+  "@syncProgressLoading": {"placeholders": {"what": {"type": "String"}, "count": {"type": "String"}}},
+  "syncProgressDone": "Done",
+  "showPin": "Show PIN",
+  "hidePin": "Hide PIN",
+  "attendanceSaving": "Giving attendance…",
+  "attendanceSavedTick": "Saved on the phone",
+  "attendanceSavedIn": "Work started. It goes to the office when online.",
+  "attendanceSavedOut": "Work ended. It goes to the office when online.",
+  "loginWithPin": "Sign in with PIN",
+  "mapNoPinShort": "No location {count}",
+  "@mapNoPinShort": {"placeholders": {"count": {"type": "String"}}},
+  "loginHeroTitle": "Sign in",
+  "navAdmin": "Admin",
+  "adminTitle": "Admin",
+  "adminOfflineNoData": "No internet. Connect and pull down to load.",
+  "adminOfflineShowingLast": "No internet — showing what was loaded at {time}.",
+  "@adminOfflineShowingLast": {"placeholders": {"time": {"type": "String"}}},
+  "adminOfflineAction": "No internet. Nothing was saved — try again when online.",
+  "adminForbidden": "You do not have permission for this.",
+  "adminNotFound": "Not found in your area.",
+  "adminFailed": "Could not load. Try again.",
+  "adminAsOf": "As of {time}",
+  "@adminAsOf": {"placeholders": {"time": {"type": "String"}}},
+  "adminDashboardTitle": "Dashboard",
+  "adminDashboardHint": "Today's collection, attendance, visits and cash",
+  "adminLiveTitle": "Live staff",
+  "adminLiveHint": "Last locations and GPS status",
+  "adminBoardTitle": "Attendance today",
+  "adminBoardHint": "On duty, late, absent, on leave — and change a day",
+  "adminCollectedToday": "Collected today",
+  "adminReceipts": "{count} receipts",
+  "@adminReceipts": {"placeholders": {"count": {"type": "String"}}},
+  "adminTargetOf": "Target {value}",
+  "@adminTargetOf": {"placeholders": {"value": {"type": "String"}}},
+  "adminErpPosted": "In the ERP",
+  "adminPendingInErp": "Pending in ERP",
+  "adminPendingInErpAmount": "Pending in ERP {amount}",
+  "@adminPendingInErpAmount": {"placeholders": {"amount": {"type": "String"}}},
+  "adminPendingInErpNote": "Field collections the ERP has not posted yet. Not an official balance.",
+  "adminThisMonth": "This month",
+  "adminWorkToday": "Work today",
+  "adminVisitsToday": "Visits today",
+  "adminPromisesDue": "Promises due today",
+  "adminOverdue": "Overdue customers",
+  "adminPinApprovals": "Pins to approve",
+  "adminCashTitle": "Cash",
+  "adminCashInHand": "Cash with staff",
+  "adminStaffCount": "{count} staff",
+  "@adminStaffCount": {"placeholders": {"count": {"type": "String"}}},
+  "adminPendingDeposits": "Deposits to verify",
+  "adminOverLimit": "Over cash limit",
+  "adminErpLine": "ERP last synced {time}",
+  "@adminErpLine": {"placeholders": {"time": {"type": "String"}}},
+  "adminErpNever": "ERP has not synced yet",
+  "adminErpFailed": "{count} failed to post",
+  "@adminErpFailed": {"placeholders": {"count": {"type": "String"}}},
+  "adminPresent": "Present",
+  "adminLate": "Late",
+  "adminAbsent": "Absent",
+  "adminOnLeave": "On leave",
+  "adminOnDutyNow": "On duty now",
+  "adminHalfDayCount": "{count} half day",
+  "@adminHalfDayCount": {"placeholders": {"count": {"type": "String"}}},
+  "adminAbsentLate": "{absent} absent · {late} late",
+  "@adminAbsentLate": {"placeholders": {"absent": {"type": "String"}, "late": {"type": "String"}}},
+  "adminTrackingTitle": "Tracking (on duty now)",
+  "adminTrackingAllOk": "Everyone on duty is sending location.",
+  "adminNoOneOnDuty": "No one is on duty now.",
+  "adminTrackOk": "Sending location",
+  "adminTrackGpsOff": "GPS off",
+  "adminTrackPermission": "Location permission denied",
+  "adminTrackLost": "No signal",
+  "adminTrackBattery": "Battery saving blocks tracking",
+  "adminTrackOldApp": "Old app version",
+  "adminSince": "since {time}",
+  "@adminSince": {"placeholders": {"time": {"type": "String"}}},
+  "adminLastSignal": "last signal {time}",
+  "@adminLastSignal": {"placeholders": {"time": {"type": "String"}}},
+  "adminLocationsTitle": "Last locations",
+  "adminLiveMapEmpty": "No positions yet today.",
+  "adminMapLabel": "Map of {count} staff positions",
+  "@adminMapLabel": {"placeholders": {"count": {"type": "String"}}},
+  "adminFresh": "Live",
+  "adminStale": "Old",
+  "adminLost": "Lost",
+  "adminBattery": "battery {pct}",
+  "@adminBattery": {"placeholders": {"pct": {"type": "String"}}},
+  "adminMock": "Fake GPS",
+  "adminApprox": "approximate",
+  "adminFromAttendance": "from attendance",
+  "adminTodayWork": "{visits} visits · {amount}",
+  "@adminTodayWork": {"placeholders": {"visits": {"type": "String"}, "amount": {"type": "String"}}},
+  "adminPrevDay": "Previous day",
+  "adminNextDay": "Next day",
+  "adminTodayDate": "Today, {date}",
+  "@adminTodayDate": {"placeholders": {"date": {"type": "String"}}},
+  "adminBoardEmpty": "No attendance on this date.",
+  "adminGroupNotStarted": "Not started",
+  "adminGroupOff": "Weekly off / holiday",
+  "adminGroupDone": "Day finished",
+  "adminFirstIn": "in {time}",
+  "@adminFirstIn": {"placeholders": {"time": {"type": "String"}}},
+  "adminLastOut": "out {time}",
+  "@adminLastOut": {"placeholders": {"time": {"type": "String"}}},
+  "adminLateBy": "late {duration}",
+  "@adminLateBy": {"placeholders": {"duration": {"type": "String"}}},
+  "adminDayStatus": "Status",
+  "adminFirstInLabel": "Work in",
+  "adminLastOutLabel": "Work out",
+  "adminDutyTime": "On duty",
+  "adminBreakTime": "Break",
+  "adminOvertime": "Overtime",
+  "adminOverrideTitle": "Change this day",
+  "adminOverrideHint": "Choose the day's status and write why. The punches and photos stay as they are; the staff member is told.",
+  "adminOverrideReason": "Reason (at least 5 letters)",
+  "adminOverrideReasonError": "Write a reason of at least 5 letters.",
+  "adminOverrideRemove": "Remove the change",
+  "adminOverrideSave": "Save change",
+  "adminOverrideConfirmTitle": "Change {name}'s day, {date}?",
+  "@adminOverrideConfirmTitle": {"placeholders": {"name": {"type": "String"}, "date": {"type": "String"}}},
+  "adminOverrideConfirmBody": "New status: {status}\nReason: {reason}\nIt is saved on the server at once and the staff member is told.",
+  "@adminOverrideConfirmBody": {"placeholders": {"status": {"type": "String"}, "reason": {"type": "String"}}},
+  "adminOverrideSaved": "Day changed.",
+  "adminOverrideRemoved": "Change removed. The day follows its punches again.",
+  "adminOverrideHistory": "Changes",
+  "adminErpSyncState": "ERP: {state}",
+  "@adminErpSyncState": {"placeholders": {"state": {"type": "String"}}},
+  "adminErpSynced": "accepted",
+  "adminErpRefused": "refused",
+  "adminRuleFutureDate": "A day after today cannot be changed.",
+  "adminRuleOwnDay": "You cannot change your own attendance.",
+  "adminRuleLocked": "The ERP has finalised payroll for this day; it cannot be changed.",
+  "adminInboxTitle": "Needs attention",
+  "adminInboxHint": "Conflicts, tracking and other problems",
+  "adminInboxEmpty": "Nothing needs attention.",
+  "adminInboxResolve": "Mark handled",
+  "adminInboxResolved": "Marked handled.",
+  "adminCollectionsTitle": "Collections",
+  "adminCollectionsHint": "Today's receipts, pending in ERP, conflicts",
+  "adminCashHint": "Cash with each staff member and deposits",
+  "adminPromisesTitle": "Promises",
+  "adminPromisesHint": "Due today and broken without follow-up",
+  "adminLookupTitle": "Find",
+  "adminLookupHint": "Customer, staff, phone or code",
+  "adminLookupHelp": "Type at least 2 letters and search.",
+  "adminOnlyReturned": "returned invoice only",
+  "adminApprovalsTitle": "Approvals",
+  "adminApprovalsHint": "Leave, pins, tags and new phones",
+  "adminStaffTitle": "Staff",
+  "adminStaffHint": "Everyone in your area, with their phone",
+  "adminTargetsTitle": "Targets",
+  "adminTargetsHint": "Today's daily target of each staff member",
+  "adminFilterToday": "Today",
+  "adminNothingHere": "Nothing to show.",
+  "adminNothingWaiting": "Nothing waiting.",
+  "adminRowsTotal": "{count} · {amount}",
+  "@adminRowsTotal": {"placeholders": {"count": {"type": "String"}, "amount": {"type": "String"}}},
+  "adminStatusConflict": "Conflict",
+  "adminStatusPostFailed": "ERP posting failed",
+  "adminStatusVoided": "Voided",
+  "adminStatusRefunded": "Refunded",
+  "adminMethodCash": "Cash",
+  "adminMethodBank": "Bank",
+  "adminReceiptNo": "Receipt",
+  "adminCollector": "Collected by",
+  "adminMethod": "Method",
+  "adminRecordedAt": "Recorded",
+  "adminVoidTitle": "Void this collection",
+  "adminVoidConfirm": "Void",
+  "adminVoidDone": "Collection voided.",
+  "adminMoneyLine": "{amount} from {customer}",
+  "@adminMoneyLine": {"placeholders": {"amount": {"type": "String"}, "customer": {"type": "String"}}},
+  "adminReceiptLine": "Receipt {receipt} · {collector}",
+  "@adminReceiptLine": {"placeholders": {"receipt": {"type": "String"}, "collector": {"type": "String"}}},
+  "adminResolveRetry": "Send to the ERP again",
+  "adminResolveAdvance": "Post as advance",
+  "adminResolveRefund": "Refund to the customer",
+  "adminResolveDone": "Decision saved.",
+  "adminCashLimit": "limit {amount}",
+  "@adminCashLimit": {"placeholders": {"amount": {"type": "String"}}},
+  "adminDepositsTitle": "Latest deposits",
+  "adminNonCash": "non-cash {amount}",
+  "@adminNonCash": {"placeholders": {"amount": {"type": "String"}}},
+  "adminBrokenNoFollowUp": "Broken, not followed up",
+  "adminPaidTowards": "paid {amount}",
+  "@adminPaidTowards": {"placeholders": {"amount": {"type": "String"}}},
+  "adminAttempt": "attempt {n}",
+  "@adminAttempt": {"placeholders": {"n": {"type": "String"}}},
+  "adminApprove": "Approve",
+  "adminApproved": "Approved.",
+  "adminRejected": "Rejected.",
+  "adminLeaveTitle": "Leave requests",
+  "adminLeaveDates": "{from} – {to} ({days} days)",
+  "@adminLeaveDates": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}, "days": {"type": "String"}}},
+  "adminLeaveCasual": "Casual",
+  "adminLeaveSick": "Sick",
+  "adminLeaveOther": "Other",
+  "adminPinDistance": "picked {distance} away",
+  "@adminPinDistance": {"placeholders": {"distance": {"type": "String"}}},
+  "adminPinFirst": "first pin",
+  "adminTagsTitle": "Customer tags",
+  "adminTagCleared": "Balance cleared — remove the tag?",
+  "adminTagAsked": "tagged by {name}",
+  "@adminTagAsked": {"placeholders": {"name": {"type": "String"}}},
+  "adminOutstanding": "owes {amount}",
+  "@adminOutstanding": {"placeholders": {"amount": {"type": "String"}}},
+  "adminDevicesTitle": "Phones",
+  "adminDeviceReinstall": "likely a reinstall",
+  "adminDeviceUnsafe": "rooted or emulator",
+  "adminDeviceApproveNote": "An older phone of this person may be signed out.",
+  "adminDevicePending": "Waiting for approval",
+  "adminDeviceUnbound": "Unbound",
+  "adminStaffFilterHint": "Filter by name, phone or code",
+  "adminInactive": "inactive",
+  "adminActive": "Active",
+  "adminRole": "Role",
+  "adminRoleSuperAdmin": "Super admin",
+  "adminRoleAreaManager": "Area manager",
+  "adminRoleBranchManager": "Branch manager",
+  "adminRoleFieldStaff": "Field staff",
+  "adminRoleViewer": "Viewer",
+  "adminEmployeeCode": "Employee code",
+  "adminPhone": "Phone",
+  "adminCashLimitLabel": "Cash limit",
+  "adminLastLogin": "Last login",
+  "adminPhoneHealth": "Their phone",
+  "adminAppVersion": "App version",
+  "adminLastSync": "Last sync",
+  "adminWaitingOnPhone": "Waiting on the phone",
+  "adminWaitingCounts": "{items} items · {photos} photos",
+  "@adminWaitingCounts": {"placeholders": {"items": {"type": "String"}, "photos": {"type": "String"}}},
+  "adminPhotosFailed": "Photos failed",
+  "adminOn": "On",
+  "adminLocationPermission": "Location permission",
+  "adminTargetsNote": "The app's daily targets for today; working days only.",
+  "adminDayOff": "Day off",
+  "adminVisitsTarget": "{visits} visits",
+  "@adminVisitsTarget": {"placeholders": {"visits": {"type": "String"}}},
+  "adminTargetPersonal": "personal",
+  "adminTargetBranch": "branch default",
+  "adminRuleAlreadyDecided": "Someone already decided this.",
+  "adminRuleOwnLeave": "You cannot decide your own leave.",
+  "adminRuleRefused": "The server refused: {reason}",
+  "@adminRuleRefused": {"placeholders": {"reason": {"type": "String"}}},
+  "adminSectionOffice": "Office",
+  "adminHrTitle": "HR and salary",
+  "adminHrErpNote": "These are the ERP's own figures for the month.",
+  "adminHrAttendance": "Attendance (ERP)",
+  "adminHrPayable": "Days paid",
+  "adminHrDeducted": "Days deducted",
+  "adminHrLocal": "The ERP has not answered; these are the app's own counts.",
+  "adminHrPayslip": "Payslip",
+  "adminHrNoPayslip": "No payslip for this month yet.",
+  "adminHrGross": "Gross",
+  "adminHrDeductions": "Deductions",
+  "adminHrNet": "Net",
+  "adminHrPaid": "Paid",
+  "adminHrUnpaid": "Unpaid",
+  "adminHrFinal": "Final",
+  "adminHrDraft": "Draft — may change",
+  "adminHrAdvance": "Advance still owed",
+  "adminHrTarget": "ERP target",
+  "adminHrCollectionTarget": "Collection target",
+  "adminHrCollected": "Collected",
+  "adminHrSalesTarget": "Sales target",
+  "adminHrSales": "Sales",
+  "adminPrevMonth": "Previous month",
+  "adminNextMonth": "Next month",
+  "adminHrQualityTitle": "HR data problems",
+  "adminHrQualityHint": "Staff without an ERP employee, refused attendance",
+  "adminHrSyncOff": "The ERP HR link is off; nothing is sent to the ERP.",
+  "adminHrUnlinked": "No ERP employee",
+  "adminHrWaiting": "{count} waiting",
+  "@adminHrWaiting": {"placeholders": {"count": {"type": "String"}}},
+  "adminHrProblems": "Refused by the ERP",
+  "adminNoticesTitle": "Notices",
+  "adminNoticesHint": "Send a notice and see who read it",
+  "adminNoticeNew": "New notice",
+  "adminNoticeRead": "{read} of {total} read",
+  "@adminNoticeRead": {"placeholders": {"read": {"type": "String"}, "total": {"type": "String"}}},
+  "adminNoticeReadAt": "read {time}",
+  "@adminNoticeReadAt": {"placeholders": {"time": {"type": "String"}}},
+  "adminNoticeNotRead": "not read yet",
+  "adminNoticeTitleBn": "Title (Bangla)",
+  "adminNoticeBodyBn": "Message (Bangla)",
+  "adminNoticeTitleEn": "Title (English, optional)",
+  "adminNoticeBodyEn": "Message (English, optional)",
+  "adminNoticeRequired": "Required",
+  "adminNoticeAck": "Ask everyone to confirm they read it",
+  "adminNoticeEveryone": "It goes to everyone in your area.",
+  "adminNoticeSend": "Send",
+  "adminNoticeSendTitle": "Send this notice?",
+  "adminNoticeSent": "Notice sent.",
+  "adminAuditTitle": "Audit log",
+  "adminAuditHint": "Who changed what, day by day",
+  "adminSaved": "Saved.",
+  "adminSettingsTitle": "Settings",
+  "adminSettingsHint": "Duty hours, rules and limits (view)",
+  "adminSettingsReadOnly": "Read only here. Change settings in admin-web, where each has its own form.",
+  "adminSystemTitle": "ERP and sync",
+  "adminSystemHint": "ERP link, sync from ERP, phones' sync",
+  "adminErpOk": "ERP link is working",
+  "adminErpTrouble": "ERP link has problems",
+  "adminErpMode": "Mode",
+  "adminErpWaiting": "Waiting to post",
+  "adminErpFailedLabel": "Failed to post",
+  "adminErpFailures": "Failures in a row",
+  "adminErpSyncNow": "Sync from ERP now",
+  "adminErpSyncNote": "Customers changed in the ERP are pulled in the background. Money is never changed.",
+  "adminErpSyncQueued": "ERP sync started.",
+  "adminPhonesSync": "Phones",
+  "adminPendingItems": "{count} waiting",
+  "@adminPendingItems": {"placeholders": {"count": {"type": "String"}}},
+  "adminAccountTitle": "Account",
+  "adminResetPassword": "Reset password",
+  "adminResetNote": "A temporary password is made; they must change it at the next login.",
+  "adminTempPassword": "Temporary password",
+  "adminCopy": "Copy",
+  "adminDeactivate": "Deactivate",
+  "adminDeactivateNote": "They are signed out and cannot log in. Their saved work stays.",
+  "adminActivate": "Activate",
+  "adminUnbind": "Unbind phone",
+  "adminUnbindNote": "The phone is signed out; it needs approval to be used again.",
+  "adminSectionToday": "Today",
+  "adminSectionMoney": "Money",
+  "adminSectionTechnical": "Office · technical",
+  "adminNoInternet": "No internet",
+  "adminNoInternetBanner": "No internet. Admin screens show the last loaded data until the phone is online again.",
+  "adminServerTitle": "Server problem",
+  "adminServerProblem": "The server or the ERP did not answer. Your internet is fine — try again in a moment.",
+  "adminServerShowingLast": "Server or ERP problem — showing what was loaded at {time}. Pull down to try again.",
+  "@adminServerShowingLast": {"placeholders": {"time": {"type": "String"}}},
+  "adminServerAction": "The server or the ERP did not answer. Nothing was saved — try again in a moment.",
+  "adminAsOfUpdating": "As of {time} · updating…",
+  "@adminAsOfUpdating": {"placeholders": {"time": {"type": "String"}}},
+  "adminAsOfUpdatingProgress": "As of {time} · updating {done}/{total} · {pct}",
+  "@adminAsOfUpdatingProgress": {"placeholders": {"time": {"type": "String"}, "done": {"type": "String"}, "total": {"type": "String"}, "pct": {"type": "String"}}},
+  "adminLoadingProgress": "Loading {done}/{total} · {pct}",
+  "@adminLoadingProgress": {"placeholders": {"done": {"type": "String"}, "total": {"type": "String"}, "pct": {"type": "String"}}},
+  "adminPinReviewTitle": "Pin correction",
+  "adminPinCurrent": "Current pin",
+  "adminPinProposed": "Proposed",
+  "adminPinMove": "Moves {distance}",
+  "@adminPinMove": {"placeholders": {"distance": {"type": "String"}}},
+  "adminPinMoveLabel": "Pin moves",
+  "adminPinAccuracy": "accuracy ±{distance}",
+  "@adminPinAccuracy": {"placeholders": {"distance": {"type": "String"}}},
+  "adminPinAccuracyLabel": "GPS accuracy",
+  "adminPinPhoneAway": "Phone was away",
+  "adminPinMethodGps": "GPS at the door",
+  "adminPinMethodMap": "Picked on the map",
+  "adminPinHasPhoto": "photo",
+  "adminPinPhoto": "Photo",
+  "adminPinPhotoFailed": "The photo could not be loaded.",
+  "adminPinMockWarn": "The phone reported a fake location when this pin was picked. Check before approving.",
+  "adminPinAutoApplied": "Already applied: the customer had no pin.",
+  "adminPinOpenCustomer": "Open customer",
+  "adminPinNoPoint": "No position was sent with this correction.",
+  "adminPinBy": "Proposed by",
+  "adminPinDecided": "This correction has been decided.",
+  "adminLiveAutoRefresh": "Updates every minute while this screen is open.",
+  "adminLiveShowAll": "Show everyone",
+  "adminLiveCluster": "{count} staff here — tap to zoom in",
+  "@adminLiveCluster": {"placeholders": {"count": {"type": "String"}}},
+  "adminLastSeen": "seen {time}",
+  "@adminLastSeen": {"placeholders": {"time": {"type": "String"}}},
+  "adminBatteryLabel": "Battery",
+  "adminLiveMockWarn": "This phone reports a fake location.",
+  "adminCall": "Call",
+  "adminRouteToday": "Today's route",
+  "adminRouteEmpty": "No route on this day.",
+  "adminRouteStops": "Stops",
+  "adminRouteStopUnknown": "No customer nearby",
+  "adminRouteFromPin": "{distance} from the pin",
+  "@adminRouteFromPin": {"placeholders": {"distance": {"type": "String"}}},
+  "adminRouteVisited": "visit recorded",
+  "adminMonthTitle": "Attendance by month",
+  "adminWdSat": "Sat",
+  "adminWdSun": "Sun",
+  "adminWdMon": "Mon",
+  "adminWdTue": "Tue",
+  "adminWdWed": "Wed",
+  "adminWdThu": "Thu",
+  "adminWdFri": "Fri",
+  "adminCalPresent": "Present",
+  "adminCalLate": "Late",
+  "adminCalHalfDay": "Half day",
+  "adminCalAbsent": "Absent",
+  "adminCalLeave": "Leave",
+  "adminCalOff": "Off / holiday",
+  "adminCalOpen": "Today, still open",
+  "adminCalNoRecord": "No record",
+  "adminCalOverridden": "Changed by admin",
+  "adminCalDay": "{date}: {status}",
+  "@adminCalDay": {"placeholders": {"date": {"type": "String"}, "status": {"type": "String"}}},
+  "adminCalTapHint": "Tap a day to see it or change it.",
+  "adminMonthLog": "Admin changes this month",
+  "adminMonthLogEmpty": "No admin changes this month.",
+  "adminMonthLogLine": "{date}: {from} → {to}",
+  "@adminMonthLogLine": {"placeholders": {"date": {"type": "String"}, "from": {"type": "String"}, "to": {"type": "String"}}},
+  "adminOverrideMissing": "You can see this day, but changing it needs the \"attendance.override\" permission. Ask the owner to add it to your role on admin-web.",
+  "adminOverrideAnyDay": "Any earlier day can be changed with the arrows above; a later day cannot.",
+  "attOverrideSentence": "Your attendance on {date} was marked \"{status}\" by {admin}: {reason}",
+  "@attOverrideSentence": {"placeholders": {"date": {"type": "String"}, "status": {"type": "String"}, "admin": {"type": "String"}, "reason": {"type": "String"}}},
+  "attOverrideAnAdmin": "an admin",
+  "adminOverrideAsRecorded": "As recorded",
+  "actionClear": "Clear",
+  "adminYes": "Yes",
+  "adminNo": "No",
+  "adminReasonLabel": "Reason",
+  "adminSettingsSearch": "Search settings",
+  "adminSettingsChangedOnly": "Changed from default only",
+  "adminSettingDefault": "Default",
+  "adminSettingGlobal": "All branches",
+  "adminSettingBranch": "This branch",
+  "adminSettingDeprecated": "Not used any more",
+  "adminSettingDeprecatedNote": "The server no longer reads this setting; it is kept for older apps.",
+  "adminSettingBetween": "{min} to {max}",
+  "@adminSettingBetween": {"placeholders": {"min": {"type": "String"}, "max": {"type": "String"}}},
+  "adminSettingAtLeast": "At least {min}",
+  "@adminSettingAtLeast": {"placeholders": {"min": {"type": "String"}}},
+  "adminSettingAtMost": "At most {max}",
+  "@adminSettingAtMost": {"placeholders": {"max": {"type": "String"}}},
+  "adminSettingNow": "Now",
+  "adminSettingFrom": "Set for",
+  "adminSettingDefaultValue": "Default value",
+  "adminSettingAllowed": "Allowed",
+  "adminSettingOptions": "Options",
+  "adminSettingPerBranch": "Can differ by branch",
+  "adminSettingUpdated": "Last changed",
+  "adminAuditAll": "All",
+  "adminAuditWhoTarget": "{actor} → {target}",
+  "@adminAuditWhoTarget": {"placeholders": {"actor": {"type": "String"}, "target": {"type": "String"}}},
+  "adminAuditBy": "By",
+  "adminAuditAbout": "About",
+  "adminAuditWhen": "When",
+  "adminAuditChanges": "What changed",
+  "adminAuditDiffLine": "{field}: {before} to {after}",
+  "@adminAuditDiffLine": {"placeholders": {"field": {"type": "String"}, "before": {"type": "String"}, "after": {"type": "String"}}},
+  "bootstrapFailedOffline": "No internet connection. Connect and try again; it continues from what is already downloaded.",
+  "bootstrapFailedSlow": "The server is answering slowly. Try again; it continues from where it stopped.",
+  "bootstrapFailedServer": "The server had a problem. Try again in a moment.",
+  "bootstrapFailedOther": "Could not download ({code}). Try again.",
+  "@bootstrapFailedOther": {"placeholders": {"code": {"type": "String"}}},
+  "bootstrapResumeNote": "{count} records are already saved on the phone.",
+  "@bootstrapResumeNote": {"placeholders": {"count": {"type": "String"}}},
+  "snapshotRunning": "Downloading · {count} so far",
+  "@snapshotRunning": {"placeholders": {"count": {"type": "String"}}},
+  "snapshotStopped": "Download paused · {count} so far",
+  "@snapshotStopped": {"placeholders": {"count": {"type": "String"}}},
+  "adminInboxOpen": "Open",
+  "adminInboxSnoozed": "Snoozed",
+  "adminInboxNoneSnoozed": "Nothing is snoozed.",
+  "adminInboxDue": "{amount} due {date}",
+  "@adminInboxDue": {"placeholders": {"amount": {"type": "String"}, "date": {"type": "String"}}},
+  "adminBrokeTimes": "broke {n} times",
+  "@adminBrokeTimes": {"placeholders": {"n": {"type": "String"}}},
+  "adminSeverity": "Priority",
+  "adminSeverityCritical": "Critical",
+  "adminSeverityHigh": "High",
+  "adminSeverityMedium": "Medium",
+  "adminSeverityLow": "Low",
+  "adminCustomer": "Customer",
+  "adminPromisedAmount": "Promised",
+  "adminPromisedDate": "Promised for",
+  "adminBreakCount": "Broken promises",
+  "adminRaisedAt": "Raised",
+  "adminOpenCustomer": "Open customer",
+  "adminOpenStaff": "Open staff",
+  "adminOpenItem": "Open",
+  "adminSnooze": "Snooze",
+  "adminSnoozeHour": "1 hour",
+  "adminSnoozeTomorrow": "Tomorrow 9 AM",
+  "adminSnoozeThreeDays": "3 days",
+  "adminInboxSnoozedUntil": "Snoozed until {time}.",
+  "@adminInboxSnoozedUntil": {"placeholders": {"time": {"type": "String"}}},
+  "adminPromisesToday": "Today",
+  "adminPromisesByCustomer": "By customer",
+  "adminBrokenPeriod": "Broken promises, {from} – {to}",
+  "@adminBrokenPeriod": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
+  "adminBrokenTotals": "{customers} customers · {broken} broken · {partial} partly kept",
+  "@adminBrokenTotals": {"placeholders": {"customers": {"type": "String"}, "broken": {"type": "String"}, "partial": {"type": "String"}}},
+  "adminBrokenNotBalance": "Amounts are what the promises said, not a balance.",
+  "adminBrokenCounts": "{broken} broken, {partial} partly",
+  "@adminBrokenCounts": {"placeholders": {"broken": {"type": "String"}, "partial": {"type": "String"}}},
+  "adminBrokenAllTime": "{n} in all",
+  "@adminBrokenAllTime": {"placeholders": {"n": {"type": "String"}}},
+  "adminLastPromise": "last {date}",
+  "@adminLastPromise": {"placeholders": {"date": {"type": "String"}}},
+  "adminBrokenTruncated": "Only the 500 largest are shown.",
+  "promiseByMe": "Me",
+  "detailInvoices": "Invoice",
+  "detailInvoiceNo": "Invoice {no}",
+  "@detailInvoiceNo": {"placeholders": {"no": {"type": "String"}}},
+  "promiseOwnerIs": "customer of {name}",
+  "@promiseOwnerIs": {"placeholders": {"name": {"type": "String"}}},
+  "promisePaidByCollection": "Paid {amount} on {date}, collected by {name}",
+  "@promisePaidByCollection": {"placeholders": {"amount": {"type": "String"}, "date": {"type": "String"}, "name": {"type": "String"}}},
+  "promisePaidByErp": "ERP payment {amount} on {date}",
+  "@promisePaidByErp": {"placeholders": {"amount": {"type": "String"}, "date": {"type": "String"}}},
+  "promiseCollectedBy": "collected by {name}",
+  "@promiseCollectedBy": {"placeholders": {"name": {"type": "String"}}},
+  "promisePaidAtOffice": "paid at the office",
+  "promiseRegisteredBy": "in the ERP by {name}",
+  "@promiseRegisteredBy": {"placeholders": {"name": {"type": "String"}}},
+  "promisePendingInErp": "pending in ERP",
+  "adminTargetsMonthly": "Monthly (ERP)",
+  "adminTargetsDaily": "Daily (field)",
+  "adminPaceAhead": "Ahead",
+  "adminPaceOn": "On pace",
+  "adminPaceBehind": "Behind",
+  "adminPaceNoTarget": "No target",
+  "adminTargetProgress": "{done} of {target} · {pct}",
+  "@adminTargetProgress": {"placeholders": {"done": {"type": "String"}, "target": {"type": "String"}, "pct": {"type": "String"}}},
+  "adminTargetNone": "{done}, no target set",
+  "@adminTargetNone": {"placeholders": {"done": {"type": "String"}}},
+  "adminTargetsExpected": "By today about {pct}% of the month is gone (the line on each bar).",
+  "@adminTargetsExpected": {"placeholders": {"pct": {"type": "String"}}},
+  "adminTargetsCounts": "{linked} of {all} linked to the ERP · {behind} behind on collection",
+  "@adminTargetsCounts": {"placeholders": {"linked": {"type": "String"}, "all": {"type": "String"}, "behind": {"type": "String"}}},
+  "adminTargetsErpNote": "ERP figures, as the ERP sent them. Field collections are shown on the Daily tab, never added to these.",
+  "adminTargetsStale": "The ERP could not be reached. Showing its answer from {time}.",
+  "@adminTargetsStale": {"placeholders": {"time": {"type": "String"}}},
+  "adminTargetsHrOff": "ERP HR sync is off, so monthly ERP targets cannot be shown here. Daily field targets still work.",
+  "adminTargetNotLinked": "Not linked to an ERP employee: no ERP target.",
+  "adminTargetEdit": "Set target",
+  "adminTargetFor": "Monthly ERP target for {month}",
+  "@adminTargetFor": {"placeholders": {"month": {"type": "String"}}},
+  "adminTargetNotes": "Note (optional)",
+  "adminTargetAmountError": "Enter at least one amount in taka.",
+  "adminTargetSetTitle": "Set this target?",
+  "adminTargetRemoveTitle": "Remove this target?",
+  "adminTargetRemove": "Remove target",
+  "adminTargetErpNote": "Saved in the ERP at once.",
+  "adminTargetSaved": "Target saved in the ERP.",
+  "adminTargetRemoved": "Target removed.",
+  "adminTargetErpRejected": "The ERP refused it: {message}",
+  "@adminTargetErpRejected": {"placeholders": {"message": {"type": "String"}}},
+  "adminFieldMonthToDate": "Field, month to date",
+  "adminErpAsOf": "ERP as of {time}",
+  "@adminErpAsOf": {"placeholders": {"time": {"type": "String"}}},
+  "adminErpSource": "ERP: {name}",
+  "@adminErpSource": {"placeholders": {"name": {"type": "String"}}},
+  "adminErpCorrectionTitle": "Corrected in the ERP",
+  "attOverrideStatusErp": "Corrected in the ERP: {status}",
+  "@attOverrideStatusErp": {"placeholders": {"status": {"type": "String"}}},
+  "adminStatsTitle": "Work and ranking",
+  "adminStatsDay": "Day",
+  "adminStatsMonth": "Month",
+  "adminStatsNone": "No work recorded for this person in this period.",
+  "adminStatsPlace": "{what}: {place} of {count}",
+  "@adminStatsPlace": {"placeholders": {"what": {"type": "String"}, "place": {"type": "String"}, "count": {"type": "String"}}},
+  "adminStatsVisits": "Visits",
+  "adminStatsVisitsCount": "Visits",
+  "adminStatsUnique": "Customers visited",
+  "adminStatsCowork": "Joint visits",
+  "adminStatsDistance": "Distance",
+  "adminStatsKm": "{km} km",
+  "@adminStatsKm": {"placeholders": {"km": {"type": "String"}}},
+  "adminStatsCollections": "Collections",
+  "adminStatsCollected": "Collected ({count})",
+  "@adminStatsCollected": {"placeholders": {"count": {"type": "String"}}},
+  "adminStatsInErp": "In the ERP",
+  "adminStatsErpTitle": "The ERP's own figure",
+  "adminStatsErpCollected": "Collected",
+  "adminStatsErpField": "From the field app",
+  "adminStatsErpOffice": "At the office",
+  "adminStatsErpSales": "Sales ({count})",
+  "@adminStatsErpSales": {"placeholders": {"count": {"type": "String"}}},
+  "adminStatsErpNote": "Not added to field money",
+  "adminStatsNotLinked": "Not linked to an ERP employee: no ERP figure.",
+  "adminStatsErpNone": "The ERP did not answer; its figure is not shown.",
+  "adminStatsPromises": "Promises",
+  "adminStatsMade": "Made",
+  "adminStatsKept": "Kept",
+  "adminStatsBroken": "Broken",
+  "adminStatsPartial": "Partly kept",
+  "adminStatsRepeat": "Promised again and again: {count} customers",
+  "@adminStatsRepeat": {"placeholders": {"count": {"type": "String"}}},
+  "adminStatsRepeatLine": "{count} promises · {broken} broken",
+  "@adminStatsRepeatLine": {"placeholders": {"count": {"type": "String"}, "broken": {"type": "String"}}},
+  "adminStatsRepeatTitle": "Promised again and again",
+  "adminStatsSeeAll": "See all",
+  "adminStatsFieldWork": "Field work",
+  "adminStatsPins": "Pins",
+  "adminStatsPinsLine": "{approved} approved · {rejected} rejected · {pending} waiting · {set} set directly",
+  "@adminStatsPinsLine": {"placeholders": {"approved": {"type": "String"}, "rejected": {"type": "String"}, "pending": {"type": "String"}, "set": {"type": "String"}}},
+  "adminStatsPlaces": "Places created",
+  "adminStatsPhones": "Phone numbers",
+  "adminStatsPhonesLine": "{added} added · {removed} removed",
+  "@adminStatsPhonesLine": {"placeholders": {"added": {"type": "String"}, "removed": {"type": "String"}}},
+  "adminStatsTags": "Tag requests",
+  "adminStatsNotes": "Notes",
+  "adminStatsAttendance": "Attendance",
+  "adminStatsPresent": "Present days",
+  "adminStatsLate": "Late days",
+  "adminStatsRanking": "Ranking",
+  "adminStatsPinPending": "Waiting",
+  "adminStatsPinApproved": "Approved",
+  "adminStatsPinRejected": "Rejected",
+  "adminStatsPinAuto": "Applied automatically",
+  "adminStatsPinSet": "Set directly",
+  "addrErpLabel": "ERP",
+  "addrErpLabelLong": "ERP address",
+  "addrSecondaryLabel": "Second address",
+  "addrAddedBy": "Added by {who}",
+  "@addrAddedBy": {"placeholders": {"who": {"type": "String"}}},
+  "addrChangedBy": "Changed by {who}",
+  "@addrChangedBy": {"placeholders": {"who": {"type": "String"}}},
+  "addrOffice": "Office",
+  "addrWaitingSend": "Waiting to send",
+  "addrPendingChip": "Waiting for approval",
+  "addrRequestWaitingSend": "Request waiting to send",
+  "addrPendingEdit": "Asked to change it to: {text}",
+  "@addrPendingEdit": {"placeholders": {"text": {"type": "String"}}},
+  "addrPendingRemove": "Asked to remove it",
+  "addrReasonIs": "Reason: {reason}",
+  "@addrReasonIs": {"placeholders": {"reason": {"type": "String"}}},
+  "addrOfflineConflict": "Someone else added an address first, so yours was sent for approval. Nothing to retry.",
+  "addrOfflineConflictShort": "Added offline while another address existed",
+  "addrAdd": "Add address",
+  "addrRequestEdit": "Ask to change",
+  "addrRequestRemove": "Ask to remove",
+  "addrEditDirect": "Edit",
+  "addrRemoveDirect": "Remove",
+  "addrHistory": "Address history",
+  "addrReasonLabel": "Reason",
+  "addrErrEmpty": "Write the address",
+  "addrErrSame": "This is the address already saved",
+  "addrErrTooLong": "Keep the address within {max} characters",
+  "@addrErrTooLong": {"placeholders": {"max": {"type": "String"}}},
+  "addrErrReasonShort": "Write a reason of at least {min} characters",
+  "@addrErrReasonShort": {"placeholders": {"min": {"type": "String"}}},
+  "addrErrReasonLong": "Keep the reason within {max} characters",
+  "@addrErrReasonLong": {"placeholders": {"max": {"type": "String"}}},
+  "addrSendRequest": "Send request",
+  "addrAddTitle": "Add a second address",
+  "addrAddNote": "The ERP address stays as it is. Once added, changing or removing this address needs approval.",
+  "addrRequestEditTitle": "Ask to change the second address",
+  "addrRequestRemoveTitle": "Ask to remove the second address",
+  "addrRequestNote": "The current address stays until a manager decides. Works without internet; it is sent when you are online.",
+  "addrEditDirectTitle": "Change the second address",
+  "addrRemoveDirectTitle": "Remove the second address",
+  "addrDirectNote": "Applied at once for everyone, no approval needed. Works without internet; it is sent when you are online.",
+  "addrSaved": "Address added",
+  "addrRequested": "Request sent for approval",
+  "addrChanged": "Address changed",
+  "addrRemoved": "Address removed",
+  "addrHistoryEmpty": "No changes yet",
+  "addrHistoryOffline": "No internet. Address history needs internet.",
+  "addrStatusApplied": "Applied",
+  "addrStatusPending": "Waiting",
+  "addrStatusApproved": "Approved",
+  "addrStatusRejected": "Rejected",
+  "addrStatusSuperseded": "Replaced",
+  "addrKindAdded": "Added",
+  "addrKindSetByOffice": "Set by the office",
+  "addrKindRemovedByOffice": "Removed by the office",
+  "addrKindEditRequest": "Request to change",
+  "addrKindConflictRequest": "Added offline, sent for approval",
+  "addrKindRemoveRequest": "Request to remove",
+  "addrDecidedBy": "Decided by {who}",
+  "@addrDecidedBy": {"placeholders": {"who": {"type": "String"}}},
+  "addrPrevious": "Before: {text}",
+  "@addrPrevious": {"placeholders": {"text": {"type": "String"}}},
+  "adminAddressTitle": "Address requests",
+  "adminAddressNow": "Now: {text}",
+  "@adminAddressNow": {"placeholders": {"text": {"type": "String"}}},
+  "adminAddressErp": "ERP: {text}",
+  "@adminAddressErp": {"placeholders": {"text": {"type": "String"}}},
+  "syncEntityAddress": "Second address",
+  "addrDecidedNotice": "Your address request was decided"
+}

@@ -3,6 +3,12 @@
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
 
 ## [Unreleased]
+### In progress — M1 bootstrap (draft PR, NOT merged, does not compile yet)
+- Copy point: staff-app main `fce4dfd8cd960f1b40b908ba9455e1f5fe559f3f`. Package `staff_app` → `ashar_alo`, Android id `bd.asharalo.field` (Kotlin sources moved), launcher label "আশার আলো", method channel `bd.asharalo.field/permissions`, `config/live.env` gets `BUSINESS=ashar_alo`.
+- Removed: features `cash`, `tags`, `handovers`, `cowork`, `hr`, `places`, `prospects`, `requests`, `tasks`, the Howlader `admin` tab (the MF office tab is MF-7, FR-MF-307), and their tests; the sync centre's place and deposit cards, the shell's admin destination.
+- **Still to do for M1** (the branch has about 100 analyzer errors): the references to the removed features inside `visits` (co-work columns and chips), `today` (cash meter and warning), `customers` (tags, plans, invoices, returned invoices, ERP payments, fresh ERP pull), `map`/`reports`/`settings` and the tests that use them; then brand theme and launcher icon, l10n strings and glossary, `mf_lints`, Makefile/CI (no release job until M2 replaces the API layer, because the copy still calls Howlader routes), demo flavor, `docs/upstream-ports.md`.
+- Needs a Flutter toolchain (3.50.1 / Dart 3.14 was installed in the session sandbox; `flutter analyze` works there). Not run: any emulator or device.
+
 ### Changed — MF-2 built, MF-3 server part built (2026-12-04)
 - field-api: **A4** customers and loans (#72), **A5** sync: change feed, bootstrap, pull, push dispatcher, version gate (#73, contract **1.67.0**). admin-web: **W2** customers and loans pages (#60).
 - Pinned contract for the app: field-api **1.67.0** (first pull starts at `feedSeq` of the first bootstrap page).
