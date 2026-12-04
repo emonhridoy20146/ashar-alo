@@ -59,8 +59,8 @@ MF-1 starts when **all** of these are true:
 |---|---|---|---|---|
 | M1 | M | Bootstrap: copy staff-app at the gate commit; rename package/app id (`ashar_alo`, `bd.asharalo.field`); remove excluded features; brand theme (§2.2), launcher icon/splash, l10n bn/en with glossary; `config/live.env`; Makefile; `mf_lints`; CI (check + APK + GitHub Release), release keystore secrets; demo flavor with fake Ashar Alo data; `docs/upstream-ports.md`; `docs/CHANGELOG.md`. | 312, NFR-MF-MNT | ◐ (ashar-alo #5, brand/checks/CI PR: demo flavor open) |
 | A5 | A | MF sync: change feed writes from every MF write path, `/mf/sync/bootstrap`, `/mf/sync/pull` (settings/permissions/flags/me), `/mf/sync/push` dispatcher (entity registry), device sync state, version gate, `/mf/meta/app-config`. | 017, 180–184 | ☑ (field-api #73) |
-| M2 | M | Generated `mf_api_client`; auth (MF login, refresh, device approval states, forced password change), PIN/biometric, onboarding with MF privacy text, sync engine against `/mf/sync`, sync centre, logout safety, settings screen, version gate. | 020, 025, 032, 300, 301, 308, 309, 311 | ◐ auth, sync models, consent text done; release job after M3 |
-| M3 | M | Local tables customers/loans/lines/branches/staff; Home work list with chips; Customers tab with offline search and branch switch; customer page (profile, guarantor, loans, timeline); call customer/guarantor; navigate; read-only map with pay-state pins. | 044, 045, 047, 302–304 | ◐ data layer (schema 27, pull handlers) done; screens next |
+| M2 | M | Generated `mf_api_client`; auth (MF login, refresh, device approval states, forced password change), PIN/biometric, onboarding with MF privacy text, sync engine against `/mf/sync`, sync centre, logout safety, settings screen, version gate. | 020, 025, 032, 300, 301, 308, 309, 311 | ◐ auth, sync models, device identity, consent text done; release job after M3 |
+| M3 | M | Local tables customers/loans/lines/branches/staff; Home work list with chips; Customers tab with offline search and branch switch; customer page (profile, guarantor, loans, timeline); call customer/guarantor; navigate; read-only map with pay-state pins. | 044, 045, 047, 302–304 | ◐ data layer, loans section, matured badge done; map pins, work-list chips, ERP removal open |
 
 **Acceptance (MF-3):**
 1. Pushing to `main` produces a GitHub Release with a signed `ashar-alo-<version>-<run>.apk`; installing it over the previous build works.
@@ -71,9 +71,9 @@ MF-1 starts when **all** of these are true:
 ## Phase MF-4 — Collections (≈ 2 weeks)
 | PR | Repo | Content | FRs | Status |
 |---|---|---|---|---|
-| A6 | A | Collections (record via POST and sync, idempotency, receipt blocks, lifecycle, conflicts + resolve, void, overpay, anomaly flags, transactional outstanding), nightly integrity job, minimal inbox items for conflicts/overpaid/mismatch. | 070–080 | ☐ |
-| W3 | W | Collections list with totals, drawer, void dialog (names amount + customer), conflicts page with resolve, receipt print. | 073–080 | ☐ |
-| M4 | M | Collect flow (loan choice, keypad chips, methods, txn ref, review with amount in words, hold-to-confirm), receipt numbers from blocks, receipt image/PDF share, estimated outstanding label, Problems list, money kick-sync, FLAG_SECURE. | 070–072, 079, 305, NFR-MF-SEC-006 | ☐ |
+| A6 | A | Collections (record via POST and sync, idempotency, receipt blocks, lifecycle, conflicts + resolve, void, overpay, anomaly flags, transactional outstanding), nightly integrity job, minimal inbox items for conflicts/overpaid/mismatch. | 070–080 | ☑ (field-api #74) |
+| W3 | W | Collections list with totals, drawer, void dialog (names amount + customer), conflicts page with resolve, receipt print. | 073–080 | ◐ list, void, conflicts done (admin-web #61); drawer/print open |
+| M4 | M | Collect flow (loan choice, keypad chips, methods, txn ref, review with amount in words, hold-to-confirm), receipt numbers from blocks, receipt image/PDF share, estimated outstanding label, Problems list, money kick-sync, FLAG_SECURE. | 070–072, 079, 305, NFR-MF-SEC-006 | ◐ MF contract wiring, receipt wording done; hold-to-confirm, share image/PDF, FLAG_SECURE audit open |
 
 **Acceptance (MF-4):**
 1. Offline, staff records ৳500; the receipt shows a unique number and "ফোনে সংরক্ষিত"; back online it syncs once; replaying the same mutation (forced retry) returns `replayed` and the outstanding drops exactly once.
