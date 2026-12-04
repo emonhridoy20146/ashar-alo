@@ -1479,13 +1479,13 @@ class FakeFieldApi implements HttpClientAdapter {
       case ('POST', '/location/state'):
         // 1.58.0: unknown fields → 400, like field-api.
         final b = body as Json;
-        final events = (b['events'] as List).cast<Json>();
+        final events = (b['states'] as List).cast<Json>();
         const fields = {'at', 'kind', 'permission', 'gpsOn', 'batteryOptimized', 'reason'};
-        if (b.keys.any((k) => k != 'deviceId' && k != 'events') || events.any((e) => e.keys.any((k) => !fields.contains(k)))) {
+        if (b.keys.any((k) => k != 'deviceId' && k != 'states') || events.any((e) => e.keys.any((k) => !fields.contains(k)))) {
           return _json(400, _problem(400, 'VALIDATION_FAILED', 'Unknown field'));
         }
         locationStates.addAll(events);
-        return _json(200, {'accepted': events.length, 'rejected': const <Json>[]});
+        return _json(200, {'recorded': events.length});
       case ('POST', '/location/tracking-token'):
         // 1.49.0: no body; a points-only token bound to the session's device, valid about 24 h; rotates.
         final token = 'trk_fake${trackingTokenRequests.length + 1}';

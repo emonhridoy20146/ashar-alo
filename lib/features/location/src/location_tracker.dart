@@ -7,6 +7,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:material_ui/material_ui.dart' show Locale;
 
 import '../../../core/api/api_models.dart';
+import '../../../core/api/field_api.dart' show ApiException;
 import '../../../core/db/app_database.dart';
 import '../../../core/location/location_engine.dart';
 import '../../../core/location/tracking/filters.dart';
@@ -426,7 +427,16 @@ class LocationTracker {
       while (true) {
         final rows = await (_db.select(_db.locationQueue)..orderBy([(t) => OrderingTerm.asc(t.id)])..limit(500)).get();
         if (rows.isEmpty) break;
-        final r = await api.ingestPoints(deviceId: deviceId, points: [for (final x in rows) pointJson(x)]);
+        ({int accepted, Json? nextSampling}) r;
+        try {
+          r = await api.ingestPoints(deviceId: deviceId, points: [for (final x in rows) pointJson(x)]);
+        } on ApiException catch (e) {
+          // 422 OFF_DUTY: the server stores nothing outside duty (FR-MF-170); resending would repeat for ever.
+          if (e.statusCode != 422) rethrow;
+          await (_db.delete(_db.locationQueue)..where((t) => t.id.isSmallerOrEqualValue(rows.last.id))).go();
+          if (rows.length < 500) break;
+          continue;
+        }
         await (_db.delete(_db.locationQueue)..where((t) => t.id.isSmallerOrEqualValue(rows.last.id))).go();
         if (r.nextSampling != null) {
           _ref.read(serverSettingsProvider.notifier).state = {..._settings, 'location.sampling': r.nextSampling};

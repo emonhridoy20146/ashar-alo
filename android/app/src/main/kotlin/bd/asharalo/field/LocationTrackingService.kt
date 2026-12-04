@@ -687,7 +687,7 @@ class LocationTrackingService : Service() {
                 put("points", pointsArray)
                 if (statesArray.length() > 0) put("states", statesArray)
             } else {
-                put("events", statesArray)
+                put("states", statesArray)
             }
         }
 
@@ -723,6 +723,8 @@ class LocationTrackingService : Service() {
             if (code == 401 || code == 403) setAuthFailed(true)
             // 400 on states alone would repeat for ever: those are dropped (points are never dropped here).
             if (code == 400 && !withPoints) return
+            // 422 OFF_DUTY: the server stores nothing outside duty (FR-MF-170); resending would repeat for ever, so drop.
+            if (code == 422) return
             putBack()
         } catch (_: Exception) {
             putBack()
