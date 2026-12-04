@@ -118,6 +118,7 @@
   "consentVisible": "When tracking is on you will always see a notification and a status chip.",
   "consentPhotos": "Photos are taken only with the camera, with date, time and place.",
   "consentRetention": "Location points are deleted after 90 days.",
+  "consentMembers": "Member NID, phone and guarantor details are personal data. Use them for your work only; never share them.",
   "consentAgree": "I understand and agree",
   "consentVersion": "Privacy notice {version}",
   "@consentVersion": {

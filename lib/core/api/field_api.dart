@@ -115,8 +115,15 @@ class FieldApi {
   Future<AppConfig> appConfig() =>
       _call(() => _dio.get<dynamic>('/meta/app-config'), (d) => AppConfig.fromJson(d as Json));
 
-  Future<LoginResponse> login({required String phone, required String password}) => _call(
-        () => _dio.post<dynamic>('/auth/login', data: {'login': phone, 'password': password}),
+  /// MF contract `mfLogin`: without a `deviceId` the server treats the caller as the web (cookie, no refresh
+  /// token) and skips device approval, so the app always sends its device.
+  Future<LoginResponse> login({required String phone, required String password, String? deviceId, String? appVersion, String? deviceLabel}) => _call(
+        () => _dio.post<dynamic>('/auth/login', data: {
+          'login': phone,
+          'password': password,
+          'deviceId': ?deviceId,
+          if (deviceId != null) 'device': {'appVersion': ?appVersion, 'model': ?deviceLabel, 'os': 'android'},
+        }),
         (d) => LoginResponse.fromJson(d as Json),
       );
 

@@ -554,6 +554,12 @@ abstract class AppLocalizations {
   /// **'Location points are deleted after 90 days.'**
   String get consentRetention;
 
+  /// No description provided for @consentMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Member NID, phone and guarantor details are personal data. Use them for your work only; never share them.'**
+  String get consentMembers;
+
   /// No description provided for @consentAgree.
   ///
   /// In en, this message translates to:

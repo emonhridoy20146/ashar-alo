@@ -263,6 +263,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get consentRetention => 'Location points are deleted after 90 days.';
 
   @override
+  String get consentMembers =>
+      'Member NID, phone and guarantor details are personal data. Use them for your work only; never share them.';
+
+  @override
   String get consentAgree => 'I understand and agree';
 
   @override
