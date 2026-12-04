@@ -3,6 +3,8 @@
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
 
 ## [Unreleased]
+### Changed — M5b photo upload on the MF media contract
+- The media queue reads `MfMediaUpload` (`url`, empty when the file is already on the server) next to the older `uploadUrl`/`alreadyExists`; the presign and confirm paths are `/mf/media/upload-url` and `/mf/media/{id}/confirm` through the `/api/v1/mf` base. Camera photos only, kinds unchanged (`visit_photo`, `location_proof`, `selfie`).
 ### Changed — M5a visits, notes, promises, pins and contact attempts speak the MF contract
 - `geoFields` now sends `geo{lat,lng,accuracyM,mock,at}` (MF `MfGeoFix`); promises send `loanId`; pin proposals go up as `pin_proposal` with `{customerId, method, lat, lng, mock, accuracyM?, photoMediaId?, note?}` (a mock fix is sent as mock and refused by the server, visible in Problems — never dropped).
 - Pull handlers read the MF shapes: promise `createdBy` user ref + `loanId` + `paidTowardPoisha`; note `createdBy`; visit `user` ref; `pin_proposal` (`proposedBy`, `point`, `reason`). The fake API follows (pin rules, mock refusal). Tests: `mf_field_pull_test.dart`, pin flow tests updated to the MF body.
