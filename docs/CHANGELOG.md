@@ -3,6 +3,10 @@
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
 
 ## [Unreleased]
+### Changed — M5a visits, notes, promises, pins and contact attempts speak the MF contract
+- `geoFields` now sends `geo{lat,lng,accuracyM,mock,at}` (MF `MfGeoFix`); promises send `loanId`; pin proposals go up as `pin_proposal` with `{customerId, method, lat, lng, mock, accuracyM?, photoMediaId?, note?}` (a mock fix is sent as mock and refused by the server, visible in Problems — never dropped).
+- Pull handlers read the MF shapes: promise `createdBy` user ref + `loanId` + `paidTowardPoisha`; note `createdBy`; visit `user` ref; `pin_proposal` (`proposedBy`, `point`, `reason`). The fake API follows (pin rules, mock refusal). Tests: `mf_field_pull_test.dart`, pin flow tests updated to the MF body.
+- Still open in M5: photos (MF media upload, PR A7d), the Broken chip and Today's Work check against MF data.
 ### Added — release job (acceptance MF-3 #1)
 - CI job `apk` on push to main: builds the live APK (`config/live.env`, base URL `/api/v1/mf`; every call is under `/mf`), uploads it as an artifact and, when the release key is present, publishes a GitHub pre-release `ashar-alo-<version>-<run>.apk`. Owner secrets (once, `tool/make_release_keystore.sh`): `AA_KEYSTORE_B64`, `AA_KEYSTORE_PASSWORD`, `AA_KEY_ALIAS`, `AA_KEY_PASSWORD`, `GOOGLE_SERVICES_JSON`. Without the key main stays green and publishes no release (a debug key cannot update an installed app); without `GOOGLE_SERVICES_JSON` the build has no push.
 - Gradle signing env renamed `STAFF_*` → `AA_*`. Not run here: no Android SDK in this environment, so the first main push is the first real APK build; check the job log.

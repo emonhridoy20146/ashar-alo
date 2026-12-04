@@ -43,7 +43,7 @@ abstract class LocationEngine {
 /// `geo` + `geoUnavailableReason` fields for a mutation payload (1.2.0):
 /// geo is null when there is no fix, with the reason alongside.
 Map<String, dynamic> geoFields(GeoFix? fix, String? reason) =>
-    fix != null ? {'geo': fix.toJson()} : {'geo': null, 'geoUnavailableReason': reason ?? 'no_fix'};
+    fix != null ? {'geo': {...fix.toJson(), 'at': fix.fixAt.toUtc().toIso8601String()}} : {'geo': null, 'geoUnavailableReason': reason ?? 'no_fix'};
 
 class GeolocatorLocationEngine implements LocationEngine {
   @override

@@ -19,13 +19,13 @@ class NotePullHandler implements PullHandler {
   @override
   Future<void> upsert(AppDatabase db, String id, Json d) async {
     final clientId = (d['clientId'] as String?) ?? id;
-    final author = (d['author'] as Json?) ?? const {};
+    final author = ((d['createdBy'] ?? d['author']) as Json?) ?? const {};
     await db.into(db.notes).insertOnConflictUpdate(NotesCompanion.insert(
           clientId: clientId,
           serverId: Value(id),
           customerId: d['customerId'] as String,
           authorId: Value(author['id'] as String?),
-          authorName: Value(author['name'] as String?),
+          authorName: Value(author['name'] is Json ? ((author['name'] as Json)['bn'] ?? (author['name'] as Json)['en']) as String? : author['name'] as String?),
           category: Value((d['category'] as String?) ?? 'general'),
           body: (d['text'] as String?) ?? '',
           createdAt: DateTime.parse(d['createdAt'] as String).toUtc(),

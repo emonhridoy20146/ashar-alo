@@ -82,7 +82,8 @@ class VisitPullHandler implements PullHandler {
     final coWork = d['coWork'] as Json?;
     // A colleague's visit (FR-M-057): kept apart so my own counts stay mine; a joint visit I took part in is mine too.
     final me = await savedUserId(db);
-    final staffId = d['userId'] as String?;
+    final userRef = d['user'] is Json ? d['user'] as Json : null; // MF contract: a user ref; older shape userId/userName
+    final staffId = (userRef?['id'] ?? d['userId']) as String?;
     final partners = ((coWork?['participantIds'] as List?) ?? const []).cast<String>();
     if (isColleague(me: me, staffId: staffId) && !partners.contains(me)) {
       await upsertColleagueActivity(
@@ -91,7 +92,7 @@ class VisitPullHandler implements PullHandler {
         serverId: id,
         customerId: d['customerId'] as String,
         staffId: staffId!,
-        staffName: (d['userName'] as String?) ?? '',
+        staffName: (d['userName'] as String?) ?? (userRef?['name'] is Json ? ((userRef!['name'] as Json)['bn'] ?? '') as String : ''),
         at: DateTime.parse(d['checkInAt'] as String).toUtc(),
         outcome: (d['outcome'] as String?) ?? 'other',
       );
@@ -107,7 +108,7 @@ class VisitPullHandler implements PullHandler {
           lng: Value((geo['lng'] as num?)?.toDouble()),
           distanceToPinM: Value((d['distanceToPinM'] as num?)?.toInt()),
           syncState: const Value('synced'),
-          userId: Value(d['userId'] as String?),
+          userId: Value(staffId),
           coWorkSessionId: Value(coWork?['sessionId'] as String?),
           coWorkParticipantIdsJson: Value(coWork == null ? null : jsonEncode(coWork['participantIds'] ?? const [])),
         ));

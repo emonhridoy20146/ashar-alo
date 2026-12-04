@@ -144,7 +144,7 @@ class RecordCollection {
           'physicalReceiptNo': ?input.physicalReceiptNo,
           'recordedAt': recordedAt.toIso8601String(),
           'deviceTime': deviceTime.toIso8601String(),
-          ..._mfGeo(fix, noFixReason),
+          ...geoFields(fix, noFixReason),
           'visitClientId': ?input.visitClientId,
           'note': ?input.note,
         },
@@ -156,9 +156,3 @@ class RecordCollection {
   }
 }
 
-/// MF contract `MfGeoFix` (`at`, not `fixAt`) or the reason there is none.
-Map<String, dynamic> _mfGeo(GeoFix? fix, String? reason) {
-  if (fix == null) return {'geoUnavailableReason': reason ?? 'no_fix'};
-  final j = fix.toJson();
-  return {'geo': {'lat': j['lat'], 'lng': j['lng'], 'accuracyM': j['accuracyM'], 'mock': j['mock'], 'at': j['fixAt']}};
-}

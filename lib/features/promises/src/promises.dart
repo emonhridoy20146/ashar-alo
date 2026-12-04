@@ -62,6 +62,8 @@ const promiseMaxDaysAhead = 30;
 /// Stable 31-bit notification id for a promise clientId.
 int reminderIdFor(String clientId) => clientId.hashCode & 0x7fffffff;
 
+String? _bn(Object? n) => n is Json ? (n['bn'] ?? n['en']) as String? : n as String?;
+
 class PromisePullHandler implements PullHandler {
   @override
   String get entity => 'promise';
@@ -71,16 +73,19 @@ class PromisePullHandler implements PullHandler {
     // A colleague's promise (FR-M-057): kept apart so "my promises" and the reminders stay mine.
     // `ownerId` is the customer's assignee; who made the promise is `createdBy` (contract 1.31.0).
     final owner = d['ownerId'] as String?;
-    final maker = (d['createdBy'] as String?) ?? owner;
+    // MF contract: `createdBy` is a user ref {id, name{bn}}; the older shape was the id string.
+    final createdBy = d['createdBy'];
+    final makerRef = createdBy is Json ? createdBy : null;
+    final maker = makerRef != null ? makerRef['id'] as String? : (createdBy as String?) ?? owner;
     final me = await savedUserId(db);
-    if (isColleague(me: me, staffId: maker) && isColleague(me: me, staffId: owner)) {
+    if (isColleague(me: me, staffId: maker) && (owner == null || isColleague(me: me, staffId: owner))) {
       await upsertColleagueActivity(
         db,
         kind: 'promise',
         serverId: id,
         customerId: d['customerId'] as String,
         staffId: maker!,
-        staffName: (d['createdByName'] as String?) ?? (d['ownerName'] as String?) ?? '',
+        staffName: (d['createdByName'] as String?) ?? _bn(makerRef?['name']) ?? (d['ownerName'] as String?) ?? '',
         at: d['createdAt'] == null ? DateTime.fromMillisecondsSinceEpoch(0, isUtc: true) : DateTime.parse(d['createdAt'] as String).toUtc(),
         amountPoisha: (d['promisedAmountPoisha'] as num?)?.toInt(),
         promisedDate: d['promisedDate'] as String?,
@@ -93,13 +98,13 @@ class PromisePullHandler implements PullHandler {
           clientId: clientId,
           serverId: Value(id),
           customerId: d['customerId'] as String,
-          erpPlanId: Value(d['erpPlanId'] as String?),
+          erpPlanId: Value((d['loanId'] ?? d['erpPlanId']) as String?),
           promisedDate: d['promisedDate'] as String,
           promisedAmountPoisha: (d['promisedAmountPoisha'] as num).toInt(),
-          paidTowardsPoisha: Value(((d['paidTowardsPoisha'] as num?) ?? 0).toInt()),
+          paidTowardsPoisha: Value((((d['paidTowardPoisha'] ?? d['paidTowardsPoisha']) as num?) ?? 0).toInt()),
           status: Value((d['status'] as String?) ?? 'open'),
           note: Value(d['note'] as String?),
-          createdByName: Value(isColleague(me: me, staffId: maker) ? d['createdByName'] as String? : null),
+          createdByName: Value(isColleague(me: me, staffId: maker) ? ((d['createdByName'] as String?) ?? _bn(makerRef?['name'])) : null),
           followUpOf: Value(d['followUpOf'] as String?),
           followUpId: Value(d['followUpId'] as String?),
           attempt: Value(((d['attempt'] as num?) ?? 1).toInt()),
@@ -275,7 +280,7 @@ Future<void> _record(
     await ref.read(outboxWriterProvider).enqueue(mutationId: id, entity: 'promise', payload: {
       'clientId': id,
       'customerId': customerId,
-      'erpPlanId': ?erpPlanId,
+      'loanId': ?erpPlanId, // the loan (field kept under its ERP-era name until M3 removes plans)
       'promisedDate': date,
       'promisedAmountPoisha': amountPoisha,
       'note': ?note,
