@@ -137,7 +137,7 @@ class FieldApi {
       );
 
   Future<void> changePassword({required String current, required String next}) => _call(
-        () => _dio.post<dynamic>('/auth/password/change', data: {'currentPassword': current, 'newPassword': next}),
+        () => _dio.post<dynamic>('/auth/password/change', data: {'current': current, 'next': next}),
         (_) {},
       );
 

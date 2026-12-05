@@ -195,7 +195,7 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
     try {
       await ref.read(sessionProvider.notifier).changePassword(_cur.text, _new.text);
     } on ApiException catch (e) {
-      setState(() => _error = e.isNetwork ? l.changePasswordOnline : (e.statusCode == 400 ? l.changePasswordWrong : l.errorGeneric));
+      setState(() => _error = e.isNetwork ? l.changePasswordOnline : (const {'INVALID_CREDENTIALS', 'WRONG_PASSWORD'}.contains(e.problem?.code) ? l.changePasswordWrong : l.errorGeneric));
     } finally {
       if (mounted) setState(() => _busy = false);
     }

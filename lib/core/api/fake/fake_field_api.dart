@@ -1417,10 +1417,11 @@ class FakeFieldApi implements HttpClientAdapter {
         return _json(200, _loginBody());
       case ('POST', '/auth/password/change'):
         final b = body as Json;
-        if (b['currentPassword'] != _password) {
+        // Same body as field-api `POST /mf/auth/password/change`: { current, next }.
+        if (b['current'] != _password) {
           return _json(400, _problem(400, 'WRONG_PASSWORD', 'Current password is wrong'));
         }
-        _password = b['newPassword'] as String;
+        _password = b['next'] as String;
         _mustChange = false;
         return _json(204, null);
       case ('POST', '/auth/logout'):

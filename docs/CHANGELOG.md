@@ -1,11 +1,14 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Fixed — "current password is wrong" when setting the new password (FR-MF-020)
+- The change-password call sent the Howlader body (`currentPassword`, `newPassword`); field-api `POST /mf/auth/password/change` takes `current` and `next`, so the first login of every staff member failed. Now it sends the MF body, and the screen says "wrong password" only for a real wrong-password answer (the fake server checks the same body, so the flow tests guard it).
+
 ### Removed — secondary address (M3; a Howlader / ERP idea, FR-CUS-025)
+- The customer page no longer offers to add, change or remove a secondary address, nor the address history: the Ashar Alo server has no `customer_secondary_address` mutation, so each tap would have ended as a stuck item in Problems. Addresses already on a phone are still shown, read only. The database columns stay (no migration). Removed the tests and screenshots of the feature (`secondary_address_screen_test`, `secondary_address_flow_test`, `screenshots/address_test`).
 ### Removed — unused Howlader API calls (M4)
 - 24 methods of `field_api.dart` that called Howlader / ERP routes (cowork, HR, payslips, location history, user directory, void and similar) and that nothing in the app used. The app now has no unused call to a non-MF route of that kind.
 
-- The customer page no longer offers to add, change or remove a secondary address, nor the address history: the Ashar Alo server has no `customer_secondary_address` mutation, so each tap would have ended as a stuck item in Problems. Addresses already on a phone are still shown, read only. The database columns stay (no migration). Removed the tests and screenshots of the feature (`secondary_address_screen_test`, `secondary_address_flow_test`, `screenshots/address_test`).
 ### Fixed — payment methods follow the office list (M4, FR-MF-070)
 - The collect flow offered "other mobile", which the server refuses (a rejected money record stuck in Problems), and never read the office list. It now offers exactly `mf.collections.methods` (sent as `collections.methods`; default cash, bKash, Nagad, Rocket, bank transfer). New `allowed_methods_test`.
 ### Fixed — first-download progress follows the MF server stages (M3, FR-MF-094)
