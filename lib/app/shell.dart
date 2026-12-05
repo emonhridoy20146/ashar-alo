@@ -11,6 +11,8 @@ import '../core/theme/tokens.dart';
 import '../core/ui/brand.dart';
 import '../core/ui/chips.dart';
 import '../core/ui/exit_confirm.dart';
+import '../core/permissions/permission_service.dart';
+import '../features/admin/admin.dart';
 import '../features/customers/customers.dart';
 import '../l10n/app_localizations.dart';
 
@@ -34,8 +36,8 @@ class AppShell extends ConsumerWidget {
     final alertCount = ref.watch(alertsProvider).length;
     // FR-M-098: a fifth tab for holders of an office key (from the server snapshot). It is the last branch, so
     // the first four keep their indexes; without the key the bar has four and index 4 is never selected.
-    // The office Admin tab of the Howlader app is removed; the MF office tab comes in MF-7 (FR-MF-307).
-    final index = shell.currentIndex > 3 ? 0 : shell.currentIndex;
+    final showAdmin = hasOfficeKey(ref.watch(accessProvider));
+    final index = shell.currentIndex > 3 && !showAdmin ? 0 : shell.currentIndex;
 
     final scaffold = Scaffold(
       body: Column(
@@ -70,6 +72,7 @@ class AppShell extends ConsumerWidget {
             selectedIcon: Badge(isLabelVisible: meBadge > 0, label: Text(f.num(meBadge)), child: const Icon(Icons.person_rounded)),
             label: l.navMe,
           ),
+          if (showAdmin) NavigationDestination(icon: const Icon(Icons.admin_panel_settings_outlined), selectedIcon: const Icon(Icons.admin_panel_settings_rounded), label: l.navOffice),
         ],
       ),
     );

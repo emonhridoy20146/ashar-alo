@@ -36,6 +36,16 @@ class FakeFieldApi implements HttpClientAdapter {
   /// Test hooks.
   bool offline = false;
 
+  /// Admin tab (MF office routes): the inbox rows still open, the pin proposals still pending, a role switch for 403.
+  bool adminForbidden = false;
+  final List<Json> adminInbox = [
+    {'id': 'ib-1', 'type': 'mf.promise.broken', 'severity': 'warning', 'status': 'open', 'title': 'ভাঙা ওয়াদা', 'link': '/promises', 'createdAt': '2026-11-17T04:00:00.000Z'},
+    {'id': 'ib-2', 'type': 'mf.tracking.gps_off', 'severity': 'critical', 'status': 'open', 'title': 'কর্মীর GPS বন্ধ', 'createdAt': '2026-11-17T05:00:00.000Z'},
+  ];
+  final List<Json> adminPins = [
+    {'id': 'pp-1', 'customerId': 'c-1', 'status': 'pending', 'method': 'at_customer', 'distanceM': 180, 'proposedBy': {'id': 'u-fs-021', 'name': {'bn': 'রফিক'}}},
+  ];
+
   /// The notification centre of the demo / tests (MF `GET /notifications`): ids that were marked read.
   final Set<String> notificationsRead = {};
   final List<Json> notificationRows = [
@@ -144,7 +154,9 @@ class FakeFieldApi implements HttpClientAdapter {
   bool pinApprover = false;
   /// Signed-in user holds `place.manage` (super admin, branch manager): moves places at once.
   bool placeManager = false;
-  List<String> get _permissions => [...permissions, if (addressManager) 'mf.customer.edit', if (pinApprover) 'mf.pin.approve', if (placeManager) 'mf.place.manage', if (admin.enabled) ...FakeAdmin.keys.where((k) => !admin.denied.contains(k))];
+  /// Extra MF keys for a test or the demo (e.g. the office keys of the Admin tab).
+  final Set<String> extraPermissions = {};
+  List<String> get _permissions => [...permissions, ...extraPermissions, if (addressManager) 'mf.customer.edit', if (pinApprover) 'mf.pin.approve', if (placeManager) 'mf.place.manage', if (admin.enabled) ...FakeAdmin.keys.where((k) => !admin.denied.contains(k))];
 
   /// The office routes of the Admin tab (FR-M-098); `admin.enabled` makes the signed-in user an office user.
   late final admin = FakeAdmin(clock);
@@ -1577,6 +1589,48 @@ class FakeFieldApi implements HttpClientAdapter {
           return _json(r.$1, r.$2);
         }
         // ── Admin in the app (FR-M-098): office routes ──
+        if (path == '/dashboard/overview' || path == '/inbox' || path.startsWith('/inbox/') || path == '/location/latest' || path.startsWith('/pin-proposals')) {
+          if (adminForbidden) return _json(403, _problem(403, 'FORBIDDEN', 'No permission'));
+          if (path == '/dashboard/overview') {
+            return _json(200, {
+              'date': '2026-11-17',
+              'collections': {'todayPoisha': 1250000, 'count': 9, 'link': '/collections'},
+              'portfolio': {'outstandingPoisha': 98000000, 'loans': 412, 'link': '/loans'},
+              'promises': {'brokenCount': 3, 'link': '/promises'},
+              'pinsWaiting': adminPins.where((p) => p['status'] == 'pending').length,
+              'conflicts': 1,
+            });
+          }
+          if (o.method == 'GET' && path == '/inbox') return _json(200, {'items': adminInbox.where((i) => i['status'] == 'open').toList(), 'nextCursor': null});
+          if (o.method == 'POST' && path.endsWith('/resolve')) {
+            final id = path.split('/')[2];
+            for (final i in adminInbox) {
+              if (i['id'] == id) i['status'] = 'resolved';
+            }
+            return _json(200, {'id': id, 'status': 'resolved', 'type': '', 'severity': 'warning', 'createdAt': '2026-11-17T04:00:00.000Z'});
+          }
+          if (o.method == 'GET' && path == '/location/latest') {
+            return _json(200, {'items': [
+              {'userId': 'u-fs-021', 'name': {'bn': 'রফিক'}, 'employeeCode': 'FS-021', 'lat': 22.34, 'lng': 90.28, 'ageSec': 240, 'battery': 71},
+              {'userId': 'u-fs-022', 'name': {'bn': 'সালমা'}, 'employeeCode': 'FS-022', 'at': null},
+            ]});
+          }
+          if (o.method == 'GET' && path == '/pin-proposals') return _json(200, {'items': adminPins.where((p) => p['status'] == 'pending').toList(), 'nextCursor': null});
+          if (o.method == 'POST' && path.endsWith('/decision')) {
+            final id = path.split('/')[2];
+            final decision = (body as Json)['decision'];
+            for (final p in adminPins) {
+              if (p['id'] == id) p['status'] = decision == 'approve' ? 'approved' : 'rejected';
+            }
+            return _json(200, {'id': id, 'status': decision == 'approve' ? 'approved' : 'rejected'});
+          }
+        }
+        if (o.method == 'GET' && path == '/promises' && o.queryParameters['status'] == 'broken') {
+          if (adminForbidden) return _json(403, _problem(403, 'FORBIDDEN', 'No permission'));
+          return _json(200, {'items': [
+            {'id': 'pr-9', 'customerId': 'c-1', 'status': 'broken', 'promisedDate': '2026-11-15', 'promisedAmountPoisha': 50000, 'createdBy': {'id': 'u-fs-021', 'name': {'bn': 'রফিক'}}},
+          ], 'nextCursor': null});
+        }
         if (admin.handle(o.method, path, o.queryParameters, body) case final r?) return _json(r.$1, r.$2);
         final ph = RegExp(r'^/customers/([^/]+)/promise-history$').firstMatch(path);
         if (o.method == 'GET' && ph != null) {

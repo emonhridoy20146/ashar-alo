@@ -232,6 +232,38 @@ class FieldApi {
 
   Future<Json> leaveCowork(String id) => _call(() => _dio.post<dynamic>('/cowork/sessions/$id/leave'), (d) => d as Json);
 
+  // ── Admin tab (FR-MF-307) — office reads and decisions, online only (ADR-MF-011).
+
+  /// `GET /dashboard/overview` (`mf.report.view`): today's numbers, each with the list it counts.
+  Future<Json> adminOverview() => _call(() => _dio.get<dynamic>('/dashboard/overview'), (d) => d as Json);
+
+  /// `GET /inbox` (`mf.inbox.view`): open items needing attention.
+  Future<List<Json>> adminInbox() => _call(() => _dio.get<dynamic>('/inbox'), (d) => ((d as Json)['items'] as List).cast<Json>());
+
+  /// `POST /inbox/{id}/resolve`.
+  Future<Json> adminInboxResolve(String id) => _call(() => _dio.post<dynamic>('/inbox/$id/resolve'), (d) => d as Json);
+
+  /// `GET /location/latest` (`mf.location.view`): staff on duty now with their last place.
+  Future<List<Json>> adminOnDuty() => _call(() => _dio.get<dynamic>('/location/latest'), (d) => ((d as Json)['items'] as List).cast<Json>());
+
+  /// `GET /promises?status=broken&withoutFollowUp=true` (`mf.promise.view`): broken, nobody followed up.
+  Future<List<Json>> adminBrokenPromises() => _call(
+        () => _dio.get<dynamic>('/promises', queryParameters: {'status': 'broken', 'withoutFollowUp': true, 'limit': 100}),
+        (d) => ((d as Json)['items'] as List).cast<Json>(),
+      );
+
+  /// `GET /pin-proposals?status=pending` (`mf.pin.approve`).
+  Future<List<Json>> adminPendingPins() => _call(
+        () => _dio.get<dynamic>('/pin-proposals', queryParameters: {'status': 'pending'}),
+        (d) => ((d as Json)['items'] as List).cast<Json>(),
+      );
+
+  /// `POST /pin-proposals/{id}/decision`.
+  Future<Json> adminPinDecision(String id, {required bool approve, String? reason}) => _call(
+        () => _dio.post<dynamic>('/pin-proposals/$id/decision', data: {'decision': approve ? 'approve' : 'reject', 'reason': ?reason}),
+        (d) => d as Json,
+      );
+
   // ── notification centre (FR-MF-185) — online: the list is the server's.
 
   /// `GET /notifications`: `{ items, nextCursor, unread }`, newest first (90 days).

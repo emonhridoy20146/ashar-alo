@@ -7,6 +7,7 @@ import '../features/customers/customers.dart';
 import '../features/location/location.dart';
 import '../features/map/map.dart';
 import '../features/notes/notes.dart';
+import '../features/admin/admin.dart';
 import '../features/notices/notices.dart';
 import '../features/notifications/notifications.dart';
 import '../features/onboarding/onboarding.dart';
@@ -24,6 +25,7 @@ List<FeatureManifest> buildFeatureManifests(SyncHandlerRegistry Function() regis
       onboardingManifest,
       todayManifest,
       noticesManifest,
+      adminManifest,
       notificationsManifest,
       customersManifest(registry),
       collectionsManifest,

@@ -1,6 +1,8 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Added — Admin tab (M7, FR-MF-307, ADR-MF-011)
+- A fifth tab "অ্যাডমিন" for holders of an office key (`mf.report.view`, `mf.location.view`, `mf.attendance.view`, `mf.inbox.view` or `mf.pin.approve`). It opens on today numbers (collected today, outstanding, broken promises, pins waiting, conflicts, active loans; field-api `GET /dashboard/overview`) and lists: Inbox (resolve), Staff on duty (last seen, battery), Broken promises (open the customer) and Pin approvals (approve or reject, open the customer). Online only and nothing stored; "ইন্টারনেট প্রয়োজন" with retry when offline, "অনুমতি নেই" on 403. New `admin_tab_test`, `admin_tab_widget_test`. Not yet: collection list with void, customer create from the Admin tab, a live map.
 ### Added — notification centre (M7, FR-MF-185)
 - New feature `notifications`: `/notifications` lists the server notifications (newest first, 90 days), a tap marks one read and opens what it points at, "সব পড়া হয়েছে" marks all; an entry in the Me tab. Read online (the list is the server) with "ইন্টারনেট প্রয়োজন" and a retry when there is no network. Uses `GET /notifications` and `POST /notifications/read` (field-api A9c). FCM push receipt is separate and still waits for the owner Firebase setup. New `notifications_test`.
 ### Changed — my month and holidays follow the MF contract; Howlader reports removed (M3/M7, FR-MF-205)
