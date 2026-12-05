@@ -1,9 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/api/field_api.dart';
-import '../../../../core/permissions/permission_service.dart';
 import '../../../../core/settings/ui_prefs.dart';
 import '../../../../core/theme/status_colors.dart';
 import '../../../../core/theme/tokens.dart';
@@ -92,11 +90,11 @@ class CustomerAddresses extends ConsumerWidget {
     final f = ref.watch(fmtProvider);
     final t = Theme.of(context).textTheme;
     final cs = Theme.of(context).colorScheme;
-    final access = ref.watch(accessProvider);
     final second = customer.secondaryAddress;
     final pending = customer.secondaryAddressPending;
-    final manage = access.can(Perm.customerAddressManage);
-    final actions = addressActions(current: second, pending: pending, canRequest: access.can(Perm.customerAddressRequest) && !manage);
+    // Ashar Alo has no secondary address (a Howlader / ERP idea): the server has no `customer_secondary_address`
+    // mutation, so there is no button to add, change or remove one and no history link. Whatever is already on
+    // the phone is shown, read only.
 
     Widget line({required Widget label, required Widget body, Widget? trailing}) => Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -148,53 +146,6 @@ class CustomerAddresses extends ConsumerWidget {
       if (pending != null) ...[
         const SizedBox(height: Space.s8),
         _PendingCard(pending: pending, showChip: second == null),
-      ],
-      if (actions.isNotEmpty || manage || second != null || pending != null) ...[
-        const SizedBox(height: Space.s4),
-        Wrap(spacing: Space.s4, runSpacing: 0, children: [
-          if (actions.contains(AddressAction.add))
-            TextButton.icon(
-              key: const Key('address-add'),
-              onPressed: () => showAddressSheet(context, customer: customer, mode: AddressSheetMode.add),
-              icon: const Icon(Icons.add_home_rounded),
-              label: Text(l.addrAdd),
-            ),
-          if (actions.contains(AddressAction.requestEdit))
-            TextButton.icon(
-              key: const Key('address-request-edit'),
-              onPressed: () => showAddressSheet(context, customer: customer, mode: AddressSheetMode.requestEdit),
-              icon: const Icon(Icons.edit_location_alt_rounded),
-              label: Text(l.addrRequestEdit),
-            ),
-          if (actions.contains(AddressAction.requestRemove))
-            TextButton.icon(
-              key: const Key('address-request-remove'),
-              onPressed: () => showAddressSheet(context, customer: customer, mode: AddressSheetMode.requestRemove),
-              icon: const Icon(Icons.wrong_location_rounded),
-              label: Text(l.addrRequestRemove),
-            ),
-          if (manage)
-            TextButton.icon(
-              key: const Key('address-direct-edit'),
-              onPressed: () => showAddressSheet(context, customer: customer, mode: AddressSheetMode.directEdit),
-              icon: Icon(second == null ? Icons.add_home_rounded : Icons.edit_location_alt_rounded),
-              label: Text(second == null ? l.addrAdd : l.addrEditDirect),
-            ),
-          if (manage && second != null)
-            TextButton.icon(
-              key: const Key('address-direct-remove'),
-              onPressed: () => showAddressSheet(context, customer: customer, mode: AddressSheetMode.directRemove),
-              icon: const Icon(Icons.wrong_location_rounded),
-              label: Text(l.addrRemoveDirect),
-            ),
-          if (second != null || pending != null)
-            TextButton.icon(
-              key: const Key('address-history'),
-              onPressed: () => context.push('/customers/${customer.id}/address-history'),
-              icon: const Icon(Icons.history_rounded),
-              label: Text(l.addrHistory),
-            ),
-        ]),
       ],
     ]);
   }

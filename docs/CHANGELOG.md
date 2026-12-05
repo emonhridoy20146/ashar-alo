@@ -1,6 +1,8 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Removed — secondary address (M3; a Howlader / ERP idea, FR-CUS-025)
+- The customer page no longer offers to add, change or remove a secondary address, nor the address history: the Ashar Alo server has no `customer_secondary_address` mutation, so each tap would have ended as a stuck item in Problems. Addresses already on a phone are still shown, read only. The database columns stay (no migration). Removed the tests and screenshots of the feature (`secondary_address_screen_test`, `secondary_address_flow_test`, `screenshots/address_test`).
 ### Fixed — attendance days from the MF server (M6, FR-MF-160)
 - The server names a day `date` (not `businessDate`) and sends its events, with no `firstIn` / `lastOut`: the first attendance change from the server would have thrown in the sync. The phone now reads both spellings and works first in / last out out of the events. `GET /attendance/me/month` answers `{ items }` (not `{ days, summary, rules }`) and has no summary: a missing summary is now "worked out on the phone", no longer "exempt from attendance". New `mf_attendance_day_test`.
 ### Added — Admin tab (M7, FR-MF-307, ADR-MF-011)
