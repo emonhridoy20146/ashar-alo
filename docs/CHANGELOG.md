@@ -2,7 +2,8 @@
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
 ### Fixed — first download no longer hangs on "connecting" (FR-MF-091)
-- One record the app cannot read is skipped (counted, logged) instead of stopping the whole download, and any failure that is not an API answer now ends the run with an error and Retry (`APP_ERROR`) instead of staying at 0 %. Test: `test/features/sync_bootstrap_test.dart`.
+- Cause: a snapshot row of `GET /mf/sync/bootstrap` has no `op` (it is always an upsert) and the app required one, so the very first page threw and the download stopped silently at 0 %. The app now reads a missing `op` as `upsert`. Test: `test/flows/mf_real_bootstrap_test.dart` stores the real pages captured from field-api's own sync test (`test/fixtures/mf_bootstrap_pages.json`, fake data).
+- Also: one record the app cannot read is skipped (counted, logged) instead of stopping the whole download, and any failure that is not an API answer now ends the run with an error and Retry (`APP_ERROR`) instead of staying at 0 %. Test: `test/features/sync_bootstrap_test.dart`.
 
 ### Fixed — "current password is wrong" when setting the new password (FR-MF-020)
 - The change-password call sent the Howlader body (`currentPassword`, `newPassword`); field-api `POST /mf/auth/password/change` takes `current` and `next`, so the first login of every staff member failed. Now it sends the MF body, and the screen says "wrong password" only for a real wrong-password answer (the fake server checks the same body, so the flow tests guard it).
