@@ -1,6 +1,8 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Fixed — attendance days from the MF server (M6, FR-MF-160)
+- The server names a day `date` (not `businessDate`) and sends its events, with no `firstIn` / `lastOut`: the first attendance change from the server would have thrown in the sync. The phone now reads both spellings and works first in / last out out of the events. `GET /attendance/me/month` answers `{ items }` (not `{ days, summary, rules }`) and has no summary: a missing summary is now "worked out on the phone", no longer "exempt from attendance". New `mf_attendance_day_test`.
 ### Added — Admin tab (M7, FR-MF-307, ADR-MF-011)
 - A fifth tab "অ্যাডমিন" for holders of an office key (`mf.report.view`, `mf.location.view`, `mf.attendance.view`, `mf.inbox.view` or `mf.pin.approve`). It opens on today numbers (collected today, outstanding, broken promises, pins waiting, conflicts, active loans; field-api `GET /dashboard/overview`) and lists: Inbox (resolve), Staff on duty (last seen, battery), Broken promises (open the customer) and Pin approvals (approve or reject, open the customer). Online only and nothing stored; "ইন্টারনেট প্রয়োজন" with retry when offline, "অনুমতি নেই" on 403. New `admin_tab_test`, `admin_tab_widget_test`. Not yet: collection list with void, customer create from the Admin tab, a live map.
 ### Fixed — server flag and setting names (M3, found when checking against the real server)
