@@ -1,6 +1,8 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Fixed — server flag and setting names (M3, found when checking against the real server)
+- The MF server names its switches `mf.module.collections` and its app settings `mf.location.sampling`; the app asked for `module.collections` and `location.sampling`, so against the real server every feature would have read as OFF and every setting as missing. Login and pull answers now drop the `mf.` prefix on flag and setting keys (`org.hotline` is also kept as `hotline`). Notes follow the visits switch (`mf.module.visits`) like the server. New `flag_keys_test`.
 ### Changed — my month and holidays follow the MF contract; Howlader reports removed (M3/M7, FR-MF-205)
 - **My month** (`/performance`) now reads `GET /reports/me` (collected, receipts, visits, promises made and kept, days present and late) and keeps the last answer for offline reading. No targets, no rank, no "posted by ERP" figures.
 - **Removed:** the leaderboard and the collection board (the server has no such routes; `reports.leaderboardVisibleToStaff` stays a server setting for later), the late-tier card on the performance screen, and their tests (`me_leaderboard_test`, `targets_reports_test`, `performance_late_test`: they tested Howlader features that no longer exist here). New `my_month_test`.

@@ -108,6 +108,21 @@ class ApiUser {
       );
 }
 
+/// The server names its switches `mf.module.collections`; the app's features ask for `module.collections`
+/// (`FeatureManifest.flag`). Both spellings come in as the second one, so a feature is on exactly when the
+/// server says so. Without this every feature would read as off against the real server.
+Map<String, bool>? normalizeFlags(Json? raw) =>
+    raw?.map((k, v) => MapEntry(k.startsWith('mf.') ? k.substring(3) : k, v as bool));
+
+/// Same for the settings the server hands to the app: `mf.location.sampling` is read as `location.sampling`.
+/// `org.hotline` is also kept as the short `hotline` the help screen asks for.
+Json? normalizeSettings(Json? raw) {
+  if (raw == null) return null;
+  final out = <String, dynamic>{for (final e in raw.entries) (e.key.startsWith('mf.') ? e.key.substring(3) : e.key): e.value};
+  if (out.containsKey('org.hotline')) out['hotline'] = out['org.hotline'];
+  return out;
+}
+
 class LoginResponse {
   const LoginResponse({
     required this.accessToken,
@@ -129,7 +144,7 @@ class LoginResponse {
       accessTokenExpiresAt: _date(j['accessTokenExpiresAt']),
       user: ApiUser.fromJson(u),
       permissions: ((j['permissions'] ?? u['permissions']) as List? ?? const []).cast<String>(),
-      flags: ((j['flags'] ?? u['flags']) as Json? ?? const {}).map((k, v) => MapEntry(k, v as bool)),
+      flags: normalizeFlags((j['flags'] ?? u['flags']) as Json?) ?? const {},
       serverTime: _date(j['serverTime']),
       attendanceRequired: attendanceRequiredIn(j) ?? (u['attendanceRequired'] as bool?),
     );
@@ -376,8 +391,8 @@ class SyncPullResponse {
                   ? null
                   : ((me['permissions'] as List?) ?? const []).cast<String>(),
       attendanceRequired: attendanceRequiredIn(j) ?? (me?['attendanceRequired'] as bool?),
-      flags: ((j['flags'] ?? me?['flags']) as Json?)?.map((k, v) => MapEntry(k, v as bool)),
-      settings: _opt<Json>(j, 'settings'),
+      flags: normalizeFlags((j['flags'] ?? me?['flags']) as Json?),
+      settings: normalizeSettings(_opt<Json>(j, 'settings')),
       cash: j['cash'] == null ? null : CashPositionDto.fromJson(j['cash'] as Json),
       target: j['target'] == null ? null : MyTarget.fromJson(j['target'] as Json),
       serverTime: _date(j['serverTime']),
