@@ -1,6 +1,15 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Removed — installment / credit-sale chips and labels (owner 2026-12-05)
+- The customer list no longer has the "কিস্তি" / "বাকি" filter chips, and no invoice-kind labels show on rows or the customer page (Ashar Alo has loans, not invoices). The status chips stay.
+
+### Fixed — a pin you set did not show on the map (server fix in field-api)
+- The server saved the new pin but never told the phones; it now puts the customer on the change feed, so the pin appears after the next sync. A field staff member's change of an existing pin still waits for an approver (the map keeps the old pin until then).
+
+### Changed — places are shared with the Howlader app's place data (field-api)
+- The map shows the same places the Howlader staff set (and the other way round); customer pins are not shared. Long-press the customer map to add a place.
+
 ### Added — places on the map (FR-MF-043)
 - Shops, mosques, markets and other landmarks: long-press the customer map to add one (works offline, sent as `place`), edit your own words (`place_edit`, also before the create synced, by `placeClientId`), and a branch manager or super admin (`mf.place.manage`) moves one at once. Everyone sees all places on the customer map and the pin screen. There is no "ask the office to move it" (the MF server has none).
 - Contract 1.71.0 (`/mf/places`); the create's `clientId` is its mutation id.

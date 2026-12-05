@@ -6,6 +6,9 @@ import '../../../../core/theme/tokens.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../domain/customer.dart';
 
+/// Off in Ashar Alo: loans, not invoices. Kept so the Howlader-derived code and tests still compile.
+const showInvoiceKinds = false;
+
 /// The text of an invoice-type label (FR-M-066). With one open invoice just its kind ("কিস্তি" / "বাকি");
 /// with more, or when [counted], the count of each kind ("১ কিস্তি", "২ বাকি"). Kinds with none are left out.
 List<(InvoiceKind, String)> invoiceKindTexts(AppLocalizations l, Fmt f, InvoiceKinds k, {bool counted = false}) {
@@ -40,7 +43,8 @@ class InvoiceKindLabel extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (kinds.isEmpty) return const SizedBox.shrink();
+    // Ashar Alo has no installment / credit / cash invoice kinds (owner 2026-12-05): never drawn.
+    if (kinds.isEmpty || !showInvoiceKinds) return const SizedBox.shrink();
     final l = AppLocalizations.of(context);
     final cs = Theme.of(context).colorScheme;
     final style = Theme.of(context).textTheme.labelMedium!;
