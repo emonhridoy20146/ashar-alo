@@ -8,7 +8,7 @@ import 'src/notices_screens.dart';
 
 /// Notices from the office with "পড়েছি" (master FR-NOT-005, FR-M-027,
 /// contract 1.12.0). Self-service: every staff member reads what was sent
-/// to them. Works offline; the read tap is the `broadcast_ack` mutation.
+/// to them. Works offline; the read tap is the `notice_ack` mutation.
 final noticesManifest = FeatureManifest(
   name: 'notices',
   flag: 'module.notifications',

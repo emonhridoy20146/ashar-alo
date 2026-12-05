@@ -37,7 +37,7 @@ void main() {
       final bc1 = rows.firstWhere((r) => r.serverId == 'bc-1');
       expect(bc1.ackedAt!.toUtc(), tappedAt);
       expect(bc1.ackState, 'queued');
-      final queued = (await db.select(db.outbox).get()).where((o) => o.entity == 'broadcast_ack').toList();
+      final queued = (await db.select(db.outbox).get()).where((o) => o.entity == 'notice_ack').toList();
       expect(queued, hasLength(1));
       expect(Notice(bc1).readNotSent, isTrue);
 
@@ -49,7 +49,7 @@ void main() {
       expect(after.ackState, 'synced');
       expect(after.ackedAt!.toUtc(), tappedAt, reason: 'the tap time, not the sync time');
       expect(h.api.noticeAcks['bc-1'], tappedAt.toIso8601String());
-      final payload = h.api.appliedPayloads.values.singleWhere((p) => p['broadcastId'] == 'bc-1');
+      final payload = h.api.appliedPayloads.values.singleWhere((p) => p['noticeId'] == 'bc-1');
       expect(payload['at'], tappedAt.toIso8601String());
     });
 

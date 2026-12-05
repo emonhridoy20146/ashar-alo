@@ -216,7 +216,7 @@ class SyncMutation {
   static const entities = {
     'visit', 'collection', 'note', 'promise', 'promise_cancel', 'deposit', //
     'attendance_event', 'tag', 'location_proposal', 'pin_proposal', 'visit_checkout', 'handover_decision', 'cash_closing', 'contact_attempt',
-    'broadcast_ack', // 1.12.0
+    'notice_ack', // MF contract
     'task_resolve_request', // 1.20.0
     'attendance_selfie', // 1.21.0
     'customer_phone', // 1.23.0

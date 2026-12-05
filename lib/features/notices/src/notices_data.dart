@@ -12,11 +12,11 @@ import '../../../core/sync/sync_handlers.dart';
 /// Notices from the office (master FR-NOT-005, FR-M-027, contract 1.12.0).
 ///
 /// They arrive as the `broadcast` sync entity. Tapping "read" is stored on
-/// the phone at once and sent as the `broadcast_ack` mutation, so it works
+/// the phone at once and sent as the `notice_ack` mutation, so it works
 /// without a network like every other field action.
 class BroadcastPullHandler implements PullHandler {
   @override
-  String get entity => 'broadcast';
+  String get entity => 'notice';
 
   @override
   Future<void> upsert(AppDatabase db, String id, Json d) async {
@@ -55,7 +55,7 @@ class BroadcastPullHandler implements PullHandler {
 
 class BroadcastAckPushHandler implements PushResultHandler {
   @override
-  Set<String> get mutationTypes => const {'broadcast_ack'};
+  Set<String> get mutationTypes => const {'notice_ack'};
 
   @override
   Future<void> onResult(AppDatabase db, OutboxRow m, SyncPushResult r) =>
@@ -114,7 +114,7 @@ class NoticeService {
       await (db.update(db.broadcasts)..where((t) => t.serverId.equals(id))).write(
         BroadcastsCompanion(ackedAt: Value(at), ackState: const Value('queued'), ackMutationId: Value(mutationId)),
       );
-      await _ref.read(outboxWriterProvider).enqueue(mutationId: mutationId, entity: 'broadcast_ack', payload: {'broadcastId': id, 'at': at.toIso8601String()});
+      await _ref.read(outboxWriterProvider).enqueue(mutationId: mutationId, entity: 'notice_ack', payload: {'noticeId': id, 'at': at.toIso8601String()});
       queued = true;
     });
     if (queued) unawaited(_ref.read(syncEngineProvider).kick(reason: 'notice'));
