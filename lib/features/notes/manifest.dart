@@ -10,7 +10,7 @@ import 'src/work_log.dart';
 /// Notes on a customer (FR-NOTE-001).
 final notesManifest = FeatureManifest(
   name: 'notes',
-  flag: 'module.notes',
+  flag: 'module.visits', // notes are part of the visits module on the server (`mf.module.visits`)
   permissions: const [Perm.noteCreate, Perm.noteView],
   pullHandlers: [NotePullHandler()],
   pushHandlers: [NotePushHandler()],

@@ -19,7 +19,8 @@ void main() {
       'me': {'permissions': ['mf.customer.view'], 'flags': {'mf.module.customers': true}, 'attendanceRequired': false},
     });
     expect(p.permissions, ['mf.customer.view']);
-    expect(p.flags, {'mf.module.customers': true});
+    // the server's `mf.module.customers` is read as the app's `module.customers` (see flag_keys_test)
+    expect(p.flags, {'module.customers': true});
     final r = SyncPushResult.fromJson({'mutationId': 'm1', 'status': 'conflict', 'code': 'LOAN_CLOSED', 'message': 'x'});
     expect(r.result, 'conflict');
     expect(r.conflictCode, 'LOAN_CLOSED');
