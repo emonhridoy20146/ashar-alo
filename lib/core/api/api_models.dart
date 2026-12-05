@@ -308,7 +308,8 @@ class SyncChange {
   factory SyncChange.fromJson(Json j) => SyncChange(
         seq: (j['seq'] as num?)?.toInt() ?? 0,
         entity: j['entity'] as String,
-        op: j['op'] as String,
+        // A snapshot row (GET /mf/sync/bootstrap) carries no `op`: it is always an upsert.
+        op: (j['op'] as String?) ?? 'upsert',
         id: j['id'] as String,
         data: j['data'] as Json?,
         reason: j['reason'] as String?,

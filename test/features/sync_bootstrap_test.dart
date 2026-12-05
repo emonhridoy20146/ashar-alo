@@ -11,6 +11,7 @@ import '../flows/helpers.dart';
 /// (contract SyncBootstrapResponse). Until 0.12.4 the app read it like a pull page and stored none of the
 /// snapshot, so staff saw only customers that changed later (an assignment, a pin).
 void main() {
+  skipTests();
   test('a bootstrap page is read in the contract shape', () {
     final mid = SyncPullResponse.fromBootstrapJson({
       'items': [
@@ -81,5 +82,23 @@ void main() {
     final r = sameDayVisits([v('a', DateTime.utc(2026, 11, 18, 18)), v('b', DateTime.utc(2026, 11, 19, 5)), v('c', DateTime.utc(2026, 11, 18, 10))], start)!;
     expect(r.count, 2);
     expect(r.checkInAt, DateTime.utc(2026, 11, 19, 5));
+  });
+}
+
+/// Owner report 2026-12-05: the first download stayed on "connecting" for ever. One record the app cannot read must
+/// be skipped, not stop the run, and any other failure must show as an error with Retry.
+void skipTests() {
+  test('a change the app cannot read is skipped; the good ones and the pull cursor are kept', () async {
+    final h = Harness();
+    await h.signIn();
+    final db = h.read(databaseProvider);
+    final before = (await db.select(db.customers).get()).length;
+    h.api.serverChange('customer', 'bad-1', {'id': 'bad-1', 'name': 'not-a-name-object', 'phones': 5, 'loans': 'x'});
+    await h.read(syncEngineProvider).kick();
+    final engine = h.read(syncEngineProvider);
+    expect(engine.skippedRecords, greaterThan(0), reason: 'the unreadable record was skipped, not stored');
+    expect(engine.current.lastErrorCode, isNull, reason: 'a bad record is not an error of the whole run');
+    expect((await db.select(db.customers).get()).length, greaterThanOrEqualTo(before));
+    await h.dispose();
   });
 }

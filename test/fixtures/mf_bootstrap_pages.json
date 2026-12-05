@@ -1,0 +1,1071 @@
+{
+ "pages": [
+  {
+   "stage": "branch",
+   "items": [
+    {
+     "entity": "branch",
+     "id": "6b14000d32c54657e4e1148d",
+     "data": {
+      "id": "6b14000d32c54657e4e1148d",
+      "code": "GLC",
+      "name": {
+       "bn": "গলাচিপা শাখা",
+       "en": "Galachipa"
+      },
+      "active": true
+     }
+    }
+   ],
+   "nextCursor": "staff:",
+   "done": false,
+   "serverTime": "2026-11-15T04:00:00.000Z",
+   "feedSeq": 9
+  },
+  {
+   "stage": "staff",
+   "items": [
+    {
+     "entity": "staff",
+     "id": "6b14000d2a250bab7efc99ec",
+     "data": {
+      "id": "6b14000d2a250bab7efc99ec",
+      "name": {
+       "bn": "ডেমো মালিক",
+       "en": "Demo Owner"
+      },
+      "employeeCode": "MF-SA-01",
+      "role": "mf_super_admin",
+      "active": true
+     }
+    },
+    {
+     "entity": "staff",
+     "id": "6b14000d2a250bab7efc99ef",
+     "data": {
+      "id": "6b14000d2a250bab7efc99ef",
+      "name": {
+       "bn": "ডেমো ম্যানেজার",
+       "en": "Demo Manager"
+      },
+      "employeeCode": "MF-BM-01",
+      "role": "mf_branch_manager",
+      "active": true
+     }
+    },
+    {
+     "entity": "staff",
+     "id": "6b14000d2a250bab7efc99f2",
+     "data": {
+      "id": "6b14000d2a250bab7efc99f2",
+      "name": {
+       "bn": "ডেমো মাঠকর্মী",
+       "en": "Demo Staff"
+      },
+      "employeeCode": "MF-FS-01",
+      "role": "mf_field_staff",
+      "active": true
+     }
+    },
+    {
+     "entity": "staff",
+     "id": "6b14000d2a250bab7efc99f5",
+     "data": {
+      "id": "6b14000d2a250bab7efc99f5",
+      "name": {
+       "bn": "ডেমো হিসাবরক্ষক",
+       "en": "Demo Viewer"
+      },
+      "employeeCode": "MF-VW-01",
+      "role": "mf_viewer",
+      "active": true
+     }
+    },
+    {
+     "entity": "staff",
+     "id": "6b14000d2a250bab7efc9a27",
+     "data": {
+      "id": "6b14000d2a250bab7efc9a27",
+      "name": {
+       "bn": "কর্মী"
+      },
+      "employeeCode": "FSY",
+      "role": "mf_field_staff",
+      "active": true
+     }
+    }
+   ],
+   "nextCursor": "shift:",
+   "done": false,
+   "serverTime": "2026-11-15T04:00:00.000Z",
+   "feedSeq": 9
+  },
+  {
+   "stage": "shift",
+   "items": [],
+   "nextCursor": "holiday:",
+   "done": false,
+   "serverTime": "2026-11-15T04:00:00.000Z",
+   "feedSeq": 9
+  },
+  {
+   "stage": "holiday",
+   "items": [],
+   "nextCursor": "customer:",
+   "done": false,
+   "serverTime": "2026-11-15T04:00:00.000Z",
+   "feedSeq": 9
+  },
+  {
+   "stage": "customer",
+   "items": [
+    {
+     "entity": "customer",
+     "id": "6b14000e2a250bab7efc9a74",
+     "data": {
+      "id": "6b14000e2a250bab7efc9a74",
+      "code": "GLC-000001",
+      "branch": {
+       "id": "6b14000d32c54657e4e1148d",
+       "code": "GLC",
+       "name": {
+        "bn": "গলাচিপা শাখা",
+        "en": "Galachipa"
+       }
+      },
+      "name": {
+       "bn": "গ্রাহক 1"
+      },
+      "fatherName": "পিতা",
+      "phone": "+8801700001001",
+      "nidLast4": "0001",
+      "location": {
+       "status": "missing"
+      },
+      "status": "active",
+      "payState": "onTrack",
+      "totals": {
+       "activeLoans": 1,
+       "outstandingPoisha": 100000,
+       "arrearsPoisha": 0,
+       "daysOverdue": 0,
+       "maturedUnpaid": false,
+       "nextDueDate": null,
+       "dueTodayPoisha": 0
+      },
+      "promiseCycle": {
+       "state": "none"
+      },
+      "activity": {
+       "visitedToday": false,
+       "paidThisMonthPoisha": 0
+      },
+      "updatedAt": "2026-11-15T04:00:00.000Z",
+      "motherName": "মাতা",
+      "address": {
+       "line": "x"
+      },
+      "nid": null,
+      "phones": [
+       {
+        "number": "+8801700001001",
+        "label": "self",
+        "of": "customer"
+       }
+      ],
+      "guarantor": {
+       "name": "জামিন",
+       "phone": "+8801800001001",
+       "address": "x"
+      },
+      "loans": [
+       {
+        "id": "6b14000e2a250bab7efc9a7b",
+        "loanNo": "GLC-26-00001",
+        "customerId": "6b14000e2a250bab7efc9a74",
+        "branchId": "6b14000d32c54657e4e1148d",
+        "openingReceivablePoisha": 100000,
+        "receivableAsOf": "2026-11-15",
+        "takenOn": "2026-08-01",
+        "maturityDate": "2027-07-31",
+        "adjustmentsPoisha": 0,
+        "paidPoisha": 0,
+        "outstandingPoisha": 100000,
+        "arrearsPoisha": 0,
+        "missedCount": 0,
+        "daysOverdue": 0,
+        "dueToday": false,
+        "matured": false,
+        "maturedUnpaid": false,
+        "status": "active",
+        "version": 1
+       }
+      ],
+      "version": 1,
+      "createdAt": "2026-11-15T04:00:00.000Z",
+      "createdBy": {
+       "id": "6b14000d2a250bab7efc99ec",
+       "name": {
+        "bn": "ডেমো মালিক",
+        "en": "Demo Owner"
+       },
+       "employeeCode": "MF-SA-01"
+      }
+     }
+    },
+    {
+     "entity": "customer",
+     "id": "6b14000e2a250bab7efc9aa2",
+     "data": {
+      "id": "6b14000e2a250bab7efc9aa2",
+      "code": "GLC-000002",
+      "branch": {
+       "id": "6b14000d32c54657e4e1148d",
+       "code": "GLC",
+       "name": {
+        "bn": "গলাচিপা শাখা",
+        "en": "Galachipa"
+       }
+      },
+      "name": {
+       "bn": "গ্রাহক 2"
+      },
+      "fatherName": "পিতা",
+      "phone": "+8801700001002",
+      "nidLast4": "0002",
+      "location": {
+       "status": "missing"
+      },
+      "status": "active",
+      "payState": "onTrack",
+      "totals": {
+       "activeLoans": 1,
+       "outstandingPoisha": 100000,
+       "arrearsPoisha": 0,
+       "daysOverdue": 0,
+       "maturedUnpaid": false,
+       "nextDueDate": null,
+       "dueTodayPoisha": 0
+      },
+      "promiseCycle": {
+       "state": "none"
+      },
+      "activity": {
+       "visitedToday": false,
+       "paidThisMonthPoisha": 0
+      },
+      "updatedAt": "2026-11-15T04:00:00.000Z",
+      "motherName": "মাতা",
+      "address": {
+       "line": "x"
+      },
+      "nid": null,
+      "phones": [
+       {
+        "number": "+8801700001002",
+        "label": "self",
+        "of": "customer"
+       }
+      ],
+      "guarantor": {
+       "name": "জামিন",
+       "phone": "+8801800001002",
+       "address": "x"
+      },
+      "loans": [
+       {
+        "id": "6b14000e2a250bab7efc9aa9",
+        "loanNo": "GLC-26-00002",
+        "customerId": "6b14000e2a250bab7efc9aa2",
+        "branchId": "6b14000d32c54657e4e1148d",
+        "openingReceivablePoisha": 100000,
+        "receivableAsOf": "2026-11-15",
+        "takenOn": "2026-08-01",
+        "maturityDate": "2027-07-31",
+        "adjustmentsPoisha": 0,
+        "paidPoisha": 0,
+        "outstandingPoisha": 100000,
+        "arrearsPoisha": 0,
+        "missedCount": 0,
+        "daysOverdue": 0,
+        "dueToday": false,
+        "matured": false,
+        "maturedUnpaid": false,
+        "status": "active",
+        "version": 1
+       }
+      ],
+      "version": 1,
+      "createdAt": "2026-11-15T04:00:00.000Z",
+      "createdBy": {
+       "id": "6b14000d2a250bab7efc99ec",
+       "name": {
+        "bn": "ডেমো মালিক",
+        "en": "Demo Owner"
+       },
+       "employeeCode": "MF-SA-01"
+      }
+     }
+    },
+    {
+     "entity": "customer",
+     "id": "6b14000e2a250bab7efc9ad0",
+     "data": {
+      "id": "6b14000e2a250bab7efc9ad0",
+      "code": "GLC-000003",
+      "branch": {
+       "id": "6b14000d32c54657e4e1148d",
+       "code": "GLC",
+       "name": {
+        "bn": "গলাচিপা শাখা",
+        "en": "Galachipa"
+       }
+      },
+      "name": {
+       "bn": "গ্রাহক 3"
+      },
+      "fatherName": "পিতা",
+      "phone": "+8801700001003",
+      "nidLast4": "0003",
+      "location": {
+       "status": "missing"
+      },
+      "status": "active",
+      "payState": "onTrack",
+      "totals": {
+       "activeLoans": 1,
+       "outstandingPoisha": 100000,
+       "arrearsPoisha": 0,
+       "daysOverdue": 0,
+       "maturedUnpaid": false,
+       "nextDueDate": null,
+       "dueTodayPoisha": 0
+      },
+      "promiseCycle": {
+       "state": "none"
+      },
+      "activity": {
+       "visitedToday": false,
+       "paidThisMonthPoisha": 0
+      },
+      "updatedAt": "2026-11-15T04:00:00.000Z",
+      "motherName": "মাতা",
+      "address": {
+       "line": "x"
+      },
+      "nid": null,
+      "phones": [
+       {
+        "number": "+8801700001003",
+        "label": "self",
+        "of": "customer"
+       }
+      ],
+      "guarantor": {
+       "name": "জামিন",
+       "phone": "+8801800001003",
+       "address": "x"
+      },
+      "loans": [
+       {
+        "id": "6b14000e2a250bab7efc9ad7",
+        "loanNo": "GLC-26-00003",
+        "customerId": "6b14000e2a250bab7efc9ad0",
+        "branchId": "6b14000d32c54657e4e1148d",
+        "openingReceivablePoisha": 100000,
+        "receivableAsOf": "2026-11-15",
+        "takenOn": "2026-08-01",
+        "maturityDate": "2027-07-31",
+        "adjustmentsPoisha": 0,
+        "paidPoisha": 0,
+        "outstandingPoisha": 100000,
+        "arrearsPoisha": 0,
+        "missedCount": 0,
+        "daysOverdue": 0,
+        "dueToday": false,
+        "matured": false,
+        "maturedUnpaid": false,
+        "status": "active",
+        "version": 1
+       }
+      ],
+      "version": 1,
+      "createdAt": "2026-11-15T04:00:00.000Z",
+      "createdBy": {
+       "id": "6b14000d2a250bab7efc99ec",
+       "name": {
+        "bn": "ডেমো মালিক",
+        "en": "Demo Owner"
+       },
+       "employeeCode": "MF-SA-01"
+      }
+     }
+    }
+   ],
+   "nextCursor": "loan:",
+   "done": false,
+   "serverTime": "2026-11-15T04:00:00.000Z",
+   "feedSeq": 9
+  },
+  {
+   "stage": "loan",
+   "items": [
+    {
+     "entity": "loan",
+     "id": "6b14000e2a250bab7efc9a7b",
+     "data": {
+      "id": "6b14000e2a250bab7efc9a7b",
+      "loanNo": "GLC-26-00001",
+      "customerId": "6b14000e2a250bab7efc9a74",
+      "branchId": "6b14000d32c54657e4e1148d",
+      "openingReceivablePoisha": 100000,
+      "receivableAsOf": "2026-11-15",
+      "takenOn": "2026-08-01",
+      "maturityDate": "2027-07-31",
+      "adjustmentsPoisha": 0,
+      "paidPoisha": 0,
+      "outstandingPoisha": 100000,
+      "arrearsPoisha": 0,
+      "missedCount": 0,
+      "daysOverdue": 0,
+      "dueToday": false,
+      "matured": false,
+      "maturedUnpaid": false,
+      "status": "active",
+      "version": 1
+     }
+    },
+    {
+     "entity": "loan",
+     "id": "6b14000e2a250bab7efc9aa9",
+     "data": {
+      "id": "6b14000e2a250bab7efc9aa9",
+      "loanNo": "GLC-26-00002",
+      "customerId": "6b14000e2a250bab7efc9aa2",
+      "branchId": "6b14000d32c54657e4e1148d",
+      "openingReceivablePoisha": 100000,
+      "receivableAsOf": "2026-11-15",
+      "takenOn": "2026-08-01",
+      "maturityDate": "2027-07-31",
+      "adjustmentsPoisha": 0,
+      "paidPoisha": 0,
+      "outstandingPoisha": 100000,
+      "arrearsPoisha": 0,
+      "missedCount": 0,
+      "daysOverdue": 0,
+      "dueToday": false,
+      "matured": false,
+      "maturedUnpaid": false,
+      "status": "active",
+      "version": 1
+     }
+    },
+    {
+     "entity": "loan",
+     "id": "6b14000e2a250bab7efc9ad7",
+     "data": {
+      "id": "6b14000e2a250bab7efc9ad7",
+      "loanNo": "GLC-26-00003",
+      "customerId": "6b14000e2a250bab7efc9ad0",
+      "branchId": "6b14000d32c54657e4e1148d",
+      "openingReceivablePoisha": 100000,
+      "receivableAsOf": "2026-11-15",
+      "takenOn": "2026-08-01",
+      "maturityDate": "2027-07-31",
+      "adjustmentsPoisha": 0,
+      "paidPoisha": 0,
+      "outstandingPoisha": 100000,
+      "arrearsPoisha": 0,
+      "missedCount": 0,
+      "daysOverdue": 0,
+      "dueToday": false,
+      "matured": false,
+      "maturedUnpaid": false,
+      "status": "active",
+      "version": 1
+     }
+    }
+   ],
+   "nextCursor": "collection:",
+   "done": false,
+   "serverTime": "2026-11-15T04:00:00.000Z",
+   "feedSeq": 9
+  },
+  {
+   "stage": "collection",
+   "items": [],
+   "nextCursor": "visit:",
+   "done": false,
+   "serverTime": "2026-11-15T04:00:00.000Z",
+   "feedSeq": 9
+  },
+  {
+   "stage": "visit",
+   "items": [],
+   "nextCursor": "note:",
+   "done": false,
+   "serverTime": "2026-11-15T04:00:00.000Z",
+   "feedSeq": 9
+  },
+  {
+   "stage": "note",
+   "items": [],
+   "nextCursor": "promise:",
+   "done": false,
+   "serverTime": "2026-11-15T04:00:00.000Z",
+   "feedSeq": 9
+  },
+  {
+   "stage": "promise",
+   "items": [],
+   "nextCursor": "pin_proposal:",
+   "done": false,
+   "serverTime": "2026-11-15T04:00:00.000Z",
+   "feedSeq": 9
+  },
+  {
+   "stage": "pin_proposal",
+   "items": [],
+   "nextCursor": "notice:",
+   "done": false,
+   "serverTime": "2026-11-15T04:00:00.000Z",
+   "feedSeq": 9
+  },
+  {
+   "stage": "notice",
+   "items": [],
+   "nextCursor": null,
+   "done": true,
+   "serverTime": "2026-11-15T04:00:00.000Z",
+   "feedSeq": 9
+  }
+ ],
+ "pull": {
+  "changes": [
+   {
+    "seq": 1,
+    "entity": "staff",
+    "op": "upsert",
+    "id": "6b14000d2a250bab7efc9a27",
+    "data": {
+     "id": "6b14000d2a250bab7efc9a27",
+     "name": {
+      "bn": "কর্মী"
+     },
+     "employeeCode": "FSY",
+     "role": "mf_field_staff",
+     "active": true
+    }
+   },
+   {
+    "seq": 2,
+    "entity": "customer",
+    "op": "upsert",
+    "id": "6b14000e2a250bab7efc9a74",
+    "data": {
+     "id": "6b14000e2a250bab7efc9a74",
+     "code": "GLC-000001",
+     "branch": {
+      "id": "6b14000d32c54657e4e1148d",
+      "code": "GLC",
+      "name": {
+       "bn": "গলাচিপা শাখা",
+       "en": "Galachipa"
+      }
+     },
+     "name": {
+      "bn": "গ্রাহক 1"
+     },
+     "fatherName": "পিতা",
+     "phone": "+8801700001001",
+     "nidLast4": "0001",
+     "location": {
+      "status": "missing"
+     },
+     "status": "active",
+     "payState": "onTrack",
+     "totals": {
+      "activeLoans": 1,
+      "outstandingPoisha": 100000,
+      "arrearsPoisha": 0,
+      "daysOverdue": 0,
+      "maturedUnpaid": false,
+      "nextDueDate": null,
+      "dueTodayPoisha": 0
+     },
+     "promiseCycle": {
+      "state": "none"
+     },
+     "activity": {
+      "visitedToday": false,
+      "paidThisMonthPoisha": 0
+     },
+     "updatedAt": "2026-11-15T04:00:00.000Z",
+     "motherName": "মাতা",
+     "address": {
+      "line": "x"
+     },
+     "nid": null,
+     "phones": [
+      {
+       "number": "+8801700001001",
+       "label": "self",
+       "of": "customer"
+      }
+     ],
+     "guarantor": {
+      "name": "জামিন",
+      "phone": "+8801800001001",
+      "address": "x"
+     },
+     "loans": [
+      {
+       "id": "6b14000e2a250bab7efc9a7b",
+       "loanNo": "GLC-26-00001",
+       "customerId": "6b14000e2a250bab7efc9a74",
+       "branchId": "6b14000d32c54657e4e1148d",
+       "openingReceivablePoisha": 100000,
+       "receivableAsOf": "2026-11-15",
+       "takenOn": "2026-08-01",
+       "maturityDate": "2027-07-31",
+       "adjustmentsPoisha": 0,
+       "paidPoisha": 0,
+       "outstandingPoisha": 100000,
+       "arrearsPoisha": 0,
+       "missedCount": 0,
+       "daysOverdue": 0,
+       "dueToday": false,
+       "matured": false,
+       "maturedUnpaid": false,
+       "status": "active",
+       "version": 1
+      }
+     ],
+     "version": 1,
+     "createdAt": "2026-11-15T04:00:00.000Z",
+     "createdBy": {
+      "id": "6b14000d2a250bab7efc99ec",
+      "name": {
+       "bn": "ডেমো মালিক",
+       "en": "Demo Owner"
+      },
+      "employeeCode": "MF-SA-01"
+     }
+    }
+   },
+   {
+    "seq": 3,
+    "entity": "loan",
+    "op": "upsert",
+    "id": "6b14000e2a250bab7efc9a7b",
+    "data": {
+     "id": "6b14000e2a250bab7efc9a7b",
+     "loanNo": "GLC-26-00001",
+     "customerId": "6b14000e2a250bab7efc9a74",
+     "branchId": "6b14000d32c54657e4e1148d",
+     "openingReceivablePoisha": 100000,
+     "receivableAsOf": "2026-11-15",
+     "takenOn": "2026-08-01",
+     "maturityDate": "2027-07-31",
+     "adjustmentsPoisha": 0,
+     "paidPoisha": 0,
+     "outstandingPoisha": 100000,
+     "arrearsPoisha": 0,
+     "missedCount": 0,
+     "daysOverdue": 0,
+     "dueToday": false,
+     "matured": false,
+     "maturedUnpaid": false,
+     "status": "active",
+     "version": 1
+    }
+   },
+   {
+    "seq": 4,
+    "entity": "customer",
+    "op": "upsert",
+    "id": "6b14000e2a250bab7efc9aa2",
+    "data": {
+     "id": "6b14000e2a250bab7efc9aa2",
+     "code": "GLC-000002",
+     "branch": {
+      "id": "6b14000d32c54657e4e1148d",
+      "code": "GLC",
+      "name": {
+       "bn": "গলাচিপা শাখা",
+       "en": "Galachipa"
+      }
+     },
+     "name": {
+      "bn": "গ্রাহক 2"
+     },
+     "fatherName": "পিতা",
+     "phone": "+8801700001002",
+     "nidLast4": "0002",
+     "location": {
+      "status": "missing"
+     },
+     "status": "active",
+     "payState": "onTrack",
+     "totals": {
+      "activeLoans": 1,
+      "outstandingPoisha": 100000,
+      "arrearsPoisha": 0,
+      "daysOverdue": 0,
+      "maturedUnpaid": false,
+      "nextDueDate": null,
+      "dueTodayPoisha": 0
+     },
+     "promiseCycle": {
+      "state": "none"
+     },
+     "activity": {
+      "visitedToday": false,
+      "paidThisMonthPoisha": 0
+     },
+     "updatedAt": "2026-11-15T04:00:00.000Z",
+     "motherName": "মাতা",
+     "address": {
+      "line": "x"
+     },
+     "nid": null,
+     "phones": [
+      {
+       "number": "+8801700001002",
+       "label": "self",
+       "of": "customer"
+      }
+     ],
+     "guarantor": {
+      "name": "জামিন",
+      "phone": "+8801800001002",
+      "address": "x"
+     },
+     "loans": [
+      {
+       "id": "6b14000e2a250bab7efc9aa9",
+       "loanNo": "GLC-26-00002",
+       "customerId": "6b14000e2a250bab7efc9aa2",
+       "branchId": "6b14000d32c54657e4e1148d",
+       "openingReceivablePoisha": 100000,
+       "receivableAsOf": "2026-11-15",
+       "takenOn": "2026-08-01",
+       "maturityDate": "2027-07-31",
+       "adjustmentsPoisha": 0,
+       "paidPoisha": 0,
+       "outstandingPoisha": 100000,
+       "arrearsPoisha": 0,
+       "missedCount": 0,
+       "daysOverdue": 0,
+       "dueToday": false,
+       "matured": false,
+       "maturedUnpaid": false,
+       "status": "active",
+       "version": 1
+      }
+     ],
+     "version": 1,
+     "createdAt": "2026-11-15T04:00:00.000Z",
+     "createdBy": {
+      "id": "6b14000d2a250bab7efc99ec",
+      "name": {
+       "bn": "ডেমো মালিক",
+       "en": "Demo Owner"
+      },
+      "employeeCode": "MF-SA-01"
+     }
+    }
+   },
+   {
+    "seq": 5,
+    "entity": "loan",
+    "op": "upsert",
+    "id": "6b14000e2a250bab7efc9aa9",
+    "data": {
+     "id": "6b14000e2a250bab7efc9aa9",
+     "loanNo": "GLC-26-00002",
+     "customerId": "6b14000e2a250bab7efc9aa2",
+     "branchId": "6b14000d32c54657e4e1148d",
+     "openingReceivablePoisha": 100000,
+     "receivableAsOf": "2026-11-15",
+     "takenOn": "2026-08-01",
+     "maturityDate": "2027-07-31",
+     "adjustmentsPoisha": 0,
+     "paidPoisha": 0,
+     "outstandingPoisha": 100000,
+     "arrearsPoisha": 0,
+     "missedCount": 0,
+     "daysOverdue": 0,
+     "dueToday": false,
+     "matured": false,
+     "maturedUnpaid": false,
+     "status": "active",
+     "version": 1
+    }
+   },
+   {
+    "seq": 6,
+    "entity": "customer",
+    "op": "upsert",
+    "id": "6b14000e2a250bab7efc9ad0",
+    "data": {
+     "id": "6b14000e2a250bab7efc9ad0",
+     "code": "GLC-000003",
+     "branch": {
+      "id": "6b14000d32c54657e4e1148d",
+      "code": "GLC",
+      "name": {
+       "bn": "গলাচিপা শাখা",
+       "en": "Galachipa"
+      }
+     },
+     "name": {
+      "bn": "গ্রাহক 3"
+     },
+     "fatherName": "পিতা",
+     "phone": "+8801700001003",
+     "nidLast4": "0003",
+     "location": {
+      "status": "missing"
+     },
+     "status": "active",
+     "payState": "onTrack",
+     "totals": {
+      "activeLoans": 1,
+      "outstandingPoisha": 100000,
+      "arrearsPoisha": 0,
+      "daysOverdue": 0,
+      "maturedUnpaid": false,
+      "nextDueDate": null,
+      "dueTodayPoisha": 0
+     },
+     "promiseCycle": {
+      "state": "none"
+     },
+     "activity": {
+      "visitedToday": false,
+      "paidThisMonthPoisha": 0
+     },
+     "updatedAt": "2026-11-15T04:00:00.000Z",
+     "motherName": "মাতা",
+     "address": {
+      "line": "x"
+     },
+     "nid": null,
+     "phones": [
+      {
+       "number": "+8801700001003",
+       "label": "self",
+       "of": "customer"
+      }
+     ],
+     "guarantor": {
+      "name": "জামিন",
+      "phone": "+8801800001003",
+      "address": "x"
+     },
+     "loans": [
+      {
+       "id": "6b14000e2a250bab7efc9ad7",
+       "loanNo": "GLC-26-00003",
+       "customerId": "6b14000e2a250bab7efc9ad0",
+       "branchId": "6b14000d32c54657e4e1148d",
+       "openingReceivablePoisha": 100000,
+       "receivableAsOf": "2026-11-15",
+       "takenOn": "2026-08-01",
+       "maturityDate": "2027-07-31",
+       "adjustmentsPoisha": 0,
+       "paidPoisha": 0,
+       "outstandingPoisha": 100000,
+       "arrearsPoisha": 0,
+       "missedCount": 0,
+       "daysOverdue": 0,
+       "dueToday": false,
+       "matured": false,
+       "maturedUnpaid": false,
+       "status": "active",
+       "version": 1
+      }
+     ],
+     "version": 1,
+     "createdAt": "2026-11-15T04:00:00.000Z",
+     "createdBy": {
+      "id": "6b14000d2a250bab7efc99ec",
+      "name": {
+       "bn": "ডেমো মালিক",
+       "en": "Demo Owner"
+      },
+      "employeeCode": "MF-SA-01"
+     }
+    }
+   },
+   {
+    "seq": 7,
+    "entity": "loan",
+    "op": "upsert",
+    "id": "6b14000e2a250bab7efc9ad7",
+    "data": {
+     "id": "6b14000e2a250bab7efc9ad7",
+     "loanNo": "GLC-26-00003",
+     "customerId": "6b14000e2a250bab7efc9ad0",
+     "branchId": "6b14000d32c54657e4e1148d",
+     "openingReceivablePoisha": 100000,
+     "receivableAsOf": "2026-11-15",
+     "takenOn": "2026-08-01",
+     "maturityDate": "2027-07-31",
+     "adjustmentsPoisha": 0,
+     "paidPoisha": 0,
+     "outstandingPoisha": 100000,
+     "arrearsPoisha": 0,
+     "missedCount": 0,
+     "daysOverdue": 0,
+     "dueToday": false,
+     "matured": false,
+     "maturedUnpaid": false,
+     "status": "active",
+     "version": 1
+    }
+   }
+  ],
+  "nextCursor": "9",
+  "hasMore": false,
+  "serverTime": "2026-11-15T04:00:00.000Z",
+  "me": {
+   "id": "6b14000d2a250bab7efc9a27",
+   "name": {
+    "bn": "কর্মী"
+   },
+   "role": "mf_field_staff",
+   "branches": [
+    {
+     "id": "6b14000d32c54657e4e1148d",
+     "code": "GLC",
+     "name": {
+      "bn": "গলাচিপা শাখা",
+      "en": "Galachipa"
+     }
+    }
+   ],
+   "homeBranchId": "6b14000d32c54657e4e1148d",
+   "permissions": [
+    "mf.attendance.record",
+    "mf.branch.view",
+    "mf.cash.deposit.record",
+    "mf.cash.view",
+    "mf.collection.record",
+    "mf.collection.view",
+    "mf.customer.phone.manage",
+    "mf.customer.view",
+    "mf.leave.request",
+    "mf.loan.view",
+    "mf.note.create",
+    "mf.note.view",
+    "mf.pin.propose",
+    "mf.promise.create",
+    "mf.promise.view",
+    "mf.visit.record",
+    "mf.visit.view"
+   ],
+   "flags": {
+    "mf.module.customers": true,
+    "mf.module.collections": false,
+    "mf.module.visits": false,
+    "mf.module.promises": false,
+    "mf.module.attendance": false,
+    "mf.module.location": false,
+    "mf.module.notifications": false,
+    "mf.module.reports": false,
+    "mf.module.inbox": false,
+    "mf.module.cash": false
+   },
+   "attendanceRequired": true,
+   "mustChangePassword": false,
+   "locale": "bn",
+   "digits": "bn",
+   "linkedFos": false
+  },
+  "settings": {
+   "mf.org.nameBn": "আশার আলো সার্বিক গ্রাম উন্নয়ন সমবায় সমিতি লিঃ",
+   "mf.org.nameEn": "Ashar Alo Sarbik Gram Unnayan Samabay Samity Ltd.",
+   "mf.org.hotline": "",
+   "mf.customers.nidRequired": true,
+   "mf.customers.photoEnabled": false,
+   "mf.customers.staffPinApproval": "when_missing",
+   "mf.customers.pinMaxAccuracyM": 30,
+   "mf.loans.instalmentPlanEnabled": true,
+   "mf.collections.methods": [
+    "cash",
+    "bkash",
+    "nagad",
+    "rocket",
+    "bank_transfer"
+   ],
+   "mf.collections.photoRequiredAbovePoisha": 0,
+   "mf.collections.overpayMode": "accept_flag",
+   "mf.collections.largeAmountWarnPoisha": 5000000,
+   "mf.collections.staffVoidMinutes": 0,
+   "mf.geofenceRadiusM": 300,
+   "mf.visits.outcomes": [
+    "paid",
+    "promised",
+    "not_home",
+    "refused",
+    "other"
+   ],
+   "mf.promises.maxDaysAhead": 60,
+   "mf.promises.reminderTime": "09:00",
+   "mf.attendance.defaultShift": {
+    "start": "09:00",
+    "end": "17:00",
+    "weeklyOff": [
+     "fri"
+    ],
+    "lateGraceMin": 15,
+    "breakLimitMin": 60
+   },
+   "mf.attendance.selfieEvents": [
+    "work_in",
+    "work_out"
+   ],
+   "mf.attendance.workInGeofenceM": 0,
+   "mf.location.sampling": {},
+   "mf.location.trackDuringBreak": false,
+   "mf.tracking.requireLocationForActions": true,
+   "mf.notifications.quietHours": "21:00-08:00",
+   "mf.app.minVersion": "0.1.0",
+   "mf.app.flagSecureMoneyScreens": true,
+   "mf.reports.leaderboardVisibleToStaff": false
+  },
+  "flags": {
+   "mf.module.customers": true,
+   "mf.module.collections": false,
+   "mf.module.visits": false,
+   "mf.module.promises": false,
+   "mf.module.attendance": false,
+   "mf.module.location": false,
+   "mf.module.notifications": false,
+   "mf.module.reports": false,
+   "mf.module.inbox": false,
+   "mf.module.cash": false
+  },
+  "permissions": [
+   "mf.attendance.record",
+   "mf.branch.view",
+   "mf.cash.deposit.record",
+   "mf.cash.view",
+   "mf.collection.record",
+   "mf.collection.view",
+   "mf.customer.phone.manage",
+   "mf.customer.view",
+   "mf.leave.request",
+   "mf.loan.view",
+   "mf.note.create",
+   "mf.note.view",
+   "mf.pin.propose",
+   "mf.promise.create",
+   "mf.promise.view",
+   "mf.visit.record",
+   "mf.visit.view"
+  ]
+ }
+}

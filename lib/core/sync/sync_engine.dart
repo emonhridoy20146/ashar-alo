@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:drift/drift.dart';
+import 'package:flutter/foundation.dart' show debugPrint;
 
 import '../api/api_models.dart';
 import '../api/field_api.dart';
@@ -240,6 +241,16 @@ class SyncEngine {
         // Only a missing connection is "offline": a timeout or a 5xx means the server was reached (or is just slow)
         // and the outbox retries it anyway (owner report 2026-12-03, mobile data shown as offline).
         _emit(_current.copyWith(phase: SyncPhase.idle, online: !e.isOffline, lastErrorCode: e.code, lastErrorKind: e.kind));
+        return;
+      } catch (e) {
+        // Anything that is not an ApiException (an unreadable body, a bug): say so, so the screen shows the error and
+        // Retry instead of staying on "connecting" for ever.
+        if (_disposed) return;
+        debugPrint('sync: run failed: ${e.runtimeType}');
+        try {
+          await _updateMeta(const SyncMetaCompanion(lastError: Value('APP_ERROR')));
+        } catch (_) {}
+        _emit(_current.copyWith(phase: SyncPhase.idle, lastErrorCode: 'APP_ERROR', lastErrorKind: ApiFailureKind.client));
         return;
       }
     } while (_again && !_disposed);
@@ -604,10 +615,16 @@ class SyncEngine {
       for (final c in page.changes) {
         final h = _handlers.pullFor(c.entity);
         if (h == null) continue; // entity of a disabled / unknown feature
-        if (c.op == 'delete') {
-          await h.delete(_db, c.id, reason: c.reason);
-        } else if (c.data != null) {
-          await h.upsert(_db, c.id, c.data!);
+        // One record the app cannot read must not stop the whole download (it used to hang the first download at 0 %).
+        try {
+          if (c.op == 'delete') {
+            await h.delete(_db, c.id, reason: c.reason);
+          } else if (c.data != null) {
+            await h.upsert(_db, c.id, c.data!);
+          }
+        } catch (e) {
+          skippedRecords++;
+          debugPrint('sync: skipped ${c.entity} ${c.id}: ${e.runtimeType}');
         }
       }
       await _updateMeta(
@@ -639,4 +656,7 @@ class SyncEngine {
   }
 
   bool _disposed = false;
+
+  /// Records of the snapshot or the change feed the app could not store and skipped (shown nowhere yet; for tests and logs).
+  int skippedRecords = 0;
 }
