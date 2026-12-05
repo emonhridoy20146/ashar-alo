@@ -1,6 +1,11 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Changed — my month and holidays follow the MF contract; Howlader reports removed (M3/M7, FR-MF-205)
+- **My month** (`/performance`) now reads `GET /reports/me` (collected, receipts, visits, promises made and kept, days present and late) and keeps the last answer for offline reading. No targets, no rank, no "posted by ERP" figures.
+- **Removed:** the leaderboard and the collection board (the server has no such routes; `reports.leaderboardVisibleToStaff` stays a server setting for later), the late-tier card on the performance screen, and their tests (`me_leaderboard_test`, `targets_reports_test`, `performance_late_test`: they tested Howlader features that no longer exist here). New `my_month_test`.
+- **Holidays** read `GET /holidays` (all holidays, picked by year and branch on the phone).
+- Strings: `perfReceipts`, `perfVisitsTotal`, `perfPromisesMade`, `reportNotAllowed` (bn and en). Needs field-api A9l for the visits, kept and attendance numbers.
 ### Changed — notices follow the MF contract (M7, FR-MF-186)
 - The notices feature now reads the `notice` sync entity and sends the `notice_ack` mutation (`{noticeId, at}`) instead of the Howlader `broadcast` / `broadcast_ack`. The screens, offline behaviour and "পড়েছি" are unchanged. Needs field-api A9h. Not verified on a device.
 ### Changed — location upload follows the MF contract (M6, FR-MF-170)

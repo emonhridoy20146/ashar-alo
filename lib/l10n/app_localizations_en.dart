@@ -2224,6 +2224,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get perfPromisesKept => 'Promises kept';
 
   @override
+  String perfReceipts(String count) {
+    return '$count receipts';
+  }
+
+  @override
+  String get perfVisitsTotal => 'Visits';
+
+  @override
+  String get perfPromisesMade => 'Promises made';
+
+  @override
+  String get reportNotAllowed => 'You are not allowed to see this report.';
+
+  @override
   String perfOf(String a, String b) {
     return '$a/$b';
   }
