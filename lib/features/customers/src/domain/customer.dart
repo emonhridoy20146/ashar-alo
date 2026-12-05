@@ -247,7 +247,8 @@ enum CustomerSort { distance, daysOverdue, amount, name }
 enum InvoiceKind { installment, credit, cash }
 
 /// The types the list can filter by (the owner kept the two chips; cash-only customers are in "All").
-const filterableKinds = [InvoiceKind.installment, InvoiceKind.credit];
+// Ashar Alo has no installment / credit-sale invoice types (owner 2026-12-05): no kind chips on the list.
+const filterableKinds = <InvoiceKind>[];
 
 /// `plans.kind` from a contract plan; missing means installment (servers before 1.13.0). Any other value is
 /// stored as sent, so a newer server never breaks the phone, and is treated as cash ([isCashKind]).

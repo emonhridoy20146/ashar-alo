@@ -81,81 +81,24 @@ void main() {
     return (h, rows!);
   }
 
-  testWidgets('Overdue + Installment shows only overdue installment customers; a customer with both kinds matches both', (t) async {
+  testWidgets('no installment / credit-sale chips or labels anywhere (owner 2026-12-05); the status chips stay', (t) async {
     final (_, c) = await start(t);
     await t.tap(find.text('গ্রাহক').last);
     await settle(t);
-    Finder row(CustomerRow r) => find.widgetWithText(CustomerWorkRow, r.nameBn);
-
-    // The chip row scrolls sideways; the type chips come first, the status chips after the divider.
-    // Built but past the right edge until scrolled to.
-    await t.ensureVisible(find.byKey(const ValueKey('filter-overdue'), skipOffstage: false));
-    await settle(t, rounds: 2);
-    await t.tap(find.byKey(const ValueKey('filter-overdue')));
-    await settle(t, rounds: 3);
-    // Back to the start of the row, where the type chips are.
-    await t.drag(find.ancestor(of: find.byKey(const ValueKey('filter-overdue')), matching: find.byType(Scrollable)).first, const Offset(2000, 0));
-    await settle(t, rounds: 3);
-    await t.tap(find.byKey(const ValueKey('kind-filter-installment')));
-    await settle(t, rounds: 3);
-    expect(row(c[0]), findsOneWidget);
-    expect(row(c[3]), findsOneWidget);
-    expect(row(c[1]), findsNothing); // credit only
-    expect(row(c[2]), findsNothing); // not overdue
-    expect(find.byType(CustomerWorkRow), findsNWidgets(2));
-    // Owner request 2026-11-23: the Home row style with an arrow to the details, and no Collect in the list.
-    expect(find.byKey(const Key('open-details-arrow')), findsNWidgets(2));
-    expect(find.byKey(ValueKey('collect-${c[0].serverId}')), findsNothing);
-
-    // Credit instead: B and D.
-    await t.tap(find.byKey(const ValueKey('kind-filter-credit')));
-    await settle(t, rounds: 3);
-    expect(find.byType(CustomerWorkRow), findsNWidgets(2));
-    expect(row(c[1]), findsOneWidget);
-    expect(row(c[3]), findsOneWidget);
-
-    // Tapping the picked chip again clears the type: every overdue customer.
-    await t.tap(find.byKey(const ValueKey('kind-filter-credit')));
-    await settle(t, rounds: 3);
-    expect(row(c[2]), findsNothing);
-    expect(find.byType(CustomerWorkRow).evaluate().length, greaterThan(2));
+    expect(find.byKey(const ValueKey('kind-filter-installment')), findsNothing);
+    expect(find.byKey(const ValueKey('kind-filter-credit')), findsNothing);
+    expect(find.byKey(const ValueKey('filter-overdue'), skipOffstage: false), findsOneWidget);
+    expect(find.text('কিস্তি'), findsNothing);
+    expect(find.text('বাকি'), findsNothing);
+    expect(find.byType(CustomerWorkRow), findsWidgets);
+    expect(c, isNotEmpty);
   });
 
-  testWidgets('row label: "কিস্তি" / "বাকি" for one invoice, counts for several', (t) async {
-    final (_, c) = await start(t);
-    await t.tap(find.text('গ্রাহক').last);
-    await settle(t);
-    await t.tap(find.byKey(const ValueKey('kind-filter-installment')));
-    await settle(t, rounds: 3);
-    Finder label(CustomerRow r) => find.descendant(of: find.widgetWithText(CustomerWorkRow, r.nameBn), matching: find.byType(InvoiceKindLabel));
-    expect(find.descendant(of: label(c[0]), matching: find.text('কিস্তি')), findsOneWidget);
-    expect(find.descendant(of: label(c[3]), matching: find.text('1 কিস্তি')), findsOneWidget);
-    expect(find.descendant(of: label(c[3]), matching: find.text('2 বাকি')), findsOneWidget);
-    final sem = t.widget<Semantics>(find.descendant(of: label(c[3]), matching: find.byType(Semantics)).first);
-    expect(sem.properties.label, 'খোলা ইনভয়েস: 1 কিস্তি · 2 বাকি');
-
-    await t.tap(find.byKey(const ValueKey('kind-filter-credit')));
-    await settle(t, rounds: 3);
-    expect(find.descendant(of: label(c[1]), matching: find.text('বাকি')), findsOneWidget);
-  });
-
-  testWidgets('customer page: type counts right of the name, and a 48 dp tonal back button with a 28 dp arrow', (t) async {
+  testWidgets('customer page: no kind labels, and a 48 dp tonal back button with a 28 dp arrow', (t) async {
     final (h, c) = await start(t);
     unawaited(h.read(routerProvider).push('/customers/${c[3].serverId}'));
     await settle(t);
-    final header = find.byKey(const Key('header-kinds'));
-    expect(find.descendant(of: header, matching: find.text('1 কিস্তি')), findsOneWidget);
-    expect(find.descendant(of: header, matching: find.text('2 বাকি')), findsOneWidget);
-    final name = t.getRect(find.text(c[3].nameBn).first);
-    expect(t.getRect(header).left, greaterThan(name.left));
-    expect((t.getRect(header).top - name.top).abs(), lessThan(12));
-
-    // One invoice still says "১ কিস্তি" in the header (always counted there).
-    h.read(routerProvider).pop();
-    await settle(t, rounds: 3);
-    unawaited(h.read(routerProvider).push('/customers/${c[0].serverId}'));
-    await settle(t);
-    expect(find.descendant(of: find.byKey(const Key('header-kinds')), matching: find.text('1 কিস্তি')), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const Key('header-kinds')), matching: find.byType(Text)), findsNothing); // no invoice-kind labels in Ashar Alo
 
     final back = find.byKey(const Key('app-back-button'));
     expect(back, findsOneWidget);
@@ -169,10 +112,10 @@ void main() {
     expect(material.color, Theme.of(t.element(back)).colorScheme.secondaryContainer);
     // It goes back.
     String path() => h.read(routerProvider).routerDelegate.currentConfiguration.last.matchedLocation;
-    expect(path(), '/customers/${c[0].serverId}');
+    expect(path(), '/customers/${c[3].serverId}');
     await t.tap(back);
     await settle(t, rounds: 3);
-    expect(path(), isNot('/customers/${c[0].serverId}'));
+    expect(path(), isNot('/customers/${c[3].serverId}'));
   });
 
   testWidgets('Home row: name and amount, branch and invoices, larger marks with a Collect button, overdue line; no FAB', (t) async {

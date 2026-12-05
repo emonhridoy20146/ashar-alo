@@ -232,7 +232,7 @@ void main() {
       expect(c.invoiceNos, ['INV-1']); // only open invoices are listed for collection
       expect(matchesKind(c, InvoiceKind.installment), isTrue);
       expect(matchesKind(c, InvoiceKind.credit), isFalse);
-      expect(filterableKinds, [InvoiceKind.installment, InvoiceKind.credit]);
+      expect(filterableKinds, isEmpty, reason: 'Ashar Alo has no installment / credit kind chips (owner 2026-12-05)');
       final plans = {for (final p in await repo.watchPlans(id).first) p.plan.erpPlanId: p};
       expect(plans['c2']!.cash, isTrue);
       expect(plans['c2']!.collectable, isFalse);

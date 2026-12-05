@@ -154,6 +154,7 @@ class _CustomerListScreenState extends ConsumerState<CustomerListScreen> {
                       onSelected: (_) => ref.read(customerKindFilterProvider.notifier).state = kind == k ? null : k,
                     ),
                   ),
+                if (filterableKinds.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(right: Space.s8),
                   child: VerticalDivider(width: Space.s8, indent: Space.s8, endIndent: Space.s8, color: cs.outlineVariant),
