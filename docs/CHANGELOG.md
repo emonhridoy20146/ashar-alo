@@ -1,6 +1,8 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Fixed — server flag and setting names (M3, found when checking against the real server)
+- The MF server names its switches `mf.module.collections` and its app settings `mf.location.sampling`; the app asked for `module.collections` and `location.sampling`, so against the real server every feature would have read as OFF and every setting as missing. Login and pull answers now drop the `mf.` prefix on flag and setting keys (`org.hotline` is also kept as `hotline`). Notes follow the visits switch (`mf.module.visits`) like the server. New `flag_keys_test`.
 ### Added — notification centre (M7, FR-MF-185)
 - New feature `notifications`: `/notifications` lists the server notifications (newest first, 90 days), a tap marks one read and opens what it points at, "সব পড়া হয়েছে" marks all; an entry in the Me tab. Read online (the list is the server) with "ইন্টারনেট প্রয়োজন" and a retry when there is no network. Uses `GET /notifications` and `POST /notifications/read` (field-api A9c). FCM push receipt is separate and still waits for the owner Firebase setup. New `notifications_test`.
 ### Changed — my month and holidays follow the MF contract; Howlader reports removed (M3/M7, FR-MF-205)
