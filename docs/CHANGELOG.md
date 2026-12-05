@@ -3,6 +3,8 @@
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
 ### Fixed — payment methods follow the office list (M4, FR-MF-070)
 - The collect flow offered "other mobile", which the server refuses (a rejected money record stuck in Problems), and never read the office list. It now offers exactly `mf.collections.methods` (sent as `collections.methods`; default cash, bKash, Nagad, Rocket, bank transfer). New `allowed_methods_test`.
+### Fixed — first-download progress follows the MF server stages (M3, FR-MF-094)
+- The progress bar counted the Howlader stages (attendance day, cowork, customer, location proposal, promise, visit, task), so against the MF server it would have stayed at 0 until the customers came. It now follows the MF order (branch, staff, shift, holiday, customer, loan, collection, visit, note, promise, pin proposal, notice) and names loans, collections, notes, notices, branches, staff, shifts and holidays instead of "অন্যান্য".
 ### Fixed — attendance days from the MF server (M6, FR-MF-160)
 - The server names a day `date` (not `businessDate`) and sends its events, with no `firstIn` / `lastOut`: the first attendance change from the server would have thrown in the sync. The phone now reads both spellings and works first in / last out out of the events. `GET /attendance/me/month` answers `{ items }` (not `{ days, summary, rules }`) and has no summary: a missing summary is now "worked out on the phone", no longer "exempt from attendance". New `mf_attendance_day_test`.
 ### Added — Admin tab (M7, FR-MF-307, ADR-MF-011)
