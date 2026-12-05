@@ -1,6 +1,8 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Changed — notices follow the MF contract (M7, FR-MF-186)
+- The notices feature now reads the `notice` sync entity and sends the `notice_ack` mutation (`{noticeId, at}`) instead of the Howlader `broadcast` / `broadcast_ack`. The screens, offline behaviour and "পড়েছি" are unchanged. Needs field-api A9h. Not verified on a device.
 ### Changed — location upload follows the MF contract (M6, FR-MF-170)
 - `POST /location/state` sends `states` (was `events`); the native service does the same. A batch refused with 422 `OFF_DUTY` is dropped on the phone (the server stores nothing off duty) instead of being re-queued for ever. Not verified on a device.
 

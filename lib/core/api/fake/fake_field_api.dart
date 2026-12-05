@@ -321,7 +321,7 @@ class FakeFieldApi implements HttpClientAdapter {
       'recipientCount': 12, 'ackCount': 0, 'acked': false,
     };
     _notices[id] = b;
-    serverChange('broadcast', id, b);
+    serverChange('notice', id, b);
   }
 
   // ── map places (contract 1.38.0) ───────────────────────────────────────────
@@ -1990,7 +1990,7 @@ class FakeFieldApi implements HttpClientAdapter {
             'message': {'bn': 'এই কিস্তি অফিসে আগেই জমা হয়েছে', 'en': 'This installment was already paid at the office'},
           },
         };
-      } else if (entity == 'broadcast_ack' && !_notices.containsKey(payload['broadcastId'])) {
+      } else if (entity == 'notice_ack' && !_notices.containsKey(payload['noticeId'])) {
         r = {'mutationId': id, 'result': 'rejected', 'error': _problem(404, 'NOT_FOUND', 'No such broadcast')};
       } else if (entity == 'task_resolve_request' && !_tasks.containsKey(payload['taskId'])) {
         r = {'mutationId': id, 'result': 'rejected', 'error': _problem(404, 'NOT_FOUND', 'No such task')};
@@ -2044,12 +2044,12 @@ class FakeFieldApi implements HttpClientAdapter {
           });
         }
         if (entity == 'attendance_event' && payload['type'] == 'work_out') _leaveCoworkOnWorkOut();
-        if (entity == 'broadcast_ack') {
-          final bid = payload['broadcastId'] as String;
+        if (entity == 'notice_ack') {
+          final bid = payload['noticeId'] as String;
           final at = noticeAcks[bid] ??= (payload['at'] as String?) ?? clock.nowUtc().toIso8601String();
           final b = {..._notices[bid]!, 'acked': true, 'ackedAt': at};
           _notices[bid] = b;
-          serverChange('broadcast', bid, b);
+          serverChange('notice', bid, b);
           r = {...r, 'entityId': bid};
         }
         if (entity == 'task_resolve_request') {
