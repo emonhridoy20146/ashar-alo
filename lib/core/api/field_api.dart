@@ -244,15 +244,9 @@ class FieldApi {
 
   // ── reports (1.10.0) — online; the app keeps the last answer for offline viewing.
 
-  /// My month: totals, per-day rows, rank (null unless the leaderboard is visible to staff).
-  Future<Json> myPerformance(String month) =>
-      _call(() => _dio.get<dynamic>('/reports/me/performance', queryParameters: {'month': month}), (d) => d as Json);
-
-  /// My branch's leaderboard; 403 unless setting reports.leaderboardVisibleToStaff.
-  Future<Json> leaderboard({required String period, String? date, String? metric}) => _call(
-        () => _dio.get<dynamic>('/reports/leaderboard', queryParameters: {'period': period, 'date': ?date, 'metric': ?metric}),
-        (d) => d as Json,
-      );
+  /// My month (FR-MF-205): `{ month, rows, totals }` with receipts, money collected, visits, promises and attendance days.
+  Future<Json> myMonth(String month) =>
+      _call(() => _dio.get<dynamic>('/reports/me', queryParameters: {'month': month}), (d) => d as Json);
 
   /// The collections behind my cash on hand (1.27.0, FR-CASH-007): online.
   Future<Json> myCashInHand() => _call(() => _dio.get<dynamic>('/cash/me/collections'), (d) => d as Json);
@@ -297,14 +291,6 @@ class FieldApi {
         (d) => d as Json,
       );
 
-  /// The collection board (1.26.0, FR-REP-007): everyone who collected,
-  /// ranked by money the ERP has accepted, for a month or all time; 403
-  /// unless the leaderboard is visible to staff.
-  Future<Json> collectionBoard({required String period, String? month}) => _call(
-        () => _dio.get<dynamic>('/reports/collection-board', queryParameters: {'period': period, 'month': ?month}),
-        (d) => d as Json,
-      );
-
   // ── leave, holidays, my shift (1.12.0) — online (ADR-M08 exception):
   // the server checks overlaps and tells the manager; answers are cached.
 
@@ -322,8 +308,14 @@ class FieldApi {
 
   /// National holidays and my branch's own.
   Future<List<Json>> holidays({required int year, String? branchId}) => _call(
-        () => _dio.get<dynamic>('/calendar/holidays', queryParameters: {'year': year, 'branchId': ?branchId}),
-        (d) => (d as List).cast<Json>(),
+        () => _dio.get<dynamic>('/holidays'),
+        // MF `GET /holidays` answers every holiday as `{ items }`; the year and branch are picked here.
+        (d) => [
+          for (final h in ((d as Json)['items'] as List).cast<Json>())
+            if ((h['date'] as String).startsWith('$year-') &&
+                (branchId == null || ((h['branchIds'] as List?) ?? const []).isEmpty || (h['branchIds'] as List).contains(branchId)))
+              h,
+        ],
       );
 
   /// Today's day with its events (contract 1.36.0): restores attendance after a reinstall.

@@ -1308,6 +1308,11 @@
   "perfSoloVisits": "Single visits",
   "perfCoWorkVisits": "Co-work visits",
   "perfPromisesKept": "Promises kept",
+  "perfReceipts": "{count} receipts",
+  "@perfReceipts": { "placeholders": { "count": { "type": "String" } } },
+  "perfVisitsTotal": "Visits",
+  "perfPromisesMade": "Promises made",
+  "reportNotAllowed": "You are not allowed to see this report.",
   "perfOf": "{a}/{b}",
   "@perfOf": {
     "placeholders": {

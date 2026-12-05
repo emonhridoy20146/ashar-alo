@@ -4010,6 +4010,30 @@ abstract class AppLocalizations {
   /// **'Promises kept'**
   String get perfPromisesKept;
 
+  /// No description provided for @perfReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} receipts'**
+  String perfReceipts(String count);
+
+  /// No description provided for @perfVisitsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits'**
+  String get perfVisitsTotal;
+
+  /// No description provided for @perfPromisesMade.
+  ///
+  /// In en, this message translates to:
+  /// **'Promises made'**
+  String get perfPromisesMade;
+
+  /// No description provided for @reportNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not allowed to see this report.'**
+  String get reportNotAllowed;
+
   /// No description provided for @perfOf.
   ///
   /// In en, this message translates to:

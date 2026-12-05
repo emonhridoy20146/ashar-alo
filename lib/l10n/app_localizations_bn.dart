@@ -2234,6 +2234,20 @@ class AppLocalizationsBn extends AppLocalizations {
   String get perfPromisesKept => 'প্রতিশ্রুতি রক্ষা';
 
   @override
+  String perfReceipts(String count) {
+    return '$countটি রসিদ';
+  }
+
+  @override
+  String get perfVisitsTotal => 'ভিজিট';
+
+  @override
+  String get perfPromisesMade => 'ওয়াদা নেওয়া হয়েছে';
+
+  @override
+  String get reportNotAllowed => 'এই রিপোর্ট দেখার অনুমতি আপনার নেই।';
+
+  @override
   String perfOf(String a, String b) {
     return '$a/$b';
   }
