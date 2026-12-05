@@ -29,11 +29,11 @@ abstract final class Perm {
   static const leaveRequest = 'mf.leave.request';
   // removed (Howlader only): handoverRequest
   // removed (Howlader only): coworkUse
-  // removed (Howlader only): placeView
-  // removed (Howlader only): placeCreate
+  static const placeView = 'mf.place.view';
+  static const placeCreate = 'mf.place.create';
 
   /// Office users (super admin, branch manager): move any place at once, no request (`place_edit` with location, contract 1.43.0).
-  // removed (Howlader only): placeManage
+  static const placeManage = 'mf.place.manage';
 
   /// Possible customers (contract 1.45.0, FR-M-073): field staff create and see their own.
   // removed (Howlader only): prospectCreate

@@ -82,6 +82,9 @@ Defaults: SA = mf_super_admin, AM = mf_area_manager, BM = mf_branch_manager, FS 
 | `mf.note.view` | View notes in scope | ● | ● | ● | ● | ● |
 | `mf.promise.create` | Record / cancel / follow up a promise-to-pay | ● | ● | ● | ● | ○ |
 | `mf.promise.view` | View promises in scope | ● | ● | ● | ● | ● |
+| `mf.place.view` | See places (shop, mosque, market) on the map | ● | ● | ● | ● | ● |
+| `mf.place.create` | Add a place and edit your own | ● | ● | ● | ● | ○ |
+| `mf.place.manage` | Edit, move or remove any place | ● | ● | ● | ○ | ○ |
 | `mf.attendance.record` | Own work-in/out and breaks | ○ | ○ | ○ | ● | ○ |
 | `mf.attendance.view` | View attendance of others in scope | ● | ● | ● | ○ | ● |
 | `mf.attendance.manage` | Corrections, leave decisions, shift assignment, day override | ● | ● | ● | ○ | ○ |

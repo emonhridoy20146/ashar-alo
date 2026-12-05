@@ -1,11 +1,16 @@
 openapi: 3.1.0
 info:
   title: Howlader Field Operations API
-  version: 1.67.0
+  version: 1.71.0
   description: |
     Contract owned by field-api. Consumers (admin-web, staff-app) generate types from this file.
     Conventions (auth, pagination, idempotency, errors) are described in docs/05-api-contract.md.
     Money is integer poisha. Times are UTC ISO-8601; business dates are YYYY-MM-DD in Asia/Dhaka.
+    1.70.0 (additive; FR-CUS-016, owner request 2026-12-05): PATCH /customers/{id}/phones/{number} changes a number that was
+    added in FOS (atomic, audited `customer.phone.edited`, idempotent); an ERP number is never changed (422 PHONE_FROM_ERP).
+    Sync mutation `customer_phone_edit` { customerId, oldNumber, newNumber } does the same for offline phones.
+    1.68.0 (additive; FR-MF-186, Ashar Alo): POST /mf/notices/{id}/ack (self) acknowledges a notice addressed to the
+    caller; idempotent. `MfNotice.acked` then reads true.
     1.65.0 (additive; FR-CUS-025, ADR-081, owner request 2026-12-03): a customer's secondary address. One text address
     kept in FOS next to the ERP `address` (which is unchanged and stays labelled ERP). `CustomerListItem` (so the
     detail, list, search list and the sync `customer` item) adds `secondaryAddress` and `secondaryAddressPending`.
@@ -1021,6 +1026,31 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
   /customers/{id}/phones/{number}:
+    patch:
+      tags: [customers]
+      operationId: editCustomerPhone
+      description: |
+        1.70.0 (FR-CUS-016): replace a number that was added in FOS by another one, in one atomic step (label and who added
+        it stay). `{number}` is the old number, any accepted spelling; `newNumber` is checked like an added number (400 when
+        invalid). An ERP number is never changed: 422 BUSINESS_RULE `PHONE_FROM_ERP`. A `newNumber` the customer already has:
+        422 `PHONE_DUPLICATE`. Idempotent: when the old number is gone and the new one is there, answers `changed: false`.
+        `idempotencyKey` is the client's UUID (the sync mutation id). Audited as `customer.phone.edited` (last four digits only).
+        Permission `customer.phone.manage`; out of scope → 404. Offline phones use the sync mutation `customer_phone_edit`.
+      parameters:
+        - { $ref: '#/components/parameters/Id' }
+        - { name: number, in: path, required: true, schema: { type: string }, description: 'The old mobile number, any accepted spelling' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/EditPhoneRequest' }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/EditPhoneResult' } } } }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { description: 'BUSINESS_RULE PHONE_FROM_ERP or PHONE_DUPLICATE', content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } } }
     delete:
       tags: [customers]
       operationId: removeCustomerPhone
@@ -6779,6 +6809,34 @@ paths:
           $ref: '#/components/responses/Problem'
         '403':
           $ref: '#/components/responses/Problem'
+  /mf/location/history:
+    get:
+      tags:
+      - mf-location
+      operationId: mfLocationHistory
+      summary: A staff day on the map
+      description: 'Permission: `mf.location.history.view`. The day''s track (thinned for the map), the stops of 5 minutes or more (with the member there when one is within 60 m), the silent gaps and a summary (distance, moving and stopped minutes). Gated by `module.microfinance` (403 FEATURE_DISABLED when off). MF token required (`aud: mf`); a Howlader token answers 401 TOKEN_AUDIENCE_MISMATCH.'
+      parameters:
+      - name: userId
+        in: query
+        schema:
+          type: string
+      - name: date
+        in: query
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
   /mf/tracking/status:
     get:
       tags:
@@ -7131,6 +7189,140 @@ paths:
         '401':
           $ref: '#/components/responses/Problem'
         '403':
+          $ref: '#/components/responses/Problem'
+  /mf/places:
+    get:
+      tags:
+      - mf-customers
+      operationId: mfPlaces
+      summary: Places on the map
+      description: 'Permission: `mf.place.view`. Ashar Alo''s own places (`source: mf`) and the places Howlader staff set (`source: howlader`, read only; owner decision 2026-12-05). Gated by `module.microfinance` (403 FEATURE_DISABLED when off). MF token required (`aud: mf`); a Howlader token answers 401 TOKEN_AUDIENCE_MISMATCH.'
+      parameters:
+      - name: q
+        in: query
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/MfPlace'
+                required:
+                - items
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+    post:
+      tags:
+      - mf-customers
+      operationId: mfPlaceCreate
+      summary: Add a place
+      description: 'Permission: `mf.place.create`. `clientId` makes a retry a replay (200). Gated by `module.microfinance` (403 FEATURE_DISABLED when off). MF token required (`aud: mf`); a Howlader token answers 401 TOKEN_AUDIENCE_MISMATCH.'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MfPlaceCreate'
+      responses:
+        '200':
+          description: Replay
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MfPlace'
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MfPlace'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+  /mf/places/{id}:
+    patch:
+      tags:
+      - mf-customers
+      operationId: mfPlacePatch
+      summary: Edit a place
+      description: 'Permission: `mf.place.create` for your own place (name, note, icon); `mf.place.manage` for any place and for moving it. Gated by `module.microfinance` (403 FEATURE_DISABLED when off). MF token required (`aud: mf`); a Howlader token answers 401 TOKEN_AUDIENCE_MISMATCH.'
+      parameters:
+      - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MfPlacePatch'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MfPlace'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+    delete:
+      tags:
+      - mf-customers
+      operationId: mfPlaceDelete
+      summary: Remove a place
+      description: 'Permission: `mf.place.manage`. Gated by `module.microfinance` (403 FEATURE_DISABLED when off). MF token required (`aud: mf`); a Howlader token answers 401 TOKEN_AUDIENCE_MISMATCH.'
+      parameters:
+      - $ref: '#/components/parameters/Id'
+      - name: reason
+        in: query
+        schema:
+          type: string
+      responses:
+        '204':
+          description: Removed
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+  /mf/notices/{id}/ack:
+    post:
+      tags:
+      - mf-notifications
+      operationId: mfNoticeAck
+      summary: Acknowledge a notice
+      description: 'Any signed-in MF user the notice is addressed to. Idempotent: a second call answers 200 with the same notice. Gated by `module.microfinance` (403 FEATURE_DISABLED when off). MF token required (`aud: mf`); a Howlader token answers 401 TOKEN_AUDIENCE_MISMATCH.'
+      parameters:
+      - $ref: '#/components/parameters/Id'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MfNotice'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
           $ref: '#/components/responses/Problem'
   /mf/notices/{id}/recipients:
     get:
@@ -8776,7 +8968,7 @@ components:
       required: [clientId, amountPoisha, destination, depositedAt]
       properties:
         clientId: { type: string, format: uuid }
-        amountPoisha: { type: integer, minimum: 0, description: '1.35.0 (FR-CASH-010): must equal all the cash in hand (422 BUSINESS_RULE DEPOSIT_MUST_BE_ALL / DEPOSIT_EXCEEDS_ON_HAND, details.onHandPoisha); 0 when only mobile banking, bank or card collections are handed in (nothing at all: NOTHING_TO_DEPOSIT). Before 1.35.0 minimum 1 and any part of it.' }
+        amountPoisha: { type: integer, minimum: 0, description: '1.35.0 (FR-CASH-010): 1.69.0: any whole amount up to the cash in hand (more: 422 BUSINESS_RULE DEPOSIT_EXCEEDS_ON_HAND, details.onHandPoisha; DEPOSIT_MUST_BE_ALL is no longer raised). Cash collections are covered oldest-first; one goes into the deposit only when the amount covers all that is still in hand of it, a part-covered one stays in hand with its rest and can no longer be edited or withdrawn (COVERED_BY_DEPOSIT). Non-cash collections always go with any deposit. 0 only when there is no cash in hand (with cash in hand: 400); 0 when only mobile banking, bank or card collections are handed in (nothing at all: NOTHING_TO_DEPOSIT). 1.35.0 to 1.68.0: had to equal all the cash in hand.' }
         destination: { type: string, enum: [branch_cashier, bank, manager] }
         reference: { type: string }
         slipMediaId: { type: string }
@@ -9318,6 +9510,21 @@ components:
               reason: { type: string, enum: [duplicate, limit], description: 'duplicate = the customer already has it; limit = five added numbers already' }
         phones: { type: array, items: { type: string } }
         phoneDetails: { type: array, items: { $ref: '#/components/schemas/PhoneDetail' } }
+    EditPhoneRequest:
+      type: object
+      description: Added in 1.70.0
+      required: [newNumber, idempotencyKey]
+      properties:
+        newNumber: { type: string, maxLength: 30, example: '01811000007' }
+        idempotencyKey: { type: string, format: uuid }
+    EditPhoneResult:
+      type: object
+      description: Added in 1.70.0
+      required: [changed, phones, phoneDetails]
+      properties:
+        changed: { type: boolean, description: 'false on a repeat (nothing changed)' }
+        phones: { type: array, items: { type: string } }
+        phoneDetails: { type: array, items: { $ref: '#/components/schemas/PhoneDetail' } }
     RemovePhoneResult:
       type: object
       description: Added in 1.23.0
@@ -9798,7 +10005,7 @@ components:
       required: [mutationId, entity, op, payload]
       properties:
         mutationId: { type: string, format: uuid }
-        entity: { type: string, enum: [visit, collection, note, promise, promise_cancel, deposit, attendance_event, tag, location_proposal, visit_checkout, handover_decision, cash_closing, contact_attempt, broadcast_ack, task_resolve_request, attendance_selfie, customer_phone, collection_withdraw, collection_edit, place, place_edit, place_move_request, prospect, request, request_comment, customer_secondary_address], description: 'customer_secondary_address (1.65.0, FR-CUS-025) payload { customerId, clientId, action: set|edit|remove, text? (set, edit), reason? (edit, remove; 5–500) }; needs customer.address.request and module.customers; see the payload description. request (1.48.0) payload RequestCreate (same as POST /requests; needs request.create and module.requests; idempotent by clientId). request_comment (1.48.0) payload RequestComment plus `requestId` (server id) or `requestClientId` (the clientId of a request sent before; send it after that request, dependsOn); needs module.requests; idempotent by the comment clientId. prospect (1.45.0) payload ProspectCreate (same as POST /prospects; needs prospect.create and module.prospects; idempotent by clientId). promise (1.45.0) may carry followUpOf. place, place_edit, place_move_request (1.38.0): see the payload description. collection_withdraw (1.32.0) payload { collectionId | clientId, reason? }: same as POST /collections/{id}/withdraw; needs collection.withdraw; send it after the collection (dependsOn). collection_edit (1.32.0) payload { collectionId | clientId, amountPoisha?, note?, payerName? }: same as PATCH /collections/{id}; needs collection.edit; a repeat with the same values is a replay. customer_phone (1.23.0) payload { customerId, phones: [{ number, label? }] }: same body as POST /customers/{id}/phones; needs permission customer.phone.manage; a repeat adds nothing. attendance_selfie (1.21.0) payload { eventClientId, selfieMediaId }: adds the photo to an attendance event that was sent before its photo uploaded; send it after that event (dependsOn). 1.57.0: attendance_event may carry `selfiePending: true` (photo taken, uploading); the attendance_selfie clears it.' }
+        entity: { type: string, enum: [visit, collection, note, promise, promise_cancel, deposit, attendance_event, tag, location_proposal, visit_checkout, handover_decision, cash_closing, contact_attempt, broadcast_ack, task_resolve_request, attendance_selfie, customer_phone, customer_phone_edit, collection_withdraw, collection_edit, place, place_edit, place_move_request, prospect, request, request_comment, customer_secondary_address], description: 'customer_secondary_address (1.65.0, FR-CUS-025) payload { customerId, clientId, action: set|edit|remove, text? (set, edit), reason? (edit, remove; 5–500) }; needs customer.address.request and module.customers; see the payload description. request (1.48.0) payload RequestCreate (same as POST /requests; needs request.create and module.requests; idempotent by clientId). request_comment (1.48.0) payload RequestComment plus `requestId` (server id) or `requestClientId` (the clientId of a request sent before; send it after that request, dependsOn); needs module.requests; idempotent by the comment clientId. prospect (1.45.0) payload ProspectCreate (same as POST /prospects; needs prospect.create and module.prospects; idempotent by clientId). promise (1.45.0) may carry followUpOf. place, place_edit, place_move_request (1.38.0): see the payload description. collection_withdraw (1.32.0) payload { collectionId | clientId, reason? }: same as POST /collections/{id}/withdraw; needs collection.withdraw; send it after the collection (dependsOn). collection_edit (1.32.0) payload { collectionId | clientId, amountPoisha?, note?, payerName? }: same as PATCH /collections/{id}; needs collection.edit; a repeat with the same values is a replay. customer_phone_edit (1.70.0) payload { customerId, oldNumber, newNumber }: same as PATCH /customers/{id}/phones/{oldNumber}; needs customer.phone.manage; a repeat changes nothing. customer_phone (1.23.0) payload { customerId, phones: [{ number, label? }] }: same body as POST /customers/{id}/phones; needs permission customer.phone.manage; a repeat adds nothing. attendance_selfie (1.21.0) payload { eventClientId, selfieMediaId }: adds the photo to an attendance event that was sent before its photo uploaded; send it after that event (dependsOn). 1.57.0: attendance_event may carry `selfiePending: true` (photo taken, uploading); the attendance_selfie clears it.' }
         op: { type: string, enum: [create, update] }
         payload:
           type: object
@@ -12834,6 +13041,82 @@ components:
       required:
       - accepted
       - rejected
+    MfPlace:
+      type: object
+      properties:
+        id:
+          type: string
+        clientId:
+          type: string
+        name:
+          type: string
+        note:
+          type: string
+        icon:
+          type: string
+          enum:
+          - shop
+          - market
+          - mosque
+          - school
+          - bank
+          - hospital
+          - bus_stop
+          - office
+          - landmark
+          - other
+        source:
+          type: string
+          enum:
+          - mf
+          - howlader
+        location:
+          $ref: '#/components/schemas/MfPoint'
+        version:
+          type: integer
+        createdBy:
+          type: string
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+      - id
+      - name
+      - icon
+      - source
+      - location
+    MfPlaceCreate:
+      type: object
+      properties:
+        clientId:
+          type: string
+        name:
+          type: string
+        note:
+          type:
+          - string
+          - 'null'
+        icon:
+          type: string
+        location:
+          $ref: '#/components/schemas/MfPoint'
+      required:
+      - name
+      - icon
+      - location
+    MfPlacePatch:
+      type: object
+      properties:
+        name:
+          type: string
+        note:
+          type:
+          - string
+          - 'null'
+        icon:
+          type: string
+        location:
+          $ref: '#/components/schemas/MfPoint'
     MfSyncMutationEntity:
       type: string
       enum:
@@ -12851,6 +13134,8 @@ components:
       - media_link
       - notice_ack
       - leave_request
+      - place
+      - place_edit
     MfSyncItemEntity:
       type: string
       enum:
@@ -12869,6 +13154,7 @@ components:
       - staff
       - shift
       - holiday
+      - place
     MfSyncItem:
       type: object
       properties:

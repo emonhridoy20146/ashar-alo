@@ -1,6 +1,10 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Added — places on the map (FR-MF-043)
+- Shops, mosques, markets and other landmarks: long-press the customer map to add one (works offline, sent as `place`), edit your own words (`place_edit`, also before the create synced, by `placeClientId`), and a branch manager or super admin (`mf.place.manage`) moves one at once. Everyone sees all places on the customer map and the pin screen. There is no "ask the office to move it" (the MF server has none).
+- Contract 1.71.0 (`/mf/places`); the create's `clientId` is its mutation id.
+
 ### Fixed — first download no longer hangs on "connecting" (FR-MF-091)
 - Cause: a snapshot row of `GET /mf/sync/bootstrap` has no `op` (it is always an upsert) and the app required one, so the very first page threw and the download stopped silently at 0 %. The app now reads a missing `op` as `upsert`. Test: `test/flows/mf_real_bootstrap_test.dart` stores the real pages captured from field-api's own sync test (`test/fixtures/mf_bootstrap_pages.json`, fake data).
 - Also: one record the app cannot read is skipped (counted, logged) instead of stopping the whole download, and any failure that is not an API answer now ends the run with an error and Retry (`APP_ERROR`) instead of staying at 0 %. Test: `test/features/sync_bootstrap_test.dart`.
