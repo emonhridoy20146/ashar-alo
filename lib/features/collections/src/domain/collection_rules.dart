@@ -93,3 +93,14 @@ bool isInHand({required String status, required String? depositId}) => depositId
 
 /// Locked: a deposit has handed it in, so it goes to the ERP and cannot be changed or deleted.
 bool isLockedByDeposit(String? depositId) => depositId != null;
+
+/// The payment methods the office allows (`mf.collections.methods`, sent to the app as `collections.methods`).
+/// The server refuses any other method, so the app must not offer it: with nothing sent the five of the
+/// requirements are offered (FR-MF-070), never "other mobile", which the server does not know.
+List<PaymentMethod> allowedMethods(Map<String, dynamic> settings) {
+  const dflt = [PaymentMethod.cash, PaymentMethod.bkash, PaymentMethod.nagad, PaymentMethod.rocket, PaymentMethod.bankTransfer];
+  final raw = settings['collections.methods'];
+  if (raw is! List) return dflt;
+  final out = [for (final m in PaymentMethod.values) if (raw.contains(m.wire)) m];
+  return out.isEmpty ? dflt : out;
+}
