@@ -1,6 +1,9 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Fixed — "current password is wrong" when setting the new password (FR-MF-020)
+- The change-password call sent the Howlader body (`currentPassword`, `newPassword`); field-api `POST /mf/auth/password/change` takes `current` and `next`, so the first login of every staff member failed. Now it sends the MF body, and the screen says "wrong password" only for a real wrong-password answer (the fake server checks the same body, so the flow tests guard it).
+
 ### Removed — secondary address (M3; a Howlader / ERP idea, FR-CUS-025)
 ### Removed — unused Howlader API calls (M4)
 - 24 methods of `field_api.dart` that called Howlader / ERP routes (cowork, HR, payslips, location history, user directory, void and similar) and that nothing in the app used. The app now has no unused call to a non-MF route of that kind.
