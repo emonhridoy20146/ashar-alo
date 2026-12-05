@@ -2234,6 +2234,54 @@ abstract class AppLocalizations {
   /// **'Tags'**
   String get syncEntityTag;
 
+  /// No description provided for @syncEntityLoans.
+  ///
+  /// In en, this message translates to:
+  /// **'Loans'**
+  String get syncEntityLoans;
+
+  /// No description provided for @syncEntityCollections.
+  ///
+  /// In en, this message translates to:
+  /// **'Collections'**
+  String get syncEntityCollections;
+
+  /// No description provided for @syncEntityNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get syncEntityNotes;
+
+  /// No description provided for @syncEntityNotices.
+  ///
+  /// In en, this message translates to:
+  /// **'Notices'**
+  String get syncEntityNotices;
+
+  /// No description provided for @syncEntityBranches.
+  ///
+  /// In en, this message translates to:
+  /// **'Branches'**
+  String get syncEntityBranches;
+
+  /// No description provided for @syncEntityStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get syncEntityStaff;
+
+  /// No description provided for @syncEntityShifts.
+  ///
+  /// In en, this message translates to:
+  /// **'Shifts'**
+  String get syncEntityShifts;
+
+  /// No description provided for @syncEntityHolidays.
+  ///
+  /// In en, this message translates to:
+  /// **'Holidays'**
+  String get syncEntityHolidays;
+
   /// No description provided for @syncEntityOther.
   ///
   /// In en, this message translates to:

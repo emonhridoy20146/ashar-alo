@@ -31,8 +31,8 @@ enum SyncPhase { idle, bootstrapping, pushing, pulling }
 class BootstrapProgress {
   const BootstrapProgress({this.counts = const {}, this.current, this.done = false});
 
-  /// The snapshot's entities in the order the server sends them (contract 1.9.1 + task since 1.20.0).
-  static const stages = ['attendance_day', 'cowork_session', 'customer', 'location_proposal', 'promise', 'visit', 'task'];
+  /// The snapshot's entities in the order the MF server sends them (`ENTITIES` in field-api sync).
+  static const stages = ['branch', 'staff', 'shift', 'holiday', 'customer', 'loan', 'collection', 'visit', 'note', 'promise', 'pin_proposal', 'notice'];
 
   /// Records stored per entity, in the order they arrived.
   final Map<String, int> counts;
