@@ -170,6 +170,7 @@ class _CollectFlowScreenState extends ConsumerState<CollectFlowScreen> {
                   ),
                   1 => _MethodStep(
                     key: const ValueKey(1),
+                    methods: allowedMethods(ref.watch(serverSettingsProvider)),
                     method: _method,
                     onMethod: (m) => setState(() => _method = m),
                     txn: _txn,
@@ -406,6 +407,7 @@ class _AmountStep extends ConsumerWidget {
 class _MethodStep extends StatelessWidget {
   const _MethodStep({
     super.key,
+    required this.methods,
     required this.method,
     required this.onMethod,
     required this.txn,
@@ -414,6 +416,7 @@ class _MethodStep extends StatelessWidget {
     required this.note,
     required this.onNext,
   });
+  final List<PaymentMethod> methods;
   final PaymentMethod method;
   final ValueChanged<PaymentMethod> onMethod;
   final TextEditingController txn;
@@ -441,7 +444,7 @@ class _MethodStep extends StatelessWidget {
                 crossAxisSpacing: Space.s8,
                 childAspectRatio: 1.05,
                 children: [
-                  for (final m in PaymentMethod.values)
+                  for (final m in methods)
                     _MethodTile(
                       method: m,
                       selected: m == method,
