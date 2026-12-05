@@ -2191,6 +2191,84 @@ class AppLocalizationsBn extends AppLocalizations {
   String get notifMarkAll => 'সব পড়া হয়েছে';
 
   @override
+  String get officeTitle => 'অ্যাডমিন';
+
+  @override
+  String get officeCollectedToday => 'আজ আদায়';
+
+  @override
+  String get officeOutstanding => 'বকেয়া';
+
+  @override
+  String get officeBrokenPromises => 'ভাঙা ওয়াদা';
+
+  @override
+  String get officePinsWaiting => 'অপেক্ষমাণ পিন';
+
+  @override
+  String get officeConflicts => 'আদায়ের দ্বন্দ্ব';
+
+  @override
+  String get officeActiveLoans => 'চালু ঋণ';
+
+  @override
+  String officeAsOf(String date) {
+    return '$date পর্যন্ত';
+  }
+
+  @override
+  String get officeInbox => 'ইনবক্স';
+
+  @override
+  String get officeInboxEmpty => 'নজর দেওয়ার মতো কিছু নেই';
+
+  @override
+  String get officeResolve => 'নিষ্পত্তি';
+
+  @override
+  String get officeOnDuty => 'ডিউটিতে কর্মী';
+
+  @override
+  String get officeOnDutyEmpty => 'এখন কেউ ডিউটিতে নেই';
+
+  @override
+  String get officeNoFix => 'এখনও লোকেশন নেই';
+
+  @override
+  String officeSeenAgo(String minutes) {
+    return '$minutes মিনিট আগে দেখা গেছে';
+  }
+
+  @override
+  String get officeBrokenEmpty => 'ফলো-আপের অপেক্ষায় কোনো ভাঙা ওয়াদা নেই';
+
+  @override
+  String get officePins => 'পিন অনুমোদন';
+
+  @override
+  String get officePinsEmpty => 'কোনো পিন বদল অপেক্ষায় নেই';
+
+  @override
+  String officePinDistance(String metres) {
+    return 'পুরোনো পিন থেকে $metres মিটার সরেছে';
+  }
+
+  @override
+  String get officeApprove => 'অনুমোদন';
+
+  @override
+  String get officeReject => 'নাকচ';
+
+  @override
+  String get officeOpenCustomer => 'গ্রাহক খুলুন';
+
+  @override
+  String get officePinRejectReason => 'অ্যাপ থেকে নাকচ করা হয়েছে';
+
+  @override
+  String get navOffice => 'অ্যাডমিন';
+
+  @override
   String get perfTitle => 'আমার পারফরম্যান্স';
 
   @override

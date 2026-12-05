@@ -2196,6 +2196,85 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifMarkAll => 'Mark all read';
 
   @override
+  String get officeTitle => 'Admin';
+
+  @override
+  String get officeCollectedToday => 'Collected today';
+
+  @override
+  String get officeOutstanding => 'Outstanding';
+
+  @override
+  String get officeBrokenPromises => 'Broken promises';
+
+  @override
+  String get officePinsWaiting => 'Pins waiting';
+
+  @override
+  String get officeConflicts => 'Collection conflicts';
+
+  @override
+  String get officeActiveLoans => 'Active loans';
+
+  @override
+  String officeAsOf(String date) {
+    return 'As of $date';
+  }
+
+  @override
+  String get officeInbox => 'Inbox';
+
+  @override
+  String get officeInboxEmpty => 'Nothing needs attention';
+
+  @override
+  String get officeResolve => 'Resolve';
+
+  @override
+  String get officeOnDuty => 'Staff on duty';
+
+  @override
+  String get officeOnDutyEmpty => 'No one is on duty now';
+
+  @override
+  String get officeNoFix => 'No location yet';
+
+  @override
+  String officeSeenAgo(String minutes) {
+    return 'Seen $minutes min ago';
+  }
+
+  @override
+  String get officeBrokenEmpty =>
+      'No broken promise is waiting for a follow-up';
+
+  @override
+  String get officePins => 'Pin approvals';
+
+  @override
+  String get officePinsEmpty => 'No pin move is waiting';
+
+  @override
+  String officePinDistance(String metres) {
+    return 'Moved $metres m from the old pin';
+  }
+
+  @override
+  String get officeApprove => 'Approve';
+
+  @override
+  String get officeReject => 'Reject';
+
+  @override
+  String get officeOpenCustomer => 'Open customer';
+
+  @override
+  String get officePinRejectReason => 'Rejected from the app';
+
+  @override
+  String get navOffice => 'Admin';
+
+  @override
   String get perfTitle => 'My performance';
 
   @override

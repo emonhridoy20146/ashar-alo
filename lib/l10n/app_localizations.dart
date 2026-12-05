@@ -3932,6 +3932,150 @@ abstract class AppLocalizations {
   /// **'Mark all read'**
   String get notifMarkAll;
 
+  /// No description provided for @officeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get officeTitle;
+
+  /// No description provided for @officeCollectedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected today'**
+  String get officeCollectedToday;
+
+  /// No description provided for @officeOutstanding.
+  ///
+  /// In en, this message translates to:
+  /// **'Outstanding'**
+  String get officeOutstanding;
+
+  /// No description provided for @officeBrokenPromises.
+  ///
+  /// In en, this message translates to:
+  /// **'Broken promises'**
+  String get officeBrokenPromises;
+
+  /// No description provided for @officePinsWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Pins waiting'**
+  String get officePinsWaiting;
+
+  /// No description provided for @officeConflicts.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection conflicts'**
+  String get officeConflicts;
+
+  /// No description provided for @officeActiveLoans.
+  ///
+  /// In en, this message translates to:
+  /// **'Active loans'**
+  String get officeActiveLoans;
+
+  /// No description provided for @officeAsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'As of {date}'**
+  String officeAsOf(String date);
+
+  /// No description provided for @officeInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox'**
+  String get officeInbox;
+
+  /// No description provided for @officeInboxEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing needs attention'**
+  String get officeInboxEmpty;
+
+  /// No description provided for @officeResolve.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolve'**
+  String get officeResolve;
+
+  /// No description provided for @officeOnDuty.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff on duty'**
+  String get officeOnDuty;
+
+  /// No description provided for @officeOnDutyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No one is on duty now'**
+  String get officeOnDutyEmpty;
+
+  /// No description provided for @officeNoFix.
+  ///
+  /// In en, this message translates to:
+  /// **'No location yet'**
+  String get officeNoFix;
+
+  /// No description provided for @officeSeenAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Seen {minutes} min ago'**
+  String officeSeenAgo(String minutes);
+
+  /// No description provided for @officeBrokenEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No broken promise is waiting for a follow-up'**
+  String get officeBrokenEmpty;
+
+  /// No description provided for @officePins.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin approvals'**
+  String get officePins;
+
+  /// No description provided for @officePinsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No pin move is waiting'**
+  String get officePinsEmpty;
+
+  /// No description provided for @officePinDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved {metres} m from the old pin'**
+  String officePinDistance(String metres);
+
+  /// No description provided for @officeApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get officeApprove;
+
+  /// No description provided for @officeReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get officeReject;
+
+  /// No description provided for @officeOpenCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Open customer'**
+  String get officeOpenCustomer;
+
+  /// No description provided for @officePinRejectReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected from the app'**
+  String get officePinRejectReason;
+
+  /// No description provided for @navOffice.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get navOffice;
+
   /// No description provided for @perfTitle.
   ///
   /// In en, this message translates to:
