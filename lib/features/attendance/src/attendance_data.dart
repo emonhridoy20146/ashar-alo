@@ -28,11 +28,21 @@ class AttendanceDayPullHandler implements PullHandler {
   Future<void> upsert(AppDatabase db, String id, Json d) async {
     DateTime? dt(Object? v) => v == null ? null : DateTime.parse(v as String).toUtc();
     final override = DayOverride.fromJson(d['override'], halfDay: d['halfDay'] == true);
+    // The MF server names the day `date` and carries the events, not `firstIn` / `lastOut`: work them out.
+    final events = [for (final e in (d['events'] as List? ?? const []).whereType<Map<String, dynamic>>()) if (e['at'] is String) e];
+    DateTime? firstOf(String type) {
+      for (final e in events) {
+        if (e['type'] == type) return dt(e['at']);
+      }
+      return null;
+    }
+
+    DateTime? lastOf(String type) => events.where((e) => e['type'] == type).map((e) => dt(e['at'])!).fold<DateTime?>(null, (a, b) => a == null || b.isAfter(a) ? b : a);
     await db.into(db.attendanceDays).insertOnConflictUpdate(AttendanceDaysCompanion.insert(
-          businessDate: d['businessDate'] as String,
+          businessDate: ((d['businessDate'] ?? d['date']) as String),
           status: (d['status'] as String?) ?? 'not_started',
-          firstIn: Value(dt(d['firstIn'])),
-          lastOut: Value(dt(d['lastOut'])),
+          firstIn: Value(dt(d['firstIn']) ?? firstOf('work_in')),
+          lastOut: Value(dt(d['lastOut']) ?? lastOf('work_out')),
           breakMin: Value((d['breakMin'] as num?)?.toInt() ?? 0),
           lateMin: Value((d['lateMin'] as num?)?.toInt() ?? 0),
           overtimeMin: Value((d['overtimeMin'] as num?)?.toInt() ?? 0),
@@ -364,12 +374,15 @@ extension AttendanceMonthService on AttendanceService {
     }
     final handler = AttendanceDayPullHandler();
     await _db.transaction(() async {
-      for (final d in (j['days'] as List? ?? const []).whereType<Json>()) {
-        if (d['businessDate'] is String) await handler.upsert(_db, d['businessDate'] as String, d);
+      // The MF server answers `{ items }` of days named `date`; the older shape was `{ days, summary, rules }`.
+      for (final d in ((j['days'] ?? j['items']) as List? ?? const []).whereType<Json>()) {
+        final date = d['businessDate'] ?? d['date'];
+        if (date is String) await handler.upsert(_db, date, d);
       }
+      // A key is stored only when the server sent it: a missing `summary` is not "exempt", it is "worked out here".
       await _db.kvSet(_monthKey(month), jsonEncode({
-        'summary': j['summary'],
-        'rules': j['rules'],
+        if (j.containsKey('summary')) 'summary': j['summary'],
+        if (j.containsKey('rules')) 'rules': j['rules'],
         'fetchedAt': _clock.nowUtc().toIso8601String(),
       }));
     });
