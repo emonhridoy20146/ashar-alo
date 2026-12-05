@@ -1,6 +1,13 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Added — samity (cluster) of a member (FR-MF-230, field-api contract 1.77.0, ADR-MF-017)
+- Each branch has samities (code + name) and a member belongs to one. The app shows the member's samity ("কোড · নাম", small line with a group icon) on the customer list row, the Home row, the tile and the customer page (nothing for a member without one), and the customer list gets a **samity filter** chip (multi-select sheet; hidden when the user works with one samity only). The search also finds the samity code and name.
+- Scope is the server's: it sends only the user's samities and members, and a tombstone (`reason: scope`) deletes a samity (and, as before, a member) from the phone. Unsent work (outbox, collections, media, Problems) is never touched. The app has no screen to create or edit samities (`mf.samity.manage` is office work in admin-web).
+- Sync: new pull entity `samity`, bootstrap stage right after `branch` (progress now counts 14 stages); the `customer` payload's `samityId` / `samity` are stored (a payload without the keys keeps the samity the phone has). `GET /mf/auth/me` `samityIds` is read into the user. The pinned `mf_api_client` is not regenerated (the sync payload is read as JSON, like the other pull handlers).
+- Database: schema 28 (table `samities`, customer columns `samity_id`, `samity_code`, `samity_name_bn`, `samity_name_en`); migration test from 27. Permission keys `mf.samity.view` (all roles) and `mf.samity.manage` (office) added to the catalog and `Perm`.
+- Tests: `mf_samity_sync_test` (pull, update, scope tombstone with unsent work kept, member fields, search, filter logic, user json), `samity_ui_test` (bn/en, light/dark, font scale 1.3, picker, permission, one-samity case). Not done: image goldens for the new line/chip (the widget test checks layout at scale 1.3; a screenshot golden can follow); the setting `mf.customers.samityRequired` and a samity dropdown need a member-create form, which the app does not have.
+
 ### Removed — installment / credit-sale chips and labels (owner 2026-12-05)
 - The customer list no longer has the "কিস্তি" / "বাকি" filter chips, and no invoice-kind labels show on rows or the customer page (Ashar Alo has loans, not invoices). The status chips stay.
 

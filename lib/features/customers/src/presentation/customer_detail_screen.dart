@@ -27,6 +27,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../contact_attempts.dart';
 import '../customer_refresh.dart';
 import '../pin_correction.dart';
+import 'samity_ui.dart';
 import '../customer_providers.dart';
 import '../data/customer_repository.dart';
 import '../domain/bad_tag.dart';
@@ -383,6 +384,8 @@ class _Header extends ConsumerWidget {
             const SizedBox(height: Space.s8),
             _OwnerRow(customer: customer),
           ],
+          // FR-MF-230: the member's samity, when there is one.
+          SamityLine(customer: customer),
           if (customer.directions != null) ...[
             const SizedBox(height: Space.s8),
             Row(

@@ -511,6 +511,50 @@ class $CustomersTable extends Customers
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _samityIdMeta = const VerificationMeta(
+    'samityId',
+  );
+  @override
+  late final GeneratedColumn<String> samityId = GeneratedColumn<String>(
+    'samity_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _samityCodeMeta = const VerificationMeta(
+    'samityCode',
+  );
+  @override
+  late final GeneratedColumn<String> samityCode = GeneratedColumn<String>(
+    'samity_code',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _samityNameBnMeta = const VerificationMeta(
+    'samityNameBn',
+  );
+  @override
+  late final GeneratedColumn<String> samityNameBn = GeneratedColumn<String>(
+    'samity_name_bn',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _samityNameEnMeta = const VerificationMeta(
+    'samityNameEn',
+  );
+  @override
+  late final GeneratedColumn<String> samityNameEn = GeneratedColumn<String>(
+    'samity_name_en',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _versionMeta = const VerificationMeta(
     'version',
   );
@@ -663,6 +707,10 @@ class $CustomersTable extends Customers
     memberNo,
     fatherName,
     nidLast4,
+    samityId,
+    samityCode,
+    samityNameBn,
+    samityNameEn,
     version,
     activityJson,
     tagReasonCode,
@@ -1027,6 +1075,36 @@ class $CustomersTable extends Customers
         nidLast4.isAcceptableOrUnknown(data['nid_last4']!, _nidLast4Meta),
       );
     }
+    if (data.containsKey('samity_id')) {
+      context.handle(
+        _samityIdMeta,
+        samityId.isAcceptableOrUnknown(data['samity_id']!, _samityIdMeta),
+      );
+    }
+    if (data.containsKey('samity_code')) {
+      context.handle(
+        _samityCodeMeta,
+        samityCode.isAcceptableOrUnknown(data['samity_code']!, _samityCodeMeta),
+      );
+    }
+    if (data.containsKey('samity_name_bn')) {
+      context.handle(
+        _samityNameBnMeta,
+        samityNameBn.isAcceptableOrUnknown(
+          data['samity_name_bn']!,
+          _samityNameBnMeta,
+        ),
+      );
+    }
+    if (data.containsKey('samity_name_en')) {
+      context.handle(
+        _samityNameEnMeta,
+        samityNameEn.isAcceptableOrUnknown(
+          data['samity_name_en']!,
+          _samityNameEnMeta,
+        ),
+      );
+    }
     if (data.containsKey('version')) {
       context.handle(
         _versionMeta,
@@ -1294,6 +1372,22 @@ class $CustomersTable extends Customers
         DriftSqlType.string,
         data['${effectivePrefix}nid_last4'],
       ),
+      samityId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}samity_id'],
+      ),
+      samityCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}samity_code'],
+      ),
+      samityNameBn: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}samity_name_bn'],
+      ),
+      samityNameEn: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}samity_name_en'],
+      ),
       version: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}version'],
@@ -1385,6 +1479,10 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
   final String? memberNo;
   final String? fatherName;
   final String? nidLast4;
+  final String? samityId;
+  final String? samityCode;
+  final String? samityNameBn;
+  final String? samityNameEn;
   final int version;
   final String? activityJson;
   final String? tagReasonCode;
@@ -1440,6 +1538,10 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
     this.memberNo,
     this.fatherName,
     this.nidLast4,
+    this.samityId,
+    this.samityCode,
+    this.samityNameBn,
+    this.samityNameEn,
     required this.version,
     this.activityJson,
     this.tagReasonCode,
@@ -1557,6 +1659,18 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
     }
     if (!nullToAbsent || nidLast4 != null) {
       map['nid_last4'] = Variable<String>(nidLast4);
+    }
+    if (!nullToAbsent || samityId != null) {
+      map['samity_id'] = Variable<String>(samityId);
+    }
+    if (!nullToAbsent || samityCode != null) {
+      map['samity_code'] = Variable<String>(samityCode);
+    }
+    if (!nullToAbsent || samityNameBn != null) {
+      map['samity_name_bn'] = Variable<String>(samityNameBn);
+    }
+    if (!nullToAbsent || samityNameEn != null) {
+      map['samity_name_en'] = Variable<String>(samityNameEn);
     }
     map['version'] = Variable<int>(version);
     if (!nullToAbsent || activityJson != null) {
@@ -1685,6 +1799,18 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
       nidLast4: nidLast4 == null && nullToAbsent
           ? const Value.absent()
           : Value(nidLast4),
+      samityId: samityId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(samityId),
+      samityCode: samityCode == null && nullToAbsent
+          ? const Value.absent()
+          : Value(samityCode),
+      samityNameBn: samityNameBn == null && nullToAbsent
+          ? const Value.absent()
+          : Value(samityNameBn),
+      samityNameEn: samityNameEn == null && nullToAbsent
+          ? const Value.absent()
+          : Value(samityNameEn),
       version: Value(version),
       activityJson: activityJson == null && nullToAbsent
           ? const Value.absent()
@@ -1761,6 +1887,10 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
       memberNo: serializer.fromJson<String?>(json['memberNo']),
       fatherName: serializer.fromJson<String?>(json['fatherName']),
       nidLast4: serializer.fromJson<String?>(json['nidLast4']),
+      samityId: serializer.fromJson<String?>(json['samityId']),
+      samityCode: serializer.fromJson<String?>(json['samityCode']),
+      samityNameBn: serializer.fromJson<String?>(json['samityNameBn']),
+      samityNameEn: serializer.fromJson<String?>(json['samityNameEn']),
       version: serializer.fromJson<int>(json['version']),
       activityJson: serializer.fromJson<String?>(json['activityJson']),
       tagReasonCode: serializer.fromJson<String?>(json['tagReasonCode']),
@@ -1827,6 +1957,10 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
       'memberNo': serializer.toJson<String?>(memberNo),
       'fatherName': serializer.toJson<String?>(fatherName),
       'nidLast4': serializer.toJson<String?>(nidLast4),
+      'samityId': serializer.toJson<String?>(samityId),
+      'samityCode': serializer.toJson<String?>(samityCode),
+      'samityNameBn': serializer.toJson<String?>(samityNameBn),
+      'samityNameEn': serializer.toJson<String?>(samityNameEn),
       'version': serializer.toJson<int>(version),
       'activityJson': serializer.toJson<String?>(activityJson),
       'tagReasonCode': serializer.toJson<String?>(tagReasonCode),
@@ -1887,6 +2021,10 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
     Value<String?> memberNo = const Value.absent(),
     Value<String?> fatherName = const Value.absent(),
     Value<String?> nidLast4 = const Value.absent(),
+    Value<String?> samityId = const Value.absent(),
+    Value<String?> samityCode = const Value.absent(),
+    Value<String?> samityNameBn = const Value.absent(),
+    Value<String?> samityNameEn = const Value.absent(),
     int? version,
     Value<String?> activityJson = const Value.absent(),
     Value<String?> tagReasonCode = const Value.absent(),
@@ -1959,6 +2097,10 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
     memberNo: memberNo.present ? memberNo.value : this.memberNo,
     fatherName: fatherName.present ? fatherName.value : this.fatherName,
     nidLast4: nidLast4.present ? nidLast4.value : this.nidLast4,
+    samityId: samityId.present ? samityId.value : this.samityId,
+    samityCode: samityCode.present ? samityCode.value : this.samityCode,
+    samityNameBn: samityNameBn.present ? samityNameBn.value : this.samityNameBn,
+    samityNameEn: samityNameEn.present ? samityNameEn.value : this.samityNameEn,
     version: version ?? this.version,
     activityJson: activityJson.present ? activityJson.value : this.activityJson,
     tagReasonCode: tagReasonCode.present
@@ -2080,6 +2222,16 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
           ? data.fatherName.value
           : this.fatherName,
       nidLast4: data.nidLast4.present ? data.nidLast4.value : this.nidLast4,
+      samityId: data.samityId.present ? data.samityId.value : this.samityId,
+      samityCode: data.samityCode.present
+          ? data.samityCode.value
+          : this.samityCode,
+      samityNameBn: data.samityNameBn.present
+          ? data.samityNameBn.value
+          : this.samityNameBn,
+      samityNameEn: data.samityNameEn.present
+          ? data.samityNameEn.value
+          : this.samityNameEn,
       version: data.version.present ? data.version.value : this.version,
       activityJson: data.activityJson.present
           ? data.activityJson.value
@@ -2156,6 +2308,10 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
           ..write('memberNo: $memberNo, ')
           ..write('fatherName: $fatherName, ')
           ..write('nidLast4: $nidLast4, ')
+          ..write('samityId: $samityId, ')
+          ..write('samityCode: $samityCode, ')
+          ..write('samityNameBn: $samityNameBn, ')
+          ..write('samityNameEn: $samityNameEn, ')
           ..write('version: $version, ')
           ..write('activityJson: $activityJson, ')
           ..write('tagReasonCode: $tagReasonCode, ')
@@ -2216,6 +2372,10 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
     memberNo,
     fatherName,
     nidLast4,
+    samityId,
+    samityCode,
+    samityNameBn,
+    samityNameEn,
     version,
     activityJson,
     tagReasonCode,
@@ -2275,6 +2435,10 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
           other.memberNo == this.memberNo &&
           other.fatherName == this.fatherName &&
           other.nidLast4 == this.nidLast4 &&
+          other.samityId == this.samityId &&
+          other.samityCode == this.samityCode &&
+          other.samityNameBn == this.samityNameBn &&
+          other.samityNameEn == this.samityNameEn &&
           other.version == this.version &&
           other.activityJson == this.activityJson &&
           other.tagReasonCode == this.tagReasonCode &&
@@ -2333,6 +2497,10 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
   final Value<String?> memberNo;
   final Value<String?> fatherName;
   final Value<String?> nidLast4;
+  final Value<String?> samityId;
+  final Value<String?> samityCode;
+  final Value<String?> samityNameBn;
+  final Value<String?> samityNameEn;
   final Value<int> version;
   final Value<String?> activityJson;
   final Value<String?> tagReasonCode;
@@ -2389,6 +2557,10 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
     this.memberNo = const Value.absent(),
     this.fatherName = const Value.absent(),
     this.nidLast4 = const Value.absent(),
+    this.samityId = const Value.absent(),
+    this.samityCode = const Value.absent(),
+    this.samityNameBn = const Value.absent(),
+    this.samityNameEn = const Value.absent(),
     this.version = const Value.absent(),
     this.activityJson = const Value.absent(),
     this.tagReasonCode = const Value.absent(),
@@ -2446,6 +2618,10 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
     this.memberNo = const Value.absent(),
     this.fatherName = const Value.absent(),
     this.nidLast4 = const Value.absent(),
+    this.samityId = const Value.absent(),
+    this.samityCode = const Value.absent(),
+    this.samityNameBn = const Value.absent(),
+    this.samityNameEn = const Value.absent(),
     this.version = const Value.absent(),
     this.activityJson = const Value.absent(),
     this.tagReasonCode = const Value.absent(),
@@ -2505,6 +2681,10 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
     Expression<String>? memberNo,
     Expression<String>? fatherName,
     Expression<String>? nidLast4,
+    Expression<String>? samityId,
+    Expression<String>? samityCode,
+    Expression<String>? samityNameBn,
+    Expression<String>? samityNameEn,
     Expression<int>? version,
     Expression<String>? activityJson,
     Expression<String>? tagReasonCode,
@@ -2564,6 +2744,10 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
       if (memberNo != null) 'member_no': memberNo,
       if (fatherName != null) 'father_name': fatherName,
       if (nidLast4 != null) 'nid_last4': nidLast4,
+      if (samityId != null) 'samity_id': samityId,
+      if (samityCode != null) 'samity_code': samityCode,
+      if (samityNameBn != null) 'samity_name_bn': samityNameBn,
+      if (samityNameEn != null) 'samity_name_en': samityNameEn,
       if (version != null) 'version': version,
       if (activityJson != null) 'activity_json': activityJson,
       if (tagReasonCode != null) 'tag_reason_code': tagReasonCode,
@@ -2626,6 +2810,10 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
     Value<String?>? memberNo,
     Value<String?>? fatherName,
     Value<String?>? nidLast4,
+    Value<String?>? samityId,
+    Value<String?>? samityCode,
+    Value<String?>? samityNameBn,
+    Value<String?>? samityNameEn,
     Value<int>? version,
     Value<String?>? activityJson,
     Value<String?>? tagReasonCode,
@@ -2684,6 +2872,10 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
       memberNo: memberNo ?? this.memberNo,
       fatherName: fatherName ?? this.fatherName,
       nidLast4: nidLast4 ?? this.nidLast4,
+      samityId: samityId ?? this.samityId,
+      samityCode: samityCode ?? this.samityCode,
+      samityNameBn: samityNameBn ?? this.samityNameBn,
+      samityNameEn: samityNameEn ?? this.samityNameEn,
       version: version ?? this.version,
       activityJson: activityJson ?? this.activityJson,
       tagReasonCode: tagReasonCode ?? this.tagReasonCode,
@@ -2838,6 +3030,18 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
     if (nidLast4.present) {
       map['nid_last4'] = Variable<String>(nidLast4.value);
     }
+    if (samityId.present) {
+      map['samity_id'] = Variable<String>(samityId.value);
+    }
+    if (samityCode.present) {
+      map['samity_code'] = Variable<String>(samityCode.value);
+    }
+    if (samityNameBn.present) {
+      map['samity_name_bn'] = Variable<String>(samityNameBn.value);
+    }
+    if (samityNameEn.present) {
+      map['samity_name_en'] = Variable<String>(samityNameEn.value);
+    }
     if (version.present) {
       map['version'] = Variable<int>(version.value);
     }
@@ -2923,6 +3127,10 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
           ..write('memberNo: $memberNo, ')
           ..write('fatherName: $fatherName, ')
           ..write('nidLast4: $nidLast4, ')
+          ..write('samityId: $samityId, ')
+          ..write('samityCode: $samityCode, ')
+          ..write('samityNameBn: $samityNameBn, ')
+          ..write('samityNameEn: $samityNameEn, ')
           ..write('version: $version, ')
           ..write('activityJson: $activityJson, ')
           ..write('tagReasonCode: $tagReasonCode, ')
@@ -28873,6 +29081,556 @@ class MfLoansCompanion extends UpdateCompanion<MfLoanRow> {
   }
 }
 
+class $SamitiesTable extends Samities
+    with TableInfo<$SamitiesTable, SamityRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SamitiesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _branchIdMeta = const VerificationMeta(
+    'branchId',
+  );
+  @override
+  late final GeneratedColumn<String> branchId = GeneratedColumn<String>(
+    'branch_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _codeMeta = const VerificationMeta('code');
+  @override
+  late final GeneratedColumn<String> code = GeneratedColumn<String>(
+    'code',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameBnMeta = const VerificationMeta('nameBn');
+  @override
+  late final GeneratedColumn<String> nameBn = GeneratedColumn<String>(
+    'name_bn',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameEnMeta = const VerificationMeta('nameEn');
+  @override
+  late final GeneratedColumn<String> nameEn = GeneratedColumn<String>(
+    'name_en',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _activeMeta = const VerificationMeta('active');
+  @override
+  late final GeneratedColumn<bool> active = GeneratedColumn<bool>(
+    'active',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("active" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _versionMeta = const VerificationMeta(
+    'version',
+  );
+  @override
+  late final GeneratedColumn<int> version = GeneratedColumn<int>(
+    'version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    branchId,
+    code,
+    nameBn,
+    nameEn,
+    note,
+    active,
+    version,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'samities';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SamityRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('branch_id')) {
+      context.handle(
+        _branchIdMeta,
+        branchId.isAcceptableOrUnknown(data['branch_id']!, _branchIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_branchIdMeta);
+    }
+    if (data.containsKey('code')) {
+      context.handle(
+        _codeMeta,
+        code.isAcceptableOrUnknown(data['code']!, _codeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_codeMeta);
+    }
+    if (data.containsKey('name_bn')) {
+      context.handle(
+        _nameBnMeta,
+        nameBn.isAcceptableOrUnknown(data['name_bn']!, _nameBnMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameBnMeta);
+    }
+    if (data.containsKey('name_en')) {
+      context.handle(
+        _nameEnMeta,
+        nameEn.isAcceptableOrUnknown(data['name_en']!, _nameEnMeta),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('active')) {
+      context.handle(
+        _activeMeta,
+        active.isAcceptableOrUnknown(data['active']!, _activeMeta),
+      );
+    }
+    if (data.containsKey('version')) {
+      context.handle(
+        _versionMeta,
+        version.isAcceptableOrUnknown(data['version']!, _versionMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SamityRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SamityRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      branchId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}branch_id'],
+      )!,
+      code: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}code'],
+      )!,
+      nameBn: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name_bn'],
+      )!,
+      nameEn: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name_en'],
+      ),
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      active: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}active'],
+      )!,
+      version: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}version'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      ),
+    );
+  }
+
+  @override
+  $SamitiesTable createAlias(String alias) {
+    return $SamitiesTable(attachedDatabase, alias);
+  }
+}
+
+class SamityRow extends DataClass implements Insertable<SamityRow> {
+  final String id;
+  final String branchId;
+  final String code;
+  final String nameBn;
+  final String? nameEn;
+  final String? note;
+  final bool active;
+  final int version;
+  final DateTime? updatedAt;
+  const SamityRow({
+    required this.id,
+    required this.branchId,
+    required this.code,
+    required this.nameBn,
+    this.nameEn,
+    this.note,
+    required this.active,
+    required this.version,
+    this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['branch_id'] = Variable<String>(branchId);
+    map['code'] = Variable<String>(code);
+    map['name_bn'] = Variable<String>(nameBn);
+    if (!nullToAbsent || nameEn != null) {
+      map['name_en'] = Variable<String>(nameEn);
+    }
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    map['active'] = Variable<bool>(active);
+    map['version'] = Variable<int>(version);
+    if (!nullToAbsent || updatedAt != null) {
+      map['updated_at'] = Variable<DateTime>(updatedAt);
+    }
+    return map;
+  }
+
+  SamitiesCompanion toCompanion(bool nullToAbsent) {
+    return SamitiesCompanion(
+      id: Value(id),
+      branchId: Value(branchId),
+      code: Value(code),
+      nameBn: Value(nameBn),
+      nameEn: nameEn == null && nullToAbsent
+          ? const Value.absent()
+          : Value(nameEn),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      active: Value(active),
+      version: Value(version),
+      updatedAt: updatedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(updatedAt),
+    );
+  }
+
+  factory SamityRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SamityRow(
+      id: serializer.fromJson<String>(json['id']),
+      branchId: serializer.fromJson<String>(json['branchId']),
+      code: serializer.fromJson<String>(json['code']),
+      nameBn: serializer.fromJson<String>(json['nameBn']),
+      nameEn: serializer.fromJson<String?>(json['nameEn']),
+      note: serializer.fromJson<String?>(json['note']),
+      active: serializer.fromJson<bool>(json['active']),
+      version: serializer.fromJson<int>(json['version']),
+      updatedAt: serializer.fromJson<DateTime?>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'branchId': serializer.toJson<String>(branchId),
+      'code': serializer.toJson<String>(code),
+      'nameBn': serializer.toJson<String>(nameBn),
+      'nameEn': serializer.toJson<String?>(nameEn),
+      'note': serializer.toJson<String?>(note),
+      'active': serializer.toJson<bool>(active),
+      'version': serializer.toJson<int>(version),
+      'updatedAt': serializer.toJson<DateTime?>(updatedAt),
+    };
+  }
+
+  SamityRow copyWith({
+    String? id,
+    String? branchId,
+    String? code,
+    String? nameBn,
+    Value<String?> nameEn = const Value.absent(),
+    Value<String?> note = const Value.absent(),
+    bool? active,
+    int? version,
+    Value<DateTime?> updatedAt = const Value.absent(),
+  }) => SamityRow(
+    id: id ?? this.id,
+    branchId: branchId ?? this.branchId,
+    code: code ?? this.code,
+    nameBn: nameBn ?? this.nameBn,
+    nameEn: nameEn.present ? nameEn.value : this.nameEn,
+    note: note.present ? note.value : this.note,
+    active: active ?? this.active,
+    version: version ?? this.version,
+    updatedAt: updatedAt.present ? updatedAt.value : this.updatedAt,
+  );
+  SamityRow copyWithCompanion(SamitiesCompanion data) {
+    return SamityRow(
+      id: data.id.present ? data.id.value : this.id,
+      branchId: data.branchId.present ? data.branchId.value : this.branchId,
+      code: data.code.present ? data.code.value : this.code,
+      nameBn: data.nameBn.present ? data.nameBn.value : this.nameBn,
+      nameEn: data.nameEn.present ? data.nameEn.value : this.nameEn,
+      note: data.note.present ? data.note.value : this.note,
+      active: data.active.present ? data.active.value : this.active,
+      version: data.version.present ? data.version.value : this.version,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SamityRow(')
+          ..write('id: $id, ')
+          ..write('branchId: $branchId, ')
+          ..write('code: $code, ')
+          ..write('nameBn: $nameBn, ')
+          ..write('nameEn: $nameEn, ')
+          ..write('note: $note, ')
+          ..write('active: $active, ')
+          ..write('version: $version, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    branchId,
+    code,
+    nameBn,
+    nameEn,
+    note,
+    active,
+    version,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SamityRow &&
+          other.id == this.id &&
+          other.branchId == this.branchId &&
+          other.code == this.code &&
+          other.nameBn == this.nameBn &&
+          other.nameEn == this.nameEn &&
+          other.note == this.note &&
+          other.active == this.active &&
+          other.version == this.version &&
+          other.updatedAt == this.updatedAt);
+}
+
+class SamitiesCompanion extends UpdateCompanion<SamityRow> {
+  final Value<String> id;
+  final Value<String> branchId;
+  final Value<String> code;
+  final Value<String> nameBn;
+  final Value<String?> nameEn;
+  final Value<String?> note;
+  final Value<bool> active;
+  final Value<int> version;
+  final Value<DateTime?> updatedAt;
+  final Value<int> rowid;
+  const SamitiesCompanion({
+    this.id = const Value.absent(),
+    this.branchId = const Value.absent(),
+    this.code = const Value.absent(),
+    this.nameBn = const Value.absent(),
+    this.nameEn = const Value.absent(),
+    this.note = const Value.absent(),
+    this.active = const Value.absent(),
+    this.version = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SamitiesCompanion.insert({
+    required String id,
+    required String branchId,
+    required String code,
+    required String nameBn,
+    this.nameEn = const Value.absent(),
+    this.note = const Value.absent(),
+    this.active = const Value.absent(),
+    this.version = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       branchId = Value(branchId),
+       code = Value(code),
+       nameBn = Value(nameBn);
+  static Insertable<SamityRow> custom({
+    Expression<String>? id,
+    Expression<String>? branchId,
+    Expression<String>? code,
+    Expression<String>? nameBn,
+    Expression<String>? nameEn,
+    Expression<String>? note,
+    Expression<bool>? active,
+    Expression<int>? version,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (branchId != null) 'branch_id': branchId,
+      if (code != null) 'code': code,
+      if (nameBn != null) 'name_bn': nameBn,
+      if (nameEn != null) 'name_en': nameEn,
+      if (note != null) 'note': note,
+      if (active != null) 'active': active,
+      if (version != null) 'version': version,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SamitiesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? branchId,
+    Value<String>? code,
+    Value<String>? nameBn,
+    Value<String?>? nameEn,
+    Value<String?>? note,
+    Value<bool>? active,
+    Value<int>? version,
+    Value<DateTime?>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return SamitiesCompanion(
+      id: id ?? this.id,
+      branchId: branchId ?? this.branchId,
+      code: code ?? this.code,
+      nameBn: nameBn ?? this.nameBn,
+      nameEn: nameEn ?? this.nameEn,
+      note: note ?? this.note,
+      active: active ?? this.active,
+      version: version ?? this.version,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (branchId.present) {
+      map['branch_id'] = Variable<String>(branchId.value);
+    }
+    if (code.present) {
+      map['code'] = Variable<String>(code.value);
+    }
+    if (nameBn.present) {
+      map['name_bn'] = Variable<String>(nameBn.value);
+    }
+    if (nameEn.present) {
+      map['name_en'] = Variable<String>(nameEn.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (active.present) {
+      map['active'] = Variable<bool>(active.value);
+    }
+    if (version.present) {
+      map['version'] = Variable<int>(version.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SamitiesCompanion(')
+          ..write('id: $id, ')
+          ..write('branchId: $branchId, ')
+          ..write('code: $code, ')
+          ..write('nameBn: $nameBn, ')
+          ..write('nameEn: $nameEn, ')
+          ..write('note: $note, ')
+          ..write('active: $active, ')
+          ..write('version: $version, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -28920,6 +29678,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   );
   late final $AdminCacheTable adminCache = $AdminCacheTable(this);
   late final $MfLoansTable mfLoans = $MfLoansTable(this);
+  late final $SamitiesTable samities = $SamitiesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -28961,6 +29720,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     requestComments,
     adminCache,
     mfLoans,
+    samities,
   ];
 }
 
@@ -29010,6 +29770,10 @@ typedef $$CustomersTableCreateCompanionBuilder = CustomersCompanion Function({
   Value<String?> memberNo,
   Value<String?> fatherName,
   Value<String?> nidLast4,
+  Value<String?> samityId,
+  Value<String?> samityCode,
+  Value<String?> samityNameBn,
+  Value<String?> samityNameEn,
   Value<int> version,
   Value<String?> activityJson,
   Value<String?> tagReasonCode,
@@ -29067,6 +29831,10 @@ typedef $$CustomersTableUpdateCompanionBuilder = CustomersCompanion Function({
   Value<String?> memberNo,
   Value<String?> fatherName,
   Value<String?> nidLast4,
+  Value<String?> samityId,
+  Value<String?> samityCode,
+  Value<String?> samityNameBn,
+  Value<String?> samityNameEn,
   Value<int> version,
   Value<String?> activityJson,
   Value<String?> tagReasonCode,
@@ -29310,6 +30078,26 @@ class $$CustomersTableFilterComposer
 
   ColumnFilters<String> get nidLast4 => $composableBuilder(
     column: $table.nidLast4,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get samityId => $composableBuilder(
+    column: $table.samityId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get samityCode => $composableBuilder(
+    column: $table.samityCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get samityNameBn => $composableBuilder(
+    column: $table.samityNameBn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get samityNameEn => $composableBuilder(
+    column: $table.samityNameEn,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -29593,6 +30381,26 @@ class $$CustomersTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get samityId => $composableBuilder(
+    column: $table.samityId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get samityCode => $composableBuilder(
+    column: $table.samityCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get samityNameBn => $composableBuilder(
+    column: $table.samityNameBn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get samityNameEn => $composableBuilder(
+    column: $table.samityNameEn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get version => $composableBuilder(
     column: $table.version,
     builder: (column) => ColumnOrderings(column),
@@ -29839,6 +30647,24 @@ class $$CustomersTableAnnotationComposer
   GeneratedColumn<String> get nidLast4 =>
       $composableBuilder(column: $table.nidLast4, builder: (column) => column);
 
+  GeneratedColumn<String> get samityId =>
+      $composableBuilder(column: $table.samityId, builder: (column) => column);
+
+  GeneratedColumn<String> get samityCode => $composableBuilder(
+    column: $table.samityCode,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get samityNameBn => $composableBuilder(
+    column: $table.samityNameBn,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get samityNameEn => $composableBuilder(
+    column: $table.samityNameEn,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<int> get version =>
       $composableBuilder(column: $table.version, builder: (column) => column);
 
@@ -29959,6 +30785,10 @@ class $$CustomersTableTableManager
                 Value<String?> memberNo = const Value.absent(),
                 Value<String?> fatherName = const Value.absent(),
                 Value<String?> nidLast4 = const Value.absent(),
+                Value<String?> samityId = const Value.absent(),
+                Value<String?> samityCode = const Value.absent(),
+                Value<String?> samityNameBn = const Value.absent(),
+                Value<String?> samityNameEn = const Value.absent(),
                 Value<int> version = const Value.absent(),
                 Value<String?> activityJson = const Value.absent(),
                 Value<String?> tagReasonCode = const Value.absent(),
@@ -30016,6 +30846,10 @@ class $$CustomersTableTableManager
                 memberNo: memberNo,
                 fatherName: fatherName,
                 nidLast4: nidLast4,
+                samityId: samityId,
+                samityCode: samityCode,
+                samityNameBn: samityNameBn,
+                samityNameEn: samityNameEn,
                 version: version,
                 activityJson: activityJson,
                 tagReasonCode: tagReasonCode,
@@ -30074,6 +30908,10 @@ class $$CustomersTableTableManager
                 Value<String?> memberNo = const Value.absent(),
                 Value<String?> fatherName = const Value.absent(),
                 Value<String?> nidLast4 = const Value.absent(),
+                Value<String?> samityId = const Value.absent(),
+                Value<String?> samityCode = const Value.absent(),
+                Value<String?> samityNameBn = const Value.absent(),
+                Value<String?> samityNameEn = const Value.absent(),
                 Value<int> version = const Value.absent(),
                 Value<String?> activityJson = const Value.absent(),
                 Value<String?> tagReasonCode = const Value.absent(),
@@ -30131,6 +30969,10 @@ class $$CustomersTableTableManager
                 memberNo: memberNo,
                 fatherName: fatherName,
                 nidLast4: nidLast4,
+                samityId: samityId,
+                samityCode: samityCode,
+                samityNameBn: samityNameBn,
+                samityNameEn: samityNameEn,
                 version: version,
                 activityJson: activityJson,
                 tagReasonCode: tagReasonCode,
@@ -42610,6 +43452,283 @@ typedef $$MfLoansTableProcessedTableManager =
       MfLoanRow,
       PrefetchHooks Function()
     >;
+typedef $$SamitiesTableCreateCompanionBuilder = SamitiesCompanion Function({
+  required String id,
+  required String branchId,
+  required String code,
+  required String nameBn,
+  Value<String?> nameEn,
+  Value<String?> note,
+  Value<bool> active,
+  Value<int> version,
+  Value<DateTime?> updatedAt,
+  Value<int> rowid,
+});
+typedef $$SamitiesTableUpdateCompanionBuilder = SamitiesCompanion Function({
+  Value<String> id,
+  Value<String> branchId,
+  Value<String> code,
+  Value<String> nameBn,
+  Value<String?> nameEn,
+  Value<String?> note,
+  Value<bool> active,
+  Value<int> version,
+  Value<DateTime?> updatedAt,
+  Value<int> rowid,
+});
+
+class $$SamitiesTableFilterComposer
+    extends Composer<_$AppDatabase, $SamitiesTable> {
+  $$SamitiesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get branchId => $composableBuilder(
+    column: $table.branchId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get code => $composableBuilder(
+    column: $table.code,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get nameBn => $composableBuilder(
+    column: $table.nameBn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get nameEn => $composableBuilder(
+    column: $table.nameEn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get active => $composableBuilder(
+    column: $table.active,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SamitiesTableOrderingComposer
+    extends Composer<_$AppDatabase, $SamitiesTable> {
+  $$SamitiesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get branchId => $composableBuilder(
+    column: $table.branchId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get code => $composableBuilder(
+    column: $table.code,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get nameBn => $composableBuilder(
+    column: $table.nameBn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get nameEn => $composableBuilder(
+    column: $table.nameEn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get active => $composableBuilder(
+    column: $table.active,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SamitiesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SamitiesTable> {
+  $$SamitiesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get branchId =>
+      $composableBuilder(column: $table.branchId, builder: (column) => column);
+
+  GeneratedColumn<String> get code =>
+      $composableBuilder(column: $table.code, builder: (column) => column);
+
+  GeneratedColumn<String> get nameBn =>
+      $composableBuilder(column: $table.nameBn, builder: (column) => column);
+
+  GeneratedColumn<String> get nameEn =>
+      $composableBuilder(column: $table.nameEn, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<bool> get active =>
+      $composableBuilder(column: $table.active, builder: (column) => column);
+
+  GeneratedColumn<int> get version =>
+      $composableBuilder(column: $table.version, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$SamitiesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SamitiesTable,
+          SamityRow,
+          $$SamitiesTableFilterComposer,
+          $$SamitiesTableOrderingComposer,
+          $$SamitiesTableAnnotationComposer,
+          $$SamitiesTableCreateCompanionBuilder,
+          $$SamitiesTableUpdateCompanionBuilder,
+          (SamityRow, BaseReferences<_$AppDatabase, $SamitiesTable, SamityRow>),
+          SamityRow,
+          PrefetchHooks Function()
+        > {
+  $$SamitiesTableTableManager(_$AppDatabase db, $SamitiesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SamitiesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SamitiesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SamitiesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> branchId = const Value.absent(),
+                Value<String> code = const Value.absent(),
+                Value<String> nameBn = const Value.absent(),
+                Value<String?> nameEn = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<bool> active = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                Value<DateTime?> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SamitiesCompanion(
+                id: id,
+                branchId: branchId,
+                code: code,
+                nameBn: nameBn,
+                nameEn: nameEn,
+                note: note,
+                active: active,
+                version: version,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String branchId,
+                required String code,
+                required String nameBn,
+                Value<String?> nameEn = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<bool> active = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                Value<DateTime?> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SamitiesCompanion.insert(
+                id: id,
+                branchId: branchId,
+                code: code,
+                nameBn: nameBn,
+                nameEn: nameEn,
+                note: note,
+                active: active,
+                version: version,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SamitiesTable, SamityRow>(table),
+                  BaseReferences<_$AppDatabase, $SamitiesTable, SamityRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SamitiesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SamitiesTable,
+      SamityRow,
+      $$SamitiesTableFilterComposer,
+      $$SamitiesTableOrderingComposer,
+      $$SamitiesTableAnnotationComposer,
+      $$SamitiesTableCreateCompanionBuilder,
+      $$SamitiesTableUpdateCompanionBuilder,
+      (SamityRow, BaseReferences<_$AppDatabase, $SamitiesTable, SamityRow>),
+      SamityRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -42686,4 +43805,6 @@ class $AppDatabaseManager {
       $$AdminCacheTableTableManager(_db, _db.adminCache);
   $$MfLoansTableTableManager get mfLoans =>
       $$MfLoansTableTableManager(_db, _db.mfLoans);
+  $$SamitiesTableTableManager get samities =>
+      $$SamitiesTableTableManager(_db, _db.samities);
 }

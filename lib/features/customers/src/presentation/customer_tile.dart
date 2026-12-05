@@ -13,6 +13,7 @@ import '../../../../core/theme/tag_colors.dart';
 import '../domain/customer.dart';
 import 'bad_tag_frame.dart';
 import 'invoice_kind_label.dart';
+import 'samity_ui.dart';
 import 'secondary_address_ui.dart';
 import 'returned_mark.dart';
 import 'work_marks_row.dart';
@@ -83,6 +84,8 @@ class CustomerTile extends ConsumerWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
+                    // FR-MF-230: the member's samity, when there is one.
+                    SamityLine(customer: customer),
                     // FR-M-101: the second address, when there is one.
                     SecondaryAddressLine(customer: customer),
                     // FR-M-038: what was done with the customer this month, in every filter.

@@ -7629,4 +7629,29 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get receiptOrgName =>
       'আশার আলো সার্বিক গ্রাম উন্নয়ন সমবায় সমিতি লিঃ';
+
+  @override
+  String get syncEntitySamities => 'সমিতি';
+
+  @override
+  String get samityFilterLabel => 'সমিতি';
+
+  @override
+  String samityFilterCount(String count) {
+    return 'সমিতি ($count)';
+  }
+
+  @override
+  String get samityFilterTitle => 'সমিতি বেছে নিন';
+
+  @override
+  String get samityFilterAll => 'সব সমিতি';
+
+  @override
+  String get samityInactive => 'বন্ধ';
+
+  @override
+  String samityLineLabel(String name) {
+    return 'সমিতি: $name';
+  }
 }

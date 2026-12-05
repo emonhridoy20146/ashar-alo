@@ -50,6 +50,7 @@ class ApiUser {
     required this.role,
     required this.branchIds,
     required this.employeeCode,
+    this.samityIds = const [],
     this.phone,
     this.mustChangePassword = false,
     this.cashLimitPoisha,
@@ -64,6 +65,7 @@ class ApiUser {
             ? [for (final b in j['branches'] as List) (b as Json)['id'] as String]
             : ((j['branchIds'] as List?) ?? const []).cast<String>(),
         employeeCode: (j['employeeCode'] as String?) ?? '',
+        samityIds: ((j['samityIds'] as List?) ?? const []).whereType<String>().toList(),
         phone: j['phone'] as String?,
         mustChangePassword: (j['mustChangePassword'] as bool?) ?? false,
         cashLimitPoisha: (j['cashLimitPoisha'] as num?)?.toInt(),
@@ -74,6 +76,10 @@ class ApiUser {
   final I18nText name;
   final String role;
   final List<String> branchIds;
+
+  /// The samities the user works with (contract 1.77.0, FR-MF-230); empty = no limit by samity. Informational: the
+  /// server already sends only these samities and their members.
+  final List<String> samityIds;
   final String employeeCode;
   final String? phone;
   final bool mustChangePassword;
@@ -86,6 +92,7 @@ class ApiUser {
         'name': name.toJson(),
         'role': role,
         'branchIds': branchIds,
+        'samityIds': samityIds,
         'employeeCode': employeeCode,
         'phone': phone,
         'mustChangePassword': mustChangePassword,
@@ -99,6 +106,7 @@ class ApiUser {
         name: name,
         role: role,
         branchIds: branchIds,
+        samityIds: samityIds,
         employeeCode: employeeCode,
         phone: phone,
         mustChangePassword: mustChangePassword ?? this.mustChangePassword,

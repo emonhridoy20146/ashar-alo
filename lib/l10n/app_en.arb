@@ -3673,5 +3673,26 @@
   "loanStatusWrittenOff": "Written off",
   "loanStatusCancelled": "Cancelled",
   "loanNextInstalments": "Next instalments",
-  "receiptOrgName": "Ashar Alo Integrated Village Development Cooperative Society Ltd."
+  "receiptOrgName": "Ashar Alo Integrated Village Development Cooperative Society Ltd.",
+  "syncEntitySamities": "Samities",
+  "samityFilterLabel": "Samity",
+  "samityFilterCount": "Samity ({count})",
+  "@samityFilterCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "samityFilterTitle": "Choose samity",
+  "samityFilterAll": "All samities",
+  "samityInactive": "Closed",
+  "samityLineLabel": "Samity: {name}",
+  "@samityLineLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

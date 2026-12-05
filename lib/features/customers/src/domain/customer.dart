@@ -118,6 +118,14 @@ class Customer {
 
   String? get assigneeName => row.assigneeName;
 
+  /// FR-MF-230: the member's samity (cluster) as "কোড · নাম", or null when the member has none.
+  String? samityLabel(String lang) {
+    if (row.samityId == null) return null;
+    final name = lang == 'en' ? (row.samityNameEn ?? row.samityNameBn) : (row.samityNameBn ?? row.samityNameEn);
+    final parts = [for (final s in [row.samityCode, name]) if (s != null && s.trim().isNotEmpty) s.trim()];
+    return parts.isEmpty ? null : parts.join(' · ');
+  }
+
   /// Assigned to this user. Without a known user everything counts as theirs.
   bool isMine(String? myUserId) => myUserId == null || row.assigneeId == myUserId;
 
@@ -306,6 +314,10 @@ bool matchesFilter(Customer c, CustomerFilter f, {required String today, String?
       CustomerFilter.noPin => !c.hasPin,
     };
 
+/// FR-MF-230: the samity filter. An empty set shows everyone; otherwise only members of a picked samity (a member
+/// without a samity is not in any).
+bool matchesSamity(Customer c, Set<String> samityIds) => samityIds.isEmpty || (c.row.samityId != null && samityIds.contains(c.row.samityId));
+
 List<Customer> applyQuery(
   List<Customer> all, {
   required String today,
@@ -315,12 +327,14 @@ List<Customer> applyQuery(
   CustomerSort sort = CustomerSort.daysOverdue,
   String? myUserId,
   Map<String, int> paidThisMonth = const {},
+  Set<String> samityIds = const {},
 }) {
   final q = SearchQuery(search);
   final out = all
       .where((c) =>
           matchesFilter(c, filter, today: today, myUserId: myUserId, paidThisMonth: paidThisMonth) &&
           matchesKind(c, kind) &&
+          matchesSamity(c, samityIds) &&
           q.matches(c.row.searchText))
       .toList();
   int byName(Customer a, Customer b) => a.row.nameBn.compareTo(b.row.nameBn);

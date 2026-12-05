@@ -61,6 +61,7 @@ MF-1 starts when **all** of these are true:
 | A5 | A | MF sync: change feed writes from every MF write path, `/mf/sync/bootstrap`, `/mf/sync/pull` (settings/permissions/flags/me), `/mf/sync/push` dispatcher (entity registry), device sync state, version gate, `/mf/meta/app-config`. | 017, 180–184 | ☑ (field-api #73) |
 | M2 | M | Generated `mf_api_client`; auth (MF login, refresh, device approval states, forced password change), PIN/biometric, onboarding with MF privacy text, sync engine against `/mf/sync`, sync centre, logout safety, settings screen, version gate. | 020, 025, 032, 300, 301, 308, 309, 311 | ◐ auth, sync models, device identity, consent text done; release job after M3 |
 | M3 | M | Local tables customers/loans/lines/branches/staff; Home work list with chips; Customers tab with offline search and branch switch; customer page (profile, guarantor, loans, timeline); call customer/guarantor; navigate; read-only map with pay-state pins. | 044, 045, 047, 302–304 | ◐ data layer, loans section, matured badge done; map pins, work-list chips, ERP removal open |
+| M3a | M | Samity (cluster): `samities` table, `samity` pull entity (after `branch`), member samity on list/Home/page, samity filter and search, `mf.samity.*` keys. Needs field-api contract 1.77.0 (#116). | 230 | ☑ (ashar-alo, draft PR; server PR #116 open) |
 
 **Acceptance (MF-3):**
 1. Pushing to `main` produces a GitHub Release with a signed `ashar-alo-<version>-<run>.apk`; installing it over the previous build works.

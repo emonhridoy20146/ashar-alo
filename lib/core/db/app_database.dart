@@ -53,13 +53,14 @@ part 'app_database.g.dart';
     RequestComments,
     AdminCache,
     MfLoans,
+    Samities,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 27;
+  int get schemaVersion => 28;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -281,6 +282,15 @@ class AppDatabase extends _$AppDatabase {
             await _ensureColumn(m, customers, customers.fatherName);
             await _ensureColumn(m, customers, customers.nidLast4);
             if (!await _hasTable('mf_loans')) await m.createTable(mfLoans);
+          }
+          // v28 (FR-MF-230, contract 1.77.0): samities. A new table and four nullable columns of the customer cache;
+          // the next pull fills them (the server sends the samity list and each customer's samity). Nothing unsynced
+          // is touched.
+          if (from < 28) {
+            if (!await _hasTable('samities')) await m.createTable(samities);
+            for (final c in [customers.samityId, customers.samityCode, customers.samityNameBn, customers.samityNameEn]) {
+              await _ensureColumn(m, customers, c);
+            }
           }
         },
         beforeOpen: (details) async {
