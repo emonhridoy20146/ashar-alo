@@ -232,6 +232,16 @@ class FieldApi {
 
   Future<Json> leaveCowork(String id) => _call(() => _dio.post<dynamic>('/cowork/sessions/$id/leave'), (d) => d as Json);
 
+  // ── notification centre (FR-MF-185) — online: the list is the server's.
+
+  /// `GET /notifications`: `{ items, nextCursor, unread }`, newest first (90 days).
+  Future<Json> notifications({String? cursor, int limit = 50}) =>
+      _call(() => _dio.get<dynamic>('/notifications', queryParameters: {'cursor': ?cursor, 'limit': limit}), (d) => d as Json);
+
+  /// `POST /notifications/read`: the given ids, or everything when [all].
+  Future<void> markNotificationsRead({List<String>? ids, bool all = false}) =>
+      _call(() => _dio.post<dynamic>('/notifications/read', data: {'ids': ?ids, if (all) 'all': true}), (_) {});
+
   // ── reports (1.10.0) — online; the app keeps the last answer for offline viewing.
 
   /// My month (FR-MF-205): `{ month, rows, totals }` with receipts, money collected, visits, promises and attendance days.
