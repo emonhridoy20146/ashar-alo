@@ -1205,6 +1205,30 @@ class AppLocalizationsBn extends AppLocalizations {
   String get syncEntityTag => 'চিহ্ন';
 
   @override
+  String get syncEntityLoans => 'ঋণ';
+
+  @override
+  String get syncEntityCollections => 'আদায়';
+
+  @override
+  String get syncEntityNotes => 'নোট';
+
+  @override
+  String get syncEntityNotices => 'নোটিশ';
+
+  @override
+  String get syncEntityBranches => 'শাখা';
+
+  @override
+  String get syncEntityStaff => 'কর্মী';
+
+  @override
+  String get syncEntityShifts => 'শিফট';
+
+  @override
+  String get syncEntityHolidays => 'ছুটি';
+
+  @override
   String get syncEntityOther => 'অন্যান্য';
 
   @override

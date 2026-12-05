@@ -1206,6 +1206,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncEntityTag => 'Tags';
 
   @override
+  String get syncEntityLoans => 'Loans';
+
+  @override
+  String get syncEntityCollections => 'Collections';
+
+  @override
+  String get syncEntityNotes => 'Notes';
+
+  @override
+  String get syncEntityNotices => 'Notices';
+
+  @override
+  String get syncEntityBranches => 'Branches';
+
+  @override
+  String get syncEntityStaff => 'Staff';
+
+  @override
+  String get syncEntityShifts => 'Shifts';
+
+  @override
+  String get syncEntityHolidays => 'Holidays';
+
+  @override
   String get syncEntityOther => 'Other';
 
   @override
