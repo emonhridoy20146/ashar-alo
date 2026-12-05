@@ -17,9 +17,9 @@ void main() {
       p = p.add(['branch'], last: false);
       expect(p.fraction, 0, reason: 'the first stage is still loading');
       p = p.add(List.filled(100, 'customer'), last: false);
-      expect((p.current, p.counts['customer'], p.fraction), ('customer', 100, 4 / 12));
+      expect((p.current, p.counts['customer'], p.fraction), ('customer', 100, 4 / 13));
       p = p.add(['customer', 'branch', 'something_new'], last: false);
-      expect((p.current, p.counts['customer'], p.counts['something_new'], p.fraction), ('customer', 101, 1, 4 / 12),
+      expect((p.current, p.counts['customer'], p.counts['something_new'], p.fraction), ('customer', 101, 1, 4 / 13),
           reason: 'an earlier or unknown entity never moves the bar');
       p = p.add(['visit'], last: true);
       expect((p.fraction, p.done), (1.0, true));
@@ -58,10 +58,10 @@ void main() {
   testWidgets('shows the percentage, what is loading with its count, and every entity so far', (t) async {
     final p = const BootstrapProgress().add(['branch', ...List.filled(1240, 'customer')], last: false);
     await pump(t, p, lang: 'en');
-    expect(find.text('33%'), findsOneWidget);
+    expect(find.text('31%'), findsOneWidget);
     expect(find.text('Loading Customers: 1,240'), findsOneWidget);
     expect(find.text('Branches'), findsOneWidget);
-    expect(find.bySemanticsLabel('33%. Loading Customers: 1,240'), findsOneWidget);
+    expect(find.bySemanticsLabel('31%. Loading Customers: 1,240'), findsOneWidget);
     await pump(t, p.add(const [], last: true), lang: 'en');
     expect(find.text('Done'), findsOneWidget);
     expect(find.text('100%'), findsOneWidget);
