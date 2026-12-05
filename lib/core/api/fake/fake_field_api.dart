@@ -39,8 +39,8 @@ class FakeFieldApi implements HttpClientAdapter {
   /// Admin tab (MF office routes): the inbox rows still open, the pin proposals still pending, a role switch for 403.
   bool adminForbidden = false;
   final List<Json> adminInbox = [
-    {'id': 'ib-1', 'type': 'mf.promise.broken', 'severity': 'warning', 'status': 'open', 'title': 'ভাঙা ওয়াদা', 'link': '/promises', 'createdAt': '2026-11-17T04:00:00.000Z'},
-    {'id': 'ib-2', 'type': 'mf.tracking.gps_off', 'severity': 'critical', 'status': 'open', 'title': 'কর্মীর GPS বন্ধ', 'createdAt': '2026-11-17T05:00:00.000Z'},
+    {'id': 'ib-1', 'type': 'promise_broken', 'severity': 'warning', 'status': 'open', 'title': 'ভাঙা ওয়াদা', 'link': '/promises', 'createdAt': '2026-11-17T04:00:00.000Z'},
+    {'id': 'ib-2', 'type': 'tracking_gps_off', 'severity': 'critical', 'status': 'open', 'title': 'কর্মীর GPS বন্ধ', 'createdAt': '2026-11-17T05:00:00.000Z'},
   ];
   final List<Json> adminPins = [
     {'id': 'pp-1', 'customerId': 'c-1', 'status': 'pending', 'method': 'at_customer', 'distanceM': 180, 'proposedBy': {'id': 'u-fs-021', 'name': {'bn': 'রফিক'}}},
