@@ -3902,6 +3902,36 @@ abstract class AppLocalizations {
   /// **'{done} / {target}'**
   String todayVisitTargetOf(String done, String target);
 
+  /// No description provided for @notifTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifTitle;
+
+  /// No description provided for @notifMeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages from the office and the system'**
+  String get notifMeSubtitle;
+
+  /// No description provided for @notifEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications'**
+  String get notifEmpty;
+
+  /// No description provided for @notifEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'New ones appear here and stay for 90 days.'**
+  String get notifEmptyBody;
+
+  /// No description provided for @notifMarkAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all read'**
+  String get notifMarkAll;
+
   /// No description provided for @perfTitle.
   ///
   /// In en, this message translates to:

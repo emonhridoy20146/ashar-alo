@@ -2181,6 +2181,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get notifTitle => 'Notifications';
+
+  @override
+  String get notifMeSubtitle => 'Messages from the office and the system';
+
+  @override
+  String get notifEmpty => 'No notifications';
+
+  @override
+  String get notifEmptyBody => 'New ones appear here and stay for 90 days.';
+
+  @override
+  String get notifMarkAll => 'Mark all read';
+
+  @override
   String get perfTitle => 'My performance';
 
   @override
