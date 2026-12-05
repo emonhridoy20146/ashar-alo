@@ -18,6 +18,14 @@ String bootstrapEntityLabel(AppLocalizations l, String entity) => switch (entity
       'promise' => l.syncEntityPromises,
       'visit' => l.syncEntityVisits,
       'task' => l.syncEntityTasks,
+      'branch' => l.syncEntityBranches,
+      'staff' => l.syncEntityStaff,
+      'shift' => l.syncEntityShifts,
+      'holiday' => l.syncEntityHolidays,
+      'loan' => l.syncEntityLoans,
+      'collection' => l.syncEntityCollections,
+      'note' => l.syncEntityNotes,
+      'notice' => l.syncEntityNotices,
       _ => l.syncEntityOther,
     };
 

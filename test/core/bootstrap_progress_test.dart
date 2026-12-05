@@ -14,16 +14,16 @@ void main() {
     test('0 before any page; moves on only with a later stage; 1 only on the last page', () {
       var p = const BootstrapProgress();
       expect((p.fraction, p.current, p.done), (0.0, null, false));
-      p = p.add(['attendance_day'], last: false);
+      p = p.add(['branch'], last: false);
       expect(p.fraction, 0, reason: 'the first stage is still loading');
       p = p.add(List.filled(100, 'customer'), last: false);
-      expect((p.current, p.counts['customer'], p.fraction), ('customer', 100, 2 / 7));
-      p = p.add(['customer', 'attendance_day', 'something_new'], last: false);
-      expect((p.current, p.counts['customer'], p.counts['something_new'], p.fraction), ('customer', 101, 1, 2 / 7),
+      expect((p.current, p.counts['customer'], p.fraction), ('customer', 100, 4 / 12));
+      p = p.add(['customer', 'branch', 'something_new'], last: false);
+      expect((p.current, p.counts['customer'], p.counts['something_new'], p.fraction), ('customer', 101, 1, 4 / 12),
           reason: 'an earlier or unknown entity never moves the bar');
       p = p.add(['visit'], last: true);
       expect((p.fraction, p.done), (1.0, true));
-      expect(p.counts.keys, ['attendance_day', 'customer', 'something_new', 'visit']);
+      expect(p.counts.keys, ['branch', 'customer', 'something_new', 'visit']);
     });
   });
 
@@ -56,12 +56,12 @@ void main() {
       ));
 
   testWidgets('shows the percentage, what is loading with its count, and every entity so far', (t) async {
-    final p = const BootstrapProgress().add(['attendance_day', ...List.filled(1240, 'customer')], last: false);
+    final p = const BootstrapProgress().add(['branch', ...List.filled(1240, 'customer')], last: false);
     await pump(t, p, lang: 'en');
-    expect(find.text('29%'), findsOneWidget);
+    expect(find.text('33%'), findsOneWidget);
     expect(find.text('Loading Customers: 1,240'), findsOneWidget);
-    expect(find.text('Attendance'), findsOneWidget);
-    expect(find.bySemanticsLabel('29%. Loading Customers: 1,240'), findsOneWidget);
+    expect(find.text('Branches'), findsOneWidget);
+    expect(find.bySemanticsLabel('33%. Loading Customers: 1,240'), findsOneWidget);
     await pump(t, p.add(const [], last: true), lang: 'en');
     expect(find.text('Done'), findsOneWidget);
     expect(find.text('100%'), findsOneWidget);
