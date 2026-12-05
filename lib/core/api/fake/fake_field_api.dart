@@ -36,6 +36,13 @@ class FakeFieldApi implements HttpClientAdapter {
   /// Test hooks.
   bool offline = false;
 
+  /// The notification centre of the demo / tests (MF `GET /notifications`): ids that were marked read.
+  final Set<String> notificationsRead = {};
+  final List<Json> notificationRows = [
+    {'id': 'n-2', 'type': 'promise.reminder', 'title': 'আজ ২টি ওয়াদার দিন', 'body': 'সন্ধ্যার আগে দেখা করুন', 'link': '/promises', 'createdAt': '2026-11-17T04:00:00.000Z'},
+    {'id': 'n-1', 'type': 'notice', 'title': 'নতুন নোটিশ এসেছে', 'link': '/notices', 'createdAt': '2026-11-16T05:30:00.000Z'},
+  ];
+
   /// The network is there but nothing comes back in time (slow mobile data): every call times out.
   bool slow = false;
 
@@ -1599,6 +1606,19 @@ class FakeFieldApi implements HttpClientAdapter {
           final r = _promiseHistory(o.queryParameters);
           if (r is (int, Json)) return _json(r.$1, r.$2);
           return _json(200, r);
+        }
+        if (o.method == 'GET' && path == '/notifications') {
+          final items = [for (final n in notificationRows) {...n, 'read': notificationsRead.contains(n['id'])}];
+          return _json(200, {'items': items, 'nextCursor': null, 'unread': items.where((n) => n['read'] != true).length});
+        }
+        if (o.method == 'POST' && path == '/notifications/read') {
+          final b = (body as Json?) ?? const {};
+          if (b['all'] == true) {
+            notificationsRead.addAll([for (final n in notificationRows) n['id'] as String]);
+          } else {
+            notificationsRead.addAll(((b['ids'] as List?) ?? const []).cast<String>());
+          }
+          return _json(204, null);
         }
         if (o.method == 'GET' && path == '/cash/me/collections') {
           return _json(200, _cashInHand());

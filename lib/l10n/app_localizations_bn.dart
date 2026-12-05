@@ -2176,6 +2176,21 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String get notifTitle => 'বিজ্ঞপ্তি';
+
+  @override
+  String get notifMeSubtitle => 'অফিস ও সিস্টেমের বার্তা';
+
+  @override
+  String get notifEmpty => 'কোনো বিজ্ঞপ্তি নেই';
+
+  @override
+  String get notifEmptyBody => 'নতুন বিজ্ঞপ্তি এখানে আসবে, ৯০ দিন থাকবে।';
+
+  @override
+  String get notifMarkAll => 'সব পড়া হয়েছে';
+
+  @override
   String get perfTitle => 'আমার পারফরম্যান্স';
 
   @override

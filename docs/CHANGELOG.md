@@ -1,6 +1,8 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Added — notification centre (M7, FR-MF-185)
+- New feature `notifications`: `/notifications` lists the server notifications (newest first, 90 days), a tap marks one read and opens what it points at, "সব পড়া হয়েছে" marks all; an entry in the Me tab. Read online (the list is the server) with "ইন্টারনেট প্রয়োজন" and a retry when there is no network. Uses `GET /notifications` and `POST /notifications/read` (field-api A9c). FCM push receipt is separate and still waits for the owner Firebase setup. New `notifications_test`.
 ### Changed — notices follow the MF contract (M7, FR-MF-186)
 - The notices feature now reads the `notice` sync entity and sends the `notice_ack` mutation (`{noticeId, at}`) instead of the Howlader `broadcast` / `broadcast_ack`. The screens, offline behaviour and "পড়েছি" are unchanged. Needs field-api A9h. Not verified on a device.
 ### Changed — location upload follows the MF contract (M6, FR-MF-170)

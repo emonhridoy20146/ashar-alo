@@ -1273,6 +1273,11 @@
       }
     }
   },
+  "notifTitle": "Notifications",
+  "notifMeSubtitle": "Messages from the office and the system",
+  "notifEmpty": "No notifications",
+  "notifEmptyBody": "New ones appear here and stay for 90 days.",
+  "notifMarkAll": "Mark all read",
   "perfTitle": "My performance",
   "perfMeSubtitle": "This month's collections, visits, target",
   "perfPrevMonth": "Previous month",
