@@ -214,12 +214,6 @@ class FieldApi {
 
   // ── co-work (1.9.0) — online-only (ADR-M08): partners must see answers at once.
 
-  Future<List<Json>> coworkColleagues() =>
-      _call(() => _dio.get<dynamic>('/cowork/colleagues'), (d) => (d as List).cast<Json>());
-
-  Future<List<Json>> myCoworkSessions() =>
-      _call(() => _dio.get<dynamic>('/cowork/sessions/mine'), (d) => (d as List).cast<Json>());
-
   Future<Json> requestCowork({required String clientId, required List<String> toUserIds, String? note}) => _call(
         () => _dio.post<dynamic>('/cowork/requests', data: {'clientId': clientId, 'toUserIds': toUserIds, 'note': ?note}),
         (d) => d as Json,
@@ -282,14 +276,6 @@ class FieldApi {
 
   /// The collections behind my cash on hand (1.27.0, FR-CASH-007): online.
   Future<Json> myCashInHand() => _call(() => _dio.get<dynamic>('/cash/me/collections'), (d) => d as Json);
-
-  /// 1.48.0 (FR-M-075): reopen my resolved or closed request with a note. Online only; answers the `Request`.
-  Future<Json> reopenRequest(String id, {required String note}) =>
-      _call(() => _dio.post<dynamic>('/requests/$id/reopen', data: {'note': note}), (d) => d as Json);
-
-  /// 1.32.0 (FR-COL-016): withdraw (delete) my own cash collection until it is deposited. Online only.
-  Future<Json> withdrawCollection(String id, {String? reason}) =>
-      _call(() => _dio.post<dynamic>('/collections/$id/withdraw', data: {'reason': ?reason}), (d) => d as Json);
 
   /// 1.32.0: change the amount, note or payer of my own cash collection until it is deposited. Online only.
   Future<Json> editCollection(String id, {int? amountPoisha, String? note, String? payerName}) => _call(
@@ -368,33 +354,12 @@ class FieldApi {
   // `source: local` and the rest 403 FEATURE_DISABLED (hide the screens);
   // 409 INVALID_STATE `NOT_LINKED_TO_ERP` means no ERP employee.
 
-  /// My month as the ERP HR decided it: days (late kind, half day, off-day duty, overtime) and month summary
-  /// (payable / deduction days). `source` erp | local, `stale`.
-  Future<Json> hrMyAttendance(String month) =>
-      _call(() => _dio.get<dynamic>('/hr/me/attendance', queryParameters: {'month': month}), (d) => d as Json);
-
-  /// My shift, weekly off days and the month's holidays, from the ERP when it is on.
-  Future<Json> hrMySchedule(String month) =>
-      _call(() => _dio.get<dynamic>('/hr/me/schedule', queryParameters: {'month': month}), (d) => d as Json);
-
-  /// My off-day plans of a month, each with its window (`editable`, `opensAt`, `closesAt`).
-  Future<Json> hrMyOffDayPlans(String month) =>
-      _call(() => _dio.get<dynamic>('/hr/me/off-day-plans', queryParameters: {'month': month}), (d) => d as Json);
-
   /// I say whether I work or stay off on an off day. Online only; 422 BUSINESS_RULE `OFF_DAY_PLAN_WINDOW` outside
   /// the window (00:00 Dhaka two days before until 12:00 Dhaka on the day), `ERP_REJECTED` when the ERP refuses.
   Future<Json> hrSetMyOffDayPlan({required String date, required String plan}) => _call(
         () => _dio.put<dynamic>('/hr/me/off-day-plans/$date', data: {'plan': plan}),
         (d) => d as Json,
       );
-
-  /// My payslip(s) of a month from the ERP payroll and my salary advances with what is still owed.
-  Future<Json> myPayslips(String month) =>
-      _call(() => _dio.get<dynamic>('/me/payslips', queryParameters: {'month': month}), (d) => d as Json);
-
-  /// My ERP monthly sales and collection target and what the ERP attributes to me, in total and per branch.
-  Future<Json> hrMyPerformance(String month) =>
-      _call(() => _dio.get<dynamic>('/hr/me/performance', queryParameters: {'month': month}), (d) => d as Json);
 
   /// 1.54.0 (FR-PRM-007, FR-M-086): every promise of one customer, all statuses and months, newest first, paged
   /// (`{ items, nextCursor }`). Online read (ADR-M08 exception); 404 when the customer is outside my scope.
@@ -437,15 +402,6 @@ class FieldApi {
         (d) => (d as List).cast<Json>(),
       );
 
-  /// `locationHistory` (location.history.view): one staff member's route of a Dhaka day as a Google encoded
-  /// polyline (precision 5), with moving / gap segments, stops and events.
-  Future<Json> locationHistory({required String userId, required String date}) =>
-      _call(() => _dio.get<dynamic>('/location/history', queryParameters: {'userId': userId, 'date': date}), (d) => d as Json);
-
-  /// `locationStops` (location.history.view): where the staff member stayed that day, with the customer when known.
-  Future<List<Json>> locationStops({required String userId, required String date}) =>
-      _call(() => _dio.get<dynamic>('/location/stops', queryParameters: {'userId': userId, 'date': date}), (d) => (d as List).cast<Json>());
-
   /// `trackingStatus` (location.view or attendance.view, 1.58.0): tracking health of everyone on duty now.
   Future<List<Json>> trackingStatus({String? branchId}) => _call(
         () => _dio.get<dynamic>('/tracking/status', queryParameters: {'branchId': ?branchId}),
@@ -470,11 +426,6 @@ class FieldApi {
         () => _dio.get<dynamic>('/attendance/days/$userId/$date/override'),
         (d) => d as Json,
       );
-
-  /// `userDirectory` (user.view, 1.61.0): everyone in scope with name, employee code and home branch in one answer;
-  /// [since] (the previous `serverTime`) answers only the users changed after it.
-  Future<Json> userDirectory({String? branchId, String? since}) =>
-      _call(() => _dio.get<dynamic>('/users/directory', queryParameters: {'branchId': ?branchId, 'since': ?since}), (d) => d as Json);
 
   /// `listUsers` (user.view): one page of users in scope (`{ items, nextCursor }`).
   Future<Json> listUsers({String? branchId, String? role, bool? active, String? q, int limit = 100, String? cursor}) => _call(
@@ -504,10 +455,6 @@ class FieldApi {
         () => _dio.get<dynamic>('/collections/conflicts', queryParameters: {'branchId': ?branchId, 'cursor': ?cursor, 'limit': limit}),
         (d) => d as Json,
       );
-
-  /// `voidCollection` (collection.void): void a collection not yet posted to the ERP, with a reason (≥ 5).
-  Future<void> voidCollection(String id, {required String reason}) =>
-      _call(() => _dio.post<dynamic>('/collections/$id/void', data: {'reason': reason}), (_) {});
 
   /// `resolveCollection` (collection.resolve): decide a conflict. [idempotencyKey] is made once per decision and
   /// sent again on a retry (CLAUDE.md §2.2).
@@ -544,10 +491,6 @@ class FieldApi {
   /// `resolveInbox` (inbox.view): mark an item handled, optionally with a reason.
   Future<void> resolveInbox(String id, {String? reason}) =>
       _call(() => _dio.post<dynamic>('/inbox/$id/resolve', data: {'reason': ?reason}), (_) {});
-
-  /// `snoozeInbox` (inbox.view): hide an item until [until]; it comes back as open then.
-  Future<void> snoozeInbox(String id, DateTime until) =>
-      _call(() => _dio.post<dynamic>('/inbox/$id/snooze', data: {'until': until.toUtc().toIso8601String()}), (_) {});
 
   /// `brokenPromiseReport` (report.view, 1.62.0): broken and partly kept promises in [from, to] grouped by customer
   /// (or staff).
@@ -602,10 +545,6 @@ class FieldApi {
         (d) => (d as List).cast<Json>(),
       );
 
-  /// `mediaUrl`: a link to a photo that works for 5 minutes ([thumb] for the small version).
-  Future<String> mediaUrl(String id, {bool thumb = false}) =>
-      _call(() => _dio.get<dynamic>('/media/$id/url', queryParameters: {if (thumb) 'variant': 'thumb'}), (d) => (d as Json)['url'] as String);
-
   /// `approveDevice` (device.manage): bind a phone waiting for approval.
   Future<void> approveDevice(String id) => _call(() => _dio.post<dynamic>('/devices/$id/approve'), (_) {});
 
@@ -623,27 +562,6 @@ class FieldApi {
 
   // ── Admin phase 3: HR, settings, notices, audit, system (FR-M-100) — online only.
 
-  /// `hrUserAttendance` (attendance.view): one staff member's ERP month, shaped as `GET /hr/me/attendance`.
-  Future<Json> hrUserAttendance(String userId, String month) =>
-      _call(() => _dio.get<dynamic>('/hr/users/$userId/attendance', queryParameters: {'month': month}), (d) => d as Json);
-
-  /// `userPayslips` (payroll.view): one staff member's payslips and advances, shaped as `GET /me/payslips`.
-  Future<Json> userPayslips(String userId, String month) =>
-      _call(() => _dio.get<dynamic>('/users/$userId/payslips', queryParameters: {'month': month}), (d) => d as Json);
-
-  /// `hrUserPerformance` (target.view): one staff member's ERP target and achievement.
-  Future<Json> hrUserPerformance(String userId, String month) =>
-      _call(() => _dio.get<dynamic>('/hr/users/$userId/performance', queryParameters: {'month': month}), (d) => d as Json);
-
-  /// `hrTeamPerformance` (target.view, 1.62.0): everyone in scope with their monthly ERP targets and achievement,
-  /// the field month to date and the share of the month gone, from one ERP call.
-  Future<Json> hrTeamPerformance({String? branchId, required String month}) =>
-      _call(() => _dio.get<dynamic>('/hr/performance', queryParameters: {'branchId': ?branchId, 'month': month}), (d) => d as Json);
-
-  /// `hrSetTargets` (target.manage, 1.62.0): monthly ERP targets of up to 200 people in one ERP request (all or none).
-  Future<Json> hrSetTargets({required String month, required List<Json> items}) =>
-      _call(() => _dio.put<dynamic>('/hr/targets', data: {'month': month, 'items': items}), (d) => d as Json);
-
   /// `staffActivity` (report.view, 1.62.0): one row per field staff member for a day (`YYYY-MM-DD`) or a month
   /// (`YYYY-MM`); without [userId] everyone in scope (the ranking).
   Future<Json> staffActivity({String? branchId, String? userId, required String period, required String date}) => _call(
@@ -656,10 +574,6 @@ class FieldApi {
         () => _dio.get<dynamic>('/reports/staff-activity/items', queryParameters: {'userId': userId, 'period': period, 'date': date, 'kind': kind, 'cursor': ?cursor, 'limit': limit}),
         (d) => d as Json,
       );
-
-  /// `hrDataQuality` (report.view): staff without an ERP employee and attendance the ERP refused.
-  Future<Json> hrDataQuality({String? branchId}) =>
-      _call(() => _dio.get<dynamic>('/hr/data-quality', queryParameters: {'branchId': ?branchId}), (d) => d as Json);
 
   /// `getSettings`: the organisation settings (or one branch's).
   Future<Json> settings({String? branchId}) =>
@@ -698,20 +612,8 @@ class FieldApi {
         (_) {},
       );
 
-  /// `resetPassword` (user.manage): answers the temporary password, shown once.
-  Future<String?> resetPassword(String id) =>
-      _call(() => _dio.post<dynamic>('/users/$id/reset-password'), (d) => (d as Json?)?['temporaryPassword'] as String?);
-
-  /// `unbindDevice` (device.manage): free a phone with a reason; its sessions end.
-  Future<void> unbindDevice(String id, {required String reason}) =>
-      _call(() => _dio.post<dynamic>('/devices/$id/unbind', data: {'reason': reason}), (_) {});
-
   /// `erpStatus`: the ERP link's state (mode, last success, outbox).
   Future<Json> erpStatus() => _call(() => _dio.get<dynamic>('/system/erp-status'), (d) => d as Json);
-
-  /// `syncHealth`: each phone's last pull / push and what it reports waiting.
-  Future<List<Json>> syncHealth({String? branchId}) =>
-      _call(() => _dio.get<dynamic>('/system/sync-health', queryParameters: {'branchId': ?branchId}), (d) => (d as List).cast<Json>());
 
   /// `erpSync` (erp.sync, 1.56.0 `wait: false`): queue a pull of what changed in the ERP; answers 202 at once.
   Future<Json> erpSyncNow() => _call(() => _dio.post<dynamic>('/system/erp-sync', data: {'wait': false}), (d) => (d as Json?) ?? const {});
