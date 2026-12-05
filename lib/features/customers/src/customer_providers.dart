@@ -5,9 +5,11 @@ import 'package:flutter_riverpod/legacy.dart';
 
 import '../../../core/db/app_database.dart';
 import '../../../core/location/location_engine.dart';
+import '../../../core/permissions/permission_service.dart';
 import '../../../core/providers.dart';
 import '../../attendance/attendance.dart';
 import '../../auth/auth.dart';
+import '../../samity/samity.dart';
 import 'data/customer_repository.dart';
 import 'domain/returned_plan.dart';
 import 'domain/customer.dart';
@@ -153,6 +155,24 @@ final monthPeopleProvider = StreamProvider.family<MonthPeople, String>(
         myUserId: ref.watch(myCustomerUserIdProvider),
       ),
 );
+
+/// The samities picked in the list's samity filter (FR-MF-230); empty = all.
+final customerSamityFilterProvider = StateProvider<Set<String>>((ref) => const {});
+
+/// The samity filter as applied: the picked ones that still exist on the phone (a samity that left the user's
+/// scope drops out by itself), so a stale pick never hides every member.
+final effectiveSamityFilterProvider = Provider<Set<String>>((ref) {
+  final picked = ref.watch(customerSamityFilterProvider);
+  if (picked.isEmpty) return picked;
+  final known = {for (final s in ref.watch(samitiesProvider).value ?? const <Samity>[]) s.id};
+  return picked.intersection(known);
+});
+
+/// Whether the list offers a samity filter: only when the user works with more than one samity (the server sends
+/// just theirs), and holds `mf.samity.view`.
+final samityFilterAvailableProvider = Provider<bool>((ref) =>
+    ref.watch(accessProvider.select((a) => a.can(Perm.samityView))) && (ref.watch(samitiesProvider).value?.length ?? 0) > 1);
+
 final customerSortProvider = StateProvider<CustomerSort>((ref) => CustomerSort.daysOverdue);
 
 final filteredCustomersProvider = Provider<AsyncValue<List<Customer>>>((ref) {
@@ -168,6 +188,7 @@ final filteredCustomersProvider = Provider<AsyncValue<List<Customer>>>((ref) {
       sort: ref.watch(customerSortProvider),
       myUserId: ref.watch(myCustomerUserIdProvider),
       paidThisMonth: ref.watch(paidThisMonthProvider).value ?? const {},
+      samityIds: ref.watch(effectiveSamityFilterProvider),
     ),
   );
 });

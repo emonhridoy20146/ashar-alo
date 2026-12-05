@@ -41,6 +41,15 @@ class MfCustomerPullHandler implements PullHandler {
     final loans = [for (final l in ((d['loans'] as List?) ?? const [])) if (l is Json) l];
     final existing = await (db.select(db.customers)..where((t) => t.serverId.equals(id))).getSingleOrNull();
     final cycle = d['promiseCycle'] as Json?;
+    // FR-MF-230 (contract 1.77.0): the member's samity, copied as sent. A payload without the key (an older server)
+    // keeps what the phone has; `null` means no samity.
+    final samity = d['samity'] as Json?;
+    final hasSamity = d.containsKey('samityId') || d.containsKey('samity');
+    final samityName = samity?['name'] == null ? null : I18nText.fromJson(samity!['name']);
+    final samityId = hasSamity ? (d['samityId'] ?? samity?['id']) as String? : existing?.samityId;
+    final samityCode = !hasSamity ? existing?.samityCode : (samityId == null ? null : samity?['code'] as String?);
+    final samityBn = !hasSamity ? existing?.samityNameBn : (samityId == null ? null : samityName?.bn);
+    final samityEn = !hasSamity ? existing?.samityNameEn : (samityId == null ? null : samityName?.en);
     final activity = d['activity'] as Json?;
     final instalment = loans
         .where((l) => l['status'] == 'active')
@@ -52,7 +61,7 @@ class MfCustomerPullHandler implements PullHandler {
       nameEn: name.en,
       code: d['code'] as String?,
       phones: [for (final p in phoneList) p.number],
-      address: [address, d['fatherName'], d['memberNo'], d['nidLast4']].whereType<String>().join(' '),
+      address: [address, d['fatherName'], d['memberNo'], d['nidLast4'], samityCode, samityBn, samityEn].whereType<String>().join(' '),
       invoiceNos: [for (final l in loans) ...[l['loanNo'], l['bookLoanNo']].whereType<String>()],
     );
     await db.into(db.customers).insertOnConflictUpdate(CustomersCompanion.insert(
@@ -90,6 +99,10 @@ class MfCustomerPullHandler implements PullHandler {
           memberNo: Value(d['memberNo'] as String?),
           fatherName: Value(d['fatherName'] as String?),
           nidLast4: Value(d['nidLast4'] as String?),
+          samityId: Value(samityId),
+          samityCode: Value(samityCode),
+          samityNameBn: Value(samityBn),
+          samityNameEn: Value(samityEn),
           searchText: Value(search),
           version: Value((d['version'] as num?)?.toInt() ?? 0),
         ));

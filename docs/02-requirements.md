@@ -85,6 +85,8 @@ Defaults: SA = mf_super_admin, AM = mf_area_manager, BM = mf_branch_manager, FS 
 | `mf.place.view` | See places (shop, mosque, market) on the map | ● | ● | ● | ● | ● |
 | `mf.place.create` | Add a place and edit your own | ● | ● | ● | ● | ○ |
 | `mf.place.manage` | Edit, move or remove any place | ● | ● | ● | ○ | ○ |
+| `mf.samity.view` | See samities and each member's samity; filter members by samity | ● | ● | ● | ● | ● |
+| `mf.samity.manage` | Create, edit, close samities of the branches in scope (admin-web) | ● | ● | ● | — | ○ |
 | `mf.attendance.record` | Own work-in/out and breaks | ○ | ○ | ○ | ● | ○ |
 | `mf.attendance.view` | View attendance of others in scope | ● | ● | ● | ○ | ● |
 | `mf.attendance.manage` | Corrections, leave decisions, shift assignment, day override | ● | ● | ● | ○ | ○ |
@@ -118,6 +120,7 @@ Every rule below is a typed MF setting (org-wide, optionally per branch where ma
 | `mf.org.registrationNo` | string | "" (OQ-02) | | receipts, reports |
 | `mf.org.hotline` | string | "" | | receipts |
 | `mf.customers.staffVisibility` | `branch` \| `assigned` | `branch` | ● | FR-MF-052 |
+| `mf.customers.samityRequired` | bool | false | ● | FR-MF-230 (a member needs a samity; app: only with a member-create form) |
 | `mf.customers.nidMask` | bool | true | | FR-MF-048 |
 | `mf.customers.nidRequired` | bool | true | | FR-MF-040 |
 | `mf.auth.linkableRoles` | list | `mf_super_admin, mf_area_manager, mf_viewer` | | FR-MF-021 |
@@ -340,6 +343,12 @@ Holidays (national + per MF branch) and shifts are MF settings objects too (`mf_
 | FR-MF-310 | OEM battery guide and background set-up screen (Xiaomi, Oppo, Vivo, Realme, Samsung, others), re-checked weekly. | active | MF-6 | M | D |
 | FR-MF-311 | Pull-to-refresh on every synced screen; honest progress for first download. | active | MF-3 | M | U |
 | FR-MF-312 | Branding: app name "আশার আলো" (en "Ashar Alo"), launcher icon and splash from the owner's logo (OQ-18), brand colours per `03-design-guide.md §2`. | active | MF-3 | M | D |
+
+### 6.12a Samity
+
+| ID | Requirement | Status | Phase | Repos | Test |
+|---|---|---|---|---|---|
+| FR-MF-230 | **Samity (cluster).** A branch has samities (code, name bn/en, note, active); a member belongs to one (`samityId`, optional unless `mf.customers.samityRequired`). The server enforces scope: a user works only with the samities they are given (`me.samityIds`, empty = no limit) and sees only their members; leaving the scope is a `delete` tombstone (`reason: scope`). App: `samity` pull entity (bootstrap stage after `branch`), member's samity "code · name" on list row, Home row, tile and customer page, multi-select samity filter on the customer list (hidden with one samity), search finds code and name; no create/edit screen. Keys `mf.samity.view`, `mf.samity.manage`. | active | MF-3 | A W M | U I |
 
 ### 6.13 Admin-web-only
 

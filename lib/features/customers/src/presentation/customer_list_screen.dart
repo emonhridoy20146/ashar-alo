@@ -14,6 +14,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../customer_providers.dart';
 import '../domain/customer.dart';
 import 'customer_work_row.dart';
+import 'samity_ui.dart';
 
 String filterLabel(AppLocalizations l, CustomerFilter f) => switch (f) {
       CustomerFilter.all => l.filterAll,
@@ -140,6 +141,8 @@ class _CustomerListScreenState extends ConsumerState<CustomerListScreen> {
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: Space.screen, vertical: Space.s4),
               children: [
+                // FR-MF-230: the samity picker comes first; hidden when the user has one samity or none.
+                const SamityFilterChip(),
                 // FR-M-066 (owner request 2026-11-23): invoice type first in the same row, then a divider, then the
                 // status chips. One type at a time; tapping the picked one again clears it. The groups combine with AND.
                 for (final k in filterableKinds)

@@ -14,6 +14,7 @@ import '../features/onboarding/onboarding.dart';
 import '../features/places/places.dart';
 import '../features/promises/promises.dart';
 import '../features/reports/reports.dart';
+import '../features/samity/samity.dart';
 import '../features/settings/settings.dart';
 import '../features/sync/sync.dart';
 import '../features/today/today.dart';
@@ -37,6 +38,7 @@ List<FeatureManifest> buildFeatureManifests(SyncHandlerRegistry Function() regis
       locationManifest,
       mapManifest,
       placesManifest,
+      samityManifest,
       reportsManifest,
       syncManifest,
       settingsManifest,

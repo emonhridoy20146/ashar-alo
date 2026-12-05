@@ -13330,6 +13330,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ashar Alo Integrated Village Development Cooperative Society Ltd.'**
   String get receiptOrgName;
+
+  /// No description provided for @syncEntitySamities.
+  ///
+  /// In en, this message translates to:
+  /// **'Samities'**
+  String get syncEntitySamities;
+
+  /// No description provided for @samityFilterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Samity'**
+  String get samityFilterLabel;
+
+  /// No description provided for @samityFilterCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Samity ({count})'**
+  String samityFilterCount(String count);
+
+  /// No description provided for @samityFilterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose samity'**
+  String get samityFilterTitle;
+
+  /// No description provided for @samityFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All samities'**
+  String get samityFilterAll;
+
+  /// No description provided for @samityInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get samityInactive;
+
+  /// No description provided for @samityLineLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Samity: {name}'**
+  String samityLineLabel(String name);
 }
 
 class _AppLocalizationsDelegate

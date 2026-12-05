@@ -2377,5 +2377,12 @@
   "loanStatusWrittenOff": "অবলোপন",
   "loanStatusCancelled": "বাতিল",
   "loanNextInstalments": "আসন্ন কিস্তি",
-  "receiptOrgName": "আশার আলো সার্বিক গ্রাম উন্নয়ন সমবায় সমিতি লিঃ"
+  "receiptOrgName": "আশার আলো সার্বিক গ্রাম উন্নয়ন সমবায় সমিতি লিঃ",
+  "syncEntitySamities": "সমিতি",
+  "samityFilterLabel": "সমিতি",
+  "samityFilterCount": "সমিতি ({count})",
+  "samityFilterTitle": "সমিতি বেছে নিন",
+  "samityFilterAll": "সব সমিতি",
+  "samityInactive": "বন্ধ",
+  "samityLineLabel": "সমিতি: {name}"
 }

@@ -59,6 +59,12 @@ class Customers extends Table {
   TextColumn get memberNo => text().nullable()();
   TextColumn get fatherName => text().nullable()();
   TextColumn get nidLast4 => text().nullable()();
+  // v28 (FR-MF-230, contract 1.77.0): the member's samity (cluster) as the server sent it: id and a copy of its code
+  // and names, so a row shows it without a join. Null = no samity. The samity list itself is the `samities` table.
+  TextColumn get samityId => text().nullable()();
+  TextColumn get samityCode => text().nullable()();
+  TextColumn get samityNameBn => text().nullable()();
+  TextColumn get samityNameEn => text().nullable()();
   IntColumn get version => integer().withDefault(const Constant(0))();
   // v16 (contract 1.44.0, FR-M-068): the server's `CustomerActivity` as sent (who visited, paid and
   // promised this month), plus `lastVisitByName` of the list row. Null until a 1.44.0 server sends it.
@@ -966,6 +972,25 @@ class MfLoans extends Table {
   IntColumn get version => integer().withDefault(const Constant(0))();
   /// The whole `MfLoan` as sent (plan, lines, adjustments).
   TextColumn get dataJson => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// A samity (cluster of members under a branch, FR-MF-230, contract 1.77.0) as the server sent it. The server sends
+/// only the samities the user may work with (their scope) and a tombstone when one leaves the scope, so this table
+/// is the user's whole list. Reference data only: no unsynced work refers to a row, so a tombstone just deletes it.
+@DataClassName('SamityRow')
+class Samities extends Table {
+  TextColumn get id => text()();
+  TextColumn get branchId => text()();
+  TextColumn get code => text()();
+  TextColumn get nameBn => text()();
+  TextColumn get nameEn => text().nullable()();
+  TextColumn get note => text().nullable()();
+  BoolColumn get active => boolean().withDefault(const Constant(true))();
+  IntColumn get version => integer().withDefault(const Constant(0))();
+  DateTimeColumn get updatedAt => dateTime().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};

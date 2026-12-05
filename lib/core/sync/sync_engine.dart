@@ -33,7 +33,7 @@ class BootstrapProgress {
   const BootstrapProgress({this.counts = const {}, this.current, this.done = false});
 
   /// The snapshot's entities in the order the MF server sends them (`ENTITIES` in field-api sync).
-  static const stages = ['branch', 'staff', 'shift', 'holiday', 'customer', 'loan', 'collection', 'visit', 'note', 'promise', 'place', 'pin_proposal', 'notice'];
+  static const stages = ['branch', 'samity', 'staff', 'shift', 'holiday', 'customer', 'loan', 'collection', 'visit', 'note', 'promise', 'place', 'pin_proposal', 'notice'];
 
   /// Records stored per entity, in the order they arrived.
   final Map<String, int> counts;

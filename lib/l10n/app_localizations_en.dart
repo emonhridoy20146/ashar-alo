@@ -7685,4 +7685,29 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get receiptOrgName =>
       'Ashar Alo Integrated Village Development Cooperative Society Ltd.';
+
+  @override
+  String get syncEntitySamities => 'Samities';
+
+  @override
+  String get samityFilterLabel => 'Samity';
+
+  @override
+  String samityFilterCount(String count) {
+    return 'Samity ($count)';
+  }
+
+  @override
+  String get samityFilterTitle => 'Choose samity';
+
+  @override
+  String get samityFilterAll => 'All samities';
+
+  @override
+  String get samityInactive => 'Closed';
+
+  @override
+  String samityLineLabel(String name) {
+    return 'Samity: $name';
+  }
 }

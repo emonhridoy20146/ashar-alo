@@ -245,7 +245,7 @@ class FakeFieldApi implements HttpClientAdapter {
 
   /// The demo/test session holds the MF keys the app uses (docs/mf-permission-catalog.json); Howlader-only keys are gone.
   static const permissions = [
-    'mf.branch.view', 'mf.customer.view', 'mf.pin.propose', 'mf.customer.phone.manage', //
+    'mf.branch.view', 'mf.customer.view', 'mf.samity.view', 'mf.pin.propose', 'mf.customer.phone.manage', //
     'mf.collection.record', 'mf.collection.view', 'mf.cash.view', 'mf.cash.deposit.record',
     'mf.visit.record', 'mf.visit.view', 'mf.note.create', 'mf.note.view', 'mf.promise.create', 'mf.promise.view',
     'mf.attendance.record', 'mf.leave.request',

@@ -78,3 +78,10 @@ When implementation starts, ADRs that change field-api or admin-web are mirrored
 
 ### ADR-MF-016 Personal data minimisation · accepted
 - **Decision.** NID stored with a peppered hash for uniqueness and the value for permitted viewers; masked (last 4) for everyone else including the sync feed; never logged or pushed; full-NID views audited. Customer photo optional and off by default; no NID card image in v1.
+
+### ADR-MF-017 Samity = a server-scoped cluster of members; the app only shows it · accepted
+- **Context.** Under each branch Ashar Alo groups members into samities (code + name); a member belongs to one. Staff must see only the samities and members they are given.
+- **Decision.** The samity is a first-class record in field-api (`samity` sync entity, contract 1.77.0; `customer.samityId` / `samity`; `me.samityIds`; keys `mf.samity.view` for all roles and `mf.samity.manage` for super admin, area manager and branch manager; setting `mf.customers.samityRequired`). **The server enforces the scope**: it sends only the user's samities and members and a `delete` tombstone (`reason: scope`) when one leaves the scope; the existing scope-tombstone behaviour of the app is unchanged (unsent mutations are sent first, unsynced data is never deleted, CLAUDE.md §2.4, §2.16). The app caches the samity list (`samities`), copies the member's samity code and names onto the customer row, shows it (line on rows and the page), filters the list by it (multi-select, shown only when the user has more than one samity) and searches its code and name. The app has no create/edit screen for samities (office work in admin-web) and, until a member-create form exists, no samity dropdown.
+- **Alternatives rejected.** Filtering by `me.samityIds` on the phone (the server already limits the data; a second rule on the phone could drift from it). A join at read time (a denormalised copy keeps rows and search offline and cheap).
+- **Consequences.** A member keeps the samity name it came with until the server re-sends it; renaming a samity reaches members through the server's change feed.
+

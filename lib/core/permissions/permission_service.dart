@@ -35,6 +35,11 @@ abstract final class Perm {
   /// Office users (super admin, branch manager): move any place at once, no request (`place_edit` with location, contract 1.43.0).
   static const placeManage = 'mf.place.manage';
 
+  /// Samity (FR-MF-230, contract 1.77.0): every role sees its samities and members' samity; only the office
+  /// (super admin, area manager, branch manager) manages them, in admin-web. The app has no manage screen.
+  static const samityView = 'mf.samity.view';
+  static const samityManage = 'mf.samity.manage';
+
   /// Possible customers (contract 1.45.0, FR-M-073): field staff create and see their own.
   // removed (Howlader only): prospectCreate
   // removed (Howlader only): prospectView
@@ -78,7 +83,7 @@ abstract final class Perm {
   // removed (Howlader only): erpSync
 
   static const all = [
-    customerView, customerLocationPropose, customerLocationApprove, customerPhoneManage, collectionRecord, collectionView, //
+    customerView, samityView, customerLocationPropose, customerLocationApprove, customerPhoneManage, collectionRecord, collectionView, //
     cashView, cashDepositRecord, visitRecord, visitView, noteCreate, noteView, promiseCreate,
     promiseView, attendanceRecord, leaveRequest, reportView, locationView, attendanceView, userView, locationHistoryView,
     collectionVoid, collectionResolve, inboxView, deviceManage, attendanceManage, settingsManage, notificationBroadcast, auditView, userManage,

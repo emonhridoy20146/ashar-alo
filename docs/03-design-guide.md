@@ -86,6 +86,10 @@ Sections: গ্রাহকের তথ্য (name, father's, mother's, mobil
 ### 4.5 Status chips used
 `dueToday`, `overdue` (arrears), `promised`, `paid`, `pending` (unsynced), pay-state `bad` labelled **"মেয়াদোত্তীর্ণ বকেয়া"** (matured unpaid), `mock`. No `returned`, `badSuggested` or tag-kind chips in v1.
 
+### 4.x Samity line and samity filter chip (FR-MF-230)
+- **Samity line:** `groups_rounded` icon (18) + "কোড · নাম" in `bodySmall`, `onSurfaceVariant`, one line, under the branch/invoice line of a customer row and under the customer page header. Nothing when the member has no samity or the user lacks `mf.samity.view`. TalkBack: "সমিতি: কোড · নাম".
+- **Samity filter chip:** first chip of the customers filter row (`FilterChip`, group icon); label "সমিতি" or "সমিতি (২)" when picked; opens a bottom sheet with "সব সমিতি" and one checkbox row (≥ 48 dp) per samity, closed ones marked "বন্ধ", button "শেষ". Hidden when the user has one samity or none. Tokens only; works at font scale 1.3.
+
 ## 5. Receipts
 80 mm card/PDF: org full name (bn), registration no., branch name and phone, "আদায় রসিদ", receipt no., date-time (Dhaka), customer name + father's name, loan no., amount (figures + words), method (+ txn ref), staff name and code, outstanding after this collection with "সিঙ্কের পর চূড়ান্ত" until confirmed, hotline. English variant from the language setting.
 
@@ -118,6 +122,7 @@ Follow admin-web §3–§7 exactly (DataTable, Drawer, ReasonDialog, StatusBadge
 | Visit | ভিজিট | Visit | |
 | Location pin | লোকেশন পিন | Location pin | |
 | Branch | শাখা | Branch | |
+| Samity (cluster of members under a branch) | সমিতি | Samity | label "কোড · নাম" (e.g. "S-01 · উত্তর পাড়া") |
 | Duty / attendance | ডিউটি / হাজিরা | Duty / Attendance | |
 | Field staff | মাঠকর্মী | Field staff | |
 | Branch manager | শাখা ব্যবস্থাপক | Branch manager | |

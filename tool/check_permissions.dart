@@ -19,7 +19,7 @@ void main() {
       } else if (!isPerm) {
         for (final m in re.allMatches(line)) {
           final k = m.group(1)!;
-          if (k.startsWith('mf.') && !k.startsWith('mf.module.') && !k.startsWith('mf.app.') && RegExp(r'^mf\.(user|rbac|branch|settings|flag|device|customer|loan|pin|collection|visit|note|promise|attendance|leave|location|notice|inbox|report|audit|media|cash)\.').hasMatch(k)) {
+          if (k.startsWith('mf.') && !k.startsWith('mf.module.') && !k.startsWith('mf.app.') && RegExp(r'^mf\.(user|rbac|branch|settings|flag|device|customer|loan|pin|collection|visit|note|samity|promise|attendance|leave|location|notice|inbox|report|audit|media|cash)\.').hasMatch(k)) {
             used++;
             if (!catalog.contains(k)) problems.add('${f.path}:${i + 1}: "$k" is not in the MF catalog');
           }
