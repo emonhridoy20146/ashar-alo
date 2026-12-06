@@ -1477,6 +1477,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get promiseNote => 'নোট (ঐচ্ছিক)';
 
   @override
+  String get promiseNoActiveLoan =>
+      'এই সদস্যের কোনো চালু ঋণ নেই, তাই প্রতিশ্রুতি নেওয়া যাবে না।';
+
+  @override
   String promiseReplaces(String amount, String date) {
     return 'এটি $date তারিখের $amount প্রতিশ্রুতির জায়গা নেবে।';
   }

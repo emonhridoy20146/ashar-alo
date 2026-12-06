@@ -83,7 +83,7 @@ void main() {
   testWidgets('a new promise takes the customer out of the broken list at once, offline; the row shows it open', (t) async {
     final h = await start(t, setup: (h) async {
       h.api.offline = true;
-      await h.read(promiseServiceProvider).record(customerId: 'c-1013', date: '2026-11-18', amountPoisha: 100000, reminderTitle: 'r', reminderBody: 'r');
+      await h.read(promiseServiceProvider).record(customerId: 'c-1013', erpPlanId: 'loan-1', date: '2026-11-18', amountPoisha: 100000, reminderTitle: 'r', reminderBody: 'r');
     });
     expect([for (final c in h.read(brokenPromiseCustomersProvider).value!) c.id], ['c-1017']);
     final cell = find.byKey(const ValueKey('quick-promises'));

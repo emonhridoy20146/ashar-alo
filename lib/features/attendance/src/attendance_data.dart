@@ -61,7 +61,7 @@ class AttendanceDayPullHandler implements PullHandler {
   Future<void> delete(AppDatabase db, String id, {String? reason}) async {}
 }
 
-class AttendancePushHandler implements PushResultHandler {
+class AttendancePushHandler extends PushResultHandler {
   @override
   Set<String> get mutationTypes => const {'attendance_event'};
 

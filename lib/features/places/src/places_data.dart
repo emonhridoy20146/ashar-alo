@@ -76,7 +76,7 @@ class PlacePullHandler implements PullHandler {
       (db.delete(db.mapPlaces)..where((t) => t.serverId.equals(id) & t.createState.equals('queued').not() & t.editState.equals('queued').not() & t.moveState.isIn(const ['queued', 'moved']).not())).go();
 }
 
-class PlacePushHandler implements PushResultHandler {
+class PlacePushHandler extends PushResultHandler {
   @override
   Set<String> get mutationTypes => const {'place', 'place_edit'};
 

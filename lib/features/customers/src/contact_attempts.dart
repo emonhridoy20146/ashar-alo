@@ -57,7 +57,7 @@ class ContactAttemptPullHandler implements PullHandler {
       (db.delete(db.contactAttempts)..where((t) => t.serverId.equals(id))).go();
 }
 
-class ContactAttemptPushHandler implements PushResultHandler {
+class ContactAttemptPushHandler extends PushResultHandler {
   @override
   Set<String> get mutationTypes => const {'contact_attempt'};
   @override

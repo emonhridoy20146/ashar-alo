@@ -57,7 +57,7 @@ IconData outcomeIcon(String o) => switch (o) {
       _ => Icons.more_horiz_rounded,
     };
 
-class VisitPushHandler implements PushResultHandler {
+class VisitPushHandler extends PushResultHandler {
   @override
   Set<String> get mutationTypes => const {'visit', 'visit_checkout'};
   @override

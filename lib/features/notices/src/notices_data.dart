@@ -53,7 +53,7 @@ class BroadcastPullHandler implements PullHandler {
       (db.delete(db.broadcasts)..where((t) => t.serverId.equals(id) & t.ackState.equals('queued').not())).go();
 }
 
-class BroadcastAckPushHandler implements PushResultHandler {
+class BroadcastAckPushHandler extends PushResultHandler {
   @override
   Set<String> get mutationTypes => const {'notice_ack'};
 

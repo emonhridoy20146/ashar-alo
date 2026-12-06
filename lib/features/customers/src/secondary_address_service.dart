@@ -171,7 +171,7 @@ Future<void> applyAddressAnswer(AppDatabase db, String customerId, Json answer) 
 ///   The local address goes; the request shows. Nothing to retry.
 /// - rejected (not retryable): the local value goes (an office change puts back what it replaced); the refusal stays
 ///   in Problems (CLAUDE.md §2.3).
-class SecondaryAddressPushHandler implements PushResultHandler {
+class SecondaryAddressPushHandler extends PushResultHandler {
   @override
   Set<String> get mutationTypes => const {'customer_secondary_address'};
 

@@ -16,6 +16,10 @@ abstract class PushResultHandler {
   Set<String> get mutationTypes;
 
   Future<void> onResult(AppDatabase db, OutboxRow mutation, SyncPushResult result);
+
+  /// Called before each push run: a feature may complete its own queued mutations here (never regenerating a
+  /// `mutationId`, CLAUDE.md §2.3) — e.g. fill a field an older app version left out.
+  Future<void> beforePush(AppDatabase db) async {}
 }
 
 /// Registry built from feature manifests (`lib/app/features.dart`).
@@ -38,6 +42,7 @@ class SyncHandlerRegistry {
 
   PullHandler? pullFor(String entity) => _pull[entity];
   PushResultHandler? pushFor(String mutationType) => _push[mutationType];
+  Iterable<PushResultHandler> get pushHandlers => _push.values.toSet();
 
   Iterable<String> get pullEntities => _pull.keys;
 }

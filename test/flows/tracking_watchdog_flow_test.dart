@@ -205,12 +205,12 @@ void main() {
         return jsonDecode(rows.last.payloadJson) as Map<String, dynamic>;
       }
 
-      await h.read(promiseServiceProvider).record(customerId: customer.serverId, date: '2026-11-20', amountPoisha: 50000, reminderTitle: 't', reminderBody: 'b', fix: fix);
+      await h.read(promiseServiceProvider).record(customerId: customer.serverId, erpPlanId: 'loan-1', date: '2026-11-20', amountPoisha: 50000, reminderTitle: 't', reminderBody: 'b', fix: fix);
       final p1 = await lastPayload();
       expect((p1['geo'] as Map)['lat'], 22.71);
       expect(p1.containsKey('geoUnavailableReason'), isFalse);
 
-      await h.read(promiseServiceProvider).record(customerId: customer.serverId, date: '2026-11-21', amountPoisha: 60000, reminderTitle: 't', reminderBody: 'b', noFixReason: 'location_off');
+      await h.read(promiseServiceProvider).record(customerId: customer.serverId, erpPlanId: 'loan-1', date: '2026-11-21', amountPoisha: 60000, reminderTitle: 't', reminderBody: 'b', noFixReason: 'location_off');
       final p2 = await lastPayload();
       expect(p2['geo'], isNull);
       expect(p2['geoUnavailableReason'], 'location_off');

@@ -824,6 +824,7 @@
   "promiseCancel": "Cancel promise",
   "promiseCancelled": "Promise cancelled",
   "promiseNote": "Note (optional)",
+  "promiseNoActiveLoan": "This member has no active loan, so a promise cannot be taken.",
   "promiseReplaces": "This replaces the current promise of {amount} on {date}.",
   "@promiseReplaces": {
     "placeholders": {

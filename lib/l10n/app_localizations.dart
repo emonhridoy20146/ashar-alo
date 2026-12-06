@@ -2738,6 +2738,12 @@ abstract class AppLocalizations {
   /// **'Note (optional)'**
   String get promiseNote;
 
+  /// No description provided for @promiseNoActiveLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'This member has no active loan, so a promise cannot be taken.'**
+  String get promiseNoActiveLoan;
+
   /// No description provided for @promiseReplaces.
   ///
   /// In en, this message translates to:

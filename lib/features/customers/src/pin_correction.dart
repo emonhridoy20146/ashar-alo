@@ -128,7 +128,7 @@ Future<void> submitLocationProposal(OutboxWriter outbox, AppDatabase db, String 
   });
 }
 
-class LocationProposalPushHandler implements PushResultHandler {
+class LocationProposalPushHandler extends PushResultHandler {
   @override
   Set<String> get mutationTypes => const {'pin_proposal'};
   @override

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:drift/drift.dart' hide Column;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -120,9 +121,43 @@ class PromisePullHandler implements PullHandler {
   }
 }
 
-class PromisePushHandler implements PushResultHandler {
+/// The loan a new promise is about: the member's active loan (the server needs one, `loanId`). With several active
+/// loans the one that matures first. Null when the member has no active loan on this phone.
+Future<String?> activeLoanIdFor(AppDatabase db, String customerId) async {
+  final loans = await (db.select(db.mfLoans)..where((t) => t.customerId.equals(customerId) & t.status.equals('active'))).get();
+  if (loans.isEmpty) return null;
+  loans.sort((a, b) => (a.maturityDate ?? '9999').compareTo(b.maturityDate ?? '9999'));
+  return loans.first.id;
+}
+
+class PromisePushHandler extends PushResultHandler {
   @override
   Set<String> get mutationTypes => const {'promise', 'promise_cancel'};
+
+  /// Older app versions queued promises without `loanId`, which the server refuses ("a loan of this customer is
+  /// required"). Before each push, a waiting or refused promise gets its member's active loan and goes back in the
+  /// queue under the same `mutationId`; one whose member has no active loan stays as it is.
+  @override
+  Future<void> beforePush(AppDatabase db) async {
+    final rows = await (db.select(db.outbox)..where((t) => t.entity.equals('promise') & t.state.isIn(const ['pending', 'failed']))).get();
+    for (final m in rows) {
+      final payload = jsonDecode(m.payloadJson) as Map<String, dynamic>;
+      if (payload['loanId'] != null) continue;
+      final customerId = payload['customerId'] as String?;
+      if (customerId == null) continue;
+      final loanId = await activeLoanIdFor(db, customerId);
+      if (loanId == null) continue;
+      payload['loanId'] = loanId;
+      await (db.update(db.outbox)..where((t) => t.mutationId.equals(m.mutationId))).write(OutboxCompanion(
+        payloadJson: Value(jsonEncode(payload)),
+        state: const Value('pending'),
+        attempts: const Value(0),
+        nextAttemptAt: const Value(null),
+        lastError: const Value(null),
+      ));
+      await (db.update(db.promises)..where((t) => t.clientId.equals(m.mutationId) & t.syncState.equals('failed'))).write(const PromisesCompanion(syncState: Value('queued')));
+    }
+  }
   @override
   Future<void> onResult(AppDatabase db, OutboxRow m, SyncPushResult r) async {
     if (m.entity != 'promise') return;
@@ -261,6 +296,9 @@ Future<void> _record(
   final open = await (db.select(db.promises)..where((t) => t.customerId.equals(customerId) & t.status.equals('open'))).get();
   final prev = followUpOf ?? await brokenToFollowUp(db, customerId);
   final attempt = prev == null ? 1 : prev.attempt + 1;
+  // The server records a promise against a loan: the caller's, else the member's active one (FR-MF-120).
+  final loanId = erpPlanId ?? await activeLoanIdFor(db, customerId);
+  if (loanId == null) throw StateError('promise without an active loan');
   await db.transaction(() async {
     for (final p in open) {
       await (db.update(db.promises)..where((t) => t.clientId.equals(p.clientId))).write(const PromisesCompanion(status: Value('superseded')));
@@ -268,7 +306,7 @@ Future<void> _record(
     await db.into(db.promises).insert(PromisesCompanion.insert(
           clientId: id,
           customerId: customerId,
-          erpPlanId: Value(erpPlanId),
+          erpPlanId: Value(loanId),
           promisedDate: date,
           promisedAmountPoisha: amountPoisha,
           note: Value(note),
@@ -280,7 +318,7 @@ Future<void> _record(
     await ref.read(outboxWriterProvider).enqueue(mutationId: id, entity: 'promise', payload: {
       'clientId': id,
       'customerId': customerId,
-      'loanId': ?erpPlanId, // the loan (field kept under its ERP-era name until M3 removes plans)
+      'loanId': loanId, // the loan (field kept under its ERP-era name until M3 removes plans)
       'promisedDate': date,
       'promisedAmountPoisha': amountPoisha,
       'note': ?note,
@@ -359,6 +397,8 @@ class _PromiseSheetState extends ConsumerState<_PromiseSheet> {
   String? _date;
   bool _busy = false;
   bool _prefilled = false;
+  String? _loanId;
+  bool _loanChecked = false;
   PromiseRow? _broken;
   // FR-M-090: looked for while the sheet is filled in, so saving does not wait.
   late Future<GeoFix?> _fix = ref.read(locationEngineProvider).currentFix(timeout: const Duration(seconds: 15));
@@ -369,6 +409,13 @@ class _PromiseSheetState extends ConsumerState<_PromiseSheet> {
     _today = ref.read(clockProvider).businessDate();
     _date = _plus(1);
     _broken = widget.followUpOf;
+    unawaited(activeLoanIdFor(ref.read(databaseProvider), widget.customerId).then((id) {
+      if (!mounted) return;
+      setState(() {
+        _loanId = id;
+        _loanChecked = true;
+      });
+    }));
     if (_broken == null) {
       unawaited(brokenToFollowUp(ref.read(databaseProvider), widget.customerId).then((p) {
         if (mounted && p != null) setState(() => _broken = p);
@@ -451,6 +498,10 @@ class _PromiseSheetState extends ConsumerState<_PromiseSheet> {
           ),
           const SizedBox(height: Space.s12),
           TextField(controller: _note, maxLength: 500, decoration: InputDecoration(labelText: l.promiseNote)),
+          if (_loanChecked && _loanId == null) ...[
+            const SizedBox(height: Space.s12),
+            InfoBanner(icon: Icons.info_outline_rounded, tone: BannerTone.warning, text: l.promiseNoActiveLoan),
+          ],
           if (hasOpen) ...[
             const SizedBox(height: Space.s4),
             InfoBanner(
@@ -467,7 +518,7 @@ class _PromiseSheetState extends ConsumerState<_PromiseSheet> {
           ]),
           const SizedBox(height: Space.s16),
           FilledButton(
-            onPressed: poisha <= 0 || _date == null || _busy || customer == null
+            onPressed: poisha <= 0 || _date == null || _busy || customer == null || _loanId == null
                 ? null
                 : () async {
                     setState(() => _busy = true);
@@ -491,6 +542,7 @@ class _PromiseSheetState extends ConsumerState<_PromiseSheet> {
                       ref,
                       followUpOf: _broken,
                       customerId: widget.customerId,
+                      erpPlanId: _loanId,
                       date: _date!,
                       amountPoisha: poisha,
                       note: note.isEmpty ? null : note,

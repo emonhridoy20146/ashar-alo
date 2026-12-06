@@ -272,6 +272,9 @@ class SyncEngine {
 
   /// Sends all eligible pending mutations. Returns number of items sent.
   Future<int> pushAll() async {
+    for (final h in _handlers.pushHandlers) {
+      await h.beforePush(_db);
+    }
     var sent = 0;
     while (true) {
       final batch = await _nextBatch();

@@ -1478,6 +1478,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get promiseNote => 'Note (optional)';
 
   @override
+  String get promiseNoActiveLoan =>
+      'This member has no active loan, so a promise cannot be taken.';
+
+  @override
   String promiseReplaces(String amount, String date) {
     return 'This replaces the current promise of $amount on $date.';
   }

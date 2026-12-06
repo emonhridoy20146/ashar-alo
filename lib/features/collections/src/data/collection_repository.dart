@@ -63,7 +63,7 @@ class ReceiptAllocator {
 }
 
 /// Push results for `collection` mutations.
-class CollectionPushHandler implements PushResultHandler {
+class CollectionPushHandler extends PushResultHandler {
   @override
   Set<String> get mutationTypes => const {'collection'};
 

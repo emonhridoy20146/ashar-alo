@@ -1,6 +1,11 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Fixed — a promise made on the phone never reached the server (owner 2026-12-06)
+- **Cause:** the promise sheet queued the promise without `loanId`, and field-api refuses one ("a loan of this customer is required"), so it stayed on the phone as a refused item and never became a server promise.
+- **Fix:** a new promise is recorded against the member's active loan (the one maturing first; the sheet shows "no active loan, a promise cannot be taken" and does not save when there is none). Promises already queued or refused without a loan are completed before the next push (`PushResultHandler.beforePush`, new hook) and sent again under the **same mutationId**; a promise whose member has no active loan stays visible in Problems. Nothing unsent is deleted.
+- Tests: `promise_loan_test` (loan choice, repair keeps the mutationId, untouched cases); the flow tests that record a promise now name a loan like the server needs.
+
 ### Added — samity (cluster) of a member (FR-MF-230, field-api contract 1.77.0, ADR-MF-017)
 - Each branch has samities (code + name) and a member belongs to one. The app shows the member's samity ("কোড · নাম", small line with a group icon) on the customer list row, the Home row, the tile and the customer page (nothing for a member without one), and the customer list gets a **samity filter** chip (multi-select sheet; hidden when the user works with one samity only). The search also finds the samity code and name.
 - Scope is the server's: it sends only the user's samities and members, and a tombstone (`reason: scope`) deletes a samity (and, as before, a member) from the phone. Unsent work (outbox, collections, media, Problems) is never touched. The app has no screen to create or edit samities (`mf.samity.manage` is office work in admin-web).
