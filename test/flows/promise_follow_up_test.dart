@@ -20,6 +20,7 @@ void main() {
     await h.read(promiseServiceProvider).record(
           followUpOf: followUpOf,
           customerId: customer,
+          erpPlanId: 'loan-1', // the server records a promise against a loan
           date: date,
           amountPoisha: amount,
           reminderTitle: 't',
@@ -122,6 +123,9 @@ void main() {
     final h = Harness();
     final first = await t.runAsync(() async {
       await h.signIn();
+      // the member's active loan: the sheet records a promise against it
+      final ldb = h.read(databaseProvider);
+      await ldb.into(ldb.mfLoans).insertOnConflictUpdate(MfLoansCompanion.insert(id: 'loan-1', customerId: customer, branchId: 'b1', loanNo: 'LN-1', status: 'active', dataJson: '{}'));
       final id = await promise(h);
       await h.read(syncEngineProvider).kick(reason: 'test');
       h.api.breakPromise(id);

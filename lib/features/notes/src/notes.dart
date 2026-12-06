@@ -38,7 +38,7 @@ class NotePullHandler implements PullHandler {
   Future<void> delete(AppDatabase db, String id, {String? reason}) => (db.delete(db.notes)..where((t) => t.serverId.equals(id))).go();
 }
 
-class NotePushHandler implements PushResultHandler {
+class NotePushHandler extends PushResultHandler {
   @override
   Set<String> get mutationTypes => const {'note'};
   @override

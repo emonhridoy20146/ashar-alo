@@ -61,7 +61,7 @@ Future<int> addCustomerPhones(Ref ref, {required String customerId, required Lis
 /// After the server answered: an accepted number is no longer "waiting"; a
 /// refused one (no permission, customer gone) leaves the list again. The
 /// refusal itself stays visible in the sync centre's Problems.
-class CustomerPhonePushHandler implements PushResultHandler {
+class CustomerPhonePushHandler extends PushResultHandler {
   @override
   Set<String> get mutationTypes => const {'customer_phone'};
 
