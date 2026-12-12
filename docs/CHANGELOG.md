@@ -1,6 +1,13 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Added — three Ledger books from phone data (FR-MF-322…324)
+- **আদায় শিট (collection sheet):** samities of the branch in view with who paid today against who was due; inside a samity every member with instalment, paid / due / arrears stamps and Collect.
+- **বকেয়া তালিকা (arrears list):** late members by bucket (matured unpaid, > 90, 31–90, 8–30, 1–7 days), hardest first, with count and total.
+- **কিস্তির হিসাব (instalment planner):** amount ÷ instalments, weekly / fortnightly / monthly dates. Advisory only: **no interest, nothing saved, nothing sent** (the screen says so). An interest method waits for the owner.
+- All three read only what is on the phone (members, today's collections): no table, no migration, no endpoint, same offline. Rules in `khata_rules.dart` with unit tests (grouping, expected-today, buckets, plan dates across month ends, year end and a leap year); flow tests in `khata_books_test`; goldens in `test/screenshots/goldens/khata`.
+- Customer rows are ledger lines (status bar in the margin instead of an avatar), work marks are round stamps, the row's Collect wears the marigold tint.
+
 ### Changed — design system v2 "খাতা ও আলো" (Ledger & Light): foundation, dock, Home, Ledger, login (owner 2026-12-12, ADR-MF-020)
 The owner asked that the app must not look like the Howlader staff-app anywhere. This is step 1 of the redesign (see `docs/09-roadmap.md` "Redesign").
 - **Tokens v2.0 (own to this app):** warm paper neutrals, pine primary `#0F5B48`, one marigold accent (collect action, sunrise, mark), own status hues, warm dark theme; radius, shadow and motion scales changed. `docs/design-tokens.json` 2.0.0; the token test checks Dart = JSON and contrast. CLAUDE.md rule 11 no longer ties the app's tokens to admin-web.

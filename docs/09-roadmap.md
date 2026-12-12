@@ -130,7 +130,7 @@ The app must not resemble the Howlader staff-app. Shipped in steps; every step k
 | R1 | Design guide v2, tokens v2.0, fonts, Phosphor icons, theme, floating dock + status pill, sunrise Home, Ledger tab (FR-MF-320/321), login/splash | ◐ |
 | R2 | Customers list (samity groups, list ⇄ map), member page as a passbook, loan sheet, collect flow, receipt | ☐ |
 | R3 | More tab, settings, sync centre, attendance, leave, notices, notifications, promises, visits, notes, map, places, office screens, onboarding/PIN/consent | ☐ |
-| R4 | Phone-only features: collection sheet by samity, overdue / at-risk list, passbook statement, day summary, instalment planner (no interest) | ☐ |
+| R4 | Phone-only features: collection sheet by samity ☑, arrears list ☑, instalment planner (no interest) ☑, day summary (Ledger tab) ☑; passbook statement on the member page ☐ | ◐ |
 | R5 | Launcher icon, goldens for every screen (bn/en, light/dark, 1.3), device pass | ☐ |
 
 Waiting for the owner (asked through the coordinator 2026-12-12): savings, server-side cash handover, disbursement tracking, an interest method for the calculator; field-api / admin-web changes need push access in the app session.
