@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart' show ValueListenable;
@@ -89,7 +90,7 @@ class _BlockingDialog extends StatelessWidget {
             SizedBox.square(
               dimension: 32,
               child: ok
-                  ? Icon(Icons.check_circle_rounded, size: 32, color: context.semanticColors.success.fg)
+                  ? Icon(AloIcons.check_circle_rounded, size: 32, color: context.semanticColors.success.fg)
                   : const CircularProgressIndicator(strokeWidth: 3),
             ),
             const SizedBox(width: Space.s16),

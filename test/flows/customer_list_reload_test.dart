@@ -51,7 +51,7 @@ void main() {
     expect(await t.runAsync(() => db.select(db.customers).get()), isNotEmpty);
   });
 
-  testWidgets('online / offline mark in the top bar on every tab, left of the GPS icon, not at the bottom', (t) async {
+  testWidgets('online / offline mark in the top row on every tab, left of the GPS icon, not at the dock', (t) async {
     final h = Harness();
     await t.runAsync(h.signIn);
     t.view.physicalSize = const Size(412, 892) * 2;
@@ -66,7 +66,7 @@ void main() {
     final gps = t.getRect(find.byType(GpsStatusIcon));
     expect(dot.right, lessThanOrEqualTo(gps.left + 1));
     expect((dot.center.dy - gps.center.dy).abs(), lessThan(4));
-    expect(dot.bottom, lessThan(t.getRect(find.byType(NavigationBar)).top - 400));
+    expect(dot.bottom, lessThan(t.getRect(find.byKey(const Key('alo-dock'))).top - 400));
 
     h.read(syncEngineProvider).markOffline();
     await settle(t, rounds: 2);

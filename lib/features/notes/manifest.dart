@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 
 import '../../core/feature/feature_manifest.dart';
 import '../../core/permissions/permission_service.dart';
@@ -19,7 +19,7 @@ final notesManifest = FeatureManifest(
       id: 'note',
       order: 30,
       permission: Perm.noteCreate,
-      icon: Icons.edit_note_rounded,
+      icon: AloIcons.edit_note_rounded,
       label: (c) => AppLocalizations.of(c).actionNote,
       onTap: (c, ref, x) => showNoteSheet(c, x.customerId),
     ),
@@ -36,7 +36,7 @@ final notesManifest = FeatureManifest(
             for (final n in rows)
               TimelineEntry(
                 at: n.createdAt,
-                icon: Icons.sticky_note_2_rounded,
+                icon: AloIcons.sticky_note_2_rounded,
                 title: n.body,
                 subtitle: [noteCategoryLabel(l, n.category), f.dateTime(n.createdAt), if (n.authorName != null) n.authorName!].join(' · '),
               ),

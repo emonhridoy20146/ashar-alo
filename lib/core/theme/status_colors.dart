@@ -36,31 +36,31 @@ class StatusColors extends ThemeExtension<StatusColors> {
   StatusStyle of(AppStatus s) => _map[s]!;
 
   static const light = StatusColors({
-    AppStatus.overdue: StatusStyle(fg: Color(0xFFC62828), bg: Color(0xFFFDECEC)),
-    AppStatus.dueToday: StatusStyle(fg: Color(0xFF92400E), bg: Color(0xFFFEF3C7)),
-    AppStatus.promised: StatusStyle(fg: Color(0xFF6D28D9), bg: Color(0xFFF1EAFE)),
-    AppStatus.current: StatusStyle(fg: Color(0xFF2C44CC), bg: Color(0xFFEEF3FF)),
-    AppStatus.paid: StatusStyle(fg: Color(0xFF166534), bg: Color(0xFFE8F6EC)),
+    AppStatus.overdue: StatusStyle(fg: Color(0xFFB3261E), bg: Color(0xFFFBE9E5)),
+    AppStatus.dueToday: StatusStyle(fg: Color(0xFF7A4B00), bg: Color(0xFFFBEFD2)),
+    AppStatus.promised: StatusStyle(fg: Color(0xFF2F4B8F), bg: Color(0xFFE6ECF8)),
+    AppStatus.current: StatusStyle(fg: Color(0xFF0F5B48), bg: Color(0xFFEEF7F2)),
+    AppStatus.paid: StatusStyle(fg: Color(0xFF1E6B3A), bg: Color(0xFFE4F2E6)),
     AppStatus.badSuggested:
-        StatusStyle(fg: Color(0xFFC2410C), bg: Color(0xFFFFF1E8), dashed: true),
-    AppStatus.tagged: StatusStyle(fg: Color(0xFFFFFFFF), bg: Color(0xFF7F1D1D)),
-    AppStatus.pending: StatusStyle(fg: Color(0xFF475569), bg: Color(0xFFEEF1F5)),
-    AppStatus.mock: StatusStyle(fg: Color(0xFF9D174D), bg: Color(0xFFFCE7F3)),
-    AppStatus.returned: StatusStyle(fg: Color(0xFF0F766E), bg: Color(0xFFE3F5F2)),
+        StatusStyle(fg: Color(0xFF8A3A12), bg: Color(0xFFFBE8DC), dashed: true),
+    AppStatus.tagged: StatusStyle(fg: Color(0xFFFFFFFF), bg: Color(0xFF7A1712)),
+    AppStatus.pending: StatusStyle(fg: Color(0xFF5B5445), bg: Color(0xFFEFE9DB)),
+    AppStatus.mock: StatusStyle(fg: Color(0xFF8E1F5A), bg: Color(0xFFF8E4EE)),
+    AppStatus.returned: StatusStyle(fg: Color(0xFF0B5F73), bg: Color(0xFFE0F1F4)),
   });
 
   static const dark = StatusColors({
-    AppStatus.overdue: StatusStyle(fg: Color(0xFFF87171), bg: Color(0xFF2D1212)),
-    AppStatus.dueToday: StatusStyle(fg: Color(0xFFFBBF24), bg: Color(0xFF2E2208)),
-    AppStatus.promised: StatusStyle(fg: Color(0xFFA78BFA), bg: Color(0xFF1F1536)),
-    AppStatus.current: StatusStyle(fg: Color(0xFF7C93FA), bg: Color(0xFF141B3D)),
-    AppStatus.paid: StatusStyle(fg: Color(0xFF4ADE80), bg: Color(0xFF0F2A1A)),
+    AppStatus.overdue: StatusStyle(fg: Color(0xFFFF8A7A), bg: Color(0xFF3A1612)),
+    AppStatus.dueToday: StatusStyle(fg: Color(0xFFF5C26B), bg: Color(0xFF33260A)),
+    AppStatus.promised: StatusStyle(fg: Color(0xFF9DB6F5), bg: Color(0xFF172444)),
+    AppStatus.current: StatusStyle(fg: Color(0xFF7FD1B0), bg: Color(0xFF10261F)),
+    AppStatus.paid: StatusStyle(fg: Color(0xFF7BD694), bg: Color(0xFF12301B)),
     AppStatus.badSuggested:
-        StatusStyle(fg: Color(0xFFFB923C), bg: Color(0xFF2E1A0C), dashed: true),
-    AppStatus.tagged: StatusStyle(fg: Color(0xFFFFFFFF), bg: Color(0xFFB91C1C)),
-    AppStatus.pending: StatusStyle(fg: Color(0xFFA9B1BF), bg: Color(0xFF1A2030)),
-    AppStatus.mock: StatusStyle(fg: Color(0xFFF472B6), bg: Color(0xFF2E1020)),
-    AppStatus.returned: StatusStyle(fg: Color(0xFF2DD4BF), bg: Color(0xFF0B2624)),
+        StatusStyle(fg: Color(0xFFF5A37A), bg: Color(0xFF3A1E10), dashed: true),
+    AppStatus.tagged: StatusStyle(fg: Color(0xFFFFFFFF), bg: Color(0xFFB3261E)),
+    AppStatus.pending: StatusStyle(fg: Color(0xFFCFC7B2), bg: Color(0xFF2B2A22)),
+    AppStatus.mock: StatusStyle(fg: Color(0xFFF08DBD), bg: Color(0xFF341426)),
+    AppStatus.returned: StatusStyle(fg: Color(0xFF6FCBE0), bg: Color(0xFF0C2B33)),
   });
 
   /// High-contrast mode: status fg darkened one step (light theme only).
@@ -109,17 +109,17 @@ class SemanticColors extends ThemeExtension<SemanticColors> {
   final StatusStyle info;
 
   static const light = SemanticColors(
-    success: StatusStyle(fg: Color(0xFF166534), bg: Color(0xFFE8F6EC)),
-    warning: StatusStyle(fg: Color(0xFF92400E), bg: Color(0xFFFEF3C7)),
-    danger: StatusStyle(fg: Color(0xFFB91C1C), bg: Color(0xFFFDECEC)),
-    info: StatusStyle(fg: Color(0xFF0369A1), bg: Color(0xFFE6F4FB)),
+    success: StatusStyle(fg: Color(0xFF1E6B3A), bg: Color(0xFFE4F2E6)),
+    warning: StatusStyle(fg: Color(0xFF7A4B00), bg: Color(0xFFFBEFD2)),
+    danger: StatusStyle(fg: Color(0xFFB3261E), bg: Color(0xFFFBE9E5)),
+    info: StatusStyle(fg: Color(0xFF0B5F73), bg: Color(0xFFE0F1F4)),
   );
 
   static const dark = SemanticColors(
-    success: StatusStyle(fg: Color(0xFF4ADE80), bg: Color(0xFF0F2A1A)),
-    warning: StatusStyle(fg: Color(0xFFFBBF24), bg: Color(0xFF2E2208)),
-    danger: StatusStyle(fg: Color(0xFFF87171), bg: Color(0xFF2D1212)),
-    info: StatusStyle(fg: Color(0xFF38BDF8), bg: Color(0xFF0B2230)),
+    success: StatusStyle(fg: Color(0xFF7BD694), bg: Color(0xFF12301B)),
+    warning: StatusStyle(fg: Color(0xFFF5C26B), bg: Color(0xFF33260A)),
+    danger: StatusStyle(fg: Color(0xFFFF8A7A), bg: Color(0xFF3A1612)),
+    info: StatusStyle(fg: Color(0xFF6FCBE0), bg: Color(0xFF0C2B33)),
   );
 
   @override

@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -49,10 +50,10 @@ class LeaveStatusChip extends StatelessWidget {
     final s = context.semanticColors;
     final cs = Theme.of(context).colorScheme;
     final (fg, bg, icon, label) = switch (status) {
-      LeaveStatus.pending => (s.warning.fg, s.warning.bg, Icons.hourglass_top_rounded, l.leavePending),
-      LeaveStatus.approved => (s.success.fg, s.success.bg, Icons.check_circle_rounded, l.leaveApproved),
-      LeaveStatus.rejected => (s.danger.fg, s.danger.bg, Icons.cancel_rounded, l.leaveRejected),
-      LeaveStatus.cancelled => (cs.onSurfaceVariant, cs.surfaceContainerHigh, Icons.block_rounded, l.leaveCancelled),
+      LeaveStatus.pending => (s.warning.fg, s.warning.bg, AloIcons.hourglass_top_rounded, l.leavePending),
+      LeaveStatus.approved => (s.success.fg, s.success.bg, AloIcons.check_circle_rounded, l.leaveApproved),
+      LeaveStatus.rejected => (s.danger.fg, s.danger.bg, AloIcons.cancel_rounded, l.leaveRejected),
+      LeaveStatus.cancelled => (cs.onSurfaceVariant, cs.surfaceContainerHigh, AloIcons.block_rounded, l.leaveCancelled),
     };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: Space.s8, vertical: Space.s2),
@@ -76,21 +77,19 @@ class LeaveScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final cs = Theme.of(context).colorScheme;
     final f = ref.watch(fmtProvider);
     final res = ref.watch(myLeaveProvider);
     final data = res.value;
     final items = data?.value ?? const <LeaveRequest>[];
     return Scaffold(
-      backgroundColor: cs.surfaceContainerLowest,
-      appBar: AppBar(title: Text(l.leaveTitle), backgroundColor: cs.surfaceContainer),
+      appBar: AppBar(title: Text(l.leaveTitle)),
       floatingActionButton: FloatingActionButton.extended(
         heroTag: 'leave-new',
         onPressed: () async {
           final sent = await context.push<bool>('/attendance/leave/new');
           if (sent == true) ref.invalidate(myLeaveProvider);
         },
-        icon: const Icon(Icons.add_rounded),
+        icon: const Icon(AloIcons.add_rounded),
         label: Text(l.leaveNew),
       ),
       body: RefreshIndicator(
@@ -102,14 +101,14 @@ class LeaveScreen extends ConsumerWidget {
             if (res.isLoading && data == null) const Padding(padding: EdgeInsets.all(Space.s32), child: Center(child: CircularProgressIndicator())),
             if (data?.error != null) ...[
               InfoBanner(
-                icon: Icons.cloud_off_rounded,
+                icon: AloIcons.cloud_off_rounded,
                 tone: BannerTone.warning,
                 text: data!.fetchedAt != null ? l.leaveCachedAt(f.dateTime(data.fetchedAt!)) : leaveErrorText(l, data.error!),
               ),
               const SizedBox(height: Space.cardGap),
             ],
             if (data != null && items.isEmpty && data.error == null)
-              EmptyState(icon: Icons.beach_access_rounded, title: l.leaveEmpty, body: l.leaveEmptyBody),
+              EmptyState(icon: AloIcons.beach_access_rounded, title: l.leaveEmpty, body: l.leaveEmptyBody),
             for (final r in items) ...[_LeaveCard(request: r), const SizedBox(height: Space.cardGap)],
           ],
         ),
@@ -140,7 +139,7 @@ class _LeaveCard extends ConsumerWidget {
     final err = await ref.read(leaveServiceProvider).cancel(request.id);
     if (!context.mounted) return;
     ref.invalidate(myLeaveProvider);
-    showAppSnack(context, err == null ? l.leaveCancelDone : leaveErrorText(l, err), icon: err == null ? Icons.check_circle_rounded : Icons.error_rounded);
+    showAppSnack(context, err == null ? l.leaveCancelDone : leaveErrorText(l, err), icon: err == null ? AloIcons.check_circle_rounded : AloIcons.error_rounded);
   }
 
   @override
@@ -173,7 +172,7 @@ class _LeaveCard extends ConsumerWidget {
             TextButton.icon(
               style: TextButton.styleFrom(minimumSize: const Size(Sizes.minTarget, Sizes.minTarget)),
               onPressed: () => _cancel(context, ref),
-              icon: const Icon(Icons.undo_rounded),
+              icon: const Icon(AloIcons.undo_rounded),
               label: Text(l.leaveCancelAction),
             ),
         ]),
@@ -257,8 +256,7 @@ class _LeaveRequestScreenState extends ConsumerState<LeaveRequestScreen> {
     final f = ref.watch(fmtProvider);
     final days = leaveDays(_from, _to);
     return Scaffold(
-      backgroundColor: cs.surfaceContainerLowest,
-      appBar: AppBar(title: Text(l.leaveNew), backgroundColor: cs.surfaceContainer),
+      appBar: AppBar(title: Text(l.leaveNew)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(Space.screen, Space.s16, Space.screen, Space.s32),
         children: [
@@ -313,10 +311,10 @@ class _LeaveRequestScreenState extends ConsumerState<LeaveRequestScreen> {
             decoration: InputDecoration(labelText: l.leaveReason, hintText: l.leaveReasonHint, border: const OutlineInputBorder()),
           ),
           const SizedBox(height: Space.s8),
-          InfoBanner(icon: Icons.wifi_rounded, text: l.leaveOnlineNote),
+          InfoBanner(icon: AloIcons.wifi_rounded, text: l.leaveOnlineNote),
           if (_error != null) ...[
             const SizedBox(height: Space.s12),
-            InfoBanner(icon: Icons.error_rounded, tone: BannerTone.danger, text: _error!),
+            InfoBanner(icon: AloIcons.error_rounded, tone: BannerTone.danger, text: _error!),
           ],
         ],
       ),
@@ -327,7 +325,7 @@ class _LeaveRequestScreenState extends ConsumerState<LeaveRequestScreen> {
             height: Sizes.primaryButton,
             child: FilledButton.icon(
               onPressed: _sending || days == 0 ? null : _send,
-              icon: _sending ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.send_rounded),
+              icon: _sending ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(AloIcons.send_rounded),
               label: BusyLabel(busy: _sending, label: l.leaveSend),
             ),
           ),
@@ -359,7 +357,7 @@ class _DateField extends StatelessWidget {
             padding: const EdgeInsets.all(Space.s12),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
               Row(children: [
-                Icon(Icons.calendar_month_rounded, size: 18, color: cs.onSurfaceVariant),
+                Icon(AloIcons.calendar_month_rounded, size: 18, color: cs.onSurfaceVariant),
                 const SizedBox(width: Space.s4),
                 Text(label, style: t.labelMedium!.copyWith(color: cs.onSurfaceVariant)),
               ]),
@@ -423,8 +421,7 @@ class _WorkCalendarScreenState extends ConsumerState<WorkCalendarScreen> {
     ]..sort((a, b) => a.from.compareTo(b.from));
 
     return Scaffold(
-      backgroundColor: cs.surfaceContainerLowest,
-      appBar: AppBar(title: Text(l.calendarTitle), backgroundColor: cs.surfaceContainer),
+      appBar: AppBar(title: Text(l.calendarTitle)),
       body: RefreshIndicator(
         onRefresh: () => ref.refresh(_calendarProvider(_year).future),
         child: ListView(
@@ -432,7 +429,7 @@ class _WorkCalendarScreenState extends ConsumerState<WorkCalendarScreen> {
           padding: const EdgeInsets.fromLTRB(Space.screen, Space.s16, Space.screen, Space.s32),
           children: [
             if (offline) ...[
-              InfoBanner(icon: Icons.cloud_off_rounded, tone: BannerTone.warning, text: cachedAt != null ? l.leaveCachedAt(f.dateTime(cachedAt)) : l.leaveNeedsInternet),
+              InfoBanner(icon: AloIcons.cloud_off_rounded, tone: BannerTone.warning, text: cachedAt != null ? l.leaveCachedAt(f.dateTime(cachedAt)) : l.leaveNeedsInternet),
               const SizedBox(height: Space.cardGap),
             ],
             if (res.isLoading && data == null) const Padding(padding: EdgeInsets.all(Space.s32), child: Center(child: CircularProgressIndicator())),
@@ -440,7 +437,7 @@ class _WorkCalendarScreenState extends ConsumerState<WorkCalendarScreen> {
               AppCard(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Row(children: [
-                    Icon(Icons.schedule_rounded, color: cs.primary),
+                    Icon(AloIcons.schedule_rounded, color: cs.primary),
                     const SizedBox(width: Space.s8),
                     Expanded(child: Text(l.calendarMyShift, style: t.titleMedium)),
                   ]),
@@ -463,7 +460,7 @@ class _WorkCalendarScreenState extends ConsumerState<WorkCalendarScreen> {
                   for (final r in approved)
                     ListTile(
                       minTileHeight: Sizes.minTarget + 8,
-                      leading: Icon(Icons.beach_access_rounded, color: context.semanticColors.success.fg),
+                      leading: Icon(AloIcons.beach_access_rounded, color: context.semanticColors.success.fg),
                       title: Text(r.from == r.to ? f.date(r.from, withYear: true) : '${f.date(r.from)} – ${f.date(r.to, withYear: true)}'),
                       subtitle: Text('${leaveTypeLabel(l, r.type)} · ${l.leaveDays(f.num(r.days))}'),
                     ),
@@ -481,7 +478,7 @@ class _WorkCalendarScreenState extends ConsumerState<WorkCalendarScreen> {
               ),
             ),
             if (data != null && data.holidays.value.isEmpty)
-              EmptyState(icon: Icons.event_busy_rounded, title: l.calendarNoHolidays, body: l.calendarNoHolidaysBody)
+              EmptyState(icon: AloIcons.event_busy_rounded, title: l.calendarNoHolidays, body: l.calendarNoHolidaysBody)
             else if (data != null)
               AppCard(
                 padding: EdgeInsets.zero,
@@ -491,7 +488,7 @@ class _WorkCalendarScreenState extends ConsumerState<WorkCalendarScreen> {
                       opacity: h.date.compareTo(today) < 0 ? 0.6 : 1,
                       child: ListTile(
                         minTileHeight: Sizes.minTarget + 8,
-                        leading: Icon(h.date == today ? Icons.today_rounded : Icons.event_rounded, color: h.date == today ? cs.primary : cs.onSurfaceVariant),
+                        leading: Icon(h.date == today ? AloIcons.today_rounded : AloIcons.event_rounded, color: h.date == today ? cs.primary : cs.onSurfaceVariant),
                         title: Text(h.name.of(lang)),
                         subtitle: Text('${f.date(h.date, withYear: true)} · ${weekdayName(l, weekdayOf(h.date))}'),
                         trailing: Text(h.national ? l.calendarNational : l.calendarBranch, style: t.labelMedium!.copyWith(color: cs.onSurfaceVariant)),
@@ -520,20 +517,20 @@ class LeaveMeEntry extends ConsumerWidget {
         if (canLeave) ...[
           ListTile(
             minTileHeight: 64,
-            leading: const Icon(Icons.beach_access_rounded),
+            leading: const Icon(AloIcons.beach_access_rounded),
             title: Text(l.leaveTitle),
             subtitle: Text(l.leaveMeSubtitle),
-            trailing: const Icon(Icons.chevron_right_rounded),
+            trailing: const Icon(AloIcons.chevron_right_rounded),
             onTap: () => context.push('/attendance/leave'),
           ),
           const Divider(height: 1, indent: Space.s16, endIndent: Space.s16),
         ],
         ListTile(
           minTileHeight: 64,
-          leading: const Icon(Icons.calendar_month_rounded),
+          leading: const Icon(AloIcons.calendar_month_rounded),
           title: Text(l.calendarTitle),
           subtitle: Text(l.calendarMeSubtitle),
-          trailing: const Icon(Icons.chevron_right_rounded),
+          trailing: const Icon(AloIcons.chevron_right_rounded),
           onTap: () => context.push('/attendance/calendar'),
         ),
       ]),

@@ -25,10 +25,12 @@ Future<void> loadShotFonts() async {
     await l.load();
   }
 
-  await family('Inter', [for (final w in [400, 500, 600, 700]) 'assets/fonts/Inter-$w.ttf']);
-  await family('NotoSansBengali', [for (final w in [400, 500, 600, 700]) 'assets/fonts/NotoSansBengali-$w.ttf']);
+  await family('AnekBangla', [for (final w in [500, 600, 700]) 'assets/fonts/AnekBangla-$w.ttf']);
+  await family('HindSiliguri', [for (final w in [400, 500, 600, 700]) 'assets/fonts/HindSiliguri-$w.ttf']);
   await family('JetBrainsMono', ['assets/fonts/JetBrainsMono-500.ttf', 'assets/fonts/JetBrainsMono-600.ttf']);
   await family('MaterialIcons', ['fonts/MaterialIcons-Regular.otf']);
+  await family('Phosphor', ['assets/fonts/Phosphor-Regular.ttf']);
+  await family('PhosphorFill', ['assets/fonts/Phosphor-Fill.ttf']);
 }
 
 Future<void> settleShot(WidgetTester t, {int rounds = 12}) async {

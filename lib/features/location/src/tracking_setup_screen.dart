@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -41,12 +42,12 @@ class TrackingSetupScreen extends ConsumerWidget {
       null => (l.trackSetupUnknown, StatusStyle(fg: cs.onSurfaceVariant, bg: cs.surfaceContainerHigh)),
     };
     final (statusLabel, statusStyle, statusIcon) = !onDuty
-        ? (l.trackSetupOffDuty, StatusStyle(fg: cs.onSurfaceVariant, bg: cs.surfaceContainerHigh), Icons.location_disabled_rounded)
+        ? (l.trackSetupOffDuty, StatusStyle(fg: cs.onSurfaceVariant, bg: cs.surfaceContainerHigh), AloIcons.location_disabled_rounded)
         : probe.authFailed == true
-            ? (l.trackSetupAuthFailed, sem.warning, Icons.sync_problem_rounded)
+            ? (l.trackSetupAuthFailed, sem.warning, AloIcons.sync_problem_rounded)
             : running
-                ? (l.trackSetupRunning, sem.success, Icons.my_location_rounded)
-                : (l.trackSetupNotRunning, sem.danger, Icons.location_off_rounded);
+                ? (l.trackSetupRunning, sem.success, AloIcons.my_location_rounded)
+                : (l.trackSetupNotRunning, sem.danger, AloIcons.location_off_rounded);
 
     return Scaffold(
       appBar: AppBar(title: Text(l.trackSetupTitle)),
@@ -56,7 +57,7 @@ class TrackingSetupScreen extends ConsumerWidget {
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.fromLTRB(Space.screen, Space.s16, Space.screen, Space.s32),
           children: [
-            InfoBanner(icon: Icons.info_outline_rounded, text: l.trackSetupWhy),
+            InfoBanner(icon: AloIcons.info_outline_rounded, text: l.trackSetupWhy),
             const SizedBox(height: Space.s16),
             _StepCard(
               title: l.trackSetupBatteryTitle,
@@ -67,7 +68,7 @@ class TrackingSetupScreen extends ConsumerWidget {
                   const SizedBox(height: Space.s12),
                   FilledButton.icon(
                     key: const Key('tracking-setup-battery'),
-                    icon: const Icon(Icons.battery_charging_full_rounded),
+                    icon: const Icon(AloIcons.battery_charging_full_rounded),
                     label: Text(l.trackSetupAllow),
                     onPressed: () async {
                       await NativeTrackingService.requestIgnoreBatteryOptimisations();
@@ -101,11 +102,11 @@ class TrackingSetupScreen extends ConsumerWidget {
                 const SizedBox(height: Space.s4),
                 OutlinedButton.icon(
                   key: const Key('tracking-setup-oem'),
-                  icon: const Icon(Icons.open_in_new_rounded),
+                  icon: const Icon(AloIcons.open_in_new_rounded),
                   label: Text(l.trackSetupOpenSettings),
                   onPressed: () async {
                     final ok = await NativeTrackingService.openBackgroundSettings();
-                    if (!ok && context.mounted) showAppSnack(context, l.trackSetupOpenFailed, icon: Icons.info_outline_rounded);
+                    if (!ok && context.mounted) showAppSnack(context, l.trackSetupOpenFailed, icon: AloIcons.info_outline_rounded);
                   },
                 ),
                 TextButton(onPressed: () => context.push('/location/battery-guide'), child: Text(l.trackSetupAllBrands)),
@@ -176,9 +177,9 @@ class TrackingHealthBanner extends ConsumerWidget {
     if (issue == null) return const SizedBox.shrink();
     final l = AppLocalizations.of(context);
     final (text, tone, icon) = switch (issue) {
-      TrackingIssue.notRunning => (l.trackHealthOff, BannerTone.danger, Icons.location_off_rounded),
-      TrackingIssue.authRefused => (l.trackHealthAuth, BannerTone.warning, Icons.sync_problem_rounded),
-      TrackingIssue.batteryOptimised => (l.trackHealthBattery, BannerTone.warning, Icons.battery_alert_rounded),
+      TrackingIssue.notRunning => (l.trackHealthOff, BannerTone.danger, AloIcons.location_off_rounded),
+      TrackingIssue.authRefused => (l.trackHealthAuth, BannerTone.warning, AloIcons.sync_problem_rounded),
+      TrackingIssue.batteryOptimised => (l.trackHealthBattery, BannerTone.warning, AloIcons.battery_alert_rounded),
     };
     return Semantics(
       liveRegion: true,

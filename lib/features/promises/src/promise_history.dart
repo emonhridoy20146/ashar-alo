@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,12 +22,12 @@ import 'promise_history_data.dart';
   final cs = Theme.of(context).colorScheme;
   final neutral = StatusStyle(fg: cs.onSurfaceVariant, bg: cs.surfaceContainerHigh);
   return switch (status) {
-    'kept' => (icon: Icons.check_circle_rounded, style: sem.success, label: l.promiseStatusKept),
-    'partially_kept' => (icon: Icons.incomplete_circle_rounded, style: sem.warning, label: l.promiseStatusPartial),
-    'broken' => (icon: Icons.heart_broken_rounded, style: sem.danger, label: l.promiseStatusBroken),
-    'cancelled' => (icon: Icons.block_rounded, style: neutral, label: l.promiseStatusCancelled),
-    'superseded' => (icon: Icons.swap_horiz_rounded, style: neutral, label: l.promiseStatusSuperseded),
-    _ => (icon: Icons.hourglass_top_rounded, style: context.statusColors.of(AppStatus.promised), label: l.promiseStatusOpen),
+    'kept' => (icon: AloIcons.check_circle_rounded, style: sem.success, label: l.promiseStatusKept),
+    'partially_kept' => (icon: AloIcons.incomplete_circle_rounded, style: sem.warning, label: l.promiseStatusPartial),
+    'broken' => (icon: AloIcons.heart_broken_rounded, style: sem.danger, label: l.promiseStatusBroken),
+    'cancelled' => (icon: AloIcons.block_rounded, style: neutral, label: l.promiseStatusCancelled),
+    'superseded' => (icon: AloIcons.swap_horiz_rounded, style: neutral, label: l.promiseStatusSuperseded),
+    _ => (icon: AloIcons.hourglass_top_rounded, style: context.statusColors.of(AppStatus.promised), label: l.promiseStatusOpen),
   };
 }
 
@@ -85,7 +86,7 @@ class PromiseHistorySection extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(Space.s16, Space.s16, Space.s16, Space.s8),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [
-            Icon(Icons.handshake_rounded, size: 20, color: cs.onSurfaceVariant),
+            Icon(AloIcons.handshake_rounded, size: 20, color: cs.onSurfaceVariant),
             const SizedBox(width: Space.s8),
             Expanded(child: Semantics(header: true, child: Text(l.promiseHistoryTitle, style: t.titleSmall))),
           ]),
@@ -108,7 +109,7 @@ class PromiseHistorySection extends ConsumerWidget {
               key: const Key('promise-history-all'),
               style: TextButton.styleFrom(minimumSize: const Size(Sizes.minTarget, Sizes.minTarget)),
               onPressed: () => context.push('/promises/history/$customerId'),
-              icon: const Icon(Icons.arrow_forward_rounded),
+              icon: const Icon(AloIcons.arrow_forward_rounded),
               label: Text(l.promiseHistorySeeAll),
             ),
           ),
@@ -244,7 +245,6 @@ class _PromiseHistoryScreenState extends ConsumerState<PromiseHistoryScreen> {
     final items = mergeHistory(_server, knownPromises(local, c?.promiseCycle ?? PromiseCycle.none));
     final lang = Localizations.localeOf(context).languageCode;
     return Scaffold(
-      backgroundColor: cs.surfaceContainerLowest,
       appBar: AppBar(
         automaticallyImplyLeading: false,
         leading: Navigator.of(context).canPop() ? const AppBackButton() : null,
@@ -262,7 +262,7 @@ class _PromiseHistoryScreenState extends ConsumerState<PromiseHistoryScreen> {
           children: [
             if (_error != null) ...[
               InfoBanner(
-                icon: _error == HistoryError.offline ? Icons.cloud_off_rounded : Icons.error_outline_rounded,
+                icon: _error == HistoryError.offline ? AloIcons.cloud_off_rounded : AloIcons.error_outline_rounded,
                 tone: BannerTone.warning,
                 text: switch (_error!) {
                   HistoryError.offline => l.promiseHistoryOffline,
@@ -289,7 +289,7 @@ class _PromiseHistoryScreenState extends ConsumerState<PromiseHistoryScreen> {
             if (items.isEmpty && _loading)
               const Padding(padding: EdgeInsets.all(Space.s48), child: Center(child: CircularProgressIndicator()))
             else if (items.isEmpty)
-              EmptyState(icon: Icons.handshake_outlined, title: l.promiseHistoryEmpty, body: '')
+              EmptyState(icon: AloIcons.handshake_outlined, title: l.promiseHistoryEmpty, body: '')
             else
               Card(
                 margin: EdgeInsets.zero,
@@ -309,7 +309,7 @@ class _PromiseHistoryScreenState extends ConsumerState<PromiseHistoryScreen> {
                 key: const Key('promise-history-more'),
                 style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(Sizes.minTarget)),
                 onPressed: _loading ? null : () => _load(first: false),
-                icon: _loading ? const SizedBox.square(dimension: Space.s20, child: CircularProgressIndicator(strokeWidth: 2.5)) : const Icon(Icons.expand_more_rounded),
+                icon: _loading ? const SizedBox.square(dimension: Space.s20, child: CircularProgressIndicator(strokeWidth: 2.5)) : const Icon(AloIcons.expand_more_rounded),
                 label: Text(l.promiseHistoryMore),
               ),
             ],

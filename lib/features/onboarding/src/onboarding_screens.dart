@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
@@ -26,15 +27,14 @@ class ConsentScreen extends ConsumerWidget {
     final t = Theme.of(context).textTheme;
     final cs = Theme.of(context).colorScheme;
     final items = [
-      (Icons.schedule_rounded, l.consentDutyOnly),
-      (Icons.map_rounded, l.consentWhy),
-      (Icons.visibility_rounded, l.consentVisible),
-      (Icons.photo_camera_rounded, l.consentPhotos),
-      (Icons.auto_delete_rounded, l.consentRetention),
-      (Icons.lock_person_rounded, l.consentMembers),
+      (AloIcons.schedule_rounded, l.consentDutyOnly),
+      (AloIcons.map_rounded, l.consentWhy),
+      (AloIcons.visibility_rounded, l.consentVisible),
+      (AloIcons.photo_camera_rounded, l.consentPhotos),
+      (AloIcons.auto_delete_rounded, l.consentRetention),
+      (AloIcons.lock_person_rounded, l.consentMembers),
     ];
     return Scaffold(
-      backgroundColor: cs.surface,
       body: SafeArea(
         child: Column(
           children: [
@@ -46,7 +46,7 @@ class ConsentScreen extends ConsumerWidget {
                     width: 64,
                     height: 64,
                     decoration: BoxDecoration(color: cs.primaryContainer, borderRadius: Radii.brXl),
-                    child: Icon(Icons.privacy_tip_rounded, size: 32, color: cs.onPrimaryContainer),
+                    child: Icon(AloIcons.privacy_tip_rounded, size: 32, color: cs.onPrimaryContainer),
                   ),
                   const SizedBox(height: Space.s20),
                   Text(l.consentTitle, style: t.headlineSmall),
@@ -80,7 +80,7 @@ class ConsentScreen extends ConsumerWidget {
               child: SizedBox(
                 width: double.infinity,
                 child: FilledButton.icon(
-                  icon: const Icon(Icons.check_rounded),
+                  icon: const Icon(AloIcons.check_rounded),
                   onPressed: () => ref.read(sessionProvider.notifier).acceptConsent(),
                   label: Text(l.consentAgree),
                 ),
@@ -189,13 +189,12 @@ class _PermissionsPrimerScreenState extends ConsumerState<PermissionsPrimerScree
       'battery': l.primerDeniedBattery,
     };
     final items = [
-      ('location', Icons.location_on_rounded, l.primerLocation, l.primerLocationBody),
-      ('camera', Icons.photo_camera_rounded, l.primerCamera, l.primerCameraBody),
-      ('notifications', Icons.notifications_active_rounded, l.primerNotifications, l.primerNotificationsBody),
-      ('battery', Icons.battery_saver_rounded, l.primerBattery, l.primerBatteryBody),
+      ('location', AloIcons.location_on_rounded, l.primerLocation, l.primerLocationBody),
+      ('camera', AloIcons.photo_camera_rounded, l.primerCamera, l.primerCameraBody),
+      ('notifications', AloIcons.notifications_active_rounded, l.primerNotifications, l.primerNotificationsBody),
+      ('battery', AloIcons.battery_saver_rounded, l.primerBattery, l.primerBatteryBody),
     ];
     return Scaffold(
-      backgroundColor: cs.surface,
       body: SafeArea(
         child: Column(
           children: [
@@ -219,7 +218,7 @@ class _PermissionsPrimerScreenState extends ConsumerState<PermissionsPrimerScree
                               Expanded(child: Text(title, style: t.titleMedium)),
                               if (_granted.contains(id))
                                 Row(mainAxisSize: MainAxisSize.min, children: [
-                                  Icon(Icons.check_circle_rounded, color: sem.success.fg, size: 20),
+                                  Icon(AloIcons.check_circle_rounded, color: sem.success.fg, size: 20),
                                   const SizedBox(width: Space.s4),
                                   Text(l.primerAllowed, style: t.labelMedium!.copyWith(color: sem.success.fg)),
                                 ])
@@ -300,7 +299,6 @@ class _BootstrapScreenState extends ConsumerState<BootstrapScreen> {
     final cs = Theme.of(context).colorScheme;
     final status = ref.watch(syncStatusProvider).value ?? const SyncStatus();
     return Scaffold(
-      backgroundColor: cs.surface,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(Space.s32),
@@ -318,7 +316,7 @@ class _BootstrapScreenState extends ConsumerState<BootstrapScreen> {
                 // that a retry continues from what is already downloaded.
                 InfoBanner(
                   key: const Key('bootstrap-failed'),
-                  icon: status.lastErrorKind == ApiFailureKind.offline ? Icons.wifi_off_rounded : Icons.cloud_off_rounded,
+                  icon: status.lastErrorKind == ApiFailureKind.offline ? AloIcons.wifi_off_rounded : AloIcons.cloud_off_rounded,
                   text: bootstrapFailureText(l, status),
                   tone: BannerTone.warning,
                 ),
@@ -347,14 +345,13 @@ class UpdateRequiredScreen extends StatelessWidget {
     final t = Theme.of(context).textTheme;
     final cs = Theme.of(context).colorScheme;
     return Scaffold(
-      backgroundColor: cs.surface,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(Space.s32),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.system_update_rounded, size: 64, color: cs.primary),
+              Icon(AloIcons.system_update_rounded, size: 64, color: cs.primary),
               const SizedBox(height: Space.s24),
               Text(l.updateTitle, style: t.headlineSmall),
               const SizedBox(height: Space.s8),

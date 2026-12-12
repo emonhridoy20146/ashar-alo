@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -239,7 +240,7 @@ class PinProposalStatus extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.only(top: Space.s12),
       child: InfoBanner(
-        icon: rejected || failed ? Icons.error_outline_rounded : (appliesWhenSent ? Icons.cloud_upload_rounded : Icons.hourglass_top_rounded),
+        icon: rejected || failed ? AloIcons.error_outline_rounded : (appliesWhenSent ? AloIcons.cloud_upload_rounded : AloIcons.hourglass_top_rounded),
         tone: rejected ? BannerTone.warning : (failed ? BannerTone.danger : BannerTone.info),
         text: rejected ? l.pinRejected(p.decisionReason ?? '') : (failed ? l.pinFailed : (appliesWhenSent ? l.pinApplyWhenSent : l.pinPending)),
         onTap: rejected ? () => openPinCorrection(context, customerId) : null,
@@ -270,10 +271,10 @@ Stream<List<TimelineEntry>> watchPinTimeline(AppDatabase db, AppLocalizations l,
   final own = (db.select(db.locationProposals)..where((t) => t.customerId.equals(customerId))).watch();
   return combineLatest2(own, watchColleagueActivities(db, customerId, 'pin'), (mine, others) => [
         for (final p in others)
-          TimelineEntry(at: p.at, icon: Icons.location_on_rounded, title: title(p.status ?? 'pending'), subtitle: [f.dateTime(p.at), l.timelinePinBy(p.staffName), if (p.note != null) p.note!].join(' · ')),
+          TimelineEntry(at: p.at, icon: AloIcons.location_on_rounded, title: title(p.status ?? 'pending'), subtitle: [f.dateTime(p.at), l.timelinePinBy(p.staffName), if (p.note != null) p.note!].join(' · ')),
         // My own proposals carry no time of their own on this phone: the UUIDv7 id holds it, so only the name and state show.
         for (final p in mine)
-          TimelineEntry(at: _uuidV7Time(p.clientId), icon: Icons.location_on_rounded, title: title(p.status), subtitle: [if (myName != null) l.timelinePinBy(myName), if (p.decisionReason != null) p.decisionReason!].join(' · ')),
+          TimelineEntry(at: _uuidV7Time(p.clientId), icon: AloIcons.location_on_rounded, title: title(p.status), subtitle: [if (myName != null) l.timelinePinBy(myName), if (p.decisionReason != null) p.decisionReason!].join(' · ')),
       ]);
 }
 

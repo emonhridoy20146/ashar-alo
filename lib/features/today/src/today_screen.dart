@@ -1,4 +1,6 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter/rendering.dart' show RenderShiftedBox, BoxParentData;
+import 'package:flutter/rendering.dart' show OverflowBoxFit;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,6 +19,7 @@ import '../../../core/ui/common.dart';
 import '../../../core/ui/erp_freshness.dart';
 import '../../../core/ui/expand_hint.dart';
 import '../../../core/ui/money_text.dart';
+import '../../../core/ui/sunrise.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../attendance/attendance.dart';
 import '../../auth/auth.dart';
@@ -60,7 +63,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final cs = Theme.of(context).colorScheme;
     final access = ref.watch(accessProvider);
     ref.watch(minuteTickerProvider);
     final work = ref.watch(homeWorkProvider);
@@ -77,7 +79,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final canCollect = access.flag('module.collections') && access.can(Perm.collectionRecord);
 
     return Scaffold(
-      backgroundColor: cs.surfaceContainerLowest,
       // Owner request 2026-11-23: no floating Collect button; each row has its own Collect.
       body: RefreshIndicator(
         // FR-M-088: the pull asks the server to read the ERP first and ends with a short result line.
@@ -108,17 +109,18 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
             ...work.when(
               loading: () => [const SliverToBoxAdapter(child: _WorkSkeleton())],
               error: (_, _) => [
-                SliverToBoxAdapter(child: _CalmCard(child: EmptyState(icon: Icons.error_outline_rounded, title: l.errorGeneric, body: ''))),
+                SliverToBoxAdapter(child: _CalmCard(child: EmptyState(icon: AloIcons.error_outline_rounded, title: l.errorGeneric, body: ''))),
               ],
               data: (w) => [
                 SliverPersistentHeader(
                   pinned: true,
-                  delegate: _FilterBarDelegate(background: cs.surfaceContainerLowest, child: _FilterBar(filters: filters, picked: filter, work: w)),
+                  delegate: _FilterBarDelegate(background: Theme.of(context).scaffoldBackgroundColor, child: _FilterBar(filters: filters, picked: filter, work: w)),
                 ),
                 ..._list(context, w, filter, canCollect),
               ],
             ),
-            const SliverToBoxAdapter(child: SizedBox(height: Space.s48)),
+            // Room for the floating dock.
+            const SliverToBoxAdapter(child: SizedBox(height: Sizes.dock + Space.s48)),
           ],
         ),
       ),
@@ -131,7 +133,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     if (filter == HomeFilter.all) {
       final p = w.priorities;
       if (p.isEmpty) {
-        return [SliverToBoxAdapter(child: _CalmCard(child: EmptyState(icon: Icons.task_alt_rounded, title: l.todayAllDone, body: l.todayAllDoneBody)))];
+        return [SliverToBoxAdapter(child: _CalmCard(child: EmptyState(icon: AloIcons.task_alt_rounded, title: l.todayAllDone, body: l.todayAllDoneBody)))];
       }
       return [
         ..._section(context, HomeFilter.promised, p.promised, canCollect),
@@ -144,7 +146,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
               child: OutlinedButton.icon(
                 key: const Key('today-more'),
                 onPressed: () => _show(HomeFilter.overdue),
-                icon: const Icon(Icons.arrow_forward_rounded),
+                icon: const Icon(AloIcons.arrow_forward_rounded),
                 label: Text(l.todayMore(ref.read(fmtProvider).num(p.overdue.length - todayOverdueLimit))),
               ),
             ),
@@ -157,7 +159,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         SliverToBoxAdapter(
           child: _CalmCard(
             child: EmptyState(
-              icon: Icons.inbox_rounded,
+              icon: AloIcons.inbox_rounded,
               title: l.homeFilterEmpty,
               body: l.homeFilterEmptyBody,
               action: TextButton(key: const Key('home-filter-show-all'), onPressed: () => _show(HomeFilter.all), child: Text(l.homeFilterShowAll)),
@@ -190,12 +192,12 @@ _Look _lookOf(BuildContext context, HomeFilter f) {
   final cs = Theme.of(context).colorScheme;
   final st = context.statusColors;
   return switch (f) {
-    HomeFilter.all => (chip: l.filterAll, title: l.homeWorkListTitle, icon: Icons.checklist_rounded, style: StatusStyle(fg: cs.onSurfaceVariant, bg: cs.surfaceContainerHigh)),
-    HomeFilter.promised => (chip: l.todayPromisedSection, title: l.todayPromisedSection, icon: Icons.handshake_rounded, style: st.of(AppStatus.promised)),
-    HomeFilter.due => (chip: l.todayDueSection, title: l.todayDueSection, icon: Icons.event_available_rounded, style: st.of(AppStatus.dueToday)),
-    HomeFilter.overdue => (chip: l.filterOverdue, title: l.todayOverdueSection, icon: Icons.near_me_rounded, style: st.of(AppStatus.overdue)),
-    HomeFilter.badTag => (chip: l.tagKindOther, title: l.tagKindOther, icon: Icons.flag_rounded, style: context.tagColors.of(TagKind.other)),
-    HomeFilter.brokenPromise => (chip: l.homeFilterBroken, title: l.homeFilterBroken, icon: Icons.heart_broken_rounded, style: context.semanticColors.danger),
+    HomeFilter.all => (chip: l.filterAll, title: l.homeWorkListTitle, icon: AloIcons.checklist_rounded, style: StatusStyle(fg: cs.onSurfaceVariant, bg: cs.surfaceContainerHigh)),
+    HomeFilter.promised => (chip: l.todayPromisedSection, title: l.todayPromisedSection, icon: AloIcons.handshake_rounded, style: st.of(AppStatus.promised)),
+    HomeFilter.due => (chip: l.todayDueSection, title: l.todayDueSection, icon: AloIcons.event_available_rounded, style: st.of(AppStatus.dueToday)),
+    HomeFilter.overdue => (chip: l.filterOverdue, title: l.todayOverdueSection, icon: AloIcons.near_me_rounded, style: st.of(AppStatus.overdue)),
+    HomeFilter.badTag => (chip: l.tagKindOther, title: l.tagKindOther, icon: AloIcons.flag_rounded, style: context.tagColors.of(TagKind.other)),
+    HomeFilter.brokenPromise => (chip: l.homeFilterBroken, title: l.homeFilterBroken, icon: AloIcons.heart_broken_rounded, style: context.semanticColors.danger),
   };
 }
 
@@ -336,7 +338,6 @@ class _RowsCard extends StatelessWidget {
         color: cs.surface,
         borderRadius: Radii.brXl,
         border: Border.all(color: cs.outlineVariant),
-        boxShadow: Shadows.of(Theme.of(context).brightness, Shadows.sm),
       ),
       sliver: SliverList.separated(
         itemCount: customers.length,
@@ -379,30 +380,24 @@ class _HomeHeader extends ConsumerWidget {
     ref.watch(minuteTickerProvider); // the ERP line's age moves on by itself
     final now = ref.watch(clockProvider).nowDhaka();
     final name = user?.name.of(lang).split(' ').first ?? '';
+    // The date as a kicker, then the greeting as the page's headline (Anek), straight on the paper.
     return Padding(
-      padding: const EdgeInsets.fromLTRB(Space.screen, Space.s20, Space.s12, Space.s16),
+      padding: const EdgeInsets.fromLTRB(Space.screen, Space.s12, Space.s12, Space.s8),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(f.date(ref.watch(todayProvider), withYear: true), style: t.labelLarge!.copyWith(color: cs.onSurfaceVariant), maxLines: 1, overflow: TextOverflow.ellipsis),
               Semantics(
                 header: true,
-                child: Text(greetingFor(l, now.hour, name), style: t.headlineSmall!.copyWith(fontWeight: FontWeight.w700), maxLines: 2, overflow: TextOverflow.ellipsis),
+                child: Text(greetingFor(l, now.hour, name), style: t.headlineMedium, maxLines: 2, overflow: TextOverflow.ellipsis),
               ),
-              const SizedBox(height: Space.s2),
-              Row(children: [
-                Icon(Icons.calendar_today_rounded, size: 16, color: cs.onSurfaceVariant),
-                const SizedBox(width: Space.s4),
-                Flexible(
-                  child: Text(f.date(ref.watch(todayProvider), withYear: true), style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant), maxLines: 1, overflow: TextOverflow.ellipsis),
-                ),
-              ]),
-              // FR-M-088: when the office last read the ERP, quietly under the date.
+              // FR-M-088: when the office last read the ERP, quietly under the greeting.
               ErpUpdatedLine(now: ref.watch(clockProvider).nowUtc()),
             ]),
           ),
           const SizedBox(width: Space.s8),
-          SyncChip(onTap: () => context.push('/sync')),
+          Padding(padding: const EdgeInsets.only(top: Space.s4, right: Space.s8), child: SyncChip(onTap: () => context.push('/sync'))),
         ]),
         // Owner report 2026-12-03: the first download continues here after its first page.
         const Padding(padding: EdgeInsets.only(right: Space.s4), child: SnapshotDownloadChip()),
@@ -449,30 +444,22 @@ class _ToneHeader extends ConsumerWidget {
       excludeSemantics: true,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(Space.screen, Space.s20, Space.screen, Space.s12),
+        // A ledger column head: the status mark, its name, the count, and a rule to the edge.
         child: Row(children: [
-          Container(
-            width: Space.s32,
-            height: Space.s32,
-            decoration: BoxDecoration(color: style.bg, borderRadius: Radii.brMd),
-            child: Icon(icon, size: 18, color: style.fg),
-          ),
-          const SizedBox(width: Space.s12),
+          Icon(icon, size: 20, color: style.fg),
+          const SizedBox(width: Space.s8),
           Flexible(child: Text(title, style: t.titleMedium, maxLines: 2, overflow: TextOverflow.ellipsis)),
           const SizedBox(width: Space.s8),
-          DecoratedBox(
-            decoration: BoxDecoration(color: style.bg, borderRadius: const BorderRadius.all(Radius.circular(Radii.full))),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Space.s8 + 2, vertical: Space.s2),
-              child: Text(n, style: AppTheme.tabular(t.labelMedium!).copyWith(color: style.fg, fontWeight: FontWeight.w700)),
-            ),
-          ),
+          Text(n, style: AppTheme.tabular(t.titleMedium!).copyWith(color: style.fg)),
+          const SizedBox(width: Space.s12),
+          Expanded(child: Container(height: 1, color: Theme.of(context).colorScheme.outlineVariant)),
         ]),
       ),
     );
   }
 }
 
-/// The one card style of Home: surface, 16 dp corners, hairline border, a soft shadow in light mode.
+/// The one sheet style of Home: paper, large corners, a hairline edge, no shadow.
 class _SurfaceCard extends StatelessWidget {
   const _SurfaceCard({required this.child});
   final Widget child;
@@ -485,7 +472,6 @@ class _SurfaceCard extends StatelessWidget {
         color: cs.surface,
         borderRadius: Radii.brXl,
         border: Border.all(color: cs.outlineVariant),
-        boxShadow: Shadows.of(Theme.of(context).brightness, Shadows.sm),
       ),
       child: ClipRRect(borderRadius: Radii.brXl, child: Material(type: MaterialType.transparency, child: child)),
     );
@@ -579,7 +565,7 @@ class _QuickCollect extends StatelessWidget {
       key: ValueKey('collect-$customerId'),
       style: FilledButton.styleFrom(minimumSize: const Size(0, Sizes.minTarget), padding: const EdgeInsets.symmetric(horizontal: Space.s16)),
       onPressed: () => context.push('/collect/$customerId'),
-      icon: const Icon(Icons.payments_rounded),
+      icon: const Icon(AloIcons.payments_rounded),
       label: Text(l.actionCollect),
     );
   }
@@ -600,30 +586,35 @@ class _QuickGrid extends ConsumerWidget {
           for (final a in m.quickActions)
             if ((a.permission == null || access.can(a.permission!)) && (a.visible?.call(ref) ?? true)) a,
     ]..sort((a, b) => a.order.compareTo(b.order));
-    final shown = all.take(quickGridCount(all.length)).toList();
-    if (shown.isEmpty) return const SizedBox.shrink();
-    final perRow = shown.length < 3 ? shown.length : 3;
+    if (all.isEmpty) return const SizedBox.shrink();
+    // A strip that scrolls sideways, bleeding to both screen edges: shortcuts are a line of tokens, not a tile grid.
     return Semantics(
       container: true,
       label: AppLocalizations.of(context).quickActionsA11y,
-      child: _SurfaceCard(
-        child: Padding(
-          padding: const EdgeInsets.all(Space.s4),
-          // Every row as tall as the tallest: the cells are one size whatever their labels need.
+      child: _Bleed(
+        child: SingleChildScrollView(
+          key: const Key('quick-grid'),
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: Space.screen),
           child: IntrinsicHeight(
-            key: const Key('quick-grid'),
-            child: Column(children: [
-              for (var i = 0; i < shown.length; i += perRow)
-                Expanded(
-                  child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                    for (final a in shown.sublist(i, i + perRow)) Expanded(child: _QuickCell(action: a)),
-                  ]),
-                ),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              for (final (i, a) in all.indexed) ...[if (i > 0) const SizedBox(width: Space.s8), _QuickCell(action: a)],
             ]),
           ),
         ),
       ),
     );
+  }
+}
+
+/// Lets a child of the padded page list reach both screen edges.
+class _Bleed extends StatelessWidget {
+  const _Bleed({required this.child});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) {
+    final w = MediaQuery.sizeOf(context).width;
+    return OverflowBox(maxWidth: w, minWidth: w, fit: OverflowBoxFit.deferToChild, child: child);
   }
 }
 
@@ -650,45 +641,41 @@ class _QuickCell extends ConsumerWidget {
       label: [count > 0 ? l.quickBadgeA11y(label, f.num(count)) : label, if (state != null) state.label].join(', '),
       excludeSemantics: true,
       onTap: open,
-      child: InkWell(
-        key: ValueKey('quick-${action.id}'),
-        borderRadius: Radii.brLg,
-        onTap: open,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: Sizes.row3),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(Space.s4, Space.s12, Space.s4, Space.s12),
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Badge(
-                isLabelVisible: count > 0,
-                label: Text(f.num(count)),
-                child: Stack(clipBehavior: Clip.none, children: [
-                  Container(
-                    width: Space.s40,
-                    height: Space.s40,
-                    decoration: BoxDecoration(color: tone.bg, shape: BoxShape.circle),
-                    child: Icon(action.icon, size: 22, color: tone.fg),
-                  ),
-                  if (state != null && mark != null)
-                    PositionedDirectional(
-                      top: -Space.s4,
-                      end: -Space.s8,
-                      child: Container(
-                        width: 18,
-                        height: 18,
-                        decoration: BoxDecoration(color: mark.bg, shape: BoxShape.circle, border: Border.all(color: mark.fg)),
-                        child: Icon(state.done ? Icons.check_rounded : Icons.priority_high_rounded, size: 12, color: mark.fg),
+      child: Material(
+        color: cs.surface,
+        shape: RoundedRectangleBorder(borderRadius: Radii.brLg, side: BorderSide(color: cs.outlineVariant)),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          key: ValueKey('quick-${action.id}'),
+          onTap: open,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: Sizes.minTarget + Space.s8, minWidth: 96, maxWidth: 168),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(Space.s12, Space.s12, Space.s16, Space.s12),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                Badge(
+                  isLabelVisible: count > 0,
+                  label: Text(f.num(count)),
+                  child: Stack(clipBehavior: Clip.none, children: [
+                    Icon(action.icon, size: 24, color: tone.fg),
+                    if (state != null && mark != null)
+                      PositionedDirectional(
+                        top: -Space.s4,
+                        end: -Space.s12,
+                        child: Container(
+                          width: 16,
+                          height: 16,
+                          decoration: BoxDecoration(color: mark.bg, shape: BoxShape.circle, border: Border.all(color: mark.fg)),
+                          child: Icon(state.done ? AloIcons.check_rounded : AloIcons.priority_high_rounded, size: 10, color: mark.fg),
+                        ),
                       ),
-                    ),
-                ]),
-              ),
-              const SizedBox(height: Space.s8),
-              Text(label, style: t.labelMedium!.copyWith(color: cs.onSurface), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis),
-              if (state != null && mark != null) ...[
-                const SizedBox(height: Space.s2),
-                Text(state.label, style: t.labelSmall!.copyWith(color: mark.fg, fontWeight: FontWeight.w700), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis),
-              ],
-            ]),
+                  ]),
+                ),
+                const SizedBox(height: Space.s8),
+                Text(label, style: t.labelMedium!.copyWith(color: cs.onSurface), maxLines: 2, overflow: TextOverflow.ellipsis),
+                if (state != null && mark != null) Text(state.label, style: t.labelSmall!.copyWith(color: mark.fg, fontWeight: FontWeight.w700), maxLines: 2, overflow: TextOverflow.ellipsis),
+              ]),
+            ),
           ),
         ),
       ),
@@ -745,7 +732,7 @@ class _ProgressCardState extends ConsumerState<_ProgressCard> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           if (visitTarget > 0) ...[
             Row(children: [
-              Icon(Icons.where_to_vote_outlined, size: 18, color: cs.onSurfaceVariant),
+              Icon(AloIcons.where_to_vote_outlined, size: 18, color: cs.onSurfaceVariant),
               const SizedBox(width: Space.s4),
               Expanded(child: Text(l.todayVisitTarget, style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant))),
               Text(
@@ -761,13 +748,13 @@ class _ProgressCardState extends ConsumerState<_ProgressCard> {
             const SizedBox(height: Space.s16),
           ],
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Expanded(child: _Metric(icon: Icons.payments_outlined, label: l.cashTodayCash, value: f.money(totals.cash))),
+            Expanded(child: _Metric(icon: AloIcons.payments_outlined, label: l.cashTodayCash, value: f.money(totals.cash))),
             const SizedBox(width: Space.s8),
-            Expanded(child: _Metric(icon: Icons.phone_android_rounded, label: l.cashTodayMobile, value: f.money(totals.mobile))),
+            Expanded(child: _Metric(icon: AloIcons.phone_android_rounded, label: l.cashTodayMobile, value: f.money(totals.mobile))),
             const SizedBox(width: Space.s8),
             Expanded(
               child: _Metric(
-                icon: Icons.where_to_vote_outlined,
+                icon: AloIcons.where_to_vote_outlined,
                 label: l.todayVisits,
                 value: f.num(visits),
                 hint: split.coWork > 0 ? l.todayVisitsJoint(f.num(split.coWork)) : null,
@@ -778,101 +765,71 @@ class _ProgressCardState extends ConsumerState<_ProgressCard> {
       ),
     ];
 
-    return DecoratedBox(
+    // The hero is not a card: the sunrise with the day's amount under its arc, the target on one line, and the
+    // three work counts as figures on a ruled strip.
+    return Column(
       key: const Key('today-progress-card'),
-      decoration: BoxDecoration(
-        color: cs.surface,
-        borderRadius: Radii.brXl,
-        border: Border.all(color: cs.outlineVariant),
-        boxShadow: Shadows.of(Theme.of(context).brightness, Shadows.md),
-      ),
-      child: ClipRRect(
-        borderRadius: Radii.brXl,
-        child: Material(
-          type: MaterialType.transparency,
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            // A brand stripe on top: the one place Home uses the primary colour as a surface accent.
-            Container(height: Space.s4, color: cs.primary),
-            Semantics(
-              button: true,
-              expanded: _open,
-              label: l.todayCollectedDetails,
-              child: InkWell(
-                onTap: () => setState(() => _open = !_open),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(Space.s16, Space.s12, Space.s12, Space.s16),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Row(children: [
-                      Container(
-                        width: Space.s32,
-                        height: Space.s32,
-                        decoration: BoxDecoration(color: cs.primaryContainer, borderRadius: Radii.brMd),
-                        child: Icon(Icons.account_balance_wallet_rounded, size: 18, color: cs.onPrimaryContainer),
-                      ),
-                      const SizedBox(width: Space.s8),
-                      Expanded(child: Text(l.todayCollected, style: t.titleSmall!.copyWith(color: cs.onSurfaceVariant), maxLines: 2, overflow: TextOverflow.ellipsis)),
-                      const SizedBox(width: Space.s8),
-                      ExpandHint(open: _open),
-                    ]),
-                    const SizedBox(height: Space.s8),
-                    MoneyText(totals.total, style: t.headlineMedium!.copyWith(fontWeight: FontWeight.w700)),
-                    const SizedBox(height: Space.s2),
-                    Wrap(spacing: Space.s8, runSpacing: Space.s4, crossAxisAlignment: WrapCrossAlignment.center, children: [
-                      Text(
-                        target > 0 ? l.todayOfTarget(f.money(target)) : (offDay ? l.todayOffDay : l.todayNoTarget),
-                        style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant),
-                      ),
-                      if (ratio >= 1)
-                        _TargetMet(label: l.todayTargetMet)
-                      else if (mine?.source == 'personal' && target > 0)
-                        Text(l.todayTargetPersonal, style: t.labelMedium!.copyWith(color: cs.primary)),
-                    ]),
-                    if (target > 0) ...[
-                      const SizedBox(height: Space.s12),
-                      Row(children: [
-                        Expanded(
-                          child: ClipRRect(
-                            borderRadius: const BorderRadius.all(Radius.circular(Radii.full)),
-                            child: LinearProgressIndicator(value: ratio, minHeight: 10, color: ratio >= 1 ? done : cs.primary),
-                          ),
-                        ),
-                        const SizedBox(width: Space.s12),
-                        Text(l.homeTargetPct(f.num((ratio * 100).floor())), style: AppTheme.tabular(t.labelMedium!).copyWith(color: ratio >= 1 ? done : cs.onSurfaceVariant)),
-                      ]),
-                    ],
-                    AnimatedSize(
-                      duration: Motion.base,
-                      curve: Motion.standard,
-                      alignment: Alignment.topCenter,
-                      child: _open ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: details) : const SizedBox(width: double.infinity),
-                    ),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          button: true,
+          expanded: _open,
+          label: l.todayCollectedDetails,
+          child: InkWell(
+            borderRadius: Radii.brXl,
+            onTap: () => setState(() => _open = !_open),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: Space.s8),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                SunriseDial(
+                  ratio: target > 0 ? ratio : 0,
+                  done: ratio >= 1,
+                  height: 156,
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    Text(l.todayCollected, style: t.labelLarge!.copyWith(color: cs.onSurfaceVariant), maxLines: 1, overflow: TextOverflow.ellipsis),
+                    FittedBox(fit: BoxFit.scaleDown, child: MoneyText(totals.total, style: t.displayMedium)),
                   ]),
                 ),
-              ),
+                const SizedBox(height: Space.s12),
+                Wrap(alignment: WrapAlignment.center, spacing: Space.s8, runSpacing: Space.s4, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                  Text(
+                    target > 0 ? l.todayOfTarget(f.money(target)) : (offDay ? l.todayOffDay : l.todayNoTarget),
+                    style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant),
+                  ),
+                  if (target > 0 && ratio < 1) Text(l.homeTargetPct(f.num((ratio * 100).floor())), style: AppTheme.tabular(t.labelLarge!).copyWith(color: cs.onSurface)),
+                  if (ratio >= 1)
+                    _TargetMet(label: l.todayTargetMet)
+                  else if (mine?.source == 'personal' && target > 0)
+                    Text(l.todayTargetPersonal, style: t.labelMedium!.copyWith(color: cs.primary)),
+                  ExpandHint(open: _open),
+                ]),
+                AnimatedSize(
+                  duration: Motion.base,
+                  curve: Motion.standard,
+                  alignment: Alignment.topCenter,
+                  child: _open ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: details) : const SizedBox(width: double.infinity),
+                ),
+              ]),
             ),
-            if (p != null) ...[
-              Divider(height: 1, color: cs.outlineVariant),
-              Padding(
-                padding: const EdgeInsets.all(Space.s12),
-                child: IntrinsicHeight(
-                  child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                    Expanded(child: _Kpi(label: l.homeKpiPromised, count: p.promised.length, style: st.of(AppStatus.promised), onTap: () => widget.onKpi(HomeFilter.promised))),
-                    const SizedBox(width: Space.s8),
-                    Expanded(child: _Kpi(label: l.homeKpiDue, count: p.due.length, style: st.of(AppStatus.dueToday), onTap: () => widget.onKpi(HomeFilter.due))),
-                    const SizedBox(width: Space.s8),
-                    Expanded(child: _Kpi(label: l.homeKpiOverdue, count: p.overdue.length, style: st.of(AppStatus.overdue), onTap: () => widget.onKpi(HomeFilter.overdue))),
-                  ]),
-                ),
-              ),
-              if (widget.broken != null)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(Space.s12, 0, Space.s12, Space.s12),
-                  child: _BrokenKpi(count: widget.broken!, onTap: () => widget.onKpi(HomeFilter.brokenPromise)),
-                ),
-            ],
-          ]),
+          ),
         ),
-      ),
+        if (p != null) ...[
+          const SizedBox(height: Space.s8),
+          Container(height: 1.5, color: cs.onSurface),
+          IntrinsicHeight(
+            child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Expanded(child: _Kpi(label: l.homeKpiPromised, count: p.promised.length, style: st.of(AppStatus.promised), onTap: () => widget.onKpi(HomeFilter.promised))),
+              VerticalDivider(width: 1, color: cs.outlineVariant),
+              Expanded(child: _Kpi(label: l.homeKpiDue, count: p.due.length, style: st.of(AppStatus.dueToday), onTap: () => widget.onKpi(HomeFilter.due))),
+              VerticalDivider(width: 1, color: cs.outlineVariant),
+              Expanded(child: _Kpi(label: l.homeKpiOverdue, count: p.overdue.length, style: st.of(AppStatus.overdue), onTap: () => widget.onKpi(HomeFilter.overdue))),
+            ]),
+          ),
+          Container(height: 1, color: cs.outlineVariant),
+          if (widget.broken != null) _BrokenKpi(count: widget.broken!, onTap: () => widget.onKpi(HomeFilter.brokenPromise)),
+          if (widget.broken != null) Container(height: 1, color: cs.outlineVariant),
+        ],
+      ],
     );
   }
 }
@@ -898,18 +855,16 @@ class _Kpi extends ConsumerWidget {
       label: l.homeKpiLabel(label, n),
       excludeSemantics: true,
       child: Material(
-        color: zero ? cs.surfaceContainer : style.bg,
-        borderRadius: Radii.brLg,
+        type: MaterialType.transparency,
         child: InkWell(
-          borderRadius: Radii.brLg,
           onTap: count == 0 ? null : onTap,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: Sizes.minTarget),
+            constraints: const BoxConstraints(minHeight: Sizes.row2),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Space.s8, vertical: Space.s8),
-              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                Text(n, style: AppTheme.tabular(t.titleLarge!).copyWith(color: fg, fontWeight: FontWeight.w700), maxLines: 1),
-                Text(label, style: t.labelSmall!.copyWith(color: fg), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis),
+              padding: const EdgeInsets.symmetric(horizontal: Space.s8, vertical: Space.s12),
+              child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(n, style: AppTheme.tabular(t.headlineSmall!).copyWith(color: fg), maxLines: 1),
+                Text(label, style: t.labelMedium!.copyWith(color: zero ? fg : cs.onSurface), maxLines: 2, overflow: TextOverflow.ellipsis),
               ]),
             ),
           ),
@@ -941,22 +896,20 @@ class _BrokenKpi extends ConsumerWidget {
       excludeSemantics: true,
       child: Material(
         key: const Key('home-kpi-broken'),
-        color: zero ? cs.surfaceContainer : st.bg,
-        borderRadius: Radii.brLg,
+        type: MaterialType.transparency,
         child: InkWell(
-          borderRadius: Radii.brLg,
           onTap: zero ? null : onTap,
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: Sizes.minTarget),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Space.s12, vertical: Space.s8),
+              padding: const EdgeInsets.symmetric(horizontal: Space.s8, vertical: Space.s8),
               child: Row(children: [
-                Icon(Icons.heart_broken_rounded, size: 20, color: fg),
+                Icon(AloIcons.heart_broken_rounded, size: 20, color: fg),
                 const SizedBox(width: Space.s8),
                 Expanded(child: Text(l.homeKpiBroken, style: t.labelLarge!.copyWith(color: fg), maxLines: 2, overflow: TextOverflow.ellipsis)),
                 const SizedBox(width: Space.s8),
                 Text(n, style: AppTheme.tabular(t.titleMedium!).copyWith(color: fg, fontWeight: FontWeight.w700)),
-                if (!zero) Icon(Icons.chevron_right_rounded, size: 20, color: fg),
+                if (!zero) Icon(AloIcons.chevron_right_rounded, size: 20, color: fg),
               ]),
             ),
           ),
@@ -978,7 +931,7 @@ class _TargetMet extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: Space.s8, vertical: Space.s2),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(Icons.emoji_events_rounded, size: 16, color: st.fg),
+          Icon(AloIcons.emoji_events_rounded, size: 16, color: st.fg),
           const SizedBox(width: Space.s4),
           Flexible(child: Text(label, style: Theme.of(context).textTheme.labelMedium!.copyWith(color: st.fg), maxLines: 1, overflow: TextOverflow.ellipsis)),
         ]),

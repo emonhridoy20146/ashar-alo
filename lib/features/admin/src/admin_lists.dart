@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -85,7 +86,7 @@ class AdminInboxScreen extends StatelessWidget {
       title: l.officeInbox,
       key_: Perm.inboxView,
       load: (s) => s.inbox(),
-      emptyIcon: Icons.inbox_rounded,
+      emptyIcon: AloIcons.inbox_rounded,
       emptyText: l.officeInboxEmpty,
       row: (context, ref, r, reload) {
         final link = r['link'] as String?;
@@ -94,7 +95,7 @@ class AdminInboxScreen extends StatelessWidget {
           onTap: link != null && link.startsWith('/') && !link.startsWith('/mf') ? () => context.push(link) : null,
           child: ListTile(
             minTileHeight: 64,
-            leading: Icon(r['severity'] == 'critical' ? Icons.error_rounded : Icons.warning_amber_rounded),
+            leading: Icon(r['severity'] == 'critical' ? AloIcons.error_rounded : AloIcons.warning_amber_rounded),
             title: Text((r['title'] as String?) ?? (r['type'] as String? ?? '')),
             trailing: TextButton(
               onPressed: () async {
@@ -124,7 +125,7 @@ class AdminOnDutyScreen extends StatelessWidget {
       title: l.officeOnDuty,
       key_: Perm.locationView,
       load: (s) => s.onDuty(),
-      emptyIcon: Icons.my_location_rounded,
+      emptyIcon: AloIcons.my_location_rounded,
       emptyText: l.officeOnDutyEmpty,
       row: (context, ref, r, _) {
         final f = ref.watch(fmtProvider);
@@ -134,7 +135,7 @@ class AdminOnDutyScreen extends StatelessWidget {
           padding: EdgeInsets.zero,
           child: ListTile(
             minTileHeight: 64,
-            leading: const Icon(Icons.person_pin_circle_rounded),
+            leading: const Icon(AloIcons.person_pin_circle_rounded),
             title: Text('${_name(r)} ${r['employeeCode'] ?? ''}'.trim()),
             subtitle: Text(age == null ? l.officeNoFix : l.officeSeenAgo(f.num((age / 60).round()))),
             trailing: bat == null ? null : Text('${f.num(bat.toInt())}%'),
@@ -155,7 +156,7 @@ class AdminBrokenPromisesScreen extends StatelessWidget {
       title: l.officeBrokenPromises,
       key_: Perm.promiseView,
       load: (s) => s.brokenPromises(),
-      emptyIcon: Icons.handshake_rounded,
+      emptyIcon: AloIcons.handshake_rounded,
       emptyText: l.officeBrokenEmpty,
       row: (context, ref, r, _) {
         final f = ref.watch(fmtProvider);
@@ -165,10 +166,10 @@ class AdminBrokenPromisesScreen extends StatelessWidget {
           onTap: cid == null ? null : () => context.push('/customers/$cid'),
           child: ListTile(
             minTileHeight: 64,
-            leading: const Icon(Icons.heart_broken_rounded),
+            leading: const Icon(AloIcons.heart_broken_rounded),
             title: Text(f.money(((r['promisedAmountPoisha'] as num?) ?? 0).toInt())),
             subtitle: Text('${_name(r['createdBy'])} · ${r['promisedDate'] ?? ''}'),
-            trailing: const Icon(Icons.chevron_right_rounded),
+            trailing: const Icon(AloIcons.chevron_right_rounded),
           ),
         );
       },
@@ -186,7 +187,7 @@ class AdminPinsScreen extends StatelessWidget {
       title: l.officePins,
       key_: Perm.customerLocationApprove,
       load: (s) => s.pendingPins(),
-      emptyIcon: Icons.pin_drop_rounded,
+      emptyIcon: AloIcons.pin_drop_rounded,
       emptyText: l.officePinsEmpty,
       row: (context, ref, r, reload) {
         final f = ref.watch(fmtProvider);

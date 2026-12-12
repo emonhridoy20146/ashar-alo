@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -33,7 +34,7 @@ final promisesManifest = FeatureManifest(
       id: 'promise',
       order: 20,
       permission: Perm.promiseCreate,
-      icon: Icons.handshake_rounded,
+      icon: AloIcons.handshake_rounded,
       label: (c) => AppLocalizations.of(c).actionPromise,
       onTap: (c, ref, x) => showPromiseSheet(c, x.customerId),
     ),
@@ -43,7 +44,7 @@ final promisesManifest = FeatureManifest(
     QuickActionDef(
       id: 'promises',
       order: 5,
-      icon: Icons.handshake_rounded,
+      icon: AloIcons.handshake_rounded,
       tone: ActionTone.amber,
       label: (l) => l.quickPromises,
       route: '/promises',
@@ -60,7 +61,7 @@ final promisesManifest = FeatureManifest(
       id: 'promises-today',
       read: (ref) => [
         for (final p in ref.watch(promisesDueTodayProvider).value ?? const <PromiseRow>[])
-          AppAlert(id: 'promise/${p.clientId}', kind: AlertKind.promise, icon: Icons.handshake_rounded, title: (l, f) => l.alertPromiseToday(f.money(p.promisedAmountPoisha)), customerId: p.customerId),
+          AppAlert(id: 'promise/${p.clientId}', kind: AlertKind.promise, icon: AloIcons.handshake_rounded, title: (l, f) => l.alertPromiseToday(f.money(p.promisedAmountPoisha)), customerId: p.customerId),
       ],
     ),
   ],
@@ -82,7 +83,7 @@ final promisesManifest = FeatureManifest(
             for (final p in rows)
               TimelineEntry(
                 at: p.createdAt,
-                icon: p.attempt > 1 ? Icons.replay_rounded : Icons.handshake_rounded,
+                icon: p.attempt > 1 ? AloIcons.replay_rounded : AloIcons.handshake_rounded,
                 title: l.timelinePromise(f.money(p.promisedAmountPoisha), f.date(p.promisedDate)),
                 subtitle: [
                   if (p.attempt > 1 || inChain.contains(p.serverId) || inChain.contains(p.clientId)) l.promiseAttempt(f.num(p.attempt)),
@@ -96,7 +97,7 @@ final promisesManifest = FeatureManifest(
             for (final o in others)
               TimelineEntry(
                 at: o.at,
-                icon: Icons.handshake_rounded,
+                icon: AloIcons.handshake_rounded,
                 title: l.timelinePromise(f.money(o.amountPoisha ?? 0), o.promisedDate == null ? '' : f.date(o.promisedDate!)),
                 subtitle: [f.dateTime(o.at), l.timelinePromiseBy(o.staffName), if (o.note != null) o.note!].join(' · '),
               ),

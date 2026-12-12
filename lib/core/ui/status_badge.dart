@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
@@ -6,16 +7,16 @@ import '../theme/tokens.dart';
 import 'dashed_border.dart';
 
 IconData statusIcon(AppStatus s) => switch (s) {
-      AppStatus.overdue => Icons.schedule_rounded,
-      AppStatus.dueToday => Icons.event_rounded,
-      AppStatus.promised => Icons.handshake_rounded,
-      AppStatus.current => Icons.radio_button_checked_rounded,
-      AppStatus.paid => Icons.verified_rounded,
-      AppStatus.badSuggested => Icons.outlined_flag_rounded,
-      AppStatus.tagged => Icons.flag_rounded,
-      AppStatus.pending => Icons.cloud_upload_rounded,
-      AppStatus.mock => Icons.gpp_maybe_rounded,
-      AppStatus.returned => Icons.assignment_return_rounded,
+      AppStatus.overdue => AloIcons.schedule_rounded,
+      AppStatus.dueToday => AloIcons.event_rounded,
+      AppStatus.promised => AloIcons.handshake_rounded,
+      AppStatus.current => AloIcons.radio_button_checked_rounded,
+      AppStatus.paid => AloIcons.verified_rounded,
+      AppStatus.badSuggested => AloIcons.outlined_flag_rounded,
+      AppStatus.tagged => AloIcons.flag_rounded,
+      AppStatus.pending => AloIcons.cloud_upload_rounded,
+      AppStatus.mock => AloIcons.gpp_maybe_rounded,
+      AppStatus.returned => AloIcons.assignment_return_rounded,
     };
 
 String statusLabel(AppLocalizations l, AppStatus s) => switch (s) {

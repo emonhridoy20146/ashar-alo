@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'dart:async';
 
 import 'package:drift/drift.dart' hide isNull, isNotNull;
@@ -84,7 +85,7 @@ void main() {
     await settle(t, rounds: 2);
     expect(find.descendant(of: row(only), matching: find.byType(ReturnedCustomerMark)), findsOneWidget);
     expect(find.descendant(of: row(only), matching: find.text('ফেরত পণ্যের customer')), findsOneWidget);
-    expect(find.descendant(of: row(only), matching: find.byIcon(Icons.assignment_return_rounded)), findsOneWidget);
+    expect(find.descendant(of: row(only), matching: find.byIcon(AloIcons.assignment_return_rounded)), findsOneWidget);
     // Not clickable: no tap handler, and a tap leaves the list where it is.
     final ink = t.widget<InkWell>(find.descendant(of: row(only), matching: find.byType(InkWell)).first);
     expect(ink.onTap, isNull);

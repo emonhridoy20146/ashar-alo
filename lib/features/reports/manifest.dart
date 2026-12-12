@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -20,7 +21,7 @@ final reportsManifest = FeatureManifest(
     MeEntryDef(id: 'performance', order: 12, builder: (_) => const _PerformanceMeEntry()),
   ],
   quickActions: [
-    QuickActionDef(id: 'performance', order: 80, icon: Icons.insights_rounded, tone: ActionTone.violet, label: (l) => l.performanceBtn, route: '/performance'),
+    QuickActionDef(id: 'performance', order: 80, icon: AloIcons.insights_rounded, tone: ActionTone.violet, label: (l) => l.performanceBtn, route: '/performance'),
   ],
 );
 
@@ -34,10 +35,10 @@ class _PerformanceMeEntry extends ConsumerWidget {
       child: Column(children: [
         ListTile(
           minTileHeight: 64,
-          leading: const Icon(Icons.insights_rounded),
+          leading: const Icon(AloIcons.insights_rounded),
           title: Text(l.perfTitle),
           subtitle: Text(l.perfMeSubtitle),
-          trailing: const Icon(Icons.chevron_right_rounded),
+          trailing: const Icon(AloIcons.chevron_right_rounded),
           onTap: () => context.push('/performance'),
         ),
       ]),

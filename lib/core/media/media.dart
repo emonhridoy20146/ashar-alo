@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -103,7 +104,7 @@ class _CameraScreenState extends State<_CameraScreen> {
     return Scaffold(
       backgroundColor: Colors.black,
       body: Stack(fit: StackFit.expand, children: [
-        if (_c != null) Center(child: CameraPreview(_c!)) else if (_error != null) const Center(child: Icon(Icons.no_photography_rounded, color: Colors.white, size: 48)) else const Center(child: CircularProgressIndicator()),
+        if (_c != null) Center(child: CameraPreview(_c!)) else if (_error != null) const Center(child: Icon(AloIcons.no_photography_rounded, color: Colors.white, size: 48)) else const Center(child: CircularProgressIndicator()),
         // Framing guide.
         IgnorePointer(
           child: Center(
@@ -117,7 +118,7 @@ class _CameraScreenState extends State<_CameraScreen> {
         SafeArea(
           child: Align(
             alignment: Alignment.topLeft,
-            child: IconButton(color: Colors.white, icon: const Icon(Icons.close_rounded), onPressed: () => Navigator.of(context).pop()),
+            child: IconButton(color: Colors.white, icon: const Icon(AloIcons.close_rounded), onPressed: () => Navigator.of(context).pop()),
           ),
         ),
         SafeArea(

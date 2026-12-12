@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -18,16 +19,16 @@ import 'places_data.dart';
 
 /// The symbol of each place kind (the label next to it says the same in words).
 IconData placeIconData(String icon) => switch (icon) {
-      'shop' => Icons.storefront_rounded,
-      'market' => Icons.shopping_basket_rounded,
-      'mosque' => Icons.mosque_rounded,
-      'school' => Icons.school_rounded,
-      'bank' => Icons.account_balance_rounded,
-      'hospital' => Icons.local_hospital_rounded,
-      'bus_stop' => Icons.directions_bus_rounded,
-      'office' => Icons.business_rounded,
-      'landmark' => Icons.flag_rounded,
-      _ => Icons.place_rounded,
+      'shop' => AloIcons.storefront_rounded,
+      'market' => AloIcons.shopping_basket_rounded,
+      'mosque' => AloIcons.mosque_rounded,
+      'school' => AloIcons.school_rounded,
+      'bank' => AloIcons.account_balance_rounded,
+      'hospital' => AloIcons.local_hospital_rounded,
+      'bus_stop' => AloIcons.directions_bus_rounded,
+      'office' => AloIcons.business_rounded,
+      'landmark' => AloIcons.flag_rounded,
+      _ => AloIcons.place_rounded,
     };
 
 String placeIconLabel(AppLocalizations l, String icon) => switch (icon) {
@@ -263,7 +264,7 @@ class _PlaceEditorSheetState extends ConsumerState<PlaceEditorSheet> {
               key: const Key('place-save'),
               style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(Sizes.minTarget)),
               onPressed: _busy ? null : _save,
-              icon: _busy ? const ButtonSpinner() : const Icon(Icons.check_rounded),
+              icon: _busy ? const ButtonSpinner() : const Icon(AloIcons.check_rounded),
               label: Text(widget.place == null ? l.placeAdd : l.placeSave),
             ),
           ],
@@ -314,20 +315,20 @@ class PlaceDetailsSheet extends ConsumerWidget {
             if (p.row.note != null) ...[const SizedBox(height: Space.s12), Text(p.row.note!, style: t.bodyLarge)],
             const SizedBox(height: Space.s12),
             Text(mine ? l.placeAddedByMe : l.placeAddedBy(p.row.createdByName ?? ''), style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
-            if (p.createQueued || p.editQueued || p.movedUnsent) ...[const SizedBox(height: Space.s8), _Note(icon: Icons.cloud_upload_rounded, text: l.placeWaitingToSend, style: sem.info)],
+            if (p.createQueued || p.editQueued || p.movedUnsent) ...[const SizedBox(height: Space.s8), _Note(icon: AloIcons.cloud_upload_rounded, text: l.placeWaitingToSend, style: sem.info)],
             if (p.movePending) ...[
               const SizedBox(height: Space.s8),
-              _Note(icon: Icons.hourglass_top_rounded, text: p.moveQueued ? l.placeMoveQueued : l.placeMovePending(p.pendingByName ?? ''), style: sem.warning),
+              _Note(icon: AloIcons.hourglass_top_rounded, text: p.moveQueued ? l.placeMoveQueued : l.placeMovePending(p.pendingByName ?? ''), style: sem.warning),
             ],
             if (!p.movePending && decision != null) ...[
               const SizedBox(height: Space.s8),
               _Note(
-                icon: decision['decision'] == 'approve' ? Icons.check_circle_rounded : Icons.cancel_rounded,
+                icon: decision['decision'] == 'approve' ? AloIcons.check_circle_rounded : AloIcons.cancel_rounded,
                 text: decision['decision'] == 'approve' ? l.placeMoveApproved : l.placeMoveRejected((decision['reason'] as String?) ?? ''),
                 style: decision['decision'] == 'approve' ? sem.success : sem.danger,
               ),
             ],
-            if (error != null) ...[const SizedBox(height: Space.s8), _Note(icon: Icons.error_rounded, text: error, style: sem.danger)],
+            if (error != null) ...[const SizedBox(height: Space.s8), _Note(icon: AloIcons.error_rounded, text: error, style: sem.danger)],
             const SizedBox(height: Space.s16),
             Wrap(spacing: Space.s12, runSpacing: Space.s8, children: [
               if (mine)
@@ -338,7 +339,7 @@ class PlaceDetailsSheet extends ConsumerWidget {
                     Navigator.of(context).pop();
                     showModalBottomSheet<void>(context: context, isScrollControlled: true, showDragHandle: true, builder: (_) => PlaceEditorSheet(place: p));
                   },
-                  icon: const Icon(Icons.edit_rounded),
+                  icon: const Icon(AloIcons.edit_rounded),
                   label: Text(l.placeEdit),
                 ),
               if (manage && !p.createFailed)
@@ -349,7 +350,7 @@ class PlaceDetailsSheet extends ConsumerWidget {
                     Navigator.of(context).pop();
                     context.push('/places/${Uri.encodeComponent(p.id)}/move');
                   },
-                  icon: const Icon(Icons.open_with_rounded),
+                  icon: const Icon(AloIcons.open_with_rounded),
                   label: Text(manage ? l.placeMoveNow : l.placeRequestMove),
                 ),
             ]),
@@ -464,7 +465,7 @@ class _PlaceMoveScreenState extends ConsumerState<PlaceMoveScreen> {
               ],
             ),
             // The fixed pin in the middle: the map moves under it.
-            IgnorePointer(child: Center(child: Padding(padding: const EdgeInsets.only(bottom: 40), child: Icon(Icons.location_on_rounded, size: 48, color: sem.warning.fg)))),
+            IgnorePointer(child: Center(child: Padding(padding: const EdgeInsets.only(bottom: 40), child: Icon(AloIcons.location_on_rounded, size: 48, color: sem.warning.fg)))),
           ]),
         ),
         SafeArea(
@@ -481,7 +482,7 @@ class _PlaceMoveScreenState extends ConsumerState<PlaceMoveScreen> {
                 key: const Key('place-move-send'),
                 style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(Sizes.minTarget)),
                 onPressed: tooShort || _busy ? null : () => _send(p, to, direct: direct),
-                icon: Icon(direct ? Icons.check_rounded : Icons.send_rounded),
+                icon: Icon(direct ? AloIcons.check_rounded : AloIcons.send_rounded),
                 label: BusyLabel(busy: _busy, label: tooShort ? l.placeMoveDragFirst : direct ? l.placeMoveNowSave : l.placeMoveSend),
               ),
             ]),

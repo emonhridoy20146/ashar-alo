@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -28,7 +29,7 @@ class VisitSuggestionCard extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
-            Icon(Icons.place_rounded, color: cs.primary),
+            Icon(AloIcons.place_rounded, color: cs.primary),
             const SizedBox(width: Space.s8),
             Expanded(child: Text(l.visitSuggestTitle(s.customerName), style: t.titleMedium)),
           ]),
@@ -41,7 +42,7 @@ class VisitSuggestionCard extends ConsumerWidget {
               TextButton(onPressed: () => ref.read(locationTrackerProvider).dismissSuggestion(), child: Text(l.visitSuggestNo)),
               const SizedBox(width: Space.s8),
               FilledButton.icon(
-                icon: const Icon(Icons.how_to_reg_rounded),
+                icon: const Icon(AloIcons.how_to_reg_rounded),
                 label: Text(l.visitSuggestYes),
                 onPressed: () {
                   ref.read(locationTrackerProvider).dismissSuggestion();
@@ -76,7 +77,7 @@ class TrackingStatusCard extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
-            Icon(s.running ? Icons.my_location_rounded : Icons.location_disabled_rounded, color: tone.fg),
+            Icon(s.running ? AloIcons.my_location_rounded : AloIcons.location_disabled_rounded, color: tone.fg),
             const SizedBox(width: Space.s8),
             Expanded(child: Text(l.trackingTitle, style: t.titleMedium)),
           ]),
@@ -92,7 +93,7 @@ class TrackingStatusCard extends ConsumerWidget {
           ],
           if (s.fellBack) ...[
             const SizedBox(height: Space.s12),
-            InfoBanner(icon: Icons.info_outline_rounded, tone: BannerTone.warning, text: l.trackingFallback),
+            InfoBanner(icon: AloIcons.info_outline_rounded, tone: BannerTone.warning, text: l.trackingFallback),
           ],
           // FR-M-078: the same health line as on Today, and the way to the background set-up.
           if (ref.watch(trackingIssueProvider) != null) ...[const SizedBox(height: Space.s12), const TrackingHealthBanner()],
@@ -100,7 +101,7 @@ class TrackingStatusCard extends ConsumerWidget {
           OutlinedButton.icon(
             key: const Key('tracking-setup-entry'),
             onPressed: () => context.push('/location/background-setup'),
-            icon: const Icon(Icons.settings_suggest_rounded),
+            icon: const Icon(AloIcons.settings_suggest_rounded),
             label: Text(l.trackSetupEntry),
           ),
         ],

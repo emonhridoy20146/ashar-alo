@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -57,7 +58,7 @@ final collectionsManifest = FeatureManifest(
       order: 0,
       primary: true,
       permission: Perm.collectionRecord,
-      icon: Icons.payments_rounded,
+      icon: AloIcons.payments_rounded,
       label: (c) => AppLocalizations.of(c).actionCollect,
       onTap: (c, ref, x) => c.push('/collect/${x.customerId}'),
     ),
@@ -76,19 +77,19 @@ final collectionsManifest = FeatureManifest(
             for (final r in rows)
               TimelineEntry(
                 at: r.recordedAt,
-                icon: Icons.payments_rounded,
+                icon: AloIcons.payments_rounded,
                 title: l.timelineCollection(f.money(r.amountPoisha)),
                 subtitle: [f.dateTime(r.recordedAt), r.receiptNo, if (myName != null) l.timelineCollector(myName), if (r.previousAmountPoisha != null) l.collectionEditedWas(f.money(r.previousAmountPoisha!)), if (r.voidedKind == 'admin' && r.voidedByName != null) l.collectionVoidedBy(r.voidedByName!), if (r.voidedReason != null && r.voidedReason!.isNotEmpty) r.voidedReason!].join(' · '),
                 statusChip: Builder(builder: (c) => collectionStatusChip(c, r.status, r.syncState, voidedKind: r.voidedKind, depositId: r.depositId)),
                 // FR-M-050: the receipt of this collection, to show, send or print again
                 trailing: Builder(
-                  builder: (c) => TextButton.icon(onPressed: () => c.push('/receipt/${r.clientId}'), icon: const Icon(Icons.receipt_long_rounded), label: Text(l.receiptView)),
+                  builder: (c) => TextButton.icon(onPressed: () => c.push('/receipt/${r.clientId}'), icon: const Icon(AloIcons.receipt_long_rounded), label: Text(l.receiptView)),
                 ),
               ),
             for (final o in others)
               TimelineEntry(
                 at: o.at,
-                icon: Icons.payments_rounded,
+                icon: AloIcons.payments_rounded,
                 title: l.timelineCollection(f.money(o.amountPoisha ?? 0)),
                 subtitle: [f.dateTime(o.at), l.timelineCollector(o.staffName), if (o.status == 'voided' || o.status == 'resolved_voided') (o.voidedKind == 'admin' ? l.statusVoidedByOffice : l.collectionDeletedTag)].join(' · '),
               ),
@@ -108,6 +109,6 @@ class _ReceiptsLowBanner extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final n = ref.watch(receiptsRemainingProvider).value;
     if (n == null || n >= receiptLowWater) return const SizedBox.shrink();
-    return InfoBanner(icon: Icons.receipt_long_rounded, tone: BannerTone.warning, text: AppLocalizations.of(context).todayReceiptsLow(ref.watch(fmtProvider).num(n)));
+    return InfoBanner(icon: AloIcons.receipt_long_rounded, tone: BannerTone.warning, text: AppLocalizations.of(context).todayReceiptsLow(ref.watch(fmtProvider).num(n)));
   }
 }

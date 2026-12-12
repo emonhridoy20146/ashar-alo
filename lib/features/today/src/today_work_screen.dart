@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -75,7 +76,6 @@ class _TodayWorkState extends ConsumerState<TodayWorkScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final f = ref.watch(fmtProvider);
-    final cs = Theme.of(context).colorScheme;
     final sem = context.semanticColors;
     final sc = context.statusColors;
     final lang = Localizations.localeOf(context).languageCode;
@@ -93,14 +93,12 @@ class _TodayWorkState extends ConsumerState<TodayWorkScreen> {
         : const <ColleagueActivityRow>[];
 
     return Scaffold(
-      backgroundColor: cs.surfaceContainerLowest,
       body: PullToRefresh(
         child: CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
             SliverAppBar(
               pinned: true,
-              backgroundColor: cs.surfaceContainer,
               title: Text(
                 date == today ? l.todayWorkBtn : f.date(date, withYear: true),
               ),
@@ -109,14 +107,14 @@ class _TodayWorkState extends ConsumerState<TodayWorkScreen> {
                   tooltip: l.workPrevDay,
                   onPressed: () =>
                       setState(() => _show(shiftBusinessDate(date, -1))),
-                  icon: const Icon(Icons.chevron_left_rounded),
+                  icon: const Icon(AloIcons.chevron_left_rounded),
                 ),
                 IconButton(
                   tooltip: l.workNextDay,
                   onPressed: date.compareTo(today) >= 0
                       ? null
                       : () => setState(() => _show(shiftBusinessDate(date, 1))),
-                  icon: const Icon(Icons.chevron_right_rounded),
+                  icon: const Icon(AloIcons.chevron_right_rounded),
                 ),
               ],
             ),
@@ -133,12 +131,12 @@ class _TodayWorkState extends ConsumerState<TodayWorkScreen> {
                   segments: [
                     ButtonSegment(
                       value: false,
-                      icon: const Icon(Icons.person_rounded),
+                      icon: const Icon(AloIcons.person_rounded),
                       label: Text(l.workTabMine),
                     ),
                     ButtonSegment(
                       value: true,
-                      icon: const Icon(Icons.groups_rounded),
+                      icon: const Icon(AloIcons.groups_rounded),
                       label: Text(l.workTabTeam),
                     ),
                   ],
@@ -152,7 +150,7 @@ class _TodayWorkState extends ConsumerState<TodayWorkScreen> {
                 SliverFillRemaining(
                   hasScrollBody: false,
                   child: EmptyState(
-                    icon: Icons.groups_rounded,
+                    icon: AloIcons.groups_rounded,
                     title: l.teamEmptyTitle,
                     body: l.teamEmptyBody,
                   ),
@@ -203,25 +201,25 @@ class _TodayWorkState extends ConsumerState<TodayWorkScreen> {
                     runSpacing: Space.s8,
                     children: [
                       _StatChip(
-                        icon: Icons.directions_walk_rounded,
+                        icon: AloIcons.directions_walk_rounded,
                         text: '${l.todayVisits}: ${f.num(sum.visits)}',
                         style: sem.info,
                       ),
                       _StatChip(
-                        icon: Icons.payments_rounded,
+                        icon: AloIcons.payments_rounded,
                         text: '${l.workPosted}: ${f.money(sum.postedPoisha)}',
                         style: sc.of(AppStatus.paid),
                       ),
                       if (sum.pendingPoisha > 0)
                         _StatChip(
-                          icon: Icons.cloud_upload_outlined,
+                          icon: AloIcons.cloud_upload_outlined,
                           text:
                               '${l.perfPendingErp}: ${f.money(sum.pendingPoisha)}',
                           style: sc.of(AppStatus.pending),
                         ),
                       if (sum.promises > 0)
                         _StatChip(
-                          icon: Icons.handshake_rounded,
+                          icon: AloIcons.handshake_rounded,
                           text: '${l.workPromises}: ${f.num(sum.promises)}',
                           style: sc.of(AppStatus.promised),
                         ),
@@ -233,7 +231,7 @@ class _TodayWorkState extends ConsumerState<TodayWorkScreen> {
                 SliverFillRemaining(
                   hasScrollBody: false,
                   child: EmptyState(
-                    icon: Icons.work_history_rounded,
+                    icon: AloIcons.work_history_rounded,
                     title: l.workEmptyTitle,
                     body: l.workEmptyBody,
                   ),

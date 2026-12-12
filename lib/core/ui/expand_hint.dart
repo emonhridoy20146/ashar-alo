@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
@@ -31,7 +32,7 @@ class ExpandHint extends StatelessWidget {
               AnimatedRotation(
                 turns: open ? 0.5 : 0,
                 duration: const Duration(milliseconds: 180),
-                child: Icon(Icons.expand_more_rounded, size: 20, color: fg),
+                child: Icon(AloIcons.expand_more_rounded, size: 20, color: fg),
               ),
             ],
           ),

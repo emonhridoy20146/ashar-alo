@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -71,7 +72,7 @@ class LateTodayLine extends ConsumerWidget {
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           Row(mainAxisSize: MainAxisSize.min, children: [
-            Icon(Icons.schedule_rounded, size: 18, color: tone.fg),
+            Icon(AloIcons.schedule_rounded, size: 18, color: tone.fg),
             const SizedBox(width: Space.s4),
             Flexible(child: Text(text, style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: tone.fg, fontWeight: FontWeight.w600))),
           ]),
@@ -136,10 +137,10 @@ class LateSummaryCard extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
-            Icon(deducted ? Icons.warning_amber_rounded : Icons.schedule_rounded, size: 20, color: tone.fg),
+            Icon(deducted ? AloIcons.warning_amber_rounded : AloIcons.schedule_rounded, size: 20, color: tone.fg),
             const SizedBox(width: Space.s8),
             Expanded(child: Text('${l.lateSummaryTitle} · ${f.month(view.month)}', style: t.labelLarge!.copyWith(color: tone.fg))),
-            if (onTap != null) Icon(Icons.chevron_right_rounded, color: tone.fg),
+            if (onTap != null) Icon(AloIcons.chevron_right_rounded, color: tone.fg),
           ]),
           const SizedBox(height: Space.s4),
           Text(headline, style: t.titleSmall!.copyWith(color: tone.fg, fontWeight: FontWeight.w700)),
@@ -152,7 +153,7 @@ class LateSummaryCard extends ConsumerWidget {
           if (!view.fromServer) ...[
             const SizedBox(height: Space.s8),
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Icon(Icons.cloud_off_rounded, size: 18, color: cs.onSurfaceVariant),
+              Icon(AloIcons.cloud_off_rounded, size: 18, color: cs.onSurfaceVariant),
               const SizedBox(width: Space.s4),
               Expanded(child: Text(l.monthEstimate, style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant))),
             ]),

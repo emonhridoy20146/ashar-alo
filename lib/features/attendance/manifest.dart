@@ -1,6 +1,6 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_ui/material_ui.dart' show Icons;
 
 import '../../core/feature/feature_manifest.dart';
 import '../../core/providers.dart' show serverSettingsProvider;
@@ -50,7 +50,7 @@ final attendanceManifest = FeatureManifest(
     QuickActionDef(
       id: 'attendance',
       order: 10,
-      icon: Icons.work_history_rounded,
+      icon: AloIcons.work_history_rounded,
       tone: ActionTone.brand,
       label: (l) => l.attendanceBtn,
       route: '/attendance',
@@ -62,7 +62,7 @@ final attendanceManifest = FeatureManifest(
         return QuickActionState(done: given, label: given ? l.attTileDone : l.attTilePending);
       },
     ),
-    QuickActionDef(id: 'leave', order: 90, icon: Icons.beach_access_rounded, tone: ActionTone.amber, label: (l) => l.leaveTitle, route: '/attendance/leave', permission: Perm.leaveRequest),
+    QuickActionDef(id: 'leave', order: 90, icon: AloIcons.beach_access_rounded, tone: ActionTone.amber, label: (l) => l.leaveTitle, route: '/attendance/leave', permission: Perm.leaveRequest),
   ],
   settingsRows: [
     // The office's duty hours as the server sent them (FR-M-047), and the way to holidays and my shift.
@@ -70,7 +70,7 @@ final attendanceManifest = FeatureManifest(
       id: 'calendar',
       section: SettingsSection.work,
       order: 20,
-      icon: Icons.calendar_month_rounded,
+      icon: AloIcons.calendar_month_rounded,
       tone: ActionTone.amber,
       title: (l) => l.calendarTitle,
       hint: (l) => l.settingsCalendarHint,

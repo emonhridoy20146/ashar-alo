@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'dart:async';
 
 import 'package:drift/drift.dart' hide Column;
@@ -27,12 +28,12 @@ String callOutcomeLabel(AppLocalizations l, String o) => switch (o) {
     };
 
 IconData callOutcomeIcon(String? o) => switch (o) {
-      'connected' => Icons.call_rounded,
-      'no_answer' => Icons.phone_missed_rounded,
-      'busy' => Icons.phone_locked_rounded,
-      'switched_off' => Icons.phone_disabled_rounded,
-      'wrong_number' => Icons.wrong_location_rounded,
-      _ => Icons.call_made_rounded,
+      'connected' => AloIcons.call_rounded,
+      'no_answer' => AloIcons.phone_missed_rounded,
+      'busy' => AloIcons.phone_locked_rounded,
+      'switched_off' => AloIcons.phone_disabled_rounded,
+      'wrong_number' => AloIcons.wrong_location_rounded,
+      _ => AloIcons.call_made_rounded,
     };
 
 class ContactAttemptPullHandler implements PullHandler {

@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -130,7 +131,7 @@ class CustomerWorkRow extends ConsumerWidget {
             if (promisedBy != null && marker != PromiseMarker.none) ...[
               const SizedBox(height: Space.s4),
               Row(children: [
-                Icon(Icons.handshake_rounded, size: 18, color: sc.of(AppStatus.promised).fg),
+                Icon(AloIcons.handshake_rounded, size: 18, color: sc.of(AppStatus.promised).fg),
                 const SizedBox(width: Space.s4),
                 Expanded(child: Text(l.promisedBy(promisedBy), key: const Key('work-row-promised-by'), style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant))),
               ]),
@@ -155,7 +156,7 @@ class OpenDetailsArrow extends StatelessWidget {
         height: 40,
         decoration: BoxDecoration(color: cs.secondaryContainer, shape: BoxShape.circle),
         alignment: Alignment.center,
-        child: Icon(Icons.chevron_right_rounded, size: 28, color: cs.onSecondaryContainer),
+        child: Icon(AloIcons.chevron_right_rounded, size: 28, color: cs.onSecondaryContainer),
       ),
     );
   }

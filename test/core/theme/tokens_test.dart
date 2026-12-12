@@ -35,7 +35,7 @@ void main() {
     expect(hex(dark.bg), j['bgDark'], reason: '$name bgDark');
   }
 
-  test('tokens are v1.4', () => expect(json['version'], '1.4.0'));
+  test('tokens are Alo v2.0', () => expect(json['version'], '2.0.0'));
 
   test('brand, neutral, dark and payment method colours equal the JSON', () {
     const brand = {50: Brand.c50, 100: Brand.c100, 200: Brand.c200, 300: Brand.c300, 400: Brand.c400, 500: Brand.c500, 600: Brand.c600, 700: Brand.c700, 800: Brand.c800, 900: Brand.c900, 950: Brand.c950};

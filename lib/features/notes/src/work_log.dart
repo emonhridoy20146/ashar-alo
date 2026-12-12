@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:drift/drift.dart' hide Column;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,6 +18,6 @@ Stream<List<WorkLogEntry>> watchNoteWorkLog(BuildContext context, WidgetRef ref,
   return (db.select(db.notes)..where((t) => t.createdAt.isBiggerOrEqualValue(from) & t.createdAt.isSmallerThanValue(to))).watch().map((rows) => [
         for (final n in rows)
           if (n.authorId == null || n.authorId == me)
-            WorkLogEntry(at: n.createdAt, kind: WorkKind.note, icon: Icons.sticky_note_2_rounded, title: n.body, customerId: n.customerId),
+            WorkLogEntry(at: n.createdAt, kind: WorkKind.note, icon: AloIcons.sticky_note_2_rounded, title: n.body, customerId: n.customerId),
       ]);
 }

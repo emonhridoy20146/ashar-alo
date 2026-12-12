@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:material_ui/material_ui.dart';
@@ -54,14 +55,14 @@ Future<void> showActionLocationDialog(BuildContext context, ActionLocationBlock 
     context: context,
     builder: (c) => AlertDialog(
       key: const Key('action-location-dialog'),
-      icon: const Icon(Icons.location_off_rounded),
+      icon: const Icon(AloIcons.location_off_rounded),
       title: Text(l.actionLocationTitle),
       content: Text(actionLocationMessage(l, block)),
       actions: [
         TextButton(onPressed: () => Navigator.of(c).pop(), child: Text(l.actionCancel)),
         switch (block) {
           ActionLocationBlock.locationOff => FilledButton.icon(
-              icon: const Icon(Icons.gps_fixed_rounded),
+              icon: const Icon(AloIcons.gps_fixed_rounded),
               onPressed: () async {
                 Navigator.of(c).pop();
                 await turnOnGps();

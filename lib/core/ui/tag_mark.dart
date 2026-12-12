@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
@@ -9,13 +10,13 @@ import '../theme/tokens.dart';
 /// Icon of a bad-tag kind (design guide §2 `status.tag.*`): the same glyphs the app already uses for the
 /// same thing (runaway and refused visits, the mock-location shield, the broken-promise heart, the tag flag).
 IconData tagKindIcon(TagKind k) => switch (k) {
-      TagKind.absconded => Icons.directions_run_rounded,
-      TagKind.legal => Icons.gavel_rounded,
-      TagKind.refusedToPay => Icons.block_rounded,
-      TagKind.other => Icons.flag_rounded,
-      TagKind.fraudSuspected => Icons.gpp_maybe_rounded,
-      TagKind.brokenPromise => Icons.heart_broken_rounded,
-      TagKind.planEndedUnpaid => Icons.event_busy_rounded,
+      TagKind.absconded => AloIcons.directions_run_rounded,
+      TagKind.legal => AloIcons.gavel_rounded,
+      TagKind.refusedToPay => AloIcons.block_rounded,
+      TagKind.other => AloIcons.flag_rounded,
+      TagKind.fraudSuspected => AloIcons.gpp_maybe_rounded,
+      TagKind.brokenPromise => AloIcons.heart_broken_rounded,
+      TagKind.planEndedUnpaid => AloIcons.event_busy_rounded,
     };
 
 /// The short word on the chip, the same words as the tag sheet's options.

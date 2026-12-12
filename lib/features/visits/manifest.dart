@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -25,7 +26,7 @@ final visitsManifest = FeatureManifest(
       id: 'visit',
       order: 10,
       permission: Perm.visitRecord,
-      icon: Icons.where_to_vote_rounded,
+      icon: AloIcons.where_to_vote_rounded,
       label: (c) => AppLocalizations.of(c).actionVisit,
       onTap: (c, ref, x) => c.push('/visit/${x.customerId}'),
     ),

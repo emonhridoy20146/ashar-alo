@@ -1,181 +1,190 @@
 {
-  "version": "1.4.0",
-  "source": "admin-web/docs/03-design-guide.md §2 (canonical); must equal staff-app copy",
+  "version": "2.0.0",
+  "source": "ashar-alo/docs/03-design-guide.md §2 (Alo tokens v2, own to this app since ADR-MF-020)",
   "color": {
     "brand": {
-      "50": "#EAF7F0",
-      "100": "#D2EFDF",
-      "200": "#A6DFC0",
-      "300": "#72C99C",
-      "400": "#3FAE78",
-      "500": "#1F925E",
-      "600": "#13784C",
-      "700": "#0F603D",
-      "800": "#0D4C31",
-      "900": "#0B3E29",
-      "950": "#062317"
+      "50": "#EEF7F2",
+      "100": "#DCEFE6",
+      "200": "#B5DDCB",
+      "300": "#84C5AB",
+      "400": "#4FA688",
+      "500": "#26856A",
+      "600": "#0F5B48",
+      "700": "#0C4A3B",
+      "800": "#0A3A2E",
+      "900": "#082C23",
+      "950": "#041A14"
+    },
+    "lamp": {
+      "fg": "#2A1A00",
+      "bg": "#F2A20C",
+      "tint": "#FCEFCF",
+      "fgDark": "#2A1A00",
+      "bgDark": "#FFC04A",
+      "tintDark": "#3A2A08",
+      "note": "Marigold accent: collect action, sunrise, brand mark only."
     },
     "neutral": {
-      "0": "#FFFFFF",
-      "25": "#FBFCFD",
-      "50": "#F6F7F9",
-      "100": "#EDEFF3",
-      "200": "#DDE1E8",
-      "300": "#C4CAD4",
-      "400": "#98A1B0",
-      "500": "#6B7587",
-      "600": "#4D5666",
-      "700": "#374050",
-      "800": "#232A36",
-      "900": "#151A23",
-      "950": "#0B0E14"
+      "0": "#FFFDF8",
+      "25": "#FDFAF3",
+      "50": "#FBF7EF",
+      "100": "#F3EDE0",
+      "200": "#E6DDCB",
+      "300": "#CFC4AD",
+      "400": "#9A8D74",
+      "500": "#7A6F5C",
+      "600": "#655B4A",
+      "700": "#4A4337",
+      "800": "#332E25",
+      "900": "#1F1B14",
+      "950": "#12100B"
     },
     "semantic": {
       "success": {
-        "fg": "#166534",
-        "bg": "#E8F6EC",
-        "fgDark": "#4ADE80",
-        "bgDark": "#0F2A1A"
+        "fg": "#1E6B3A",
+        "bg": "#E4F2E6",
+        "fgDark": "#7BD694",
+        "bgDark": "#12301B"
       },
       "warning": {
-        "fg": "#92400E",
-        "bg": "#FEF3C7",
-        "fgDark": "#FBBF24",
-        "bgDark": "#2E2208"
+        "fg": "#7A4B00",
+        "bg": "#FBEFD2",
+        "fgDark": "#F5C26B",
+        "bgDark": "#33260A"
       },
       "danger": {
-        "fg": "#B91C1C",
-        "bg": "#FDECEC",
-        "fgDark": "#F87171",
-        "bgDark": "#2D1212"
+        "fg": "#B3261E",
+        "bg": "#FBE9E5",
+        "fgDark": "#FF8A7A",
+        "bgDark": "#3A1612"
       },
       "info": {
-        "fg": "#0369A1",
-        "bg": "#E6F4FB",
-        "fgDark": "#38BDF8",
-        "bgDark": "#0B2230"
+        "fg": "#0B5F73",
+        "bg": "#E0F1F4",
+        "fgDark": "#6FCBE0",
+        "bgDark": "#0C2B33"
       }
     },
     "status": {
       "overdue": {
-        "fg": "#C62828",
-        "bg": "#FDECEC",
-        "fgDark": "#F87171",
-        "bgDark": "#2D1212",
+        "fg": "#B3261E",
+        "bg": "#FBE9E5",
+        "fgDark": "#FF8A7A",
+        "bgDark": "#3A1612",
         "icon": "clock-alert"
       },
       "dueToday": {
-        "fg": "#92400E",
-        "bg": "#FEF3C7",
-        "fgDark": "#FBBF24",
-        "bgDark": "#2E2208",
+        "fg": "#7A4B00",
+        "bg": "#FBEFD2",
+        "fgDark": "#F5C26B",
+        "bgDark": "#33260A",
         "icon": "calendar-clock"
       },
       "promised": {
-        "fg": "#6D28D9",
-        "bg": "#F1EAFE",
-        "fgDark": "#A78BFA",
-        "bgDark": "#1F1536",
+        "fg": "#2F4B8F",
+        "bg": "#E6ECF8",
+        "fgDark": "#9DB6F5",
+        "bgDark": "#172444",
         "icon": "handshake"
       },
       "current": {
-        "fg": "#2C44CC",
-        "bg": "#EEF3FF",
-        "fgDark": "#7C93FA",
-        "bgDark": "#141B3D",
+        "fg": "#0F5B48",
+        "bg": "#EEF7F2",
+        "fgDark": "#7FD1B0",
+        "bgDark": "#10261F",
         "icon": "circle-dot"
       },
       "paid": {
-        "fg": "#166534",
-        "bg": "#E8F6EC",
-        "fgDark": "#4ADE80",
-        "bgDark": "#0F2A1A",
+        "fg": "#1E6B3A",
+        "bg": "#E4F2E6",
+        "fgDark": "#7BD694",
+        "bgDark": "#12301B",
         "icon": "badge-check"
       },
       "badSuggested": {
-        "fg": "#C2410C",
-        "bg": "#FFF1E8",
-        "border": "dashed #C2410C",
-        "fgDark": "#FB923C",
-        "bgDark": "#2E1A0C",
+        "fg": "#8A3A12",
+        "bg": "#FBE8DC",
+        "border": "dashed #8A3A12",
+        "fgDark": "#F5A37A",
+        "bgDark": "#3A1E10",
         "icon": "flag-outline"
       },
       "tagged": {
         "fg": "#FFFFFF",
-        "bg": "#7F1D1D",
+        "bg": "#7A1712",
         "fgDark": "#FFFFFF",
-        "bgDark": "#B91C1C",
+        "bgDark": "#B3261E",
         "icon": "flag-filled"
       },
       "pending": {
-        "fg": "#475569",
-        "bg": "#EEF1F5",
-        "fgDark": "#A9B1BF",
-        "bgDark": "#1A2030",
+        "fg": "#5B5445",
+        "bg": "#EFE9DB",
+        "fgDark": "#CFC7B2",
+        "bgDark": "#2B2A22",
         "icon": "cloud-upload"
       },
       "mock": {
-        "fg": "#9D174D",
-        "bg": "#FCE7F3",
-        "fgDark": "#F472B6",
-        "bgDark": "#2E1020",
+        "fg": "#8E1F5A",
+        "bg": "#F8E4EE",
+        "fgDark": "#F08DBD",
+        "bgDark": "#341426",
         "icon": "shield-alert"
       },
       "returned": {
-        "fg": "#0F766E",
-        "bg": "#E3F5F2",
-        "fgDark": "#2DD4BF",
-        "bgDark": "#0B2624",
+        "fg": "#0B5F73",
+        "bg": "#E0F1F4",
+        "fgDark": "#6FCBE0",
+        "bgDark": "#0C2B33",
         "icon": "package-return"
       },
       "tag": {
         "absconded": {
-          "fg": "#7F1D1D",
-          "bg": "#FBDADA",
-          "fgDark": "#EF4444",
-          "bgDark": "#2D1212",
+          "fg": "#7A1712",
+          "bg": "#F6D5CF",
+          "fgDark": "#FF6B5A",
+          "bgDark": "#3A1612",
           "icon": "person-running"
         },
         "legal": {
-          "fg": "#991B1B",
-          "bg": "#FDE3E3",
-          "fgDark": "#F87171",
-          "bgDark": "#2D1212",
+          "fg": "#94201A",
+          "bg": "#F9DFDA",
+          "fgDark": "#FF8A7A",
+          "bgDark": "#3A1612",
           "icon": "gavel"
         },
         "refused_to_pay": {
-          "fg": "#B91C1C",
-          "bg": "#FDECEC",
-          "fgDark": "#FCA5A5",
-          "bgDark": "#2D1212",
+          "fg": "#B3261E",
+          "bg": "#FBE9E5",
+          "fgDark": "#FFB3A8",
+          "bgDark": "#3A1612",
           "icon": "ban"
         },
         "other": {
-          "fg": "#D42020",
-          "bg": "#FEF2F2",
-          "fgDark": "#FECACA",
-          "bgDark": "#2D1212",
+          "fg": "#C4342B",
+          "bg": "#FCEFEC",
+          "fgDark": "#FFD2CA",
+          "bgDark": "#3A1612",
           "icon": "flag-filled"
         },
         "fraud_suspected": {
-          "fg": "#9D174D",
-          "bg": "#FCE7F3",
-          "fgDark": "#F472B6",
-          "bgDark": "#2E1020",
+          "fg": "#8E1F5A",
+          "bg": "#F8E4EE",
+          "fgDark": "#F08DBD",
+          "bgDark": "#341426",
           "icon": "shield-alert"
         },
         "repeated_broken_promise": {
-          "fg": "#6D28D9",
-          "bg": "#F1EAFE",
-          "fgDark": "#A78BFA",
-          "bgDark": "#1F1536",
+          "fg": "#2F4B8F",
+          "bg": "#E6ECF8",
+          "fgDark": "#9DB6F5",
+          "bgDark": "#172444",
           "icon": "heart-crack"
         },
         "plan_ended_unpaid": {
-          "fg": "#C2410C",
-          "bg": "#FFF1E8",
-          "fgDark": "#FB923C",
-          "bgDark": "#2E1A0C",
+          "fg": "#8A3A12",
+          "bg": "#FBE8DC",
+          "fgDark": "#F5A37A",
+          "bgDark": "#3A1E10",
           "icon": "calendar-x"
         },
         "note": "v1.3. Frame, icon and chip text = fg; chip tint = bg. Keys are the tag reasonCode of the contract, plus legal (the severity). absconded is also used for a latest visit outcome runaway and is drawn strongest (2 px frame, filled chip: fg as fill, bg as text). other = generic bad colour, also for unknown codes. Order when several apply: absconded, legal, reason."
@@ -183,136 +192,133 @@
     },
     "action": {
       "brand": {
-        "fg": "#0F603D",
-        "bg": "#D2EFDF",
-        "fgDark": "#6FD3A0",
-        "bgDark": "#0F2A1A"
+        "fg": "#0C4A3B",
+        "bg": "#DCEFE6",
+        "fgDark": "#7FD1B0",
+        "bgDark": "#12301B"
       },
       "teal": {
-        "fg": "#115E59",
-        "bg": "#D5F3F0",
-        "fgDark": "#5EEAD4",
-        "bgDark": "#0E2F2D"
+        "fg": "#0B5F73",
+        "bg": "#E0F1F4",
+        "fgDark": "#6FCBE0",
+        "bgDark": "#0C2B33"
       },
       "green": {
-        "fg": "#166534",
-        "bg": "#DDF3E4",
-        "fgDark": "#4ADE80",
-        "bgDark": "#0F2A1A"
+        "fg": "#1E6B3A",
+        "bg": "#E4F2E6",
+        "fgDark": "#7BD694",
+        "bgDark": "#12301B"
       },
       "violet": {
-        "fg": "#5B21B6",
-        "bg": "#EBE5FD",
-        "fgDark": "#C4B5FD",
-        "bgDark": "#251A45"
+        "fg": "#2F4B8F",
+        "bg": "#E6ECF8",
+        "fgDark": "#9DB6F5",
+        "bgDark": "#172444"
       },
       "amber": {
-        "fg": "#92400E",
-        "bg": "#FEF0C7",
-        "fgDark": "#FBBF24",
-        "bgDark": "#2E2208"
+        "fg": "#7A4B00",
+        "bg": "#FBEFD2",
+        "fgDark": "#F5C26B",
+        "bgDark": "#33260A"
       },
       "note": "v1.3. Tonal containers for shortcut icons: bg = the 40 px circle / square, fg = the icon. brand = duty and the office, teal = the field and people, green = money, violet = goals, amber = time and notices."
     },
     "dark": {
-      "background": "#0B0E14",
-      "surface": "#121722",
-      "raised": "#1A2030",
-      "border": "#262E3F",
-      "text": "#E7EAF0",
-      "textSecondary": "#A9B1BF",
-      "primary": "#7C93FA"
+      "background": "#12140F",
+      "surface": "#1A1D16",
+      "raised": "#23271E",
+      "border": "#34392D",
+      "text": "#EFEADD",
+      "textSecondary": "#B9B29F",
+      "primary": "#7FD1B0"
     },
     "chart": [
-      "#2C44CC",
-      "#0EA5A4",
-      "#F59E0B",
-      "#DB2777",
-      "#7C3AED",
-      "#65A30D",
-      "#0284C7",
-      "#EA580C"
+      "#0F5B48",
+      "#0B5F73",
+      "#F2A20C",
+      "#C2185B",
+      "#6A3FA0",
+      "#6B8E23",
+      "#2F4B8F",
+      "#D8590B"
     ],
     "paymentMethod": {
-      "cash": "#2C44CC",
-      "bkash": "#DB2777",
-      "nagad": "#EA580C",
-      "rocket": "#7C3AED",
-      "bank_transfer": "#0EA5A4",
-      "other_mobile": "#64748B"
+      "cash": "#0F5B48",
+      "bkash": "#C2185B",
+      "nagad": "#D8590B",
+      "rocket": "#6A3FA0",
+      "bank_transfer": "#0B5F73",
+      "other_mobile": "#655B4A"
     },
     "payState": {
       "bad": {
-        "pin": "#DC2626",
-        "fg": "#B91C1C",
-        "bg": "#FDECEC",
+        "pin": "#C4342B",
+        "fg": "#B3261E",
+        "bg": "#FBE9E5",
         "dark": {
-          "pin": "#EF4444",
-          "fg": "#F87171",
-          "bg": "#2D1212"
+          "pin": "#FF6B5A",
+          "fg": "#FF8A7A",
+          "bg": "#3A1612"
         }
       },
       "missedMany": {
-        "pin": "#EA580C",
-        "fg": "#C2410C",
-        "bg": "#FFF1E8",
+        "pin": "#D8590B",
+        "fg": "#8A3A12",
+        "bg": "#FBE8DC",
         "dark": {
-          "pin": "#F97316",
-          "fg": "#FB923C",
-          "bg": "#2E1A0C"
+          "pin": "#F08A4B",
+          "fg": "#F5A37A",
+          "bg": "#3A1E10"
         }
       },
       "missedOne": {
-        "pin": "#EAB308",
-        "fg": "#854D0E",
-        "bg": "#FEF9C3",
+        "pin": "#E0A800",
+        "fg": "#7A4B00",
+        "bg": "#FBEFD2",
         "dark": {
-          "pin": "#FACC15",
-          "fg": "#FDE047",
-          "bg": "#2E2A08"
+          "pin": "#F5C26B",
+          "fg": "#F5C26B",
+          "bg": "#33260A"
         }
       },
       "dueToday": {
-        "pin": "#2563EB",
-        "fg": "#1D4ED8",
-        "bg": "#E8F0FE",
+        "pin": "#0B7A8F",
+        "fg": "#0B5F73",
+        "bg": "#E0F1F4",
         "dark": {
-          "pin": "#60A5FA",
-          "fg": "#93C5FD",
-          "bg": "#0F1F3D"
+          "pin": "#6FCBE0",
+          "fg": "#6FCBE0",
+          "bg": "#0C2B33"
         }
       },
       "onTrack": {
-        "pin": "#16A34A",
-        "fg": "#166534",
-        "bg": "#E8F6EC",
+        "pin": "#2E8B4E",
+        "fg": "#1E6B3A",
+        "bg": "#E4F2E6",
         "dark": {
-          "pin": "#4ADE80",
-          "fg": "#4ADE80",
-          "bg": "#0F2A1A"
+          "pin": "#7BD694",
+          "fg": "#7BD694",
+          "bg": "#12301B"
         }
       },
       "paidOff": {
-        "pin": "#64748B",
-        "fg": "#475569",
-        "bg": "#EEF1F5",
+        "pin": "#655B4A",
+        "fg": "#5B5445",
+        "bg": "#EFE9DB",
         "dark": {
-          "pin": "#94A3B8",
-          "fg": "#A9B1BF",
-          "bg": "#1A2030"
+          "pin": "#B9B29F",
+          "fg": "#CFC7B2",
+          "bg": "#2B2A22"
         }
       }
     },
-    "pinShadow": "rgb(16 24 40 / 0.35)"
+    "pinShadow": "rgb(31 27 20 / 0.35)"
   },
   "font": {
-    "sans": [
-      "Inter",
-      "Noto Sans Bengali"
-    ],
-    "displayBn": "Hind Siliguri",
+    "display": "Anek Bangla",
+    "text": "Hind Siliguri",
     "mono": "JetBrains Mono",
-    "bnLineHeightMultiplier": 1.15
+    "minLineHeight": 1.35
   },
   "space": [
     0,
@@ -329,25 +335,25 @@
     64
   ],
   "radius": {
-    "xs": 4,
-    "sm": 6,
-    "md": 8,
-    "lg": 12,
-    "xl": 16,
-    "xxl": 28,
+    "xs": 6,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 22,
+    "xxl": 30,
     "full": 9999
   },
   "shadow": {
-    "sm": "0 1px 2px rgb(16 24 40 / 0.06), 0 1px 3px rgb(16 24 40 / 0.08)",
-    "md": "0 4px 12px -2px rgb(16 24 40 / 0.08), 0 2px 4px -2px rgb(16 24 40 / 0.04)",
-    "darkNote": "dark mode uses no shadow: depth comes from surface steps and the 1 px border"
+    "dock": "0 10px 28px -6px rgb(31 27 20 / 0.28), 0 2px 6px rgb(31 27 20 / 0.10)",
+    "lift": "0 -6px 24px -8px rgb(31 27 20 / 0.18)",
+    "darkNote": "dark mode uses no shadow: raised surface + 1 px border"
   },
   "motion": {
-    "fastMs": 120,
-    "baseMs": 200,
-    "slowMs": 300,
-    "standard": "cubic-bezier(.2,0,0,1)",
-    "emphasized": "cubic-bezier(.3,0,0,1)"
+    "fastMs": 140,
+    "baseMs": 240,
+    "slowMs": 420,
+    "standard": "cubic-bezier(.33,1,.68,1)",
+    "emphasized": "cubic-bezier(.22,1,.36,1)"
   },
   "touchTarget": {
     "appDp": 48,

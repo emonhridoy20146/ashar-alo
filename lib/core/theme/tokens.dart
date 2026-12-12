@@ -3,63 +3,77 @@ import 'dart:ui' show Brightness;
 import 'package:flutter/animation.dart';
 import 'package:flutter/painting.dart';
 
-/// Shared design tokens v1.4 (v1.1 added pay-state colours; v1.2 the `shadow.*` elevation tokens; v1.3 the
-/// bad-tag kinds `status.tag.*` and the quick-action tones `action.*`, both in `tag_colors.dart`; v1.4 the
-/// `status.returned` colour of returned invoices and the returned-product-customer marker, in `status_colors.dart`).
+/// Alo tokens v2.0 — the "খাতা ও আলো" design system (design guide §2, ADR-MF-020).
 ///
-/// Canonical source: admin-web/docs/03-design-guide.md §2 and
-/// docs/design-tokens.json. Values here MUST stay identical; the token test
-/// (`test/core/theme/tokens_test.dart`) compares them with the JSON file.
+/// These are Ashar Alo's own tokens: warm paper, pine ink, one marigold accent. They are no longer kept equal to
+/// admin-web or the Howlader staff-app. Canonical values: `docs/design-tokens.json`; the token test
+/// (`test/core/theme/tokens_test.dart`) compares this file with the JSON and checks contrast.
 abstract final class Brand {
-  static const c50 = Color(0xFFEAF7F0);
-  static const c100 = Color(0xFFD2EFDF);
-  static const c200 = Color(0xFFA6DFC0);
-  static const c300 = Color(0xFF72C99C);
-  static const c400 = Color(0xFF3FAE78);
-  static const c500 = Color(0xFF1F925E);
-  static const c600 = Color(0xFF13784C);
-  static const c700 = Color(0xFF0F603D);
-  static const c800 = Color(0xFF0D4C31);
-  static const c900 = Color(0xFF0B3E29);
-  static const c950 = Color(0xFF062317);
+  static const c50 = Color(0xFFEEF7F2);
+  static const c100 = Color(0xFFDCEFE6);
+  static const c200 = Color(0xFFB5DDCB);
+  static const c300 = Color(0xFF84C5AB);
+  static const c400 = Color(0xFF4FA688);
+  static const c500 = Color(0xFF26856A);
+
+  /// Pine: the primary ink (7.5 : 1 on paper).
+  static const c600 = Color(0xFF0F5B48);
+  static const c700 = Color(0xFF0C4A3B);
+  static const c800 = Color(0xFF0A3A2E);
+  static const c900 = Color(0xFF082C23);
+  static const c950 = Color(0xFF041A14);
 }
 
+/// Marigold "প্রদীপ": the one accent. Only the collect action, the sunrise and the brand mark use it; never a
+/// status, never text on paper.
+abstract final class Lamp {
+  static const ink = Color(0xFF2A1A00);
+  static const light = Color(0xFFF2A20C);
+  static const dark = Color(0xFFFFC04A);
+  static const tintLight = Color(0xFFFCEFCF);
+  static const tintDark = Color(0xFF3A2A08);
+
+  static Color of(Brightness b) => b == Brightness.dark ? dark : light;
+  static Color tintOf(Brightness b) => b == Brightness.dark ? tintDark : tintLight;
+}
+
+/// Paper: the warm neutral ramp. 50 is the page, 0 a sheet on it, 200 the ruled line, 900 the ink.
 abstract final class Neutral {
-  static const c0 = Color(0xFFFFFFFF);
-  static const c25 = Color(0xFFFBFCFD);
-  static const c50 = Color(0xFFF6F7F9);
-  static const c100 = Color(0xFFEDEFF3);
-  static const c200 = Color(0xFFDDE1E8);
-  static const c300 = Color(0xFFC4CAD4);
-  static const c400 = Color(0xFF98A1B0);
-  static const c500 = Color(0xFF6B7587);
-  static const c600 = Color(0xFF4D5666);
-  static const c700 = Color(0xFF374050);
-  static const c800 = Color(0xFF232A36);
-  static const c900 = Color(0xFF151A23);
-  static const c950 = Color(0xFF0B0E14);
+  static const c0 = Color(0xFFFFFDF8);
+  static const c25 = Color(0xFFFDFAF3);
+  static const c50 = Color(0xFFFBF7EF);
+  static const c100 = Color(0xFFF3EDE0);
+  static const c200 = Color(0xFFE6DDCB);
+  static const c300 = Color(0xFFCFC4AD);
+  static const c400 = Color(0xFF9A8D74);
+  static const c500 = Color(0xFF7A6F5C);
+  static const c600 = Color(0xFF655B4A);
+  static const c700 = Color(0xFF4A4337);
+  static const c800 = Color(0xFF332E25);
+  static const c900 = Color(0xFF1F1B14);
+  static const c950 = Color(0xFF12100B);
 }
 
-/// Dark-mode surface tokens (`color.dark`).
+/// Night: dark-mode surfaces (`color.dark`). Warm charcoal, never blue-black.
 abstract final class DarkTokens {
-  static const background = Color(0xFF0B0E14);
-  static const surface = Color(0xFF121722);
-  static const raised = Color(0xFF1A2030);
-  static const border = Color(0xFF262E3F);
-  static const text = Color(0xFFE7EAF0);
-  static const textSecondary = Color(0xFFA9B1BF);
-  static const primary = Color(0xFF7C93FA);
+  static const background = Color(0xFF12140F);
+  static const surface = Color(0xFF1A1D16);
+  static const raised = Color(0xFF23271E);
+  static const border = Color(0xFF34392D);
+  static const frame = Color(0xFF6F6A5A);
+  static const text = Color(0xFFEFEADD);
+  static const textSecondary = Color(0xFFB9B29F);
+  static const primary = Color(0xFF7FD1B0);
 }
 
-/// Payment method accent colours (`color.paymentMethod`). Brand-neutral
-/// glyphs only — no third-party logos.
+/// Payment method accent colours (`color.paymentMethod`). Glyphs only — no third-party logos.
 abstract final class MethodColors {
-  static const cash = Color(0xFF2C44CC);
-  static const bkash = Color(0xFFDB2777);
-  static const nagad = Color(0xFFEA580C);
-  static const rocket = Color(0xFF7C3AED);
-  static const bankTransfer = Color(0xFF0EA5A4);
-  static const otherMobile = Color(0xFF64748B);
+  static const cash = Color(0xFF0F5B48);
+  static const bkash = Color(0xFFC2185B);
+  static const nagad = Color(0xFFD8590B);
+  static const rocket = Color(0xFF6A3FA0);
+  static const bankTransfer = Color(0xFF0B5F73);
+  static const otherMobile = Color(0xFF655B4A);
 }
 
 /// 4-pt spacing scale.
@@ -78,19 +92,19 @@ abstract final class Space {
   static const s64 = 64.0;
 
   /// Screen side margin.
-  static const screen = s16;
+  static const screen = s20;
 
-  /// Gap between cards.
+  /// Gap between sheets.
   static const cardGap = s12;
 }
 
 abstract final class Radii {
-  static const xs = 4.0;
-  static const sm = 6.0;
-  static const md = 8.0;
-  static const lg = 12.0;
-  static const xl = 16.0;
-  static const xxl = 28.0;
+  static const xs = 6.0;
+  static const sm = 8.0;
+  static const md = 12.0;
+  static const lg = 16.0;
+  static const xl = 22.0;
+  static const xxl = 30.0;
   static const full = 9999.0;
 
   static const brXs = BorderRadius.all(Radius.circular(xs));
@@ -101,18 +115,23 @@ abstract final class Radii {
   static const brXxl = BorderRadius.all(Radius.circular(xxl));
 }
 
-/// Elevation shadows (`shadow.*`, tokens v1.2): soft, cool-grey ink
-/// `rgb(16 24 40)`. Light theme only — in dark mode depth comes from the
-/// surface steps and the 1 px border, so [of] returns no shadow there.
+/// Elevation (`shadow.*`): exactly two shadows, both warm ink `rgb(31 27 20)`. Sheets have none. Light theme only —
+/// in dark mode depth comes from the raised surface and its 1 px border, so [of] returns no shadow there.
 abstract final class Shadows {
-  static const sm = [
-    BoxShadow(color: Color(0x0F101828), offset: Offset(0, 1), blurRadius: 2),
-    BoxShadow(color: Color(0x14101828), offset: Offset(0, 1), blurRadius: 3),
+  /// The floating dock and the collect button.
+  static const dock = [
+    BoxShadow(color: Color(0x471F1B14), offset: Offset(0, 10), blurRadius: 28, spreadRadius: -6),
+    BoxShadow(color: Color(0x1A1F1B14), offset: Offset(0, 2), blurRadius: 6),
   ];
-  static const md = [
-    BoxShadow(color: Color(0x14101828), offset: Offset(0, 4), blurRadius: 12, spreadRadius: -2),
-    BoxShadow(color: Color(0x0A101828), offset: Offset(0, 2), blurRadius: 4, spreadRadius: -2),
+
+  /// Bottom sheets and menus.
+  static const lift = [
+    BoxShadow(color: Color(0x2E1F1B14), offset: Offset(0, -6), blurRadius: 24, spreadRadius: -8),
   ];
+
+  /// Kept names of the v1 scale: a sheet resting on paper has no shadow; [md] is the dock shadow.
+  static const sm = none;
+  static const md = dock;
   static const none = <BoxShadow>[];
 
   /// The shadow for [brightness]: [level] in light mode, none in dark mode.
@@ -120,11 +139,15 @@ abstract final class Shadows {
 }
 
 abstract final class Motion {
-  static const fast = Duration(milliseconds: 120);
-  static const base = Duration(milliseconds: 200);
-  static const slow = Duration(milliseconds: 300);
-  static const standard = Cubic(0.2, 0, 0, 1);
-  static const emphasized = Cubic(0.3, 0, 0, 1);
+  static const fast = Duration(milliseconds: 140);
+  static const base = Duration(milliseconds: 240);
+  static const slow = Duration(milliseconds: 420);
+
+  /// easeOutCubic: things arrive.
+  static const standard = Cubic(0.33, 1, 0.68, 1);
+
+  /// easeOutQuint: the sunrise and the success mark.
+  static const emphasized = Cubic(0.22, 1, 0.36, 1);
 }
 
 abstract final class Sizes {
@@ -135,7 +158,7 @@ abstract final class Sizes {
   static const primaryButton = 56.0;
 
   /// Two-line list row.
-  static const row2 = 72.0;
+  static const row2 = 68.0;
 
   /// Three-line list row with badges (customer tile).
   static const row3 = 88.0;
@@ -145,4 +168,8 @@ abstract final class Sizes {
 
   /// Camera shutter.
   static const shutter = 72.0;
+
+  /// Floating dock height and its collect button.
+  static const dock = 68.0;
+  static const dockAction = 64.0;
 }

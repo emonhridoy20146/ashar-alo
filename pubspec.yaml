@@ -54,26 +54,30 @@ flutter:
   uses-material-design: true
   generate: true
   fonts:
-    - family: Inter
+    - family: AnekBangla
       fonts:
-        - asset: assets/fonts/Inter-400.ttf
-          weight: 400
-        - asset: assets/fonts/Inter-500.ttf
+        - asset: assets/fonts/AnekBangla-500.ttf
           weight: 500
-        - asset: assets/fonts/Inter-600.ttf
+        - asset: assets/fonts/AnekBangla-600.ttf
           weight: 600
-        - asset: assets/fonts/Inter-700.ttf
+        - asset: assets/fonts/AnekBangla-700.ttf
           weight: 700
-    - family: NotoSansBengali
+    - family: HindSiliguri
       fonts:
-        - asset: assets/fonts/NotoSansBengali-400.ttf
+        - asset: assets/fonts/HindSiliguri-400.ttf
           weight: 400
-        - asset: assets/fonts/NotoSansBengali-500.ttf
+        - asset: assets/fonts/HindSiliguri-500.ttf
           weight: 500
-        - asset: assets/fonts/NotoSansBengali-600.ttf
+        - asset: assets/fonts/HindSiliguri-600.ttf
           weight: 600
-        - asset: assets/fonts/NotoSansBengali-700.ttf
+        - asset: assets/fonts/HindSiliguri-700.ttf
           weight: 700
+    - family: Phosphor
+      fonts:
+        - asset: assets/fonts/Phosphor-Regular.ttf
+    - family: PhosphorFill
+      fonts:
+        - asset: assets/fonts/Phosphor-Fill.ttf
     - family: JetBrainsMono
       fonts:
         - asset: assets/fonts/JetBrainsMono-500.ttf

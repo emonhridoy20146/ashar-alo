@@ -3,7 +3,7 @@
 Rules for AI coding agents. Read fully before changing anything.
 
 ## 1. What this repo is
-The field app of **Ashar Alo** (আশার আলো সার্বিক গ্রাম উন্নয়ন সমবায় সমিতি লিঃ), a microfinance cooperative that is a **separate business** from Howlader Electronics. Flutter (Dart 3), Android APK first, **offline-first**, Bangla default. It is an adaptation of the Howlader `staff-app` (copied at a pinned commit, see `docs/04-architecture.md §9`), not a fork that tracks it.
+The field app of **Ashar Alo** (আশার আলো সার্বিক গ্রাম উন্নয়ন সমবায় সমিতি লিঃ), a microfinance cooperative that is a **separate business** from Howlader Electronics. Flutter (Dart 3), Android APK first, **offline-first**, Bangla default. Its code began as a copy of the Howlader `staff-app` (pinned commit, `docs/04-architecture.md §9`); it is not a fork that tracks it and it has its own look (rule 11).
 
 It talks **only** to field-api under **`/api/v1/mf/...`** (+ FCM, map tiles, presigned storage URLs). It never calls a Howlader route (`/api/v1/customers`, `/api/v1/sync/...` etc.) and never uses a Howlader token. There is **no ERP**: field-api's `microfinance` module is the money truth for Ashar Alo.
 
@@ -20,7 +20,7 @@ Read first: `docs/01-system-analysis.md`, `docs/02-requirements.md`, `docs/03-de
 8. **Features:** `lib/features/<name>/`; import another feature only through its public barrel; prefer extension points (customer actions, Today cards, quick actions). `lib/app/features.dart` is the only feature list.
 9. **Permissions & flags:** check `mf.*` keys and `mf.module.*` flags from the server snapshot via `Can`/`PermissionService`; keys must exist in the MF permission catalog (`docs/02-requirements.md §4`, `tool/check_permissions.dart`). Hidden ≠ secure; handle 403 and 404.
 10. **Contract:** generated client from the pinned field-api `openapi.yaml`, MF tags only; never hand-edit `packages/mf_api_client`. Missing endpoint → it must be added to field-api first (contract first).
-11. **Design tokens:** use `core/theme` tokens and `StatusColors`; no raw colours or ad-hoc sizes; targets ≥ 48 dp; body ≥ 16 sp. Shared tokens (neutral, semantic, status, pay state, spacing, radius, motion) must stay identical to `admin-web/docs/03-design-guide.md §2`; only the Ashar Alo brand ramp differs (`docs/03-design-guide.md §2`).
+11. **Design system:** `docs/03-design-guide.md` v2 "খাতা ও আলো" is the only design source for the app (ADR-MF-020). Use `core/theme` tokens, `StatusColors` and `AloIcons` (never Material `Icons`, never raw colours or ad-hoc sizes); targets ≥ 48 dp; body ≥ 16 sp. The app must never look like the Howlader staff-app: no bordered card grids, no coloured top bar, no Material navigation bar; sheets, ledger rows, the dock. The tokens are this app's own (`docs/design-tokens.json` 2.x) and are **not** kept equal to admin-web or staff-app.
 12. **Strings:** all user-visible text in `app_bn.arb` + `app_en.arb` (`tool/check_l10n.dart`); Bangla default. Terms from the glossary in `docs/03-design-guide.md §7`.
 13. **Time:** use `core/time/clock.dart` (server-offset aware, Dhaka); no `DateTime.now()` in domain/application code.
 14. **Secrets:** none in the repo; `--dart-define-from-file` with git-ignored `.env` files; `.env.example` names only; signing keys and `google-services.json` only in CI secrets. The one committed config, `config/live.env`, holds public values only (URL, env, business).

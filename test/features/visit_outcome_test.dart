@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ashar_alo/features/visits/visits.dart';
@@ -28,7 +29,7 @@ void main() {
   });
 
   test('runaway has its own icon', () {
-    expect(outcomeIcon('runaway'), Icons.directions_run_rounded);
+    expect(outcomeIcon('runaway'), AloIcons.directions_run_rounded);
     expect(outcomeIcon('runaway'), isNot(outcomeIcon('other')));
   });
 

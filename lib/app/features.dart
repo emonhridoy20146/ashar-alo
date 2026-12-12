@@ -4,6 +4,7 @@ import '../features/attendance/attendance.dart';
 import '../features/auth/auth.dart';
 import '../features/collections/collections.dart';
 import '../features/customers/customers.dart';
+import '../features/khata/khata.dart';
 import '../features/location/location.dart';
 import '../features/map/map.dart';
 import '../features/notes/notes.dart';
@@ -40,6 +41,7 @@ List<FeatureManifest> buildFeatureManifests(SyncHandlerRegistry Function() regis
       placesManifest,
       samityManifest,
       reportsManifest,
+      khataManifest,
       syncManifest,
       settingsManifest,
     ];

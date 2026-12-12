@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -27,10 +28,10 @@ class _NotificationsMeEntry extends ConsumerWidget {
       onTap: () => context.push('/notifications'),
       child: ListTile(
         minTileHeight: 64,
-        leading: const Icon(Icons.notifications_rounded),
+        leading: const Icon(AloIcons.notifications_rounded),
         title: Text(l.notifTitle),
         subtitle: Text(l.notifMeSubtitle),
-        trailing: const Icon(Icons.chevron_right_rounded),
+        trailing: const Icon(AloIcons.chevron_right_rounded),
       ),
     );
   }

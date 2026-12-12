@@ -1,11 +1,11 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:ashar_alo/core/feature/feature_manifest.dart';
 
 /// FR-M-044: the bell counts what every feature says is waiting.
 void main() {
-  AppAlert alert(String id, AlertKind kind) => AppAlert(id: id, kind: kind, icon: Icons.circle, title: (_, _) => id);
+  AppAlert alert(String id, AlertKind kind) => AppAlert(id: id, kind: kind, icon: AloIcons.circle, title: (_, _) => id);
 
   test('alerts of every feature are listed in feature order', () {
     final c = ProviderContainer(overrides: [

@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -99,10 +100,10 @@ class _AdminScreenState extends ConsumerState<AdminScreen> {
               Text(l.officeAsOf(f.date('${o['date']}')), style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
             ],
             const SizedBox(height: Space.s16),
-            if (access.can(Perm.inboxView)) AdminLinkTile(icon: Icons.inbox_rounded, label: l.officeInbox, route: '/admin/inbox'),
-            if (access.can(Perm.locationView)) AdminLinkTile(icon: Icons.my_location_rounded, label: l.officeOnDuty, route: '/admin/on-duty'),
-            if (access.can(Perm.promiseView)) AdminLinkTile(icon: Icons.handshake_rounded, label: l.officeBrokenPromises, route: '/admin/broken-promises'),
-            if (access.can(Perm.customerLocationApprove)) AdminLinkTile(icon: Icons.pin_drop_rounded, label: l.officePins, route: '/admin/pins'),
+            if (access.can(Perm.inboxView)) AdminLinkTile(icon: AloIcons.inbox_rounded, label: l.officeInbox, route: '/admin/inbox'),
+            if (access.can(Perm.locationView)) AdminLinkTile(icon: AloIcons.my_location_rounded, label: l.officeOnDuty, route: '/admin/on-duty'),
+            if (access.can(Perm.promiseView)) AdminLinkTile(icon: AloIcons.handshake_rounded, label: l.officeBrokenPromises, route: '/admin/broken-promises'),
+            if (access.can(Perm.customerLocationApprove)) AdminLinkTile(icon: AloIcons.pin_drop_rounded, label: l.officePins, route: '/admin/pins'),
           ],
         ),
       ),

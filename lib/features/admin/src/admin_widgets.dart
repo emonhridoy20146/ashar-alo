@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -17,7 +18,7 @@ class AdminLinkTile extends StatelessWidget {
         child: AppCard(
           padding: EdgeInsets.zero,
           onTap: () => context.push(route),
-          child: ListTile(minTileHeight: 56, leading: Icon(icon), title: Text(label), trailing: const Icon(Icons.chevron_right_rounded)),
+          child: ListTile(minTileHeight: 56, leading: Icon(icon), title: Text(label), trailing: const Icon(AloIcons.chevron_right_rounded)),
         ),
       );
 }
@@ -31,15 +32,15 @@ class AdminErrorView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final (icon, title) = switch (error) {
-      AdminError.offline => (Icons.wifi_off_rounded, l.reportOffline),
-      AdminError.forbidden => (Icons.lock_outline_rounded, l.reportNotAllowed),
-      AdminError.failed => (Icons.error_outline_rounded, l.errorGeneric),
+      AdminError.offline => (AloIcons.wifi_off_rounded, l.reportOffline),
+      AdminError.forbidden => (AloIcons.lock_outline_rounded, l.reportNotAllowed),
+      AdminError.failed => (AloIcons.error_outline_rounded, l.errorGeneric),
     };
     return EmptyState(
       icon: icon,
       title: title,
       body: '',
-      action: error == AdminError.forbidden ? null : OutlinedButton.icon(onPressed: onRetry, icon: const Icon(Icons.refresh_rounded), label: Text(l.actionRetry)),
+      action: error == AdminError.forbidden ? null : OutlinedButton.icon(onPressed: onRetry, icon: const Icon(AloIcons.refresh_rounded), label: Text(l.actionRetry)),
     );
   }
 }

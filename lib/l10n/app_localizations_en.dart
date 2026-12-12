@@ -7714,4 +7714,78 @@ class AppLocalizationsEn extends AppLocalizations {
   String samityLineLabel(String name) {
     return 'Samity: $name';
   }
+
+  @override
+  String get navKhata => 'Ledger';
+
+  @override
+  String get navMore => 'More';
+
+  @override
+  String get dockCollectA11y => 'Collect';
+
+  @override
+  String get statusSheetTitle => 'Right now';
+
+  @override
+  String get statusBranch => 'Branch';
+
+  @override
+  String get statusNetwork => 'Internet';
+
+  @override
+  String get statusGps => 'GPS';
+
+  @override
+  String get statusSync => 'Sync';
+
+  @override
+  String get statusOpenSync => 'Open sync centre';
+
+  @override
+  String statusPillA11y(String branch, String network) {
+    return 'Status: $branch, $network';
+  }
+
+  @override
+  String get khataTitle => 'Ledger';
+
+  @override
+  String get khataDayTotal => 'Collected today';
+
+  @override
+  String get khataCash => 'Cash';
+
+  @override
+  String get khataMobile => 'Mobile & bank';
+
+  @override
+  String get khataReceiptCount => 'Receipts';
+
+  @override
+  String get khataReceipts => 'Today\'s receipts';
+
+  @override
+  String get khataNoReceipts => 'No collection yet today';
+
+  @override
+  String get khataNoReceiptsBody =>
+      'Your first collection\'s receipt will appear here.';
+
+  @override
+  String get khataOnPhone => 'On phone · not synced';
+
+  @override
+  String get khataAtOffice => 'Saved on server';
+
+  @override
+  String get khataBooks => 'More ledgers';
+
+  @override
+  String khataReceiptA11y(String name, String amount, String state) {
+    return '$name, $amount, $state';
+  }
+
+  @override
+  String get orgFullName => 'Ashar Alo Sarbik Gram Unnayan Samabay Samity Ltd.';
 }

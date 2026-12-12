@@ -1,5 +1,5 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_ui/material_ui.dart' show Icons;
 
 import '../../core/feature/feature_manifest.dart';
 import '../../core/theme/tag_colors.dart' show ActionTone;
@@ -14,6 +14,6 @@ final todayManifest = FeatureManifest(
     GoRoute(path: '/today-work', builder: (_, s) => TodayWorkScreen(date: s.uri.queryParameters['date'])),
   ],
   quickActions: [
-    QuickActionDef(id: 'today-work', order: 20, icon: Icons.list_alt_rounded, tone: ActionTone.teal, label: (l) => l.todayWorkBtn, route: '/today-work'),
+    QuickActionDef(id: 'today-work', order: 20, icon: AloIcons.list_alt_rounded, tone: ActionTone.teal, label: (l) => l.todayWorkBtn, route: '/today-work'),
   ],
 );

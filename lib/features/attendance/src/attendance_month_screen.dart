@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -55,7 +56,7 @@ class _AttendanceMonthScreenState extends ConsumerState<AttendanceMonthScreen> {
     if (!ref.watch(attendanceShownProvider)) {
       return Scaffold(
         appBar: AppBar(title: Text(l.attMonthTitle)),
-        body: Padding(padding: const EdgeInsets.all(Space.screen), child: InfoBanner(icon: Icons.info_rounded, tone: BannerTone.info, text: l.attNotRequired)),
+        body: Padding(padding: const EdgeInsets.all(Space.screen), child: InfoBanner(icon: AloIcons.info_rounded, tone: BannerTone.info, text: l.attNotRequired)),
       );
     }
     final current = ref.watch(clockProvider).businessDate().substring(0, 7);
@@ -84,14 +85,14 @@ class _AttendanceMonthScreenState extends ConsumerState<AttendanceMonthScreen> {
                 key: const Key('month-prev'),
                 tooltip: l.monthPrev,
                 onPressed: () => setState(() => _month = shiftMonth(_month, -1)),
-                icon: const Icon(Icons.chevron_left_rounded),
+                icon: const Icon(AloIcons.chevron_left_rounded),
               ),
               Expanded(child: Text(f.month(_month), style: t.titleMedium, textAlign: TextAlign.center)),
               IconButton(
                 key: const Key('month-next'),
                 tooltip: l.monthNext,
                 onPressed: _month.compareTo(current) >= 0 ? null : () => setState(() => _month = shiftMonth(_month, 1)),
-                icon: const Icon(Icons.chevron_right_rounded),
+                icon: const Icon(AloIcons.chevron_right_rounded),
               ),
             ]),
             const SizedBox(height: Space.s8),
@@ -108,7 +109,7 @@ class _AttendanceMonthScreenState extends ConsumerState<AttendanceMonthScreen> {
               ],
               const SizedBox(height: Space.s16),
               if (view.days.isEmpty)
-                EmptyState(icon: Icons.event_busy_rounded, title: l.monthNoDays, body: '')
+                EmptyState(icon: AloIcons.event_busy_rounded, title: l.monthNoDays, body: '')
               else
                 Card(
                   margin: EdgeInsets.zero,
@@ -170,7 +171,7 @@ class MonthDayTile extends ConsumerWidget {
             height: 40,
             decoration: BoxDecoration(color: tone?.bg ?? cs.surfaceContainerHigh, borderRadius: Radii.brMd),
             child: Icon(
-              day.halfDay ? Icons.timelapse_rounded : (late ? Icons.schedule_rounded : (r.firstIn == null ? Icons.event_busy_rounded : Icons.event_available_rounded)),
+              day.halfDay ? AloIcons.timelapse_rounded : (late ? AloIcons.schedule_rounded : (r.firstIn == null ? AloIcons.event_busy_rounded : AloIcons.event_available_rounded)),
               size: 20,
               color: tone?.fg ?? cs.onSurfaceVariant,
             ),

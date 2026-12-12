@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -80,7 +81,6 @@ class PromisesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final cs = Theme.of(context).colorScheme;
     final f = ref.watch(fmtProvider);
     final lists = ref.watch(promiseListsProvider);
     String label(PromiseTab t) => switch (t) {
@@ -93,7 +93,6 @@ class PromisesScreen extends ConsumerWidget {
       length: PromiseTab.values.length,
       initialIndex: initialTab.index,
       child: Scaffold(
-        backgroundColor: cs.surfaceContainerLowest,
         appBar: AppBar(
           automaticallyImplyLeading: false,
           leading: Navigator.of(context).canPop() ? const AppBackButton() : null,
@@ -118,7 +117,7 @@ class PromisesScreen extends ConsumerWidget {
         ),
         body: lists.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (_, _) => PullToRefresh(child: PullableFill(child: EmptyState(icon: Icons.error_outline_rounded, title: l.errorGeneric, body: ''))),
+          error: (_, _) => PullToRefresh(child: PullableFill(child: EmptyState(icon: AloIcons.error_outline_rounded, title: l.errorGeneric, body: ''))),
           data: (p) => TabBarView(children: [for (final t in PromiseTab.values) _TabList(tab: t, customers: p.of(t))]),
         ),
       ),
@@ -138,7 +137,7 @@ class _TabList extends StatelessWidget {
       return PullToRefresh(
         child: PullableFill(
           child: EmptyState(
-            icon: tab == PromiseTab.broken ? Icons.task_alt_rounded : Icons.handshake_outlined,
+            icon: tab == PromiseTab.broken ? AloIcons.task_alt_rounded : AloIcons.handshake_outlined,
             title: tab == PromiseTab.broken ? l.promiseBrokenEmpty : l.promiseTabEmpty,
             body: tab == PromiseTab.broken ? l.promiseBrokenEmptyBody : '',
           ),

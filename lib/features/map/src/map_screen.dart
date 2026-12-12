@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
@@ -132,7 +133,6 @@ class _CustomerMapScreenState extends ConsumerState<CustomerMapScreen> {
     if (listMode) {
       final list = byDistance(all);
       return Scaffold(
-        backgroundColor: cs.surfaceContainerLowest,
         body: SafeArea(
           child: Column(children: [
             Padding(padding: const EdgeInsets.fromLTRB(Space.screen, Space.screen, Space.screen, Space.s8), child: controls),
@@ -216,7 +216,7 @@ class _CustomerMapScreenState extends ConsumerState<CustomerMapScreen> {
               heroTag: 'my-location',
               tooltip: l.mapMyLocation,
               onPressed: _locating ? null : () => _locate(bringHere: true),
-              child: _locating ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.my_location_rounded),
+              child: _locating ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(AloIcons.my_location_rounded),
             ),
           ),
           if (selected != null)
@@ -262,8 +262,8 @@ class _Controls extends ConsumerWidget {
               showSelectedIcon: false,
               style: SegmentedButton.styleFrom(minimumSize: const Size(48, 48), side: BorderSide.none),
               segments: [
-                ButtonSegment(value: false, icon: const Icon(Icons.map_rounded), label: Text(l.mapViewMap)),
-                ButtonSegment(value: true, icon: const Icon(Icons.view_list_rounded), label: Text(l.mapViewList)),
+                ButtonSegment(value: false, icon: const Icon(AloIcons.map_rounded), label: Text(l.mapViewMap)),
+                ButtonSegment(value: true, icon: const Icon(AloIcons.view_list_rounded), label: Text(l.mapViewList)),
               ],
               selected: {listMode},
               onSelectionChanged: (s) => ref.read(mapListModeProvider.notifier).state = s.first,
@@ -297,7 +297,7 @@ class _Controls extends ConsumerWidget {
                 ActionChip(
                   elevation: listMode ? 0 : 2,
                   backgroundColor: cs.surface,
-                  avatar: const Icon(Icons.close_rounded, size: 18),
+                  avatar: const Icon(AloIcons.close_rounded, size: 18),
                   label: Text(l.mapFilterClear),
                   onPressed: () => ref.read(mapFiltersProvider.notifier).state = const {},
                 ),
@@ -404,7 +404,7 @@ class _NoPinChip extends ConsumerWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.add_location_alt_rounded, size: 18, color: st.fg),
+                  Icon(AloIcons.add_location_alt_rounded, size: 18, color: st.fg),
                   const SizedBox(width: Space.s4),
                   Flexible(
                     child: Text(
@@ -414,7 +414,7 @@ class _NoPinChip extends ConsumerWidget {
                       style: Theme.of(context).textTheme.titleSmall!.copyWith(color: st.fg),
                     ),
                   ),
-                  Icon(Icons.chevron_right_rounded, size: 18, color: st.fg),
+                  Icon(AloIcons.chevron_right_rounded, size: 18, color: st.fg),
                 ],
               ),
             ),
@@ -523,7 +523,7 @@ class _Preview extends ConsumerWidget {
                 Expanded(
                   child: OutlinedButton.icon(
                     onPressed: () => launchNavigate(customer.row.lat!, customer.row.lng!, customer.nameOf(Localizations.localeOf(context).languageCode)),
-                    icon: const Icon(Icons.directions_rounded),
+                    icon: const Icon(AloIcons.directions_rounded),
                     label: Text(l.actionNavigate),
                   ),
                 ),
@@ -531,7 +531,7 @@ class _Preview extends ConsumerWidget {
                 // FR-M-085: nothing to collect from a customer whose every invoice was returned.
                 if (!customer.onlyReturned)
                   Expanded(
-                    child: FilledButton.icon(onPressed: () => context.push('/collect/${customer.id}'), icon: const Icon(Icons.payments_rounded), label: Text(l.actionCollect)),
+                    child: FilledButton.icon(onPressed: () => context.push('/collect/${customer.id}'), icon: const Icon(AloIcons.payments_rounded), label: Text(l.actionCollect)),
                   ),
               ],
             ),
