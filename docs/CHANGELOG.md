@@ -82,6 +82,11 @@ The owner asked that the app must not look like the Howlader staff-app anywhere.
 ### Changed — location upload follows the MF contract (M6, FR-MF-170)
 - `POST /location/state` sends `states` (was `events`); the native service does the same. A batch refused with 422 `OFF_DUTY` is dropped on the phone (the server stores nothing off duty) instead of being re-queued for ever. Not verified on a device.
 
+## Design v2 round 3: attendance, leave, calendar, notices, notifications, alerts (presentation only)
+- Attendance hub, work-in, work-out, my month, leave list, leave request, work calendar, notices list and detail, notifications and the alerts page are re-drawn in "খাতা ও আলো" (design guide §2.6): a kicker and a large title on the paper under a plain back bar, ledger rows divided by hairlines instead of cards, ruled figure strips for times and money, `StatusPill` stamps for late / leave / notice state, `InfoBanner` for GPS and offline, row skeletons while loading.
+- `DutyCard` on Today is one sheet (no tinted block); the late summary is a ruled block; the admin-override note is a margin note.
+- Leave list: the "ask for leave" action is a pill at the bottom instead of a floating button. No behaviour, route, string or data change.
+
 ## [Unreleased]
 ### Changed — M6a attendance events on the MF contract
 - The `attendance_event` mutation now carries the required `mock` flag (with `geo` and, when there is a photo, `selfieMediaId`); points, state events and the heartbeat already used the MF shapes. The phone still holds points back while a work-in is unsent, so `OFF_DUTY` is not hit by ordering.

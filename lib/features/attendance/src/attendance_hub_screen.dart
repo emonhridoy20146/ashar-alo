@@ -11,9 +11,12 @@ import '../../../core/time/clock.dart';
 import '../../../core/settings/duty_settings.dart';
 import '../../../core/theme/status_colors.dart';
 import '../../../core/theme/tokens.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../core/ui/common.dart';
+import '../../../core/ui/status_badge.dart';
 import '../../../core/ui/refreshable.dart';
 import '../../../l10n/app_localizations.dart';
+import 'att_ui.dart';
 import 'attendance_data.dart';
 import 'attendance_domain.dart';
 import 'attendance_widgets.dart' show recordAttendance;
@@ -65,14 +68,16 @@ class _AttendanceHubState extends ConsumerState<AttendanceHubScreen> with Widget
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final t = Theme.of(context).textTheme;
-    final cs = Theme.of(context).colorScheme;
-    final sem = context.semanticColors;
+    final f = ref.watch(fmtProvider);
+    final businessDate = ref.watch(clockProvider).businessDate();
     if (!ref.watch(attendanceRequiredProvider)) {
       // FR-M-070: a user who gives no attendance (super admin) never sees the work-in button, even by a link.
       return Scaffold(
-        appBar: AppBar(title: Text(l.attHubTitle)),
-        body: Padding(padding: const EdgeInsets.all(Space.screen), child: InfoBanner(icon: AloIcons.info_rounded, tone: BannerTone.info, text: l.attNotRequired)),
+        appBar: AppBar(),
+        body: ListView(children: [
+          PageHead(kicker: f.date(businessDate, withYear: true), title: l.attHubTitle),
+          Padding(padding: const EdgeInsets.symmetric(horizontal: Space.screen), child: InfoBanner(icon: AloIcons.info_rounded, tone: BannerTone.info, text: l.attNotRequired)),
+        ]),
       );
     }
     ref.watch(minuteTickerProvider);
@@ -81,7 +86,6 @@ class _AttendanceHubState extends ConsumerState<AttendanceHubScreen> with Widget
     final now = ref.read(clockProvider).nowUtc();
     final settings = ref.watch(serverSettingsProvider);
     final duty = DutySettings.of(settings);
-    final businessDate = ref.watch(clockProvider).businessDate();
 
     final onDuty = day?.status == DayStatus.onDuty;
     final onBreak = day?.status == DayStatus.onBreak;
@@ -105,25 +109,18 @@ class _AttendanceHubState extends ConsumerState<AttendanceHubScreen> with Widget
     ref.watch(attendanceMonthRefreshProvider(businessDate.substring(0, 7)));
     final thisMonth = ref.watch(attendanceMonthProvider(businessDate.substring(0, 7)));
 
-    final bgColor = onDuty ? sem.success.bg : (onBreak ? sem.warning.bg : cs.surfaceContainer);
-    final fgColor = onDuty ? sem.success.fg : (onBreak ? sem.warning.fg : cs.onSurface);
-
+    const side = EdgeInsets.symmetric(horizontal: Space.screen);
     return Scaffold(
+      appBar: AppBar(),
       body: PullToRefresh(
-        child: CustomScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        slivers: [
-          SliverAppBar(
-            pinned: true,
-            // Top inset, buttons and padding are fixed; the text rows grow with the font scale. A fixed 230 cut the
-            // buttons on duty (found by FR-M-087's tests).
-            expandedHeight: 72 + Space.s16 + Space.s12 + Sizes.minTarget + MediaQuery.textScalerOf(context).scale(onBreak ? 150 : 108),
-            backgroundColor: bgColor,
-            foregroundColor: fgColor,
-            title: Text(l.attHubTitle, style: t.titleMedium),
-            flexibleSpace: FlexibleSpaceBar(
-              collapseMode: CollapseMode.pin,
-              background: _HubHeader(
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.only(bottom: Space.s32),
+          children: [
+            PageHead(kicker: f.date(businessDate, withYear: true), title: l.attHubTitle),
+            Padding(
+              padding: side,
+              child: _Today(
                 day: day,
                 now: now,
                 gpsOn: _gpsOn,
@@ -136,59 +133,40 @@ class _AttendanceHubState extends ConsumerState<AttendanceHubScreen> with Widget
                 onDoBreak: _doBreak,
               ),
             ),
-          ),
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(Space.screen, Space.s16, Space.screen, Space.s32),
-            sliver: SliverList.list(children: [
-              // FR-M-093: an admin changed today's result: who, why, and the result, first under the header.
-              if (day?.override != null) ...[
-                OverrideNote(change: day!.override!),
-                const SizedBox(height: Space.s16),
-              ],
-              // FR-M-087: "আজ ২ ঘণ্টা ১০ মিনিট late · অর্ধেক duty" with the small / big badge, first under the header.
-              if (isLate && day != null) ...[
-                Container(
-                  padding: const EdgeInsets.all(Space.s12),
-                  decoration: BoxDecoration(color: lateTone(context, day.lateKind).bg, borderRadius: Radii.brMd),
-                  child: LateTodayLine(day: day),
-                ),
-                const SizedBox(height: Space.s16),
-              ],
-              Text(l.attHubHistory, style: t.titleSmall),
-              const SizedBox(height: Space.s8),
-              // FR-M-087: this month's small / big late and the days deducted; opens my month.
-              if (thisMonth != null && !thisMonth.exempt) ...[
-                LateSummaryCard(view: thisMonth, onTap: () => context.push('/attendance/month')),
-                const SizedBox(height: Space.s8),
-              ],
-              if (history.isEmpty)
-                EmptyState(icon: AloIcons.event_busy_rounded, title: l.attHubNoHistory, body: '')
-              else
-                Card(
-                  margin: EdgeInsets.zero,
-                  child: Column(children: [
-                    for (var i = 0; i < history.length; i++) ...[
-                      if (i > 0) const Divider(height: 1, indent: Space.s16, endIndent: Space.s16),
-                      _AttendanceDayTile(
-                        row: history[i],
-                        kind: kinds[history[i].businessDate]!,
-                        // This small late completes a group of the month that counts as one absent day.
-                        absenceStreak: absenceDates.contains(history[i].businessDate),
-                      ),
-                    ],
-                  ]),
-                ),
-            ]),
-          ),
-        ],
-      ),
+            // FR-M-093: an admin changed today's result: who, why, and the result, first under the header.
+            if (day?.override != null) Padding(padding: side.copyWith(top: Space.s16), child: OverrideNote(change: day!.override!)),
+            // FR-M-087: "আজ ২ ঘণ্টা ১০ মিনিট late · অর্ধেক duty" with the small / big badge, first under the header.
+            if (isLate && day != null)
+              Padding(padding: side.copyWith(top: Space.s16), child: MarginNote(tone: lateTone(context, day.lateKind), child: LateTodayLine(day: day))),
+            SectionHeader(l.attHubHistory),
+            // FR-M-087: this month's small / big late and the days deducted; opens my month.
+            if (thisMonth != null && !thisMonth.exempt)
+              Padding(padding: side.copyWith(bottom: Space.s4), child: LateSummaryCard(view: thisMonth, onTap: () => context.push('/attendance/month'))),
+            if (history.isEmpty)
+              EmptyState(icon: AloIcons.event_busy_rounded, title: l.attHubNoHistory, body: '')
+            else
+              // Ledger rows on the paper, one per day, divided by hairlines.
+              Column(children: [
+                for (var i = 0; i < history.length; i++) ...[
+                  if (i > 0) rowRule,
+                  _AttendanceDayTile(
+                    row: history[i],
+                    kind: kinds[history[i].businessDate]!,
+                    // This small late completes a group of the month that counts as one absent day.
+                    absenceStreak: absenceDates.contains(history[i].businessDate),
+                  ),
+                ],
+              ]),
+          ],
+        ),
       ),
     );
   }
 }
 
-class _HubHeader extends ConsumerWidget {
-  const _HubHeader({
+/// Today on the paper: the state as a stamp, the day's times on a ruled figure strip, then the buttons.
+class _Today extends ConsumerWidget {
+  const _Today({
     required this.day,
     required this.now,
     required this.gpsOn,
@@ -212,122 +190,87 @@ class _HubHeader extends ConsumerWidget {
     final t = Theme.of(context).textTheme;
     final cs = Theme.of(context).colorScheme;
     final sem = context.semanticColors;
-    final fgColor = onDuty ? sem.success.fg : (onBreak ? sem.warning.fg : cs.onSurfaceVariant);
+    final d = day;
 
-    return Container(
-      color: onDuty ? sem.success.bg : (onBreak ? sem.warning.bg : cs.surfaceContainer),
-      padding: const EdgeInsets.fromLTRB(Space.screen, 72, Space.screen, Space.s16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Status line
-          Row(children: [
-            Container(
-              width: 10, height: 10,
-              decoration: BoxDecoration(color: fgColor, shape: BoxShape.circle),
-            ),
-            const SizedBox(width: Space.s8),
-            Text(
-              notStarted
-                  ? l.attHubStatusNotStarted
-                  : (ended
-                      ? l.attHubStatusOffDuty
-                      : (onBreak ? l.attHubStatusOnBreak : l.attHubStatusOnDuty)),
-              style: t.titleSmall!.copyWith(color: fgColor),
-            ),
-          ]),
-          const SizedBox(height: Space.s8),
-          if (day?.firstIn != null) ...[
-            Row(children: [
-              Icon(AloIcons.login_rounded, size: 18, color: fgColor),
-              const SizedBox(width: Space.s4),
-              Text(l.meInToday(f.time(day!.firstIn!)), style: t.bodyMedium!.copyWith(color: fgColor)),
-              if (day!.lastOut != null) ...[
-                const SizedBox(width: Space.s12),
-                Icon(AloIcons.logout_rounded, size: 18, color: fgColor),
-                const SizedBox(width: Space.s4),
-                Text(l.attHubOut(f.time(day!.lastOut!)), style: t.bodyMedium!.copyWith(color: fgColor)),
-              ],
-            ]),
-            const SizedBox(height: Space.s4),
-            Row(children: [
-              Icon(AloIcons.work_rounded, size: 18, color: fgColor),
-              const SizedBox(width: Space.s4),
-              Text('${l.attHubWorkTime}: ${f.duration(day!.dutyTotal(now))}', style: t.bodyMedium!.copyWith(color: fgColor)),
-              if (day!.breaks.isNotEmpty) ...[
-                const SizedBox(width: Space.s12),
-                Icon(AloIcons.coffee_rounded, size: 18, color: fgColor),
-                const SizedBox(width: Space.s4),
-                Text(l.meBreakTotal(f.duration(day!.breakTotal(now))), style: t.bodyMedium!.copyWith(color: fgColor)),
-              ],
-            ]),
-          ],
-          if (overBreak) ...[
-            const SizedBox(height: Space.s4),
-            Row(children: [
-              Icon(AloIcons.timer_off_rounded, size: 18, color: sem.warning.fg),
-              const SizedBox(width: Space.s4),
-              Text(l.meBreakTotal(f.duration(day!.breakTotal(now))), style: t.bodySmall!.copyWith(color: sem.warning.fg, fontWeight: FontWeight.w600)),
-            ]),
-          ],
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: StatusPill(
+            icon: onDuty ? AloIcons.work_rounded : (onBreak ? AloIcons.coffee_rounded : AloIcons.work_off_rounded),
+            label: notStarted ? l.attHubStatusNotStarted : (ended ? l.attHubStatusOffDuty : (onBreak ? l.attHubStatusOnBreak : l.attHubStatusOnDuty)),
+            status: onDuty ? AppStatus.paid : (onBreak ? AppStatus.dueToday : AppStatus.pending),
+          ),
+        ),
+        if (d?.firstIn != null) ...[
           const SizedBox(height: Space.s12),
-          // GPS warning
-          if (!gpsOn)
-            Padding(
-              padding: const EdgeInsets.only(bottom: Space.s8),
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: Space.s12, vertical: Space.s8),
-                decoration: BoxDecoration(color: sem.danger.bg, borderRadius: Radii.brMd),
-                child: Row(children: [
-                  Icon(AloIcons.location_off_rounded, size: 16, color: sem.danger.fg),
-                  const SizedBox(width: Space.s4),
-                  Expanded(child: Text(l.gpsStatusOff, style: t.labelSmall!.copyWith(color: sem.danger.fg))),
-                  GestureDetector(
-                    onTap: Geolocator.openLocationSettings,
-                    child: Text(l.gpsTurnOn, style: t.labelSmall!.copyWith(color: sem.danger.fg, decoration: TextDecoration.underline)),
-                  ),
-                ]),
-              ),
-            ),
-          // Action buttons
-          Row(children: [
-            if (notStarted || ended)
-              Expanded(
-                child: FilledButton.icon(
-                  onPressed: gpsOn && !busy ? () => context.push('/attendance/work-in') : null,
-                  icon: const Icon(AloIcons.play_arrow_rounded),
-                  label: Text(l.dutyStartWork),
-                ),
-              ),
-            if (onDuty || onBreak) ...[
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: (gpsOn && !busy) ? () => onDoBreak(onBreak ? AttendanceEventType.breakEnd : AttendanceEventType.breakStart) : null,
-                  icon: Icon(onBreak ? AloIcons.play_circle_rounded : AloIcons.coffee_rounded),
-                  label: Text(onBreak ? l.dutyEndBreak : l.dutyStartBreak),
-                ),
-              ),
-              const SizedBox(width: Space.s8),
-              Expanded(
-                child: FilledButton.icon(
-                  style: FilledButton.styleFrom(backgroundColor: cs.error, foregroundColor: cs.onError),
-                  onPressed: (gpsOn && !busy && onDuty) ? () => context.push('/attendance/work-out') : null,
-                  icon: const Icon(AloIcons.stop_rounded),
-                  label: Text(l.dutyEndWork),
-                ),
-              ),
-            ],
+          FigureStrip(figures: [
+            (label: l.dutyStartWork, value: f.time(d!.firstIn!)),
+            (label: l.dutyRowOut, value: d.lastOut == null ? l.dutyNotYet : f.time(d.lastOut!)),
+            (label: l.attHubWorkTime, value: f.duration(d.dutyTotal(now))),
           ]),
-          if (onBreak) ...[
+          if (d.breaks.isNotEmpty || overBreak) ...[
             const SizedBox(height: Space.s8),
             Row(children: [
-              Icon(AloIcons.info_outline_rounded, size: 18, color: sem.warning.fg),
-              const SizedBox(width: Space.s4),
-              Expanded(child: Text(l.dutyEndBreakFirst, style: t.bodySmall!.copyWith(color: sem.warning.fg, fontWeight: FontWeight.w600))),
+              Icon(overBreak ? AloIcons.timer_off_rounded : AloIcons.coffee_rounded, size: 18, color: overBreak ? sem.warning.fg : cs.onSurfaceVariant),
+              const SizedBox(width: Space.s8),
+              Expanded(
+                child: Text(
+                  l.meBreakTotal(f.duration(d.breakTotal(now))),
+                  style: t.bodyMedium!.copyWith(color: overBreak ? sem.warning.fg : cs.onSurfaceVariant, fontWeight: overBreak ? FontWeight.w600 : null),
+                ),
+              ),
             ]),
           ],
         ],
-      ),
+        const SizedBox(height: Space.s16),
+        if (!gpsOn) ...[
+          InfoBanner(
+            icon: AloIcons.location_off_rounded,
+            tone: BannerTone.danger,
+            text: l.gpsStatusOff,
+            trailing: TextButton(
+              style: TextButton.styleFrom(foregroundColor: sem.danger.fg, minimumSize: const Size(Sizes.minTarget, Sizes.minTarget)),
+              onPressed: Geolocator.openLocationSettings,
+              child: Text(l.gpsTurnOn),
+            ),
+          ),
+          const SizedBox(height: Space.s12),
+        ],
+        Row(children: [
+          if (notStarted || ended)
+            Expanded(
+              child: FilledButton.icon(
+                onPressed: gpsOn && !busy ? () => context.push('/attendance/work-in') : null,
+                icon: const Icon(AloIcons.play_arrow_rounded),
+                label: Text(l.dutyStartWork),
+              ),
+            ),
+          if (onDuty || onBreak) ...[
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed: (gpsOn && !busy) ? () => onDoBreak(onBreak ? AttendanceEventType.breakEnd : AttendanceEventType.breakStart) : null,
+                icon: Icon(onBreak ? AloIcons.play_circle_rounded : AloIcons.coffee_rounded),
+                label: Text(onBreak ? l.dutyEndBreak : l.dutyStartBreak),
+              ),
+            ),
+            const SizedBox(width: Space.s8),
+            Expanded(
+              child: FilledButton.icon(
+                style: FilledButton.styleFrom(backgroundColor: cs.error, foregroundColor: cs.onError),
+                onPressed: (gpsOn && !busy && onDuty) ? () => context.push('/attendance/work-out') : null,
+                icon: const Icon(AloIcons.stop_rounded),
+                label: Text(l.dutyEndWork),
+              ),
+            ),
+          ],
+        ]),
+        if (onBreak) ...[
+          const SizedBox(height: Space.s12),
+          InfoBanner(icon: AloIcons.info_outline_rounded, tone: BannerTone.warning, text: l.dutyEndBreakFirst),
+        ],
+      ],
     );
   }
 }
@@ -346,7 +289,6 @@ class _AttendanceDayTile extends ConsumerWidget {
     final sem = context.semanticColors;
     final l = AppLocalizations.of(context);
     final notStarted = row.status == 'not_started';
-    final ended = row.status == 'off_duty';
     final late = row.lateMin > 0 && kind != LateKind.none;
     // FR-M-051: the server's marks of the day (contract 1.25.0). On a weekly off day or holiday every
     // worked minute is overtime, so that day says "worked on a day off" instead.
@@ -357,100 +299,89 @@ class _AttendanceDayTile extends ConsumerWidget {
         ? row.lastOut!.difference(row.firstIn!) - Duration(minutes: row.breakMin)
         : null;
 
-    // A big late (half duty) or a small late that completes a group of the month is red; other late days amber.
-    final tone = absenceStreak ? sem.danger : lateTone(context, kind);
     // FR-M-093: the admin's override of the day.
     final override = DayOverride.decode(row.overrideJson);
-    final overrideNote = override == null ? null : Padding(padding: const EdgeInsets.only(top: Space.s4), child: OverrideNote(change: override));
+    final overrideNote = override == null ? null : Padding(padding: const EdgeInsets.only(top: Space.s8), child: OverrideNote(change: override));
 
-    return ListTile(
-      minTileHeight: Sizes.minTarget + 8,
-      leading: Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(
-          color: absenceStreak
-              ? sem.danger.bg
-              : (notStarted ? cs.surfaceContainerHigh : (ended ? cs.primaryContainer : sem.success.bg)),
-          borderRadius: Radii.brMd,
-        ),
-        child: Icon(
-          absenceStreak
-              ? AloIcons.warning_amber_rounded
-              : (notStarted ? AloIcons.event_busy_rounded : AloIcons.event_available_rounded),
-          size: 20,
-          color: absenceStreak
-              ? sem.danger.fg
-              : (notStarted ? cs.onSurfaceVariant : (ended ? cs.onPrimaryContainer : sem.success.fg)),
-        ),
-      ),
-      title: Text(f.date(row.businessDate, withYear: true), style: t.bodyLarge),
-      subtitle: notStarted
-          ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(l.attHubStatusNotStarted, style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
-              ?overrideNote,
-            ])
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  [
-                    if (row.firstIn != null) l.meInToday(f.time(row.firstIn!)),
-                    if (row.lastOut != null) l.attHubOut(f.time(row.lastOut!)),
-                  ].join(' · '),
-                  style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant),
-                ),
-                if (worked != null)
-                  Text(
-                    '${l.attHubWorkTime}: ${f.duration(worked)} · ${l.meBreakTotal(f.duration(Duration(minutes: row.breakMin)))}',
-                    style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant),
-                  ),
-                if (absenceStreak)
-                  Text(l.lateMakesAbsent, style: t.bodySmall!.copyWith(color: sem.danger.fg, fontWeight: FontWeight.w600)),
-                if (late || overtime || overBreak)
-                  Padding(
-                    padding: const EdgeInsets.only(top: Space.s4),
-                    child: Wrap(
-                      spacing: Space.s4,
-                      runSpacing: Space.s4,
-                      children: [
-                        if (late) LateBadge(kind: kind),
-                        if (late) _DayMark(text: lateText(l, f, lateMin: row.lateMin, kind: kind), bg: tone.bg, fg: tone.fg, semantics: 'late'),
-                        if (overBreak)
-                          _DayMark(text: l.attHubOverBreak(f.minutes(row.overBreakMin)), bg: sem.warning.bg, fg: sem.warning.fg, semantics: 'over_break'),
-                        if (overtime)
-                          _DayMark(
-                            text: offDay ? l.attHubOffDayWork(f.minutes(row.overtimeMin)) : l.attHubOvertime(f.minutes(row.overtimeMin)),
-                            bg: sem.success.bg,
-                            fg: sem.success.fg,
-                            semantics: 'overtime',
-                          ),
-                      ],
-                    ),
-                  ),
-                ?overrideNote,
-              ],
+    final meta = t.bodyMedium!.copyWith(color: cs.onSurfaceVariant);
+    final times = [
+      if (row.firstIn != null) l.meInToday(f.time(row.firstIn!)),
+      if (row.lastOut != null) l.attHubOut(f.time(row.lastOut!)),
+      if (worked != null) l.meBreakTotal(f.duration(Duration(minutes: row.breakMin))),
+    ].join(' · ');
+    // A ledger row: the date and what happened on the left, the hours worked in their column on the right.
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: Sizes.row2),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: Space.screen, vertical: Space.s12),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(f.date(row.businessDate, withYear: true), style: t.bodyLarge!.copyWith(fontWeight: FontWeight.w600)),
+                if (!notStarted && times.isNotEmpty) Text(times, style: meta),
+              ]),
             ),
+            const SizedBox(width: Space.s12),
+            if (notStarted)
+              StatusPill(icon: AloIcons.event_busy_rounded, label: l.attHubStatusNotStarted, status: AppStatus.pending)
+            else if (worked != null)
+              Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                Text(f.duration(worked), style: AppTheme.tabular(t.titleMedium!)),
+                Text(l.attHubWorkTime, style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
+              ]),
+          ]),
+          if (!notStarted && absenceStreak)
+            Padding(
+              padding: const EdgeInsets.only(top: Space.s4),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Icon(AloIcons.warning_amber_rounded, size: 18, color: sem.danger.fg),
+                const SizedBox(width: Space.s4),
+                Expanded(child: Text(l.lateMakesAbsent, style: t.bodyMedium!.copyWith(color: sem.danger.fg, fontWeight: FontWeight.w600))),
+              ]),
+            ),
+          if (!notStarted && (late || overtime || overBreak))
+            Padding(
+              padding: const EdgeInsets.only(top: Space.s8),
+              child: Wrap(
+                spacing: Space.s8,
+                runSpacing: Space.s4,
+                children: [
+                  if (late) LateBadge(kind: kind),
+                  if (late)
+                    _DayMark(
+                      text: lateText(l, f, lateMin: row.lateMin, kind: kind),
+                      icon: AloIcons.schedule_rounded,
+                      status: absenceStreak || kind == LateKind.big ? AppStatus.overdue : AppStatus.dueToday,
+                      semantics: 'late',
+                    ),
+                  if (overBreak)
+                    _DayMark(text: l.attHubOverBreak(f.minutes(row.overBreakMin)), icon: AloIcons.coffee_rounded, status: AppStatus.dueToday, semantics: 'over_break'),
+                  if (overtime)
+                    _DayMark(
+                      text: offDay ? l.attHubOffDayWork(f.minutes(row.overtimeMin)) : l.attHubOvertime(f.minutes(row.overtimeMin)),
+                      icon: AloIcons.more_time_rounded,
+                      status: AppStatus.paid,
+                      semantics: 'overtime',
+                    ),
+                ],
+              ),
+            ),
+          ?overrideNote,
+        ]),
+      ),
     );
   }
 }
 
-/// One small mark on a day row: late, break over the limit, overtime (FR-M-051). Words, not only colour.
+/// One small stamp on a day row: late, break over the limit, overtime (FR-M-051). Icon and words, not only colour.
 class _DayMark extends StatelessWidget {
-  const _DayMark({required this.text, required this.bg, required this.fg, required this.semantics});
+  const _DayMark({required this.text, required this.icon, required this.status, required this.semantics});
   final String text;
-  final Color bg;
-  final Color fg;
+  final IconData icon;
+  final AppStatus status;
   final String semantics;
 
   @override
-  Widget build(BuildContext context) {
-    final t = Theme.of(context).textTheme;
-    return Container(
-      key: Key('day-mark-$semantics'),
-      padding: const EdgeInsets.symmetric(horizontal: Space.s8, vertical: Space.s4),
-      decoration: BoxDecoration(color: bg, borderRadius: Radii.brSm),
-      child: Text(text, style: t.labelSmall!.copyWith(color: fg, fontWeight: FontWeight.w600)),
-    );
-  }
+  Widget build(BuildContext context) => KeyedSubtree(key: Key('day-mark-$semantics'), child: StatusPill(icon: icon, label: text, status: status));
 }

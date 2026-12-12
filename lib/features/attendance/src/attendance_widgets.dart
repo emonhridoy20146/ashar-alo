@@ -21,6 +21,7 @@ import '../../../core/ui/expand_hint.dart';
 import '../../../core/ui/money_text.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../collections/collections.dart';
+import 'att_ui.dart';
 import 'attendance_data.dart';
 import 'attendance_domain.dart';
 import 'late_widgets.dart';
@@ -152,8 +153,8 @@ class _DutyCardState extends ConsumerState<DutyCard> {
       onTapOutside: (_) {
         if (_open) setState(() => _open = false);
       },
-      child: Container(
-        decoration: BoxDecoration(color: tone?.bg ?? cs.surfaceContainer, borderRadius: Radii.brXl),
+      // One sheet on the paper; the state is the mark and the words, not a tinted block.
+      child: Card(
         clipBehavior: Clip.antiAlias,
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Semantics(
@@ -174,11 +175,11 @@ class _DutyCardState extends ConsumerState<DutyCard> {
                     const SizedBox(width: Space.s12),
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(title, style: t.titleSmall!.copyWith(color: tone == null ? cs.onSurface : fg)),
-                        Text(f.date(businessDate, withYear: true), style: t.bodySmall!.copyWith(color: tone == null ? cs.onSurfaceVariant : fg)),
+                        Text(title, style: t.titleSmall),
+                        Text(f.date(businessDate, withYear: true), style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
                       ]),
                     ),
-                    ExpandHint(open: _open, color: tone == null ? null : fg),
+                    ExpandHint(open: _open),
                   ]),
                 ),
               ),
@@ -198,14 +199,15 @@ class _DutyCardState extends ConsumerState<DutyCard> {
               ),
             ),
           AnimatedSize(
-            duration: const Duration(milliseconds: 180),
+            duration: Motion.fast,
             alignment: Alignment.topCenter,
             child: !_open
                 ? const SizedBox(width: double.infinity)
                 : Padding(
                     padding: const EdgeInsets.fromLTRB(Space.s16, 0, Space.s16, Space.s12),
                     child: Column(children: [
-                      const Divider(height: Space.s16),
+                      const Divider(height: 1),
+                      const SizedBox(height: Space.s8),
                       row(AloIcons.schedule_rounded, l.dutyRowShift, '${f.time(duty.startAt(midnight))} – ${f.time(duty.endAt(midnight))}'),
                       row(
                         AloIcons.login_rounded,
@@ -453,52 +455,24 @@ class _GpsStatusBannerState extends State<_GpsStatusBanner> with WidgetsBindingO
     final l = AppLocalizations.of(context);
     final sem = context.semanticColors;
 
-    if (_mockDetected) {
-      return Container(
-        padding: const EdgeInsets.symmetric(horizontal: Space.s16, vertical: Space.s12),
-        decoration: BoxDecoration(color: sem.danger.bg, borderRadius: Radii.brLg),
-        child: Row(
-          children: [
-            Icon(AloIcons.gps_off_rounded, color: sem.danger.fg),
-            const SizedBox(width: Space.s12),
-            Expanded(child: Text(l.gpsMockWarning, style: TextStyle(color: sem.danger.fg))),
-          ],
-        ),
-      );
-    }
+    if (_mockDetected) return InfoBanner(icon: AloIcons.gps_off_rounded, tone: BannerTone.danger, text: l.gpsMockWarning);
 
     if (!_gpsOn) {
-      return Container(
-        padding: const EdgeInsets.symmetric(horizontal: Space.s16, vertical: Space.s12),
-        decoration: BoxDecoration(color: sem.danger.bg, borderRadius: Radii.brLg),
-        child: Row(
-          children: [
-            Icon(AloIcons.location_off_rounded, color: sem.danger.fg),
-            const SizedBox(width: Space.s12),
-            Expanded(child: Text(l.gpsStatusOff, style: TextStyle(color: sem.danger.fg, fontWeight: FontWeight.w600))),
-            const SizedBox(width: Space.s8),
-            FilledButton.tonal(
-              onPressed: () async {
-                await Geolocator.openLocationSettings();
-              },
-              child: Text(l.gpsTurnOn),
-            ),
-          ],
+      return InfoBanner(
+        icon: AloIcons.location_off_rounded,
+        tone: BannerTone.danger,
+        text: l.gpsStatusOff,
+        trailing: TextButton(
+          style: TextButton.styleFrom(foregroundColor: sem.danger.fg, minimumSize: const Size(Sizes.minTarget, Sizes.minTarget)),
+          onPressed: () async {
+            await Geolocator.openLocationSettings();
+          },
+          child: Text(l.gpsTurnOn),
         ),
       );
     }
 
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: Space.s16, vertical: Space.s12),
-      decoration: BoxDecoration(color: sem.success.bg, borderRadius: Radii.brLg),
-      child: Row(
-        children: [
-          Icon(AloIcons.location_on_rounded, color: sem.success.fg),
-          const SizedBox(width: Space.s12),
-          Text(l.gpsStatusOn, style: TextStyle(color: sem.success.fg, fontWeight: FontWeight.w600)),
-        ],
-      ),
-    );
+    return InfoBanner(icon: AloIcons.location_on_rounded, tone: BannerTone.success, text: l.gpsStatusOn);
   }
 }
 
@@ -525,29 +499,28 @@ class _WorkInScreenState extends ConsumerState<WorkInScreen> {
       appBar: AppBar(),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(Space.s24),
+          padding: const EdgeInsets.fromLTRB(0, 0, 0, Space.s20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Spacer(),
-              Icon(AloIcons.wb_sunny_rounded, size: 64, color: context.semanticColors.warning.fg),
-              const SizedBox(height: Space.s16),
-              Text(l.workInTitle, style: t.headlineSmall, textAlign: TextAlign.center),
-              const SizedBox(height: Space.s4),
-              Text(
-                '${f.date(today, withYear: true)} · ${f.num(DutySettings.of(settings).start)}–${f.num(DutySettings.of(settings).end)}',
-                style: t.bodyLarge!.copyWith(color: cs.onSurfaceVariant),
-                textAlign: TextAlign.center,
+              // The day and the office hours as the kicker, the invitation as the title; nothing is boxed.
+              PageHead(
+                kicker: '${f.date(today, withYear: true)} · ${f.num(DutySettings.of(settings).start)}–${f.num(DutySettings.of(settings).end)}',
+                title: l.workInTitle,
               ),
-              const SizedBox(height: Space.s24),
-              _GpsStatusBanner(onStatusChanged: (ok) => setState(() => _gpsReady = ok)),
-              const SizedBox(height: Space.s12),
-              if (ref.read(attendanceServiceProvider).needsSelfie(AttendanceEventType.workIn)) ...[
-                InfoBanner(icon: AloIcons.photo_camera_front_rounded, text: l.attendanceSelfieHint),
-                const SizedBox(height: Space.s12),
-              ],
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Space.screen),
+                child: _GpsStatusBanner(onStatusChanged: (ok) => setState(() => _gpsReady = ok)),
+              ),
+              if (ref.read(attendanceServiceProvider).needsSelfie(AttendanceEventType.workIn))
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(Space.screen, Space.s12, Space.screen, 0),
+                  child: InfoBanner(icon: AloIcons.photo_camera_front_rounded, text: l.attendanceSelfieHint),
+                ),
               const Spacer(),
-              SizedBox(
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Space.screen),
+                child: SizedBox(
                 height: 64,
                 child: FilledButton.icon(
                   onPressed: (_busy || !_gpsReady)
@@ -574,6 +547,7 @@ class _WorkInScreenState extends ConsumerState<WorkInScreen> {
                         },
                   icon: _busy ? const ButtonSpinner(size: 24) : const Icon(AloIcons.play_arrow_rounded, size: 28),
                   label: Text(l.dutyStartWork, style: t.titleMedium!.copyWith(color: cs.onPrimary)),
+                ),
                 ),
               ),
             ],
@@ -605,49 +579,50 @@ class _WorkOutScreenState extends ConsumerState<WorkOutScreen> {
     final cash = ref.watch(cashOnHandProvider).value;
     final pending = ref.watch(pendingCountProvider).value ?? 0;
     final failed = ref.watch(failedCountProvider).value ?? 0;
+    const side = EdgeInsets.symmetric(horizontal: Space.screen);
     return Scaffold(
-      appBar: AppBar(title: Text(l.workOutTitle)),
+      appBar: AppBar(),
       body: ListView(
-        padding: const EdgeInsets.all(Space.screen),
+        padding: const EdgeInsets.only(bottom: Space.s32),
         children: [
-          _GpsStatusBanner(onStatusChanged: (ok) => setState(() => _gpsReady = ok)),
-          const SizedBox(height: Space.cardGap),
-          AppCard(
+          PageHead(kicker: f.date(ref.watch(clockProvider).businessDate(), withYear: true), title: l.workOutTitle),
+          Padding(padding: side, child: _GpsStatusBanner(onStatusChanged: (ok) => setState(() => _gpsReady = ok))),
+          // The day's money: one figure, then its split on a ruled line (as on the Ledger tab).
+          Padding(
+            padding: side.copyWith(top: Space.s20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l.workOutCollections, style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
-                MoneyText(totals.total, style: t.headlineMedium),
-                Text(f.num(totals.count), style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
+                Text(l.workOutCollections, style: t.labelLarge!.copyWith(color: cs.onSurfaceVariant)),
+                MoneyText(totals.total, style: t.displayMedium),
                 const SizedBox(height: Space.s12),
-                const Divider(height: 1),
-                KeyValueRow(
-                  label: l.workOutCash,
-                  value: MoneyText(totals.cash, style: t.bodyLarge),
-                ),
-                KeyValueRow(
-                  label: l.workOutMobile,
-                  value: MoneyText(totals.mobile, style: t.bodyLarge),
-                ),
-                if (cash != null)
-                  KeyValueRow(
-                    label: l.todayCashOnHand,
-                    value: MoneyText(cash.onHand, style: t.bodyLarge),
-                  ),
+                FigureStrip(figures: [
+                  (label: l.workOutCash, value: f.money(totals.cash)),
+                  (label: l.workOutMobile, value: f.money(totals.mobile)),
+                  (label: l.khataReceiptCount, value: f.num(totals.count)),
+                ]),
+                if (cash != null) ...[
+                  KeyValueRow(label: l.todayCashOnHand, value: MoneyText(cash.onHand, style: t.titleMedium)),
+                  Container(height: 1, color: cs.outlineVariant),
+                ],
               ],
             ),
           ),
           if (pending + failed > 0) ...[
-            const SizedBox(height: Space.cardGap),
-            InfoBanner(
-              icon: AloIcons.cloud_upload_rounded,
-              text: l.workOutUnsynced(f.num(pending + failed)),
-              tone: BannerTone.warning,
-              onTap: () => context.push('/sync'),
+            Padding(
+              padding: side.copyWith(top: Space.s16),
+              child: InfoBanner(
+                icon: AloIcons.cloud_upload_rounded,
+                text: l.workOutUnsynced(f.num(pending + failed)),
+                tone: BannerTone.warning,
+                onTap: () => context.push('/sync'),
+              ),
             ),
           ],
           const SizedBox(height: Space.s24),
-          SizedBox(
+          Padding(
+            padding: side,
+            child: SizedBox(
             height: 64,
             child: FilledButton.icon(
               style: FilledButton.styleFrom(backgroundColor: cs.inverseSurface, foregroundColor: cs.onInverseSurface),
@@ -665,6 +640,7 @@ class _WorkOutScreenState extends ConsumerState<WorkOutScreen> {
                     },
               icon: _busy ? const ButtonSpinner(size: 24) : const Icon(AloIcons.stop_circle_rounded, size: 28),
               label: Text(l.dutyEndWork),
+            ),
             ),
           ),
         ],

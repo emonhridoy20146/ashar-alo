@@ -8,6 +8,7 @@ import '../../../core/theme/status_colors.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/ui/common.dart';
 import '../../../core/ui/refreshable.dart';
+import '../../../core/ui/status_badge.dart';
 import '../../../l10n/app_localizations.dart';
 import 'notices_data.dart';
 
@@ -19,19 +20,30 @@ class NoticeReadChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final s = context.semanticColors;
     final (st, icon, label) = notice.read
-        ? (s.success, AloIcons.done_all_rounded, l.noticeRead)
+        ? (AppStatus.paid, AloIcons.done_all_rounded, l.noticeRead)
         : notice.row.requireAck
-            ? (s.warning, AloIcons.mark_email_unread_rounded, l.noticeMustRead)
-            : (s.info, AloIcons.mark_email_unread_rounded, l.noticeUnread);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: Space.s8, vertical: Space.s2),
-      decoration: BoxDecoration(color: st.bg, borderRadius: const BorderRadius.all(Radius.circular(Radii.full))),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Icon(icon, size: 14, color: st.fg),
-        const SizedBox(width: Space.s4),
-        Text(label, style: Theme.of(context).textTheme.labelMedium!.copyWith(color: st.fg, height: 1.2)),
+            ? (AppStatus.dueToday, AloIcons.mark_email_unread_rounded, l.noticeMustRead)
+            : (AppStatus.returned, AloIcons.mark_email_unread_rounded, l.noticeUnread);
+    return StatusPill(icon: icon, label: label, status: st);
+  }
+}
+
+/// The head of a page on the paper: a small kicker and a large Anek title (design guide §2.6).
+class _PageHead extends StatelessWidget {
+  const _PageHead({required this.kicker, required this.title});
+  final String kicker;
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final cs = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s16),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(kicker, style: t.labelLarge!.copyWith(color: cs.onSurfaceVariant)),
+        Semantics(header: true, child: Text(title, style: t.headlineLarge)),
       ]),
     );
   }
@@ -44,19 +56,29 @@ class NoticesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    final f = ref.watch(fmtProvider);
     final notices = ref.watch(noticesProvider).value ?? const <Notice>[];
+    final unread = notices.where((n) => !n.read).length;
+    final head = _PageHead(kicker: unread > 0 ? l.noticesUnreadCount(f.num(unread)) : l.noticesAllRead, title: l.noticesTitle);
     return Scaffold(
-      appBar: AppBar(title: Text(l.noticesTitle)),
+      appBar: AppBar(),
       body: PullToRefresh(
         child: notices.isEmpty
-          ? PullableFill(child: EmptyState(icon: AloIcons.campaign_rounded, title: l.noticesEmpty, body: l.noticesEmptyBody))
-          : ListView.separated(
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(Space.screen, Space.s16, Space.screen, Space.s32),
-              itemCount: notices.length,
-              separatorBuilder: (_, _) => const SizedBox(height: Space.cardGap),
-              itemBuilder: (_, i) => _NoticeTile(notice: notices[i]),
-            ),
+            ? PullableFill(
+                alignment: Alignment.topCenter,
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  head,
+                  EmptyState(icon: AloIcons.campaign_rounded, title: l.noticesEmpty, body: l.noticesEmptyBody),
+                ]),
+              )
+            // Ledger rows on the paper, newest first, divided by hairlines.
+            : ListView.separated(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.only(bottom: Space.s32),
+                itemCount: notices.length + 1,
+                separatorBuilder: (_, i) => i == 0 ? const SizedBox.shrink() : const Divider(height: 1, indent: Space.screen, endIndent: Space.screen),
+                itemBuilder: (_, i) => i == 0 ? head : _NoticeTile(notice: notices[i - 1]),
+              ),
       ),
     );
   }
@@ -72,27 +94,24 @@ class _NoticeTile extends ConsumerWidget {
     final cs = Theme.of(context).colorScheme;
     final f = ref.watch(fmtProvider);
     final lang = Localizations.localeOf(context).languageCode;
-    return AppCard(
+    return InkWell(
       onTap: () => context.push('/notices/${notice.id}'),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(
-            child: Text(
-              notice.title(lang),
-              style: t.titleMedium!.copyWith(fontWeight: notice.read ? FontWeight.w500 : FontWeight.w700),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: Space.screen, vertical: Space.s16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(notice.title(lang), style: notice.read ? t.titleMedium!.copyWith(color: cs.onSurfaceVariant) : t.titleMedium),
+          const SizedBox(height: Space.s2),
+          Text(notice.body(lang), maxLines: 2, overflow: TextOverflow.ellipsis, style: t.bodyMedium),
+          const SizedBox(height: Space.s8),
+          Wrap(spacing: Space.s8, runSpacing: Space.s4, crossAxisAlignment: WrapCrossAlignment.center, children: [
+            NoticeReadChip(notice: notice),
+            Text(
+              [if (notice.row.senderName?.isNotEmpty == true) notice.row.senderName!, f.dateTime(notice.row.createdAt)].join(' · '),
+              style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant),
             ),
-          ),
-          const SizedBox(width: Space.s8),
-          NoticeReadChip(notice: notice),
+          ]),
         ]),
-        const SizedBox(height: Space.s4),
-        Text(notice.body(lang), maxLines: 2, overflow: TextOverflow.ellipsis, style: t.bodyMedium),
-        const SizedBox(height: Space.s8),
-        Text(
-          [if (notice.row.senderName?.isNotEmpty == true) notice.row.senderName!, f.dateTime(notice.row.createdAt)].join(' · '),
-          style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant),
-        ),
-      ]),
+      ),
     );
   }
 }
@@ -115,36 +134,39 @@ class NoticeDetailScreen extends ConsumerWidget {
     }
     final s = context.semanticColors;
     return Scaffold(
-      appBar: AppBar(title: Text(l.noticeTitle)),
+      appBar: AppBar(),
       body: PullToRefresh(
         child: ListView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(Space.screen, Space.s16, Space.screen, Space.s32),
-        children: [
-          Align(alignment: AlignmentDirectional.centerStart, child: NoticeReadChip(notice: n)),
-          const SizedBox(height: Space.s12),
-          Text(n.title(lang), style: t.headlineSmall),
-          const SizedBox(height: Space.s4),
-          Text(
-            [if (n.row.senderName?.isNotEmpty == true) l.noticeFrom(n.row.senderName!), f.dateTime(n.row.createdAt)].join(' · '),
-            style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant),
-          ),
-          const SizedBox(height: Space.s16),
-          AppCard(child: SelectableText(n.body(lang), style: t.bodyLarge)),
-          if (n.read) ...[
-            const SizedBox(height: Space.s16),
-            InfoBanner(
-              icon: n.readNotSent ? AloIcons.cloud_upload_rounded : AloIcons.done_all_rounded,
-              tone: n.readNotSent ? BannerTone.info : BannerTone.success,
-              text: n.readNotSent ? l.noticeReadQueued(f.dateTime(n.row.ackedAt!)) : l.noticeReadAt(f.dateTime(n.row.ackedAt!)),
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s32),
+          children: [
+            // A letter on the paper: who and when as the kicker, the subject as the title, a rule, then the words.
+            Text(
+              [l.noticeTitle, if (n.row.senderName?.isNotEmpty == true) l.noticeFrom(n.row.senderName!), f.dateTime(n.row.createdAt)].join(' · '),
+              style: t.labelLarge!.copyWith(color: cs.onSurfaceVariant),
             ),
+            const SizedBox(height: Space.s4),
+            Semantics(header: true, child: Text(n.title(lang), style: t.headlineMedium)),
+            const SizedBox(height: Space.s12),
+            Align(alignment: AlignmentDirectional.centerStart, child: NoticeReadChip(notice: n)),
+            const SizedBox(height: Space.s16),
+            Container(height: 1.5, color: cs.onSurface),
+            const SizedBox(height: Space.s16),
+            SelectableText(n.body(lang), style: t.bodyLarge),
+            if (n.read) ...[
+              const SizedBox(height: Space.s24),
+              InfoBanner(
+                icon: n.readNotSent ? AloIcons.cloud_upload_rounded : AloIcons.done_all_rounded,
+                tone: n.readNotSent ? BannerTone.info : BannerTone.success,
+                text: n.readNotSent ? l.noticeReadQueued(f.dateTime(n.row.ackedAt!)) : l.noticeReadAt(f.dateTime(n.row.ackedAt!)),
+              ),
+            ],
+            if (n.row.ackState == 'failed') ...[
+              const SizedBox(height: Space.s8),
+              Text(l.noticeReadFailed, style: t.bodyMedium!.copyWith(color: s.danger.fg)),
+            ],
           ],
-          if (n.row.ackState == 'failed') ...[
-            const SizedBox(height: Space.s8),
-            Text(l.noticeReadFailed, style: t.bodyMedium!.copyWith(color: s.danger.fg)),
-          ],
-        ],
-      ),
+        ),
       ),
       bottomNavigationBar: n.read
           ? null
@@ -207,7 +229,8 @@ class NoticesMeEntry extends ConsumerWidget {
         subtitle: Text(n > 0 ? l.noticesUnreadCount(f.num(n)) : l.noticesAllRead),
         trailing: Row(mainAxisSize: MainAxisSize.min, children: [
           if (n > 0) Badge(label: Text(f.num(n))),
-          const Icon(AloIcons.chevron_right_rounded),
+          const SizedBox(width: Space.s8),
+          const Icon(AloIcons.chevron_right_rounded, size: 20),
         ]),
       ),
     );

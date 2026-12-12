@@ -6,6 +6,7 @@ import '../../../core/settings/ui_prefs.dart';
 import '../../../core/theme/status_colors.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../l10n/app_localizations.dart';
+import 'att_ui.dart';
 import 'attendance_domain.dart';
 
 /// An admin's override of a day on screen (FR-M-093, contract 1.60.0).
@@ -46,22 +47,23 @@ class OverrideNote extends ConsumerWidget {
       container: true,
       label: [head, ?reason, ?byLine].join('. '),
       excludeSemantics: true,
-      child: Container(
+      // A note in the margin of the day: the info tone as a bar on the leading edge, no frame.
+      child: KeyedSubtree(
         key: const Key('att-override'),
-        width: double.infinity,
-        padding: const EdgeInsets.all(Space.s8),
-        decoration: BoxDecoration(color: tone.bg, borderRadius: Radii.brSm, border: Border.all(color: tone.fg)),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(AloIcons.admin_panel_settings_rounded, size: 18, color: tone.fg),
-          const SizedBox(width: Space.s8),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(head, style: t.labelLarge!.copyWith(color: tone.fg, fontWeight: FontWeight.w700)),
-              if (reason != null) Text(reason, style: t.bodyMedium!.copyWith(color: tone.fg)),
-              if (byLine != null) Text(byLine, style: t.bodySmall!.copyWith(color: tone.fg)),
-            ]),
-          ),
-        ]),
+        child: MarginNote(
+          tone: tone,
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Icon(AloIcons.admin_panel_settings_rounded, size: 18, color: tone.fg),
+            const SizedBox(width: Space.s8),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(head, style: t.labelLarge!.copyWith(color: tone.fg)),
+                if (reason != null) Text(reason, style: t.bodyMedium!.copyWith(color: tone.fg)),
+                if (byLine != null) Text(byLine, style: t.bodySmall!.copyWith(color: tone.fg)),
+              ]),
+            ),
+          ]),
+        ),
       ),
     );
   }
@@ -84,16 +86,16 @@ class OverrideSentence extends ConsumerWidget {
     return Semantics(
       container: true,
       liveRegion: true,
-      child: Container(
+      child: KeyedSubtree(
         key: const Key('att-override-sentence'),
-        width: double.infinity,
-        padding: const EdgeInsets.all(Space.s12),
-        decoration: BoxDecoration(color: tone.bg, borderRadius: Radii.brMd, border: Border.all(color: tone.fg)),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(AloIcons.admin_panel_settings_rounded, color: tone.fg),
-          const SizedBox(width: Space.s8),
-          Expanded(child: Text(text, style: Theme.of(context).textTheme.bodyLarge!.copyWith(color: tone.fg))),
-        ]),
+        child: MarginNote(
+          tone: tone,
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Icon(AloIcons.admin_panel_settings_rounded, color: tone.fg),
+            const SizedBox(width: Space.s8),
+            Expanded(child: Text(text, style: Theme.of(context).textTheme.bodyLarge!.copyWith(color: tone.fg))),
+          ]),
+        ),
       ),
     );
   }
