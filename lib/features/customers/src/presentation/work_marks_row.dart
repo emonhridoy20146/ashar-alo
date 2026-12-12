@@ -107,7 +107,8 @@ class _Mark extends StatelessWidget {
         margin: EdgeInsetsDirectional.only(end: large ? Space.s8 : Space.s4),
         decoration: BoxDecoration(
           color: on ? (muted ? cs.surfaceContainerHigh : style.bg) : null,
-          borderRadius: Radii.brSm,
+          // Round, like an ink stamp in a passbook margin.
+          shape: BoxShape.circle,
           border: on && !muted ? null : Border.all(color: cs.outlineVariant),
         ),
         alignment: Alignment.center,
