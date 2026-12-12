@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -251,7 +252,7 @@ class _AddPhonesSheetState extends ConsumerState<_AddPhonesSheet> {
               IconButton(
                 tooltip: l.phoneDropRow(f.num(i + 1)),
                 onPressed: () => setState(() => _dropped.add(_rows.removeAt(i))),
-                icon: const Icon(Icons.close_rounded),
+                icon: const Icon(AloIcons.close_rounded),
               ),
           ]),
           const SizedBox(height: Space.s12),
@@ -261,7 +262,7 @@ class _AddPhonesSheetState extends ConsumerState<_AddPhonesSheet> {
             alignment: AlignmentDirectional.centerStart,
             child: TextButton.icon(
               onPressed: () => setState(() => _rows.add(_Row())),
-              icon: const Icon(Icons.add_rounded),
+              icon: const Icon(AloIcons.add_rounded),
               label: Text(l.phoneAnother),
             ),
           ),

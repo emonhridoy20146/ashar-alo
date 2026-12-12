@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -33,7 +34,7 @@ class _CustomerPickerScreenState extends ConsumerState<CustomerPickerScreen> {
           child: TextField(
             autofocus: true,
             onChanged: (v) => setState(() => _q = v),
-            decoration: InputDecoration(hintText: l.customersSearch, prefixIcon: const Icon(Icons.search_rounded)),
+            decoration: InputDecoration(hintText: l.customersSearch, prefixIcon: const Icon(AloIcons.search_rounded)),
           ),
         ),
         Expanded(

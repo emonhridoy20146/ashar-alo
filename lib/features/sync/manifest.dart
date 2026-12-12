@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -16,7 +17,7 @@ final syncManifest = FeatureManifest(
     QuickActionDef(
       id: 'sync',
       order: 140,
-      icon: Icons.cloud_sync_rounded,
+      icon: AloIcons.cloud_sync_rounded,
       tone: ActionTone.green,
       label: (l) => l.meSyncCentre,
       route: '/sync',
@@ -28,7 +29,7 @@ final syncManifest = FeatureManifest(
       id: 'sync',
       section: SettingsSection.work,
       order: 10,
-      icon: Icons.cloud_sync_rounded,
+      icon: AloIcons.cloud_sync_rounded,
       tone: ActionTone.green,
       title: (l) => l.meSyncCentre,
       hint: (l) => l.settingsSyncHint,
@@ -48,9 +49,9 @@ final syncManifest = FeatureManifest(
       builder: (c) => Card(
         child: ListTile(
           minTileHeight: 64,
-          leading: const Icon(Icons.cloud_sync_rounded),
+          leading: const Icon(AloIcons.cloud_sync_rounded),
           title: Text(AppLocalizations.of(c).meSyncCentre),
-          trailing: const Icon(Icons.chevron_right_rounded),
+          trailing: const Icon(AloIcons.chevron_right_rounded),
           onTap: () => c.push('/sync'),
         ),
       ),

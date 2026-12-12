@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/services.dart';
@@ -141,7 +142,7 @@ class _MapPinScreenState extends ConsumerState<MapPinScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(c.hasPin ? l.actionCorrectLocation : l.actionSetLocation),
-        actions: [IconButton(tooltip: l.pinTypeCoords, onPressed: _typeCoords, icon: const Icon(Icons.edit_location_alt_rounded))],
+        actions: [IconButton(tooltip: l.pinTypeCoords, onPressed: _typeCoords, icon: const Icon(AloIcons.edit_location_alt_rounded))],
       ),
       body: LayoutBuilder(
         builder: (context, box) => Column(
@@ -205,7 +206,7 @@ class _MapPinScreenState extends ConsumerState<MapPinScreen> {
                       heroTag: 'pin-my-location',
                       tooltip: l.mapMyLocation,
                       onPressed: _locating ? null : () => _locate(bringHere: true),
-                      child: _locating ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.my_location_rounded),
+                      child: _locating ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(AloIcons.my_location_rounded),
                     ),
                   ),
                 ],
@@ -230,7 +231,7 @@ class _MapPinScreenState extends ConsumerState<MapPinScreen> {
                       excludeSemantics: true,
                       child: Row(
                         children: [
-                          Icon(Icons.location_on_rounded, size: 20, color: cs.primary),
+                          Icon(AloIcons.location_on_rounded, size: 20, color: cs.primary),
                           const SizedBox(width: Space.s8),
                           Text(formatCoords(p.latitude, p.longitude), style: t.bodyMedium!.copyWith(fontFamily: AppTheme.monoFamily)),
                         ],
@@ -247,12 +248,12 @@ class _MapPinScreenState extends ConsumerState<MapPinScreen> {
                     ),
                     const SizedBox(height: Space.s8),
                     if (check.outside)
-                      InfoBanner(icon: Icons.wrong_location_rounded, tone: BannerTone.danger, text: l.pinOutside)
+                      InfoBanner(icon: AloIcons.wrong_location_rounded, tone: BannerTone.danger, text: l.pinOutside)
                     else if (check.phoneMock)
-                      InfoBanner(icon: Icons.gpp_maybe_rounded, tone: BannerTone.warning, text: l.pinPhoneMock)
+                      InfoBanner(icon: AloIcons.gpp_maybe_rounded, tone: BannerTone.warning, text: l.pinPhoneMock)
                     else
                       InfoBanner(
-                        icon: check.appliesAtOnce ? Icons.bolt_rounded : Icons.verified_user_rounded,
+                        icon: check.appliesAtOnce ? AloIcons.bolt_rounded : AloIcons.verified_user_rounded,
                         tone: check.appliesAtOnce ? BannerTone.success : BannerTone.info,
                         text: !check.appliesAtOnce ? l.pinNeedsManager : (approver ? l.pinWillApplyApprover : l.pinWillApply),
                       ),
@@ -269,7 +270,7 @@ class _MapPinScreenState extends ConsumerState<MapPinScreen> {
                         Expanded(
                           child: OutlinedButton.icon(
                             onPressed: _takePhoto,
-                            icon: Icon(_photo == null ? Icons.photo_camera_rounded : Icons.refresh_rounded),
+                            icon: Icon(_photo == null ? AloIcons.photo_camera_rounded : AloIcons.refresh_rounded),
                             label: Text(_photo == null ? l.pinPhotoOptional : l.visitRetake, maxLines: 1, overflow: TextOverflow.ellipsis),
                           ),
                         ),
@@ -293,7 +294,7 @@ class _MapPinScreenState extends ConsumerState<MapPinScreen> {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(Space.screen, Space.s8, Space.screen, Space.s16),
           child: FilledButton.icon(
-            icon: Icon(check.appliesAtOnce ? Icons.add_location_alt_rounded : Icons.send_rounded),
+            icon: Icon(check.appliesAtOnce ? AloIcons.add_location_alt_rounded : AloIcons.send_rounded),
             onPressed: !check.canSend || _busy ? null : () => _send(c, p, check),
             label: BusyLabel(busy: _busy, label: check.appliesAtOnce ? l.pinSubmitApply : l.pinSubmit),
           ),
@@ -331,7 +332,7 @@ class _CentrePin extends StatelessWidget {
             duration: reduce ? Duration.zero : const Duration(milliseconds: 150),
             top: lifted ? -8 : 0,
             child: Icon(
-              Icons.location_on_rounded,
+              AloIcons.location_on_rounded,
               size: _size,
               color: cs.primary,
               shadows: [Shadow(blurRadius: 4, offset: const Offset(0, 2), color: cs.shadow.withValues(alpha: 0.25))],
@@ -425,7 +426,7 @@ class _CoordsDialogState extends State<_CoordsDialog> {
           helperText: l.pinTypeCoordsHelp,
           helperMaxLines: 2,
           errorText: _error ? l.pinTypeCoordsError : null,
-          suffixIcon: IconButton(tooltip: MaterialLocalizations.of(context).pasteButtonLabel, onPressed: _paste, icon: const Icon(Icons.content_paste_rounded)),
+          suffixIcon: IconButton(tooltip: MaterialLocalizations.of(context).pasteButtonLabel, onPressed: _paste, icon: const Icon(AloIcons.content_paste_rounded)),
         ),
       ),
       actions: [

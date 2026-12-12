@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -64,7 +65,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         if (!didPop && toPin) ref.read(sessionProvider.notifier).backToPin();
       },
       child: Scaffold(
-      backgroundColor: cs.surface,
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -79,7 +79,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   children: [
                     if (s.lockedOut) ...[
                       const SizedBox(height: Space.s16),
-                      InfoBanner(icon: Icons.lock_clock_rounded, text: l.pinLockedOut, tone: BannerTone.warning),
+                      InfoBanner(icon: AloIcons.lock_clock_rounded, text: l.pinLockedOut, tone: BannerTone.warning),
                     ],
                     const SizedBox(height: Space.s24),
                     TextField(
@@ -88,14 +88,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       autofillHints: const [AutofillHints.telephoneNumber],
                       textInputAction: TextInputAction.next,
                       style: t.bodyLarge,
-                      decoration: InputDecoration(labelText: l.loginPhone, prefixIcon: const Icon(Icons.phone_iphone_rounded)),
+                      decoration: InputDecoration(labelText: l.loginPhone, prefixIcon: const Icon(AloIcons.phone_iphone_rounded)),
                     ),
                     const SizedBox(height: Space.s16),
                     PasswordField(
                       key: const Key('login-password'),
                       controller: _password,
                       label: l.loginPassword,
-                      prefixIcon: const Icon(Icons.key_rounded),
+                      prefixIcon: const Icon(AloIcons.key_rounded),
                       autofillHints: const [AutofillHints.password],
                       onSubmitted: (_) => _submit(),
                     ),
@@ -103,7 +103,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       const SizedBox(height: Space.s16),
                       InfoBanner(
                         key: const ValueKey('login-failure'),
-                        icon: f.error == LoginError.deviceNotApproved ? Icons.hourglass_top_rounded : Icons.error_outline_rounded,
+                        icon: f.error == LoginError.deviceNotApproved ? AloIcons.hourglass_top_rounded : AloIcons.error_outline_rounded,
                         text: loginFailureText(f, l, ref.read(fmtProvider), ref.read(clockProvider)),
                         // A new phone waiting for the office is a normal step, not an error.
                         tone: f.error == LoginError.deviceNotApproved ? BannerTone.info : BannerTone.danger,
@@ -116,7 +116,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         const SizedBox(height: Space.s8),
                         OutlinedButton.icon(
                           onPressed: _busy ? null : _submit,
-                          icon: const Icon(Icons.refresh_rounded),
+                          icon: const Icon(AloIcons.refresh_rounded),
                           label: Text(l.loginRetry),
                         ),
                       ],
@@ -133,7 +133,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       TextButton.icon(
                         key: const Key('login-back-to-pin'),
                         onPressed: _busy ? null : () => ref.read(sessionProvider.notifier).backToPin(),
-                        icon: const Icon(Icons.pin_rounded),
+                        icon: const Icon(AloIcons.pin_rounded),
                         label: Text(l.loginWithPin),
                       ),
                     ],
@@ -141,6 +141,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       const SizedBox(height: Space.s16),
                       Text(l.loginDemoHint, textAlign: TextAlign.center, style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
                     ],
+                    // The footer: a horizon line and the society's full legal name (design guide §1).
+                    const SizedBox(height: Space.s48),
+                    Container(height: 1.5, color: cs.outline),
+                    const SizedBox(height: Space.s4 + 2),
+                    Padding(padding: const EdgeInsets.symmetric(horizontal: Space.s48), child: Container(height: 1.5, color: cs.outlineVariant)),
+                    const SizedBox(height: Space.s16),
+                    Text(l.orgFullName, key: const Key('login-org-name'), textAlign: TextAlign.center, style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
                   ],
                 ),
               ),
@@ -207,13 +214,12 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
     final t = Theme.of(context).textTheme;
     final cs = Theme.of(context).colorScheme;
     return Scaffold(
-      backgroundColor: cs.surface,
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(Space.s24),
           children: [
             const SizedBox(height: Space.s24),
-            Icon(Icons.password_rounded, size: 48, color: cs.primary),
+            Icon(AloIcons.password_rounded, size: 48, color: cs.primary),
             const SizedBox(height: Space.s16),
             Text(l.changePasswordTitle, style: t.headlineSmall),
             const SizedBox(height: Space.s8),
@@ -226,7 +232,7 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
             PasswordField(key: const Key('pw_confirm'), controller: _confirm, label: l.changePasswordConfirm),
             if (_error != null) ...[
               const SizedBox(height: Space.s16),
-              InfoBanner(icon: Icons.error_outline_rounded, text: _error!, tone: BannerTone.danger),
+              InfoBanner(icon: AloIcons.error_outline_rounded, text: _error!, tone: BannerTone.danger),
             ],
             const SizedBox(height: Space.s24),
             FilledButton(onPressed: _busy ? null : _submit, child: BusyLabel(busy: _busy, label: l.actionContinue)),
@@ -309,7 +315,6 @@ class _PinScreenState extends ConsumerState<PinScreen> {
     final lang = Localizations.localeOf(context).languageCode;
     final title = widget.setup ? (_first == null ? l.pinSetupTitle : l.pinConfirmTitle) : l.pinUnlockTitle;
     return Scaffold(
-      backgroundColor: cs.surface,
       body: SafeArea(
         child: Column(
           children: [

@@ -1,5 +1,5 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_ui/material_ui.dart' show Icons;
 
 import '../../core/feature/feature_manifest.dart';
 import '../../core/theme/tag_colors.dart' show ActionTone;
@@ -35,7 +35,7 @@ final locationManifest = FeatureManifest(
       id: 'tracking',
       section: SettingsSection.locationBattery,
       order: 10,
-      icon: Icons.my_location_rounded,
+      icon: AloIcons.my_location_rounded,
       tone: ActionTone.green,
       title: (l) => l.trackingTitle,
       hint: (l) => l.settingsTrackingHint,
@@ -49,7 +49,7 @@ final locationManifest = FeatureManifest(
       id: 'battery-guide',
       section: SettingsSection.locationBattery,
       order: 20,
-      icon: Icons.battery_saver_rounded,
+      icon: AloIcons.battery_saver_rounded,
       tone: ActionTone.amber,
       title: (l) => l.oemGuideTitle,
       hint: (l) => l.settingsBatteryGuideHint,

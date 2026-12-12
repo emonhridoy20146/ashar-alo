@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
@@ -34,7 +35,7 @@ class _PasswordFieldState extends State<PasswordField> {
         prefixIcon: widget.prefixIcon,
         suffixIcon: IconButton(
           tooltip: _obscure ? l.showPassword : l.hidePassword,
-          icon: Icon(_obscure ? Icons.visibility_rounded : Icons.visibility_off_rounded),
+          icon: Icon(_obscure ? AloIcons.visibility_rounded : AloIcons.visibility_off_rounded),
           onPressed: () => setState(() => _obscure = !_obscure),
         ),
       ),

@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -35,7 +36,7 @@ class WorkMarksRow extends ConsumerWidget {
         large: large,
         on: m.visit != VisitMark.none,
         style: m.visit == VisitMark.today ? sem.success : sem.info,
-        icon: Icons.directions_walk_rounded,
+        icon: AloIcons.directions_walk_rounded,
         label: switch (m.visit) { VisitMark.today => l.marksVisitToday, VisitMark.month => l.marksVisitMonth, VisitMark.none => l.marksVisitNone },
       ),
       // FR-M-086: money of this month that was not for the current promise (paid earlier, then a new promise; or
@@ -45,7 +46,7 @@ class WorkMarksRow extends ConsumerWidget {
         on: m.money != MoneyMark.none,
         muted: m.moneyMuted,
         style: sc.of(m.money == MoneyMark.pending ? AppStatus.pending : AppStatus.paid),
-        icon: m.money == MoneyMark.pending ? Icons.cloud_upload_outlined : Icons.payments_rounded,
+        icon: m.money == MoneyMark.pending ? AloIcons.cloud_upload_outlined : AloIcons.payments_rounded,
         label: [
           switch (m.money) { MoneyMark.paid => l.marksPaid, MoneyMark.pending => l.marksPending, MoneyMark.none => l.marksPaidNone },
           if (m.moneyMuted) l.marksPaidEarlier,
@@ -60,9 +61,9 @@ class WorkMarksRow extends ConsumerWidget {
           _ => sc.of(AppStatus.promised),
         },
         icon: switch (m.promise) {
-          PromiseMark.broken => Icons.heart_broken_rounded,
-          PromiseMark.partial => Icons.incomplete_circle_rounded,
-          _ => Icons.handshake_rounded,
+          PromiseMark.broken => AloIcons.heart_broken_rounded,
+          PromiseMark.partial => AloIcons.incomplete_circle_rounded,
+          _ => AloIcons.handshake_rounded,
         },
         label: switch (m.promise) {
           PromiseMark.open => l.marksPromiseOpen,
@@ -75,7 +76,7 @@ class WorkMarksRow extends ConsumerWidget {
         large: large,
         on: true,
         style: m.pin ? sem.success : sem.danger,
-        icon: m.pin ? Icons.location_on_rounded : Icons.location_off_rounded,
+        icon: m.pin ? AloIcons.location_on_rounded : AloIcons.location_off_rounded,
         label: m.pin ? l.marksPinSet : l.marksPinMissing,
       ),
     ]),

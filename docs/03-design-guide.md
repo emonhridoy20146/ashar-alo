@@ -1,6 +1,23 @@
 # 03 — Design Guide (Ashar Alo app + Microfinance pages in admin-web)
 
-Design intent is the Howlader staff-app's: **a tool used with one thumb, in sunlight, on a cheap phone, while a customer watches** — calm, fast, Bangla-first. This guide lists only what differs; everything else follows `staff-app/docs/03-design-guide.md` (app) and `admin-web/docs/03-design-guide.md` (web).
+**Design system "খাতা ও আলো" (Ledger & Light), v2.0 — owner decision 2026-12-12 (ADR-MF-020).** The Ashar Alo app has its **own** design language. It must never read as a re-coloured Howlader staff-app: palette, type, shape, icons and navigation structure all differ. This guide is the single source for the app; `staff-app/docs/03-design-guide.md` no longer applies to it. (admin-web Microfinance pages keep following the admin-web guide, §6.)
+
+## 0. Concept
+
+### 0.1 Who uses it
+- **মাঠকর্মী (field officer):** walks or cycles between samity meetings from early morning, collects weekly instalments from 20–40 members sitting together, writes in passbooks, carries cash. Cheap Android phone, bright sun, patchy network, one free hand. Their real tools are the **passbook (পাসবই)** and the **collection sheet**; the app must feel like a better version of those, not like office software.
+- **শাখা ব্যবস্থাপক (branch manager):** the same app plus the office section; checks who is on duty, approves pins, reads the day's totals.
+- Members do not use the app in v2. They see it over the officer's shoulder and on the receipt, so every money screen must be readable and honest to a watching member (big amount, words, receipt number).
+
+### 0.2 What it should feel like
+A well-kept ledger in morning light: **warm paper, dark ink, one lamp-coloured accent.** Calm, plain, respectful village Bangla. Nothing shiny: no gradients on surfaces, no glass, no decorative circles. Money is the largest thing on any screen that has money.
+
+### 0.3 Five rules that make it Ashar Alo (and not Howlader, and not a template)
+1. **Sheets, not cards.** Content sits on flat paper sheets divided by ruled hairlines, like ledger rows. No grid of identical bordered rounded cards; no card inside a card.
+2. **One accent, one job.** Marigold "প্রদীপ" is only for the money action (আদায়) and the sunrise. Everything else is pine ink on paper.
+3. **The sunrise.** Progress towards the day's collection is a sun rising over a horizon line (`SunriseDial`). It is the one signature graphic; it is not repeated as decoration.
+4. **Rows read like a ledger.** Name left, amount right in tabular figures, one status stamp, a hairline. Amounts align in a column down the page.
+5. **A dock, not a tab bar.** A floating dock with the collect button in its centre replaces the top branch bar + Material navigation bar + FAB (§3).
 
 ## 1. Brand
 
@@ -8,87 +25,141 @@ Design intent is the Howlader staff-app's: **a tool used with one thumb, in sunl
 |---|---|
 | Display name (bn) | **আশার আলো** (full legal name on receipts, About, login footer: আশার আলো সার্বিক গ্রাম উন্নয়ন সমবায় সমিতি লিঃ) |
 | Display name (en) | **Ashar Alo** (full: Ashar Alo Sarbik Gram Unnayan Samabay Samity Ltd. — spelling TBC, OQ-01) |
-| Meaning | "Light of hope" — the brand uses a deep green ("growth, village, trust") with a warm sunrise accent for the logo only |
+| Meaning | "Light of hope": a lamp/sunrise over a field. Pine ink for trust and the village, marigold for the light |
 | Launcher label | `আশার আলো` (Bangla device) / `Ashar Alo` (other locales) |
-| Android application id | `bd.asharalo.field` (proposed, OQ-18) |
-| Logo | From the owner (OQ-18). Until delivered: a placeholder mark — a rising half-sun over three lines (field rows) in brand-600 with the accent sun; never shipped to production without owner approval |
-| Tone of voice | Respectful, plain village Bangla; "আপনি" form; no jargon; amounts always with ৳ and words on money screens |
+| Android application id | `bd.asharalo.field` |
+| Mark | `AloMark`: a marigold half-sun rising over a pine horizon with two short field furrows, drawn in code (no bitmap). Wordmark "আশার আলো" in Anek Bangla 700 beside or under it. Until the owner delivers a logo (OQ-18) this is the mark |
+| Tone of voice | Respectful, plain village Bangla; "আপনি" form; no jargon; amounts always with ৳ and in words on money screens |
 
-## 2. Tokens
+## 2. Tokens (Alo tokens v2.0 — `docs/design-tokens.json`, `lib/core/theme/tokens.dart`)
 
-### 2.1 Shared tokens v1.4 (identical to admin-web and staff-app)
-Neutral, semantic, **status**, **pay state**, tag kind, action tone, spacing (4-pt), radius, shadow, motion and icon rules are taken **unchanged** from `admin-web/docs/03-design-guide.md §2` (canonical) / `staff-app/docs/03-design-guide.md §2`. They must stay identical: a change there is applied here in the same week (owner rule for shared tokens v1.x). Status is never shown by colour alone (icon + label).
+The app's tokens are **its own** since v2.0 and are no longer kept identical to admin-web / staff-app. `test/core/theme/tokens_test.dart` checks Dart against the JSON and checks contrast (text ≥ 4.5 : 1, frames and icons ≥ 3 : 1) in light and dark.
 
-### 2.2 Ashar Alo brand ramp (replaces only the `brand` group in this app)
-Proposed values (pending the owner's logo, OQ-18). Contrast of 600 on white = 5.5:1 (AA for text).
+### 2.1 Colour
 
-| Step | Light | Use |
-|---|---|---|
-| 50 | `#EAF7F0` | tonal backgrounds, selected rows |
-| 100 | `#D2EFDF` | `primaryContainer` |
-| 200 | `#A6DFC0` | |
-| 300 | `#72C99C` | |
-| 400 | `#3FAE78` | |
-| 500 | `#1F925E` | |
-| **600** | **`#13784C`** | **primary** (buttons, FAB, active nav) |
-| 700 | `#0F603D` | pressed |
-| 800 | `#0D4C31` | |
-| 900 | `#0B3E29` | `onPrimaryContainer` |
-| 950 | `#062317` | |
-| Accent (logo/splash only) | `#F5A524` sunrise | never for UI states (collides with warning) |
-| Dark theme primary | `#6FD3A0` on `#0B0E14`; `primaryContainer` `#0F603D`; `onPrimaryContainer` `#D2EFDF` | |
+**Pine (brand, `Brand`)** — primary ink for actions, active states, links.
 
-M3 `ColorScheme.fromSeed(seedColor: Color(0xFF13784C))` then overridden role by role as in the staff-app table (§3.1), replacing only the brand-derived roles (`primary`, `onPrimary`, `primaryContainer`, `onPrimaryContainer`). `success`/`paid` stay the shared green `#166534`; because brand and success are both green, success is **always** shown with its check icon and label (rule already in NFR-A11Y-003).
+| 50 | 100 | 200 | 300 | 400 | 500 | **600** | 700 | 800 | 900 | 950 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `#EEF7F2` | `#DCEFE6` | `#B5DDCB` | `#84C5AB` | `#4FA688` | `#26856A` | **`#0F5B48`** | `#0C4A3B` | `#0A3A2E` | `#082C23` | `#041A14` |
 
-### 2.3 admin-web
-The admin panel keeps its own (Howlader) brand; inside the Microfinance menu it adds only a **business badge** "আশার আলো" (brand-600 `#13784C` text on brand-50 `#EAF7F0`, radius full, 12/600 label) in the header and on the sidebar section icon. This is the only new token pair for admin-web (`biz.mf.fg` / `biz.mf.bg`, dark `#6FD3A0` / `#0F2A1A`) and must be added to `admin-web/docs/03-design-guide.md §2` and `design-tokens.json` in the same PR (roadmap W1).
+600 on paper = 7.5 : 1. Dark theme primary `#7FD1B0` (10.3 : 1 on night).
 
-### 2.4 Typography, sizing
-Unchanged: Noto Sans Bengali + Inter (tabular figures for money), body 17 sp, min 16 sp content, 48 dp targets, 56 dp primary buttons, font scale 1.3 supported.
+**Marigold (accent, `Lamp`)** — `#F2A20C` (light) / `#FFC04A` (dark) with ink `#2A1A00` on it (8 : 1 / 10 : 1); tint `#FCEFCF` / `#3A2A08`. Only: the collect button, the sun, the brand mark, "today" on calendars. Never a status colour, never text on paper.
+
+**Paper (neutral, `Neutral`, warm)**
+
+| 0 sheet | 25 | 50 paper | 100 | 200 rule | 300 | 400 frame | 500 | 600 ink-2 | 700 | 800 | 900 ink | 950 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `#FFFDF8` | `#FDFAF3` | `#FBF7EF` | `#F3EDE0` | `#E6DDCB` | `#CFC4AD` | `#9A8D74` | `#7A6F5C` | `#655B4A` | `#4A4337` | `#332E25` | `#1F1B14` | `#12100B` |
+
+**Night (dark surfaces, `DarkTokens`)** — warm charcoal, never blue-black: background `#12140F`, surface `#1A1D16`, raised `#23271E`, border `#34392D`, frame `#6F6A5A`, text `#EFEADD`, textSecondary `#B9B29F`, primary `#7FD1B0`.
+
+**Status and semantic** (always icon + label, never colour alone):
+
+| Token | Light fg / bg | Dark fg / bg | Meaning |
+|---|---|---|---|
+| `overdue` / `danger` | `#B3261E` / `#FBE9E5` | `#FF8A7A` / `#3A1612` | arrears, errors, failed sync |
+| `dueToday` / `warning` | `#7A4B00` / `#FBEFD2` | `#F5C26B` / `#33260A` | due today, cautions |
+| `promised` | `#2F4B8F` / `#E6ECF8` | `#9DB6F5` / `#172444` | promise to pay |
+| `paid` / `success` | `#1E6B3A` / `#E4F2E6` | `#7BD694` / `#12301B` | paid, synced, on duty |
+| `partial` | `#8A3A12` / `#FBE8DC` | `#F5A37A` / `#3A1E10` | part paid |
+| `pending` | `#5B5445` / `#EFE9DB` | `#CFC7B2` / `#2B2A22` | on the phone, not synced |
+| `info` | `#0B5F73` / `#E0F1F4` | `#6FCBE0` / `#0C2B33` | notices, neutral information |
+
+Pay state, tag-kind and action tones are derived from the same seven families (no extra hues). Payment-method marks: cash = pine, bKash `#C2185B`, Nagad `#D8590B`, Rocket `#6A3FA0`, bank `#0B5F73`, other `#655B4A` (glyphs only, no third-party logos).
+
+### 2.2 Type
+Two families, both with Bangla **and** Latin glyphs so a line never mixes fonts:
+- **Anek Bangla** (600, 700) — display: screen titles, amounts, numbers on the dial. Slightly condensed, strong conjuncts.
+- **Hind Siliguri** (400, 500, 600) — text: body, labels, buttons, inputs. Designed for small Bangla on low-density screens.
+- JetBrains Mono (500, 600) — receipt and loan numbers only.
+
+| Role | Family | Size / line | Weight |
+|---|---|---|---|
+| display (amount hero) | Anek | 40 / 48 | 700 |
+| headline (screen title) | Anek | 28 / 36 | 700 |
+| title L / M / S | Anek | 22 / 30 · 18 / 26 · 16 / 24 | 600 |
+| body L / M / S | Hind | 17 / 28 · 16 / 26 · 14 / 22 | 400 |
+| label L / M / S | Hind | 16 / 24 · 14 / 20 · 12 / 16 | 600 |
+
+Body ≥ 16 sp for content; 14 sp only for meta lines. Bangla needs taller lines than Latin: never set `height` below 1.35. Amounts use Bangla or Latin digits by the language setting (`core/format`), tabular where the font provides it.
+
+### 2.3 Shape, elevation, spacing
+- Spacing: 4-pt scale (unchanged values). Screen margin **20** (was 16). Section gap 28.
+- Radius: `xs 6` · `sm 8` (stamps, small chips) · `md 12` (inputs) · `lg 16` (tiles, notices) · `xl 22` (sheets) · `xxl 30` (bottom sheets, dialogs) · `full` (buttons, dock, chips). Buttons are **pills**.
+- Sheets: `Neutral.0` on paper with a 1 dp hairline edge (`Neutral.200`, needed in sunlight) and **no shadow**; rows inside are separated by a 1 dp rule (`Neutral.200`) inset 20 dp from the left. A sheet is never nested in a sheet.
+- Elevation: exactly two shadows, both warm ink `rgb(31 27 20)`: `dock` (floating dock, collect button) and `lift` (bottom sheets, menus). Dark theme: no shadows, raised surfaces + border.
+- Inputs: filled `Neutral.100`, radius md, no outline at rest, 2 dp pine outline on focus, label above the field (not floating inside).
+- Targets ≥ 48 dp; primary buttons 56 dp; ledger row ≥ 64 dp.
+
+### 2.4 Motion
+`fast 140 ms` (press, chip) · `base 240 ms` (sheet, page) · `slow 420 ms` (sunrise, success mark); curve `easeOutCubic` in, `easeInCubic` out. Pages slide up 12 dp and fade (not the Material zoom). The sun rises once per screen entry; nothing loops. With "remove animations" on in Android, everything is instant.
+
+### 2.5 Iconography
+**Phosphor** icons (MIT; Regular and Fill fonts bundled in `assets/fonts`), regular weight, 24 dp; **fill** weight for the active dock item and inside status stamps. Reached only through `AloIcons` (`lib/core/theme/alo_icons.dart`) so no screen names an icon font directly. Material `Icons.*` is not used in the app.
+
+### 2.6 Components (all in `lib/core/ui/`)
+| Component | Use |
+|---|---|
+| Root header | each root tab opens with a kicker line (date) and a large Anek title on the paper. No coloured app bar |
+| `StatusPill` (`lib/app`) | top row of the shell: online/offline in words + the branch in view; opens the status sheet (internet, GPS, sync, branch switch). GPS icon and bell sit at the right of the same row |
+| `Sheet` + `LedgerRow` | the list building block: leading mark, title, meta, trailing amount / stamp / chevron, hairline |
+| `Stamp` (`StatusBadge`) | status: tinted pill with fill icon + label |
+| `SunriseDial` | day target vs collected |
+| `FigureStrip` | 2–3 figures in one sheet divided by vertical rules (replaces KPI card grids) |
+| `Notice` (`InfoBanner`) | inline message: tinted, icon, one action; left edge bar in the tone colour |
+| `EmptyState` | line drawing of the horizon with the sun low, title, one sentence, one action |
+| `AloDock` | floating dock (§3) |
+| Buttons | filled pine pill (primary), marigold pill (collect only), tonal sand pill (secondary), text |
+
+**States (every screen):** *loading* — ledger-row skeletons on the sheet (no spinner in the middle of a blank page); *empty* — `EmptyState`; *error* — `Notice` danger with "আবার চেষ্টা করুন"; *offline* — the status pill turns sand with a cloud-slash icon and online-only actions show "ইন্টারনেট প্রয়োজন" in place; *unsynced money* — `pending` stamp "ফোনে আছে · সিঙ্ক হয়নি".
 
 ## 3. App information architecture
 
-Bottom navigation (4, + Admin for office keys): **হোম (Home)** · **গ্রাহক (Customers)** · **ম্যাপ (Map)** · **আমি (Me)** · [**অ্যাডমিন (Admin)**].
-Global: sync chip, duty chip, bell. FAB on Home/Customers: **আদায় (Collect)**.
+**Floating dock** (pill, 68 dp, 12 dp above the system bar, `dock` shadow): **আজ (Today)** · **গ্রাহক (Customers)** · **[ আদায় ]** · **খাতা (Ledger)** · **আরও (More)**. The centre is the marigold collect button (64 dp circle, lifted 12 dp above the dock); it opens the member picker for a collection. There is no top bar shared by tabs and no FAB.
 
 ```
-Splash/version gate → Login (MF) → Change password → PIN → Privacy & tracking consent (MF text) → Permissions primer
-                                         ↓
-                                  Work-in (if not on duty and attendance required)
-┌──────────────┬──────────────┬──────────────┬──────────────┬──────────────┐
-│ Home         │ Customers    │ Map          │ Me           │ Admin*       │
-│ • Duty card  │ • Search     │ • Pay-state  │ • Attendance │ • Dashboard  │
-│ • Progress   │ • Filter     │   pins       │ • My month   │ • Inbox      │
-│ • Chips      │   chips      │ • Filters    │ • Today's    │ • Pin        │
-│ • Work list  │ • List       │ • Sheet      │   work       │   approvals  │
-│ • Quick      │ • Branch     │ • Set pin    │ • Leave      │ • Staff on   │
-│   actions    │   switch     │              │ • Notices    │   duty       │
-│              │              │              │ • Sync centre│ • Broken     │
-│              │              │              │ • Settings   │   promises   │
-└──────────────┴──────────────┴──────────────┴──────────────┴──────────────┘
-Customer page → Collect · Visit · Promise · Pin · Note · Call (customer/guarantor) · Navigate
+Splash → Login → Change password → PIN → Consent → Permissions primer → First download
+┌───────────────┬────────────────┬──────────┬────────────────────┬──────────────────┐
+│ আজ            │ সদস্য           │ [আদায়]  │ খাতা                │ আরও              │
+│ • Sunrise dial│ • Search first │ member   │ • Cash of the day  │ • Profile, duty  │
+│   (target)    │ • Samity groups│ picker → │   by method        │ • Attendance,    │
+│ • Duty strip  │ • Filters      │ collect  │ • Today's receipts │   leave          │
+│ • Today's     │ • List ⇄ Map   │ flow     │ • Collection sheet │ • Notices        │
+│   samities    │                │          │   by samity        │ • Sync centre    │
+│ • Needs you   │                │          │ • Overdue / at risk│ • Settings       │
+│   (alerts)    │                │          │ • Promises         │ • Office* (admin)│
+│               │                │          │ • Day end · My     │                  │
+│               │                │          │   month · Calculator│                 │
+└───────────────┴────────────────┴──────────┴────────────────────┴──────────────────┘
+Member page → Collect · Visit · Promise · Pin · Note · Call (member/guarantor) · Navigate · Passbook
 ```
+Route paths are unchanged (`/today`, `/customers`, `/map`, `/me`, `/admin`) plus `/khata`; the map is opened from সদস্য (toggle) and is no longer a tab.
 
-## 4. Key screens (differences from staff-app)
+## 4. Key screens
 
-### 4.1 Customer header
-Name (titleLarge) · "পিতা: <father's name>" (bodyMedium) · branch chip (if user has > 1 branch) · pay-state badge · member no. Outstanding (headlineSmall, tabular) with "সর্বশেষ সিঙ্ক: ১০:৪২" (bodySmall). If unsynced collections exist: second line "ফোনে আদায় ৳৫০০ · আনুমানিক বাকি ৳১২,০০০" in `pending` colour.
+### 4.0 Splash, login, gates
+Splash: paper background, `AloMark` centred, the sun rises once (420 ms). Login: paper, mark and wordmark top-left, "স্বাগতম" headline, fields on the page (no hero block, no gradient), full legal name in the footer. PIN: large dots, a 3×4 keypad of flat keys divided by rules.
 
-### 4.2 Loan card (replaces the ERP invoice card)
-Loan no. · taken on · maturity date (red "মেয়াদ শেষ" chip if matured unpaid) · receivable at entry · collected · adjustments (if any) · **outstanding**. With an instalment plan: instalment amount and frequency, next due date, arrears and missed count, lines list (date, amount, paid, status). No products, invoice numbers or ERP labels anywhere.
+### 4.1 Member header
+Name (headline) · "পিতা: <father's name>" (bodyMedium) · samity line · pay-state stamp · member no. Outstanding (display, tabular) with "সর্বশেষ সিঙ্ক: ১০:৪২" (bodySmall). If unsynced collections exist: second line "ফোনে আদায় ৳৫০০ · আনুমানিক বাকি ৳১২,০০০" in `pending`.
+
+### 4.2 Loan sheet (passbook page)
+Loan no. (mono) · taken on · maturity date ("মেয়াদ শেষ" stamp if matured unpaid) · receivable at entry · collected · adjustments · **outstanding**. With an instalment plan: instalment amount and frequency, next due date, arrears and missed count, and the lines as passbook rows (date · amount · paid · stamp). No products, invoice numbers or ERP labels anywhere.
 
 ### 4.3 Collect flow
-As staff-app §5.4 with: loan picker (only when > 1 active loan), keypad chips "কিস্তি ৳৫০০", "বকেয়া ৳১,৫০০", "সম্পূর্ণ ৳১২,০০০"; overpay confirm when amount > outstanding; success screen with receipt number, "ফোনে সংরক্ষিত · সিঙ্ক হবে" or "সার্ভারে জমা হয়েছে"; share image/PDF.
+Loan picker (only when > 1 active loan), amount in display type with words under it, flat keypad, suggestion chips "কিস্তি ৳৫০০", "বকেয়া ৳১,৫০০", "সম্পূর্ণ ৳১২,০০০"; overpay confirm when amount > outstanding; hold-to-confirm on the marigold button; success screen = the receipt itself (perforated top edge), receipt number, "ফোনে সংরক্ষিত · সিঙ্ক হবে" or "সার্ভারে জমা হয়েছে"; share image/PDF.
 
 ### 4.4 Customer form (app, online, only with `mf.customer.create`) and admin form
-Sections: গ্রাহকের তথ্য (name, father's, mother's, mobile, NID, address) · জামিনদার (name, mobile, address) · ঋণ (amount receivable, loan taken date, maturity date, optional instalment plan) · review step with amount in words. Bangla digits accepted in every number field.
+Sections: গ্রাহকের তথ্য · জামিনদার · ঋণ · review step with amount in words. Bangla digits accepted in every number field.
 
-### 4.5 Status chips used
-`dueToday`, `overdue` (arrears), `promised`, `paid`, `pending` (unsynced), pay-state `bad` labelled **"মেয়াদোত্তীর্ণ বকেয়া"** (matured unpaid), `mock`. No `returned`, `badSuggested` or tag-kind chips in v1.
+### 4.5 Status stamps used
+`dueToday`, `overdue` (arrears), `promised`, `paid`, `partial`, `pending` (unsynced), pay-state `bad` labelled **"মেয়াদোত্তীর্ণ বকেয়া"** (matured unpaid), `mock`.
 
-### 4.x Samity line and samity filter chip (FR-MF-230)
-- **Samity line:** `groups_rounded` icon (18) + "কোড · নাম" in `bodySmall`, `onSurfaceVariant`, one line, under the branch/invoice line of a customer row and under the customer page header. Nothing when the member has no samity or the user lacks `mf.samity.view`. TalkBack: "সমিতি: কোড · নাম".
-- **Samity filter chip:** first chip of the customers filter row (`FilterChip`, group icon); label "সমিতি" or "সমিতি (২)" when picked; opens a bottom sheet with "সব সমিতি" and one checkbox row (≥ 48 dp) per samity, closed ones marked "বন্ধ", button "শেষ". Hidden when the user has one samity or none. Tokens only; works at font scale 1.3.
+### 4.6 Samity line and samity filter (FR-MF-230)
+- **Samity line:** users-three icon (18) + "কোড · নাম" in `bodySmall`, ink-2, one line, under the member's name in rows and under the member header. Nothing when the member has no samity or the user lacks `mf.samity.view`. TalkBack: "সমিতি: কোড · নাম".
+- **Samity filter chip:** first chip of the members filter row; label "সমিতি" or "সমিতি (২)" when picked; opens a bottom sheet with "সব সমিতি" and one checkbox row (≥ 48 dp) per samity, closed ones marked "বন্ধ", button "শেষ". Hidden when the user has one samity or none.
 
 ## 5. Receipts
 80 mm card/PDF: org full name (bn), registration no., branch name and phone, "আদায় রসিদ", receipt no., date-time (Dhaka), customer name + father's name, loan no., amount (figures + words), method (+ txn ref), staff name and code, outstanding after this collection with "সিঙ্কের পর চূড়ান্ত" until confirmed, hotline. English variant from the language setting.

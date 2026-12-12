@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -39,11 +40,11 @@ StatusStyle promiseMarkerStyle(BuildContext context, PromiseMarker m) => switch 
     };
 
 IconData promiseMarkerIcon(PromiseMarker m) => switch (m) {
-      PromiseMarker.broken => Icons.heart_broken_rounded,
-      PromiseMarker.partial => Icons.incomplete_circle_rounded,
-      PromiseMarker.paidPromiseOpen => Icons.check_circle_rounded,
-      PromiseMarker.paidEarlierPromiseOpen => Icons.replay_rounded,
-      _ => Icons.schedule_rounded,
+      PromiseMarker.broken => AloIcons.heart_broken_rounded,
+      PromiseMarker.partial => AloIcons.incomplete_circle_rounded,
+      PromiseMarker.paidPromiseOpen => AloIcons.check_circle_rounded,
+      PromiseMarker.paidEarlierPromiseOpen => AloIcons.replay_rounded,
+      _ => AloIcons.schedule_rounded,
     };
 
 /// The promise chip of a customer row (FR-M-086): red "ভেঙেছে ×N · N দিন", amber "আংশিক ৳…/৳… · N দিন", "আবার
@@ -83,7 +84,7 @@ class PromiseMarkerChip extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: Space.s8, vertical: Space.s4),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             Icon(promiseMarkerIcon(marker), size: 18, color: st.fg),
-            if (marker == PromiseMarker.paidPromiseOpen) Icon(Icons.schedule_rounded, size: 18, color: st.fg),
+            if (marker == PromiseMarker.paidPromiseOpen) Icon(AloIcons.schedule_rounded, size: 18, color: st.fg),
             const SizedBox(width: Space.s4),
             Flexible(
               child: Text(text, style: t.labelLarge!.copyWith(color: st.fg, fontWeight: FontWeight.w700), maxLines: 2, overflow: TextOverflow.ellipsis),

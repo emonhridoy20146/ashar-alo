@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'dart:convert';
 
 import 'package:drift/drift.dart' show OrderingTerm;
@@ -35,16 +36,16 @@ String syncEntityLabel(AppLocalizations l, String e) => switch (e) {
     };
 
 IconData syncEntityIcon(String e) => switch (e) {
-      'collection' => Icons.payments_rounded,
-      'visit' || 'visit_checkout' => Icons.where_to_vote_rounded,
-      'note' => Icons.sticky_note_2_rounded,
-      'promise' || 'promise_cancel' => Icons.handshake_rounded,
-      'deposit' => Icons.savings_rounded,
-      'attendance_event' => Icons.badge_rounded,
-      'tag' => Icons.flag_rounded,
-      'place' || 'place_edit' || 'place_move_request' => Icons.add_location_alt_rounded,
-      'customer_secondary_address' => Icons.home_work_rounded,
-      _ => Icons.inventory_2_rounded,
+      'collection' => AloIcons.payments_rounded,
+      'visit' || 'visit_checkout' => AloIcons.where_to_vote_rounded,
+      'note' => AloIcons.sticky_note_2_rounded,
+      'promise' || 'promise_cancel' => AloIcons.handshake_rounded,
+      'deposit' => AloIcons.savings_rounded,
+      'attendance_event' => AloIcons.badge_rounded,
+      'tag' => AloIcons.flag_rounded,
+      'place' || 'place_edit' || 'place_move_request' => AloIcons.add_location_alt_rounded,
+      'customer_secondary_address' => AloIcons.home_work_rounded,
+      _ => AloIcons.inventory_2_rounded,
     };
 
 final _metaProvider = StreamProvider<SyncMetaRow?>((ref) {
@@ -86,7 +87,6 @@ class SyncCentreScreen extends ConsumerWidget {
     final waiting = byEntity.values.fold(0, (a, b) => a + b);
 
     return Scaffold(
-      backgroundColor: cs.surfaceContainerLowest,
       appBar: AppBar(title: Text(l.syncCentreTitle)),
       // Pull down = "Sync now" (blocked like the button while an update is required).
       body: PullToRefresh(
@@ -95,7 +95,7 @@ class SyncCentreScreen extends ConsumerWidget {
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(Space.screen, Space.s8, Space.screen, Space.s32),
         children: [
-          if (upgrade) ...[InfoBanner(icon: Icons.system_update_rounded, tone: BannerTone.danger, text: l.syncBlockedUpgrade), const SizedBox(height: Space.cardGap)],
+          if (upgrade) ...[InfoBanner(icon: AloIcons.system_update_rounded, tone: BannerTone.danger, text: l.syncBlockedUpgrade), const SizedBox(height: Space.cardGap)],
           AppCard(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [const SyncChip(), const Spacer(), if (status.running) const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2.5))]),
@@ -107,7 +107,7 @@ class SyncCentreScreen extends ConsumerWidget {
                 width: double.infinity,
                 child: FilledButton.icon(
                   onPressed: status.running || upgrade ? null : () => ref.read(syncEngineProvider).syncNow(),
-                  icon: const Icon(Icons.sync_rounded),
+                  icon: const Icon(AloIcons.sync_rounded),
                   label: Text(l.actionSyncNow),
                 ),
               ),
@@ -117,7 +117,7 @@ class SyncCentreScreen extends ConsumerWidget {
           AppCard(
             padding: const EdgeInsets.symmetric(vertical: Space.s4),
             child: waiting == 0 && media == 0
-                ? ListTile(leading: Icon(Icons.cloud_done_rounded, color: context.semanticColors.success.fg), title: Text(l.syncNothingWaiting))
+                ? ListTile(leading: Icon(AloIcons.cloud_done_rounded, color: context.semanticColors.success.fg), title: Text(l.syncNothingWaiting))
                 : Column(children: [
                     for (final e in byEntity.entries)
                       ListTile(
@@ -126,7 +126,7 @@ class SyncCentreScreen extends ConsumerWidget {
                         trailing: Text(f.num(e.value), style: t.titleMedium),
                       ),
                     if (media > 0)
-                      ListTile(leading: const Icon(Icons.photo_camera_rounded), title: Text(l.syncMediaTitle), trailing: Text(l.syncMediaCount(f.num(media)), style: t.titleSmall)),
+                      ListTile(leading: const Icon(AloIcons.photo_camera_rounded), title: Text(l.syncMediaTitle), trailing: Text(l.syncMediaCount(f.num(media)), style: t.titleSmall)),
                   ]),
           ),
           if (photos.isNotEmpty) ...[const SizedBox(height: Space.cardGap), MediaQueueCard(photos: photos)],
@@ -136,7 +136,7 @@ class SyncCentreScreen extends ConsumerWidget {
             color: failed.isEmpty && conflicts.isEmpty && stuck.isEmpty ? null : cs.error,
           ),
           if (failed.isEmpty && conflicts.isEmpty && stuck.isEmpty)
-            AppCard(child: Row(children: [Icon(Icons.verified_rounded, color: context.semanticColors.success.fg), const SizedBox(width: Space.s12), Text(l.syncNoProblems, style: t.bodyLarge)]))
+            AppCard(child: Row(children: [Icon(AloIcons.verified_rounded, color: context.semanticColors.success.fg), const SizedBox(width: Space.s12), Text(l.syncNoProblems, style: t.bodyLarge)]))
           else ...[
             if (stuck.isNotEmpty) ...[MediaQueueCard(key: const ValueKey('stuck-photos'), photos: stuck, hint: l.mediaStuckHint), const SizedBox(height: Space.cardGap)],
             for (final c in conflicts) ...[_ConflictCard(row: c), const SizedBox(height: Space.cardGap)],
@@ -145,7 +145,7 @@ class SyncCentreScreen extends ConsumerWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: Space.s8),
                 child: Row(children: [
-                  Icon(Icons.lock_rounded, size: 18, color: cs.onSurfaceVariant),
+                  Icon(AloIcons.lock_rounded, size: 18, color: cs.onSurfaceVariant),
                   const SizedBox(width: Space.s8),
                   Expanded(child: Text(l.syncProblemMoneyHint, style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant))),
                 ]),
@@ -171,7 +171,7 @@ class _ConflictCard extends ConsumerWidget {
     return AppCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          Icon(Icons.payments_rounded, color: cs.error),
+          Icon(AloIcons.payments_rounded, color: cs.error),
           const SizedBox(width: Space.s12),
           Expanded(child: Text(row.customerName, style: t.titleMedium, maxLines: 1, overflow: TextOverflow.ellipsis)),
           StatusBadge(AppStatus.overdue, dense: true, label: l.statusConflict),
@@ -241,7 +241,7 @@ class SyncProblemsBanner extends ConsumerWidget {
     final stuck = (ref.watch(waitingMediaProvider).value ?? const <MediaQueueRow>[]).where(isStuckPhoto).length;
     final n = (ref.watch(failedCountProvider).value ?? 0) + (ref.watch(openConflictCountProvider).value ?? 0) + stuck;
     if (n == 0) return const SizedBox.shrink();
-    return InfoBanner(icon: Icons.error_rounded, tone: BannerTone.danger, text: AppLocalizations.of(context).todayProblemsBanner(ref.watch(fmtProvider).num(n)), onTap: onTap);
+    return InfoBanner(icon: AloIcons.error_rounded, tone: BannerTone.danger, text: AppLocalizations.of(context).todayProblemsBanner(ref.watch(fmtProvider).num(n)), onTap: onTap);
   }
 }
 
@@ -257,10 +257,10 @@ String mediaKindLabel(AppLocalizations l, String kind) => switch (kind) {
     };
 
 IconData _mediaKindIcon(String kind) => switch (kind) {
-      'selfie' => Icons.face_rounded,
-      'deposit_slip' => Icons.receipt_long_rounded,
-      'location_proof' => Icons.add_location_alt_rounded,
-      _ => Icons.photo_camera_rounded,
+      'selfie' => AloIcons.face_rounded,
+      'deposit_slip' => AloIcons.receipt_long_rounded,
+      'location_proof' => AloIcons.add_location_alt_rounded,
+      _ => AloIcons.photo_camera_rounded,
     };
 
 /// Why a photo upload failed, in words (FR-M-069), from the row's `<step>:<code>`.
@@ -327,7 +327,7 @@ class MediaQueueCard extends ConsumerWidget {
           const SizedBox(height: Space.s8),
           SizedBox(
             width: double.infinity,
-            child: OutlinedButton.icon(onPressed: () => ref.read(mediaServiceProvider).retryNow(), icon: const Icon(Icons.cloud_upload_rounded), label: Text(l.mediaRetryAll)),
+            child: OutlinedButton.icon(onPressed: () => ref.read(mediaServiceProvider).retryNow(), icon: const Icon(AloIcons.cloud_upload_rounded), label: Text(l.mediaRetryAll)),
           ),
         ],
       ]),

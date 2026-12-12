@@ -30,10 +30,12 @@ Future<void> _loadFonts() async {
     await l.load();
   }
 
-  await family('Inter', [for (final w in [400, 500, 600, 700]) 'assets/fonts/Inter-$w.ttf']);
-  await family('NotoSansBengali', [for (final w in [400, 500, 600, 700]) 'assets/fonts/NotoSansBengali-$w.ttf']);
+  await family('AnekBangla', [for (final w in [500, 600, 700]) 'assets/fonts/AnekBangla-$w.ttf']);
+  await family('HindSiliguri', [for (final w in [400, 500, 600, 700]) 'assets/fonts/HindSiliguri-$w.ttf']);
   await family('JetBrainsMono', ['assets/fonts/JetBrainsMono-500.ttf', 'assets/fonts/JetBrainsMono-600.ttf']);
   await family('MaterialIcons', ['fonts/MaterialIcons-Regular.otf']);
+  await family('Phosphor', ['assets/fonts/Phosphor-Regular.ttf']);
+  await family('PhosphorFill', ['assets/fonts/Phosphor-Fill.ttf']);
 }
 
 const _size = Size(412, 892);
@@ -121,6 +123,7 @@ void main() {
   testWidgets('07 map', (t) async => _shot(t, await _ready(t), '07-map', go: '/map'));
   testWidgets('08 sync centre', (t) async => _shot(t, await _ready(t), '08-sync-centre', go: '/sync'));
   testWidgets('09 me', (t) async => _shot(t, await _ready(t), '09-me', go: '/me'));
+  testWidgets('32 khata', (t) async => _shot(t, await _ready(t), '32-khata', go: '/khata'));
   testWidgets('10 promise sheet', (t) async {
     final h = await _ready(t);
     await _shot(t, h, '10-promise', go: '/customers/c-1002?action=promise');

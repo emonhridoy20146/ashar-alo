@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -34,11 +35,10 @@ class AlertsScreen extends ConsumerWidget {
     final team = ref.watch(teamActivityProvider(today)).value ?? const [];
     final names = {for (final c in ref.watch(allCustomersProvider).value ?? const <Customer>[]) c.id: c.nameOf(lang)};
     return Scaffold(
-      backgroundColor: cs.surfaceContainerLowest,
       appBar: AppBar(title: Text(l.alertsTitle)),
       body: PullToRefresh(
         child: alerts.isEmpty && team.isEmpty
-          ? PullableFill(alignment: Alignment.topCenter, child: EmptyState(icon: Icons.notifications_none_rounded, title: l.alertsEmptyTitle, body: l.alertsEmptyBody))
+          ? PullableFill(alignment: Alignment.topCenter, child: EmptyState(icon: AloIcons.notifications_none_rounded, title: l.alertsEmptyTitle, body: l.alertsEmptyBody))
           : ListView(
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.fromLTRB(Space.screen, Space.s16, Space.screen, Space.s32),
@@ -71,7 +71,7 @@ class AlertsScreen extends ConsumerWidget {
                           ),
                           title: Text(name ?? a.title(l, f), style: t.bodyLarge, maxLines: 2, overflow: TextOverflow.ellipsis),
                           subtitle: lines.isEmpty ? null : Text(lines.join(' · '), style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant), maxLines: 2, overflow: TextOverflow.ellipsis),
-                          trailing: Icon(Icons.chevron_right_rounded, color: cs.onSurfaceVariant),
+                          trailing: Icon(AloIcons.chevron_right_rounded, color: cs.onSurfaceVariant),
                         );
                       }),
                     ],

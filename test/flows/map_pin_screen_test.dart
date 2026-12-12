@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -42,7 +43,7 @@ void main() {
     expect(shown(t), isNot(start), reason: 'the point under the pin follows the map');
 
     // Coordinates shared by the customer, longitude first by mistake.
-    await t.tap(find.byIcon(Icons.edit_location_alt_rounded));
+    await t.tap(find.byIcon(AloIcons.edit_location_alt_rounded));
     await settle(t, rounds: 3);
     await t.enterText(find.byType(TextField).last, 'nonsense');
     await t.tap(find.text('যান'));

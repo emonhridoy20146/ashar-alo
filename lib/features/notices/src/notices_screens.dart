@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -20,10 +21,10 @@ class NoticeReadChip extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final s = context.semanticColors;
     final (st, icon, label) = notice.read
-        ? (s.success, Icons.done_all_rounded, l.noticeRead)
+        ? (s.success, AloIcons.done_all_rounded, l.noticeRead)
         : notice.row.requireAck
-            ? (s.warning, Icons.mark_email_unread_rounded, l.noticeMustRead)
-            : (s.info, Icons.mark_email_unread_rounded, l.noticeUnread);
+            ? (s.warning, AloIcons.mark_email_unread_rounded, l.noticeMustRead)
+            : (s.info, AloIcons.mark_email_unread_rounded, l.noticeUnread);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: Space.s8, vertical: Space.s2),
       decoration: BoxDecoration(color: st.bg, borderRadius: const BorderRadius.all(Radius.circular(Radii.full))),
@@ -43,14 +44,12 @@ class NoticesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final cs = Theme.of(context).colorScheme;
     final notices = ref.watch(noticesProvider).value ?? const <Notice>[];
     return Scaffold(
-      backgroundColor: cs.surfaceContainerLowest,
-      appBar: AppBar(title: Text(l.noticesTitle), backgroundColor: cs.surfaceContainer),
+      appBar: AppBar(title: Text(l.noticesTitle)),
       body: PullToRefresh(
         child: notices.isEmpty
-          ? PullableFill(child: EmptyState(icon: Icons.campaign_rounded, title: l.noticesEmpty, body: l.noticesEmptyBody))
+          ? PullableFill(child: EmptyState(icon: AloIcons.campaign_rounded, title: l.noticesEmpty, body: l.noticesEmptyBody))
           : ListView.separated(
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.fromLTRB(Space.screen, Space.s16, Space.screen, Space.s32),
@@ -116,8 +115,7 @@ class NoticeDetailScreen extends ConsumerWidget {
     }
     final s = context.semanticColors;
     return Scaffold(
-      backgroundColor: cs.surfaceContainerLowest,
-      appBar: AppBar(title: Text(l.noticeTitle), backgroundColor: cs.surfaceContainer),
+      appBar: AppBar(title: Text(l.noticeTitle)),
       body: PullToRefresh(
         child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
@@ -136,7 +134,7 @@ class NoticeDetailScreen extends ConsumerWidget {
           if (n.read) ...[
             const SizedBox(height: Space.s16),
             InfoBanner(
-              icon: n.readNotSent ? Icons.cloud_upload_rounded : Icons.done_all_rounded,
+              icon: n.readNotSent ? AloIcons.cloud_upload_rounded : AloIcons.done_all_rounded,
               tone: n.readNotSent ? BannerTone.info : BannerTone.success,
               text: n.readNotSent ? l.noticeReadQueued(f.dateTime(n.row.ackedAt!)) : l.noticeReadAt(f.dateTime(n.row.ackedAt!)),
             ),
@@ -160,7 +158,7 @@ class NoticeDetailScreen extends ConsumerWidget {
                       await ref.read(noticeServiceProvider).markRead(id);
                       if (context.mounted) showAppSnack(context, l.noticeThanks);
                     },
-                    icon: const Icon(Icons.done_all_rounded),
+                    icon: const Icon(AloIcons.done_all_rounded),
                     label: Text(l.noticeMarkRead),
                   ),
                 ),
@@ -182,7 +180,7 @@ class NoticesTodayBanner extends ConsumerWidget {
     final must = ref.watch(mustReadNoticesProvider);
     if (must.isEmpty) return const SizedBox.shrink();
     return InfoBanner(
-      icon: Icons.campaign_rounded,
+      icon: AloIcons.campaign_rounded,
       tone: BannerTone.warning,
       text: must.length == 1 ? l.todayNoticeOne(must.first.title(lang)) : l.todayNoticeMany(f.num(must.length)),
       onTap: () => context.push(must.length == 1 ? '/notices/${must.first.id}' : '/notices'),
@@ -204,12 +202,12 @@ class NoticesMeEntry extends ConsumerWidget {
       onTap: () => context.push('/notices'),
       child: ListTile(
         minTileHeight: 64,
-        leading: const Icon(Icons.campaign_rounded),
+        leading: const Icon(AloIcons.campaign_rounded),
         title: Text(l.noticesTitle),
         subtitle: Text(n > 0 ? l.noticesUnreadCount(f.num(n)) : l.noticesAllRead),
         trailing: Row(mainAxisSize: MainAxisSize.min, children: [
           if (n > 0) Badge(label: Text(f.num(n))),
-          const Icon(Icons.chevron_right_rounded),
+          const Icon(AloIcons.chevron_right_rounded),
         ]),
       ),
     );

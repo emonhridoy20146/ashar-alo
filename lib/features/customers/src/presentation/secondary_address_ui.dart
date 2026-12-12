@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -99,7 +100,7 @@ class CustomerAddresses extends ConsumerWidget {
     Widget line({required Widget label, required Widget body, Widget? trailing}) => Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(padding: const EdgeInsets.only(top: 2), child: Icon(Icons.place_rounded, size: 20, color: cs.onSurfaceVariant)),
+            Padding(padding: const EdgeInsets.only(top: 2), child: Icon(AloIcons.place_rounded, size: 20, color: cs.onSurfaceVariant)),
             const SizedBox(width: Space.s8),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [label, const SizedBox(height: 2), body])),
             ?trailing,
@@ -125,8 +126,8 @@ class CustomerAddresses extends ConsumerWidget {
         line(
           label: Wrap(spacing: Space.s8, runSpacing: Space.s4, crossAxisAlignment: WrapCrossAlignment.center, children: [
             _SourceLabel(l.addrSecondaryLabel, erp: false),
-            if (second.local) _Chip(l.addrWaitingSend, status: AppStatus.pending, icon: Icons.cloud_upload_rounded),
-            if (pending != null) _Chip(l.addrPendingChip, status: AppStatus.dueToday, icon: Icons.hourglass_top_rounded),
+            if (second.local) _Chip(l.addrWaitingSend, status: AppStatus.pending, icon: AloIcons.cloud_upload_rounded),
+            if (pending != null) _Chip(l.addrPendingChip, status: AppStatus.dueToday, icon: AloIcons.hourglass_top_rounded),
           ]),
           body: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(second.text, key: const Key('detail-secondary-address'), style: t.bodyMedium),
@@ -169,7 +170,7 @@ class _PendingCard extends ConsumerWidget {
       decoration: BoxDecoration(color: st.bg, borderRadius: Radii.brMd),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          Icon(pending.local ? Icons.cloud_upload_rounded : Icons.hourglass_top_rounded, size: 18, color: st.fg),
+          Icon(pending.local ? AloIcons.cloud_upload_rounded : AloIcons.hourglass_top_rounded, size: 18, color: st.fg),
           const SizedBox(width: Space.s8),
           Expanded(child: Text(pending.local ? l.addrRequestWaitingSend : l.addrPendingChip, style: t.labelLarge!.copyWith(color: st.fg))),
         ]),
@@ -205,7 +206,7 @@ class SecondaryAddressLine extends StatelessWidget {
         label: '${l.addrSecondaryLabel}: ${a.text}${waiting ? ', ${l.addrPendingChip}' : ''}',
         child: ExcludeSemantics(
           child: Row(children: [
-            Icon(Icons.home_work_rounded, size: 14, color: cs.onSurfaceVariant),
+            Icon(AloIcons.home_work_rounded, size: 14, color: cs.onSurfaceVariant),
             const SizedBox(width: Space.s4),
             Expanded(
               child: Text(
@@ -216,7 +217,7 @@ class SecondaryAddressLine extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
               ),
             ),
-            if (waiting) ...[const SizedBox(width: Space.s4), Icon(Icons.hourglass_top_rounded, size: 14, color: context.statusColors.of(AppStatus.dueToday).fg)],
+            if (waiting) ...[const SizedBox(width: Space.s4), Icon(AloIcons.hourglass_top_rounded, size: 14, color: context.statusColors.of(AppStatus.dueToday).fg)],
           ]),
         ),
       ),
@@ -407,14 +408,14 @@ class AddressHistoryScreen extends ConsumerWidget {
           error: (e, _) => ListView(physics: const AlwaysScrollableScrollPhysics(), padding: const EdgeInsets.all(Space.screen), children: [
             InfoBanner(
               key: const Key('address-history-error'),
-              icon: e is ApiException && e.isNetwork ? Icons.cloud_off_rounded : Icons.error_outline_rounded,
+              icon: e is ApiException && e.isNetwork ? AloIcons.cloud_off_rounded : AloIcons.error_outline_rounded,
               tone: BannerTone.warning,
               text: e is ApiException && e.isNetwork ? l.addrHistoryOffline : l.errorGeneric,
               onTap: () => ref.invalidate(addressHistoryProvider(customerId)),
             ),
           ]),
           data: (items) => items.isEmpty
-              ? ListView(physics: const AlwaysScrollableScrollPhysics(), children: [EmptyState(icon: Icons.history_rounded, title: l.addrHistory, body: l.addrHistoryEmpty)])
+              ? ListView(physics: const AlwaysScrollableScrollPhysics(), children: [EmptyState(icon: AloIcons.history_rounded, title: l.addrHistory, body: l.addrHistoryEmpty)])
               : ListView.separated(
                   physics: const AlwaysScrollableScrollPhysics(),
                   padding: const EdgeInsets.fromLTRB(Space.screen, Space.s8, Space.screen, Space.s32),

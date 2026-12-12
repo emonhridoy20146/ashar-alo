@@ -37,23 +37,23 @@ class TagColors extends ThemeExtension<TagColors> {
   StatusStyle of(TagKind k) => _map[k]!;
 
   static const light = TagColors({
-    TagKind.absconded: StatusStyle(fg: Color(0xFF7F1D1D), bg: Color(0xFFFBDADA)),
-    TagKind.legal: StatusStyle(fg: Color(0xFF991B1B), bg: Color(0xFFFDE3E3)),
-    TagKind.refusedToPay: StatusStyle(fg: Color(0xFFB91C1C), bg: Color(0xFFFDECEC)),
-    TagKind.other: StatusStyle(fg: Color(0xFFD42020), bg: Color(0xFFFEF2F2)),
-    TagKind.fraudSuspected: StatusStyle(fg: Color(0xFF9D174D), bg: Color(0xFFFCE7F3)),
-    TagKind.brokenPromise: StatusStyle(fg: Color(0xFF6D28D9), bg: Color(0xFFF1EAFE)),
-    TagKind.planEndedUnpaid: StatusStyle(fg: Color(0xFFC2410C), bg: Color(0xFFFFF1E8)),
+    TagKind.absconded: StatusStyle(fg: Color(0xFF7A1712), bg: Color(0xFFF6D5CF)),
+    TagKind.legal: StatusStyle(fg: Color(0xFF94201A), bg: Color(0xFFF9DFDA)),
+    TagKind.refusedToPay: StatusStyle(fg: Color(0xFFB3261E), bg: Color(0xFFFBE9E5)),
+    TagKind.other: StatusStyle(fg: Color(0xFFC4342B), bg: Color(0xFFFCEFEC)),
+    TagKind.fraudSuspected: StatusStyle(fg: Color(0xFF8E1F5A), bg: Color(0xFFF8E4EE)),
+    TagKind.brokenPromise: StatusStyle(fg: Color(0xFF2F4B8F), bg: Color(0xFFE6ECF8)),
+    TagKind.planEndedUnpaid: StatusStyle(fg: Color(0xFF8A3A12), bg: Color(0xFFFBE8DC)),
   });
 
   static const dark = TagColors({
-    TagKind.absconded: StatusStyle(fg: Color(0xFFEF4444), bg: Color(0xFF2D1212)),
-    TagKind.legal: StatusStyle(fg: Color(0xFFF87171), bg: Color(0xFF2D1212)),
-    TagKind.refusedToPay: StatusStyle(fg: Color(0xFFFCA5A5), bg: Color(0xFF2D1212)),
-    TagKind.other: StatusStyle(fg: Color(0xFFFECACA), bg: Color(0xFF2D1212)),
-    TagKind.fraudSuspected: StatusStyle(fg: Color(0xFFF472B6), bg: Color(0xFF2E1020)),
-    TagKind.brokenPromise: StatusStyle(fg: Color(0xFFA78BFA), bg: Color(0xFF1F1536)),
-    TagKind.planEndedUnpaid: StatusStyle(fg: Color(0xFFFB923C), bg: Color(0xFF2E1A0C)),
+    TagKind.absconded: StatusStyle(fg: Color(0xFFFF6B5A), bg: Color(0xFF3A1612)),
+    TagKind.legal: StatusStyle(fg: Color(0xFFFF8A7A), bg: Color(0xFF3A1612)),
+    TagKind.refusedToPay: StatusStyle(fg: Color(0xFFFFB3A8), bg: Color(0xFF3A1612)),
+    TagKind.other: StatusStyle(fg: Color(0xFFFFD2CA), bg: Color(0xFF3A1612)),
+    TagKind.fraudSuspected: StatusStyle(fg: Color(0xFFF08DBD), bg: Color(0xFF341426)),
+    TagKind.brokenPromise: StatusStyle(fg: Color(0xFF9DB6F5), bg: Color(0xFF172444)),
+    TagKind.planEndedUnpaid: StatusStyle(fg: Color(0xFFF5A37A), bg: Color(0xFF3A1E10)),
   });
 
   /// High-contrast mode: fg darkened one step (light theme only), like [StatusColors.highContrast].
@@ -97,19 +97,19 @@ class ActionColors extends ThemeExtension<ActionColors> {
   StatusStyle of(ActionTone t) => _map[t]!;
 
   static const light = ActionColors({
-    ActionTone.brand: StatusStyle(fg: Color(0xFF0F603D), bg: Color(0xFFD2EFDF)),
-    ActionTone.teal: StatusStyle(fg: Color(0xFF115E59), bg: Color(0xFFD5F3F0)),
-    ActionTone.green: StatusStyle(fg: Color(0xFF166534), bg: Color(0xFFDDF3E4)),
-    ActionTone.violet: StatusStyle(fg: Color(0xFF5B21B6), bg: Color(0xFFEBE5FD)),
-    ActionTone.amber: StatusStyle(fg: Color(0xFF92400E), bg: Color(0xFFFEF0C7)),
+    ActionTone.brand: StatusStyle(fg: Color(0xFF0C4A3B), bg: Color(0xFFDCEFE6)),
+    ActionTone.teal: StatusStyle(fg: Color(0xFF0B5F73), bg: Color(0xFFE0F1F4)),
+    ActionTone.green: StatusStyle(fg: Color(0xFF1E6B3A), bg: Color(0xFFE4F2E6)),
+    ActionTone.violet: StatusStyle(fg: Color(0xFF2F4B8F), bg: Color(0xFFE6ECF8)),
+    ActionTone.amber: StatusStyle(fg: Color(0xFF7A4B00), bg: Color(0xFFFBEFD2)),
   });
 
   static const dark = ActionColors({
-    ActionTone.brand: StatusStyle(fg: Color(0xFF6FD3A0), bg: Color(0xFF0F2A1A)),
-    ActionTone.teal: StatusStyle(fg: Color(0xFF5EEAD4), bg: Color(0xFF0E2F2D)),
-    ActionTone.green: StatusStyle(fg: Color(0xFF4ADE80), bg: Color(0xFF0F2A1A)),
-    ActionTone.violet: StatusStyle(fg: Color(0xFFC4B5FD), bg: Color(0xFF251A45)),
-    ActionTone.amber: StatusStyle(fg: Color(0xFFFBBF24), bg: Color(0xFF2E2208)),
+    ActionTone.brand: StatusStyle(fg: Color(0xFF7FD1B0), bg: Color(0xFF12301B)),
+    ActionTone.teal: StatusStyle(fg: Color(0xFF6FCBE0), bg: Color(0xFF0C2B33)),
+    ActionTone.green: StatusStyle(fg: Color(0xFF7BD694), bg: Color(0xFF12301B)),
+    ActionTone.violet: StatusStyle(fg: Color(0xFF9DB6F5), bg: Color(0xFF172444)),
+    ActionTone.amber: StatusStyle(fg: Color(0xFFF5C26B), bg: Color(0xFF33260A)),
   });
 
   @override

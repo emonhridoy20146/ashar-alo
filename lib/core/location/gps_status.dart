@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:material_ui/material_ui.dart';
@@ -28,7 +29,7 @@ class GpsStatusIcon extends ConsumerWidget {
     return IconButton(
       tooltip: on ? l.gpsStatusOn : l.gpsStatusOff,
       color: on ? sem.success.fg : sem.danger.fg,
-      icon: Icon(on ? Icons.location_on_rounded : Icons.location_off_rounded),
+      icon: Icon(on ? AloIcons.location_on_rounded : AloIcons.location_off_rounded),
       onPressed: on ? null : Geolocator.openLocationSettings,
       disabledColor: sem.success.fg,
     );

@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -95,27 +96,27 @@ class _DetailState extends ConsumerState<_Detail> {
     final l = AppLocalizations.of(context);
     final (text, icon) = switch (r.outcome) {
       CustomerRefreshOutcome.ok => _freshText(l, r.freshness),
-      CustomerRefreshOutcome.offline => (l.customerRefreshOffline, Icons.cloud_off_rounded),
-      CustomerRefreshOutcome.busy => (l.customerRefreshBusy, Icons.hourglass_top_rounded),
-      CustomerRefreshOutcome.notFound => (l.customerRefreshNotFound, Icons.error_outline_rounded),
-      CustomerRefreshOutcome.denied => (l.customerRefreshDenied, Icons.block_rounded),
-      CustomerRefreshOutcome.failed => (l.customerRefreshFailed(r.code ?? '—'), Icons.error_outline_rounded),
+      CustomerRefreshOutcome.offline => (l.customerRefreshOffline, AloIcons.cloud_off_rounded),
+      CustomerRefreshOutcome.busy => (l.customerRefreshBusy, AloIcons.hourglass_top_rounded),
+      CustomerRefreshOutcome.notFound => (l.customerRefreshNotFound, AloIcons.error_outline_rounded),
+      CustomerRefreshOutcome.denied => (l.customerRefreshDenied, AloIcons.block_rounded),
+      CustomerRefreshOutcome.failed => (l.customerRefreshFailed(r.code ?? '—'), AloIcons.error_outline_rounded),
     };
     showAppSnack(context, text, icon: icon);
   }
 
   /// FR-M-088: "ERP থেকে · এইমাত্র", or how old the server's copy is when the ERP did not answer.
   (String, IconData) _freshText(AppLocalizations l, CustomerFreshness? fr) {
-    if (fr == null) return (l.customerRefreshDone, Icons.check_circle_rounded);
+    if (fr == null) return (l.customerRefreshDone, AloIcons.check_circle_rounded);
     final f = ref.read(fmtProvider);
     final now = ref.read(clockProvider).nowUtc();
     final at = fr.erpFetchedAt;
-    if (fr.fromErp) return (l.customerFreshErp(at == null ? l.erpAgeJustNow : erpAgeText(l, f, at, now)), Icons.check_circle_rounded);
-    if (at == null) return (l.freshPullErpDownNoTime, Icons.cloud_off_rounded);
+    if (fr.fromErp) return (l.customerFreshErp(at == null ? l.erpAgeJustNow : erpAgeText(l, f, at, now)), AloIcons.check_circle_rounded);
+    if (at == null) return (l.freshPullErpDownNoTime, AloIcons.cloud_off_rounded);
     final age = erpAgeText(l, f, at, now);
     return fr.reason == 'not_in_erp'
-        ? (l.customerFreshNotInErp(age), Icons.error_outline_rounded)
-        : (l.freshPullErpDown(age), Icons.cloud_off_rounded);
+        ? (l.customerFreshNotInErp(age), AloIcons.error_outline_rounded)
+        : (l.freshPullErpDown(age), AloIcons.cloud_off_rounded);
   }
 
   @override
@@ -149,7 +150,6 @@ class _DetailState extends ConsumerState<_Detail> {
 
     final l = AppLocalizations.of(context);
     return Scaffold(
-      backgroundColor: cs.surfaceContainerLowest,
       body: RefreshIndicator(
         key: _pull,
         onRefresh: _refresh,
@@ -171,7 +171,7 @@ class _DetailState extends ConsumerState<_Detail> {
                 onPressed: _refreshing ? null : () => _pull.currentState?.show() ?? _refresh(),
                 icon: _refreshing
                     ? const SizedBox.square(dimension: Space.s20, child: CircularProgressIndicator(strokeWidth: 2.5))
-                    : const Icon(Icons.refresh_rounded),
+                    : const Icon(AloIcons.refresh_rounded),
               ),
               const SizedBox(width: Space.s4),
             ],
@@ -217,7 +217,7 @@ class _DetailState extends ConsumerState<_Detail> {
                     if (secondary.length > 3) ...[
                       Expanded(
                         child: _SecondaryAction(
-                          icon: Icons.more_horiz_rounded,
+                          icon: AloIcons.more_horiz_rounded,
                           label: AppLocalizations.of(context).actionMore,
                           onTap: () => showModalBottomSheet<void>(
                             context: context,
@@ -310,7 +310,7 @@ class _OwnerRow extends ConsumerWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(padding: const EdgeInsets.only(top: 2), child: Icon(Icons.storefront_rounded, size: 20, color: cs.onSurfaceVariant)),
+        Padding(padding: const EdgeInsets.only(top: 2), child: Icon(AloIcons.storefront_rounded, size: 20, color: cs.onSurfaceVariant)),
         const SizedBox(width: Space.s8),
         Expanded(child: Text([if (branch != null) l.customerBranch(branch), owner].join(' · '), style: t.bodyMedium)),
       ],
@@ -391,7 +391,7 @@ class _Header extends ConsumerWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Padding(padding: const EdgeInsets.only(top: 2), child: Icon(Icons.signpost_rounded, size: 20, color: cs.onSurfaceVariant)),
+                Padding(padding: const EdgeInsets.only(top: 2), child: Icon(AloIcons.signpost_rounded, size: 20, color: cs.onSurfaceVariant)),
                 const SizedBox(width: Space.s8),
                 Expanded(
                   child: Semantics(
@@ -413,7 +413,7 @@ class _Header extends ConsumerWidget {
               alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
                 onPressed: () => showAddPhonesSheet(context, customerId: customer.id, existing: phones),
-                icon: const Icon(Icons.add_call),
+                icon: const Icon(AloIcons.add_call),
                 label: Text(l.phoneAddNumber),
               ),
             ),
@@ -423,7 +423,7 @@ class _Header extends ConsumerWidget {
             onPressed: customer.hasPin
                 ? () => launchNavigate(customer.row.lat!, customer.row.lng!, customer.row.nameBn)
                 : (canPropose ? () => openPinCorrection(context, customer.id) : null),
-            icon: Icon(customer.hasPin ? Icons.directions_rounded : Icons.add_location_alt_rounded),
+            icon: Icon(customer.hasPin ? AloIcons.directions_rounded : AloIcons.add_location_alt_rounded),
             label: Text(customer.hasPin ? l.actionNavigate : (canPropose ? l.actionSetLocation : l.filterNoPin)),
             style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(Sizes.primaryButton)),
           ),
@@ -469,7 +469,7 @@ class _PhonesRow extends ConsumerWidget {
     if (phones.length == 1 && phones.first.fromErp) {
       return OutlinedButton.icon(
         onPressed: () => callAndLog(context, ref, customerId: customer.id, phones: numbers),
-        icon: const Icon(Icons.call_rounded),
+        icon: const Icon(AloIcons.call_rounded),
         label: Text(f.num(numbers.first)),
         style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(Sizes.primaryButton)),
       );
@@ -485,7 +485,7 @@ class _PhonesRow extends ConsumerWidget {
               onPressed: () => callAndLog(context, ref, customerId: customer.id, phones: numbers, index: i),
               style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(Sizes.primaryButton), padding: const EdgeInsets.symmetric(horizontal: Space.s12, vertical: Space.s8)),
               child: Row(children: [
-                const Icon(Icons.call_rounded, size: 20),
+                const Icon(AloIcons.call_rounded, size: 20),
                 const SizedBox(width: Space.s8),
                 Expanded(
                   child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -494,7 +494,7 @@ class _PhonesRow extends ConsumerWidget {
                   ]),
                 ),
                 if (phones[i].pending) ...[
-                  Icon(Icons.cloud_upload_outlined, size: 18, color: cs.onSurfaceVariant, semanticLabel: l.phonePending),
+                  Icon(AloIcons.cloud_upload_outlined, size: 18, color: cs.onSurfaceVariant, semanticLabel: l.phonePending),
                   const SizedBox(width: Space.s8),
                 ],
                 Container(
@@ -515,7 +515,7 @@ class _PhonesRow extends ConsumerWidget {
                   key: Key('phone-remove-${phones[i].number}'),
                   tooltip: l.phoneRemove,
                   onPressed: () => confirmRemovePhone(context, ref, customerId: customer.id, phone: phones[i]),
-                  icon: const Icon(Icons.delete_outline_rounded),
+                  icon: const Icon(AloIcons.delete_outline_rounded),
                 ),
             ]),
           ),
@@ -546,7 +546,7 @@ class _GuarantorCard extends ConsumerWidget {
               radius: 22,
               backgroundColor: cs.secondaryContainer,
               foregroundColor: cs.onSecondaryContainer,
-              child: const Icon(Icons.verified_user_rounded),
+              child: const Icon(AloIcons.verified_user_rounded),
             ),
             const SizedBox(width: Space.s12),
             Expanded(
@@ -562,7 +562,7 @@ class _GuarantorCard extends ConsumerWidget {
                 child: FilledButton.tonalIcon(
                   style: FilledButton.styleFrom(minimumSize: const Size(Sizes.minTarget, Sizes.minTarget)),
                   onPressed: () => callGuarantorAndLog(context, ref, customerId: customer.id, phone: g.phone),
-                  icon: const Icon(Icons.call_rounded),
+                  icon: const Icon(AloIcons.call_rounded),
                   label: Text(l.guarantorCallShort),
                 ),
               )
@@ -616,7 +616,7 @@ class _BalanceCard extends ConsumerWidget {
                 padding: const EdgeInsets.symmetric(horizontal: Space.s12, vertical: Space.s8),
                 decoration: BoxDecoration(color: context.statusColors.of(AppStatus.pending).bg, borderRadius: Radii.brMd),
                 child: Row(children: [
-                  Icon(Icons.cloud_upload_rounded, size: 18, color: context.statusColors.of(AppStatus.pending).fg),
+                  Icon(AloIcons.cloud_upload_rounded, size: 18, color: context.statusColors.of(AppStatus.pending).fg),
                   const SizedBox(width: Space.s8),
                   Expanded(child: Text(l.detailPendingField(f.money(pending)), style: t.bodyMedium!.copyWith(color: context.statusColors.of(AppStatus.pending).fg))),
                 ]),
@@ -661,7 +661,7 @@ class _TagCard extends ConsumerWidget {
           padding: const EdgeInsets.all(Space.s16),
           decoration: BoxDecoration(color: st.bg, borderRadius: Radii.brXl),
           child: Row(children: [
-            Icon(Icons.flag_rounded, color: st.fg),
+            Icon(AloIcons.flag_rounded, color: st.fg),
             const SizedBox(width: Space.s12),
             Expanded(child: Text(by, style: t.bodyMedium!.copyWith(color: st.fg, fontWeight: FontWeight.w600))),
           ]),
@@ -698,7 +698,7 @@ class _TagCard extends ConsumerWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(Icons.outlined_flag_rounded, color: st.fg),
+            Icon(AloIcons.outlined_flag_rounded, color: st.fg),
             const SizedBox(width: Space.s12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -759,7 +759,7 @@ class _PromiseCard extends ConsumerWidget {
       padding: const EdgeInsets.all(Space.s16),
       decoration: BoxDecoration(color: st.bg, borderRadius: Radii.brXl),
       child: Row(children: [
-        Icon(Icons.handshake_rounded, color: st.fg),
+        Icon(AloIcons.handshake_rounded, color: st.fg),
         const SizedBox(width: Space.s12),
         Expanded(
           child: Text(
@@ -828,26 +828,26 @@ class _MonthCard extends ConsumerWidget {
             ],
           ]),
           switch (m.visit) {
-            VisitMark.today => line(Icons.directions_walk_rounded, sem.success.fg,
+            VisitMark.today => line(AloIcons.directions_walk_rounded, sem.success.fg,
                 visitBy == null ? l.marksVisitToday : '${l.monthVisitWho(visitBy)} · ${l.monthToday}'),
-            VisitMark.month => line(Icons.directions_walk_rounded, sem.info.fg,
+            VisitMark.month => line(AloIcons.directions_walk_rounded, sem.info.fg,
                 visitBy == null ? l.monthLastVisit(f.date(businessDateOf(lastVisit!))) : '${l.monthVisitWho(visitBy)} · ${f.date(businessDateOf(lastVisit!))}'),
-            VisitMark.none => line(Icons.directions_walk_rounded, cs.outline, l.marksVisitNone),
+            VisitMark.none => line(AloIcons.directions_walk_rounded, cs.outline, l.marksVisitNone),
           },
           // ERP money of the month, with the collector the ERP recorded (an office payment: the person it names).
-          if (paid > 0) line(Icons.payments_rounded, sc.of(AppStatus.paid).fg, [l.monthPaidAmount(f.money(paid)), ?paidBy].join(' · ')),
-          if (customer.row.pendingFieldPoisha > 0) line(Icons.cloud_upload_outlined, sc.of(AppStatus.pending).fg, [l.monthPending(f.money(customer.row.pendingFieldPoisha)), ?pendingBy].join(' · ')),
-          if (paid == 0 && customer.row.pendingFieldPoisha == 0) line(Icons.payments_rounded, cs.outline, l.marksPaidNone),
+          if (paid > 0) line(AloIcons.payments_rounded, sc.of(AppStatus.paid).fg, [l.monthPaidAmount(f.money(paid)), ?paidBy].join(' · ')),
+          if (customer.row.pendingFieldPoisha > 0) line(AloIcons.cloud_upload_outlined, sc.of(AppStatus.pending).fg, [l.monthPending(f.money(customer.row.pendingFieldPoisha)), ?pendingBy].join(' · ')),
+          if (paid == 0 && customer.row.pendingFieldPoisha == 0) line(AloIcons.payments_rounded, cs.outline, l.marksPaidNone),
           if (customer.row.openPromiseDate != null)
             line(
-              Icons.handshake_rounded,
+              AloIcons.handshake_rounded,
               sc.of(AppStatus.promised).fg,
               promiseAmount == null
                   ? [l.monthPromise(f.date(customer.row.openPromiseDate!)), ?promiseBy].join(' · ')
                   : [l.monthPromiseAmount(f.money(promiseAmount)), ?promiseBy, f.date(customer.row.openPromiseDate!)].join(' · '),
             )
           else
-            line(Icons.handshake_rounded, cs.outline, l.marksPromiseNone),
+            line(AloIcons.handshake_rounded, cs.outline, l.marksPromiseNone),
         ]),
       ),
     );
@@ -1130,11 +1130,11 @@ class _ScheduleRow extends ConsumerWidget {
     final state = lineState(status: line.status, amountPoisha: line.amountPoisha, paidPoisha: line.paidPoisha);
     // A line past its date stays "overdue" when partly paid; the paid and left amounts are shown under the date.
     final (icon, color, label) = switch (state) {
-      'paid' => (Icons.check_circle_rounded, sc.of(AppStatus.paid).fg, l.schedulePaid),
-      'overdue' => (Icons.error_rounded, sc.of(AppStatus.overdue).fg, l.scheduleOverdue),
-      'due' => (Icons.event_rounded, sc.of(AppStatus.dueToday).fg, l.scheduleDue),
-      'partial' => (Icons.timelapse_rounded, sc.of(AppStatus.dueToday).fg, l.schedulePartial),
-      _ => (Icons.radio_button_unchecked_rounded, cs.outline, l.scheduleUpcoming),
+      'paid' => (AloIcons.check_circle_rounded, sc.of(AppStatus.paid).fg, l.schedulePaid),
+      'overdue' => (AloIcons.error_rounded, sc.of(AppStatus.overdue).fg, l.scheduleOverdue),
+      'due' => (AloIcons.event_rounded, sc.of(AppStatus.dueToday).fg, l.scheduleDue),
+      'partial' => (AloIcons.timelapse_rounded, sc.of(AppStatus.dueToday).fg, l.schedulePartial),
+      _ => (AloIcons.radio_button_unchecked_rounded, cs.outline, l.scheduleUpcoming),
     };
     final payments = decodeLinePayments(line.paymentsJson);
     final detail = [
@@ -1196,7 +1196,7 @@ class _ScheduleRow extends ConsumerWidget {
             for (final p in payments)
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.receipt_long_rounded),
+                leading: const Icon(AloIcons.receipt_long_rounded),
                 title: Text(f.date(p.date, withYear: true)),
                 subtitle: p.receiptNo == null ? null : Text(l.scheduleReceiptNo(p.receiptNo!)),
                 trailing: MoneyText(p.amountPoisha, style: t.bodyMedium),
@@ -1254,7 +1254,7 @@ class _TimelineState extends ConsumerState<_Timeline> {
       for (final p in payments)
         TimelineEntry(
           at: DateTime.parse('${p.date}T06:00:00Z'),
-          icon: Icons.receipt_long_rounded,
+          icon: AloIcons.receipt_long_rounded,
           title: l.timelineErpPayment(f.money(p.amountPoisha), p.source == 'office' ? l.timelineOffice : l.timelineField),
           // FR-M-085: a payment to a returned invoice is shown marked, never counted.
           statusChip: p.returned ? const StatusBadge(AppStatus.returned, key: Key('timeline-returned'), dense: true) : null,
@@ -1408,7 +1408,7 @@ class _ErpRiskChip extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: Space.s8, vertical: Space.s4),
         decoration: BoxDecoration(color: bg, borderRadius: Radii.brSm),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(Icons.speed_rounded, size: 16, color: fg),
+          Icon(AloIcons.speed_rounded, size: 16, color: fg),
           const SizedBox(width: Space.s4),
           Text(shown, style: t.labelMedium!.copyWith(color: fg, fontWeight: FontWeight.w600)),
         ]),
@@ -1436,7 +1436,7 @@ class InvoiceNoChip extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: Space.s8, vertical: Space.s4),
         decoration: BoxDecoration(color: cs.primaryContainer, borderRadius: Radii.brSm, border: Border.all(color: cs.primary)),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(Icons.receipt_long_rounded, size: 16, color: cs.onPrimaryContainer),
+          Icon(AloIcons.receipt_long_rounded, size: 16, color: cs.onPrimaryContainer),
           const SizedBox(width: Space.s4),
           Text(no, style: AppTheme.mono(t.titleSmall!).copyWith(color: cs.onPrimaryContainer, fontWeight: FontWeight.w700)),
         ]),

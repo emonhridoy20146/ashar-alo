@@ -3695,5 +3695,30 @@
         "type": "String"
       }
     }
-  }
+  },
+  "navKhata": "Ledger",
+  "navMore": "More",
+  "dockCollectA11y": "Collect",
+  "statusSheetTitle": "Right now",
+  "statusBranch": "Branch",
+  "statusNetwork": "Internet",
+  "statusGps": "GPS",
+  "statusSync": "Sync",
+  "statusOpenSync": "Open sync centre",
+  "statusPillA11y": "Status: {branch}, {network}",
+  "@statusPillA11y": {"placeholders": {"branch": {"type": "String"}, "network": {"type": "String"}}},
+  "khataTitle": "Ledger",
+  "khataDayTotal": "Collected today",
+  "khataCash": "Cash",
+  "khataMobile": "Mobile & bank",
+  "khataReceiptCount": "Receipts",
+  "khataReceipts": "Today's receipts",
+  "khataNoReceipts": "No collection yet today",
+  "khataNoReceiptsBody": "Your first collection's receipt will appear here.",
+  "khataOnPhone": "On phone · not synced",
+  "khataAtOffice": "Saved on server",
+  "khataBooks": "More ledgers",
+  "khataReceiptA11y": "{name}, {amount}, {state}",
+  "@khataReceiptA11y": {"placeholders": {"name": {"type": "String"}, "amount": {"type": "String"}, "state": {"type": "String"}}},
+  "orgFullName": "Ashar Alo Sarbik Gram Unnayan Samabay Samity Ltd."
 }

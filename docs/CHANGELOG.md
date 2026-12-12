@@ -1,6 +1,18 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Changed — design system v2 "খাতা ও আলো" (Ledger & Light): foundation, dock, Home, Ledger, login (owner 2026-12-12, ADR-MF-020)
+The owner asked that the app must not look like the Howlader staff-app anywhere. This is step 1 of the redesign (see `docs/09-roadmap.md` "Redesign").
+- **Tokens v2.0 (own to this app):** warm paper neutrals, pine primary `#0F5B48`, one marigold accent (collect action, sunrise, mark), own status hues, warm dark theme; radius, shadow and motion scales changed. `docs/design-tokens.json` 2.0.0; the token test checks Dart = JSON and contrast. CLAUDE.md rule 11 no longer ties the app's tokens to admin-web.
+- **Type:** Anek Bangla (titles, amounts) + Hind Siliguri (text), both OFL and bundled; Inter and Noto Sans Bengali removed.
+- **Icons:** Phosphor (MIT) through `AloIcons`; the Regular and Fill fonts are bundled in `assets/fonts` (the `phosphor_flutter` package does not build on Flutter 3.50, so it is not a dependency). Material `Icons` is no longer used.
+- **Navigation:** the coloured branch bar, the Material navigation bar and the Map/Admin tabs are gone. A floating dock: আজ · গ্রাহক · [আদায়] · খাতা · আরও. The collect button opens the member picker (`/collect`), only with `mf.collection.record`. Branch, online/offline and sync are one status pill that opens a status sheet (branch switch there). The map and the office keep their routes (`/map`, `/admin`); the office is a row under আরও for holders of an office key; back from either returns to its parent tab.
+- **Home:** the summary card is replaced by the sunrise dial (collected vs target) and a ruled strip of the three work counts; shortcuts are a strip that scrolls sideways; section heads are ledger column heads. Keys and behaviour (filters, counts, expand) are unchanged.
+- **New tab খাতা (FR-MF-320):** the day's total with cash / mobile split and every receipt of the day (sync state shown as "সার্ভারে জমা হয়েছে" or "ফোনে আছে · সিঙ্ক হয়নি"), plus the books other features publish. Reads the phone only; no table, no endpoint.
+- **Login / splash:** no gradient hero; mark + wordmark, headline on paper, full legal name in the footer.
+- Shared widgets restyled: sheets (hairline, no shadow), notices with an edge bar, empty state, section header, pill buttons, filled inputs, page transition (rise + fade).
+- Tests: token test moved to v2.0; `admin_tab_widget_test` and `customer_list_reload_test` now look for the dock; all other tests unchanged and passing. Screenshot goldens regenerated. Not done yet: the remaining screens still use their old layout inside the new theme (next PRs), the launcher icon is unchanged.
+
 ### Fixed — a promise made on the phone never reached the server (owner 2026-12-06)
 - **Cause:** the promise sheet queued the promise without `loanId`, and field-api refuses one ("a loan of this customer is required"), so it stayed on the phone as a refused item and never became a server promise.
 - **Fix:** a new promise is recorded against the member's active loan (the one maturing first; the sheet shows "no active loan, a promise cannot be taken" and does not save when there is none). Promises already queued or refused without a loan are completed before the next push (`PushResultHandler.beforePush`, new hook) and sent again under the **same mutationId**; a promise whose member has no active loan stays visible in Problems. Nothing unsent is deleted.

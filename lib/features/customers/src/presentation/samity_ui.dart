@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -31,7 +32,7 @@ class SamityLine extends ConsumerWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.groups_rounded, size: 18, color: cs.onSurfaceVariant),
+            Icon(AloIcons.groups_rounded, size: 18, color: cs.onSurfaceVariant),
             const SizedBox(width: Space.s4),
             Flexible(child: Text(label, key: const Key('samity-line'), style: Theme.of(context).textTheme.bodySmall!.copyWith(color: cs.onSurfaceVariant), maxLines: 1, overflow: TextOverflow.ellipsis)),
           ],
@@ -58,7 +59,7 @@ class SamityFilterChip extends ConsumerWidget {
         key: const Key('samity-filter-chip'),
         selected: picked.isNotEmpty,
         showCheckmark: false,
-        avatar: const Icon(Icons.groups_rounded, size: 18),
+        avatar: const Icon(AloIcons.groups_rounded, size: 18),
         label: Text(picked.isEmpty ? l.samityFilterLabel : l.samityFilterCount(f.num(picked.length))),
         onSelected: (_) => showSamityPicker(context),
       ),
@@ -111,7 +112,7 @@ class _SamityPicker extends ConsumerWidget {
                     key: const Key('samity-pick-all'),
                     selected: picked.isEmpty,
                     title: Text(l.samityFilterAll, style: t.bodyLarge),
-                    trailing: picked.isEmpty ? const Icon(Icons.check_rounded) : null,
+                    trailing: picked.isEmpty ? const Icon(AloIcons.check_rounded) : null,
                     onTap: () => ref.read(customerSamityFilterProvider.notifier).state = const {},
                   ),
                   for (final s in all)

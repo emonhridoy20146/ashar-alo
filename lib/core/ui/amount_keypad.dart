@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -65,7 +66,7 @@ class AmountKeypad extends ConsumerWidget {
                   constraints: const BoxConstraints(minHeight: Sizes.keypadKey - 16),
                   child: Center(
                     child: k == '⌫'
-                        ? Icon(Icons.backspace_rounded, color: cs.onSurfaceVariant)
+                        ? Icon(AloIcons.backspace_rounded, color: cs.onSurfaceVariant)
                         : Text(
                             localizeDigits(k, digits),
                             style: AppTheme.tabular(Theme.of(context).textTheme.headlineSmall!),
@@ -139,7 +140,7 @@ class _PinPadState extends ConsumerState<PinPad> {
                   },
                   child: Center(
                     child: k == '⌫'
-                        ? Icon(Icons.backspace_rounded, color: cs.onSurfaceVariant)
+                        ? Icon(AloIcons.backspace_rounded, color: cs.onSurfaceVariant)
                         : Text(localizeDigits(k, digits), style: Theme.of(context).textTheme.headlineMedium),
                   ),
                 ),
@@ -179,7 +180,7 @@ class _PinPadState extends ConsumerState<PinPad> {
               IconButton(
                 key: const Key('pin-eye'),
                 tooltip: _show ? l.hidePin : l.showPin,
-                icon: Icon(_show ? Icons.visibility_off_rounded : Icons.visibility_rounded),
+                icon: Icon(_show ? AloIcons.visibility_off_rounded : AloIcons.visibility_rounded),
                 onPressed: () => setState(() => _show = !_show),
               ),
           ],

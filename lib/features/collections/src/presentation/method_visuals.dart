@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/tokens.dart';
@@ -6,12 +7,12 @@ import '../domain/collection_rules.dart';
 
 /// Brand-neutral glyphs (no third-party logos unless licensed).
 IconData methodIcon(PaymentMethod m) => switch (m) {
-      PaymentMethod.cash => Icons.payments_rounded,
-      PaymentMethod.bkash => Icons.phone_android_rounded,
-      PaymentMethod.nagad => Icons.account_balance_wallet_rounded,
-      PaymentMethod.rocket => Icons.rocket_launch_rounded,
-      PaymentMethod.bankTransfer => Icons.account_balance_rounded,
-      PaymentMethod.otherMobile => Icons.more_horiz_rounded,
+      PaymentMethod.cash => AloIcons.payments_rounded,
+      PaymentMethod.bkash => AloIcons.phone_android_rounded,
+      PaymentMethod.nagad => AloIcons.account_balance_wallet_rounded,
+      PaymentMethod.rocket => AloIcons.rocket_launch_rounded,
+      PaymentMethod.bankTransfer => AloIcons.account_balance_rounded,
+      PaymentMethod.otherMobile => AloIcons.more_horiz_rounded,
     };
 
 Color methodColor(PaymentMethod m) => switch (m) {

@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
@@ -71,7 +72,7 @@ class _AttendanceHubState extends ConsumerState<AttendanceHubScreen> with Widget
       // FR-M-070: a user who gives no attendance (super admin) never sees the work-in button, even by a link.
       return Scaffold(
         appBar: AppBar(title: Text(l.attHubTitle)),
-        body: Padding(padding: const EdgeInsets.all(Space.screen), child: InfoBanner(icon: Icons.info_rounded, tone: BannerTone.info, text: l.attNotRequired)),
+        body: Padding(padding: const EdgeInsets.all(Space.screen), child: InfoBanner(icon: AloIcons.info_rounded, tone: BannerTone.info, text: l.attNotRequired)),
       );
     }
     ref.watch(minuteTickerProvider);
@@ -108,7 +109,6 @@ class _AttendanceHubState extends ConsumerState<AttendanceHubScreen> with Widget
     final fgColor = onDuty ? sem.success.fg : (onBreak ? sem.warning.fg : cs.onSurface);
 
     return Scaffold(
-      backgroundColor: cs.surfaceContainerLowest,
       body: PullToRefresh(
         child: CustomScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
@@ -162,7 +162,7 @@ class _AttendanceHubState extends ConsumerState<AttendanceHubScreen> with Widget
                 const SizedBox(height: Space.s8),
               ],
               if (history.isEmpty)
-                EmptyState(icon: Icons.event_busy_rounded, title: l.attHubNoHistory, body: '')
+                EmptyState(icon: AloIcons.event_busy_rounded, title: l.attHubNoHistory, body: '')
               else
                 Card(
                   margin: EdgeInsets.zero,
@@ -239,24 +239,24 @@ class _HubHeader extends ConsumerWidget {
           const SizedBox(height: Space.s8),
           if (day?.firstIn != null) ...[
             Row(children: [
-              Icon(Icons.login_rounded, size: 18, color: fgColor),
+              Icon(AloIcons.login_rounded, size: 18, color: fgColor),
               const SizedBox(width: Space.s4),
               Text(l.meInToday(f.time(day!.firstIn!)), style: t.bodyMedium!.copyWith(color: fgColor)),
               if (day!.lastOut != null) ...[
                 const SizedBox(width: Space.s12),
-                Icon(Icons.logout_rounded, size: 18, color: fgColor),
+                Icon(AloIcons.logout_rounded, size: 18, color: fgColor),
                 const SizedBox(width: Space.s4),
                 Text(l.attHubOut(f.time(day!.lastOut!)), style: t.bodyMedium!.copyWith(color: fgColor)),
               ],
             ]),
             const SizedBox(height: Space.s4),
             Row(children: [
-              Icon(Icons.work_rounded, size: 18, color: fgColor),
+              Icon(AloIcons.work_rounded, size: 18, color: fgColor),
               const SizedBox(width: Space.s4),
               Text('${l.attHubWorkTime}: ${f.duration(day!.dutyTotal(now))}', style: t.bodyMedium!.copyWith(color: fgColor)),
               if (day!.breaks.isNotEmpty) ...[
                 const SizedBox(width: Space.s12),
-                Icon(Icons.coffee_rounded, size: 18, color: fgColor),
+                Icon(AloIcons.coffee_rounded, size: 18, color: fgColor),
                 const SizedBox(width: Space.s4),
                 Text(l.meBreakTotal(f.duration(day!.breakTotal(now))), style: t.bodyMedium!.copyWith(color: fgColor)),
               ],
@@ -265,7 +265,7 @@ class _HubHeader extends ConsumerWidget {
           if (overBreak) ...[
             const SizedBox(height: Space.s4),
             Row(children: [
-              Icon(Icons.timer_off_rounded, size: 18, color: sem.warning.fg),
+              Icon(AloIcons.timer_off_rounded, size: 18, color: sem.warning.fg),
               const SizedBox(width: Space.s4),
               Text(l.meBreakTotal(f.duration(day!.breakTotal(now))), style: t.bodySmall!.copyWith(color: sem.warning.fg, fontWeight: FontWeight.w600)),
             ]),
@@ -279,7 +279,7 @@ class _HubHeader extends ConsumerWidget {
                 padding: const EdgeInsets.symmetric(horizontal: Space.s12, vertical: Space.s8),
                 decoration: BoxDecoration(color: sem.danger.bg, borderRadius: Radii.brMd),
                 child: Row(children: [
-                  Icon(Icons.location_off_rounded, size: 16, color: sem.danger.fg),
+                  Icon(AloIcons.location_off_rounded, size: 16, color: sem.danger.fg),
                   const SizedBox(width: Space.s4),
                   Expanded(child: Text(l.gpsStatusOff, style: t.labelSmall!.copyWith(color: sem.danger.fg))),
                   GestureDetector(
@@ -295,7 +295,7 @@ class _HubHeader extends ConsumerWidget {
               Expanded(
                 child: FilledButton.icon(
                   onPressed: gpsOn && !busy ? () => context.push('/attendance/work-in') : null,
-                  icon: const Icon(Icons.play_arrow_rounded),
+                  icon: const Icon(AloIcons.play_arrow_rounded),
                   label: Text(l.dutyStartWork),
                 ),
               ),
@@ -303,7 +303,7 @@ class _HubHeader extends ConsumerWidget {
               Expanded(
                 child: OutlinedButton.icon(
                   onPressed: (gpsOn && !busy) ? () => onDoBreak(onBreak ? AttendanceEventType.breakEnd : AttendanceEventType.breakStart) : null,
-                  icon: Icon(onBreak ? Icons.play_circle_rounded : Icons.coffee_rounded),
+                  icon: Icon(onBreak ? AloIcons.play_circle_rounded : AloIcons.coffee_rounded),
                   label: Text(onBreak ? l.dutyEndBreak : l.dutyStartBreak),
                 ),
               ),
@@ -312,7 +312,7 @@ class _HubHeader extends ConsumerWidget {
                 child: FilledButton.icon(
                   style: FilledButton.styleFrom(backgroundColor: cs.error, foregroundColor: cs.onError),
                   onPressed: (gpsOn && !busy && onDuty) ? () => context.push('/attendance/work-out') : null,
-                  icon: const Icon(Icons.stop_rounded),
+                  icon: const Icon(AloIcons.stop_rounded),
                   label: Text(l.dutyEndWork),
                 ),
               ),
@@ -321,7 +321,7 @@ class _HubHeader extends ConsumerWidget {
           if (onBreak) ...[
             const SizedBox(height: Space.s8),
             Row(children: [
-              Icon(Icons.info_outline_rounded, size: 18, color: sem.warning.fg),
+              Icon(AloIcons.info_outline_rounded, size: 18, color: sem.warning.fg),
               const SizedBox(width: Space.s4),
               Expanded(child: Text(l.dutyEndBreakFirst, style: t.bodySmall!.copyWith(color: sem.warning.fg, fontWeight: FontWeight.w600))),
             ]),
@@ -376,8 +376,8 @@ class _AttendanceDayTile extends ConsumerWidget {
         ),
         child: Icon(
           absenceStreak
-              ? Icons.warning_amber_rounded
-              : (notStarted ? Icons.event_busy_rounded : Icons.event_available_rounded),
+              ? AloIcons.warning_amber_rounded
+              : (notStarted ? AloIcons.event_busy_rounded : AloIcons.event_available_rounded),
           size: 20,
           color: absenceStreak
               ? sem.danger.fg

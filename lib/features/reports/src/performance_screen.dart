@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -72,23 +73,23 @@ class _PerformanceScreenState extends ConsumerState<PerformanceScreen> {
           padding: const EdgeInsets.fromLTRB(Space.screen, Space.s8, Space.screen, Space.s32),
           children: [
             Row(children: [
-              IconButton(onPressed: _delta > -11 ? () => _shift(-1) : null, tooltip: l.perfPrevMonth, icon: const Icon(Icons.chevron_left_rounded)),
+              IconButton(onPressed: _delta > -11 ? () => _shift(-1) : null, tooltip: l.perfPrevMonth, icon: const Icon(AloIcons.chevron_left_rounded)),
               Expanded(child: Text(f.month(_month), textAlign: TextAlign.center, style: t.titleMedium)),
-              IconButton(onPressed: _delta < 0 ? () => _shift(1) : null, tooltip: l.perfNextMonth, icon: const Icon(Icons.chevron_right_rounded)),
+              IconButton(onPressed: _delta < 0 ? () => _shift(1) : null, tooltip: l.perfNextMonth, icon: const Icon(AloIcons.chevron_right_rounded)),
             ]),
             const SizedBox(height: Space.s8),
             if (d != null && d.fetchedAt != null && _error != null) ...[
-              InfoBanner(icon: Icons.cloud_off_rounded, tone: BannerTone.warning, text: l.perfCachedAt(f.dateTime(d.fetchedAt!))),
+              InfoBanner(icon: AloIcons.cloud_off_rounded, tone: BannerTone.warning, text: l.perfCachedAt(f.dateTime(d.fetchedAt!))),
               const SizedBox(height: Space.cardGap),
             ],
             if (d == null && _loading)
               const Padding(padding: EdgeInsets.all(Space.s48), child: Center(child: CircularProgressIndicator()))
             else if (d == null)
               EmptyState(
-                icon: _error == ReportError.offline ? Icons.wifi_off_rounded : Icons.error_outline_rounded,
+                icon: _error == ReportError.offline ? AloIcons.wifi_off_rounded : AloIcons.error_outline_rounded,
                 title: reportErrorText(l, _error ?? ReportError.failed),
                 body: '',
-                action: OutlinedButton.icon(onPressed: _load, icon: const Icon(Icons.refresh_rounded), label: Text(l.actionRetry)),
+                action: OutlinedButton.icon(onPressed: _load, icon: const Icon(AloIcons.refresh_rounded), label: Text(l.actionRetry)),
               )
             else ...[
               AppCard(

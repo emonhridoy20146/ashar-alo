@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:drift/drift.dart' hide Column;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,7 +19,7 @@ Stream<List<WorkLogEntry>> watchPromiseWorkLog(BuildContext context, WidgetRef r
     final f = ref.read(fmtProvider);
     return [
       for (final p in rows)
-        WorkLogEntry(at: p.createdAt, kind: WorkKind.promise, icon: Icons.handshake_rounded, title: l.timelinePromise(f.money(p.promisedAmountPoisha), f.date(p.promisedDate)), subtitle: p.note, customerId: p.customerId),
+        WorkLogEntry(at: p.createdAt, kind: WorkKind.promise, icon: AloIcons.handshake_rounded, title: l.timelinePromise(f.money(p.promisedAmountPoisha), f.date(p.promisedDate)), subtitle: p.note, customerId: p.customerId),
     ];
   });
 }

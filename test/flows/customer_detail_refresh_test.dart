@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -114,7 +115,7 @@ void main() {
     expect((await t.runAsync(() => db.select(db.outbox).get()))!.length, outbox);
     // The page is still there with the customer on it, and the button can be tapped again.
     expect(find.text(before.code), findsWidgets);
-    expect(t.widget<IconButton>(find.widgetWithIcon(IconButton, Icons.refresh_rounded)).onPressed, isNotNull);
+    expect(t.widget<IconButton>(find.widgetWithIcon(IconButton, AloIcons.refresh_rounded)).onPressed, isNotNull);
 
     await t.fling(find.byType(CustomScrollView), const Offset(0, 400), 1500);
     await settle(t);

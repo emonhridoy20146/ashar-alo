@@ -1,5 +1,6 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_ui/material_ui.dart' show Icons, Localizations;
+import 'package:material_ui/material_ui.dart' show Localizations;
 
 import '../../core/feature/feature_manifest.dart';
 import '../../core/permissions/permission_service.dart';
@@ -40,7 +41,7 @@ FeatureManifest customersManifest(SyncHandlerRegistry Function() registry) => Fe
           id: 'pin',
           order: 90,
           permission: Perm.customerLocationPropose,
-          icon: Icons.edit_location_alt_rounded,
+          icon: AloIcons.edit_location_alt_rounded,
           label: (c) => AppLocalizations.of(c).actionCorrectLocation,
           onTap: (c, ref, x) => openPinCorrection(c, x.customerId),
         ),

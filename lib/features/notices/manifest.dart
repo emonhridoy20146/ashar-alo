@@ -1,5 +1,5 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_ui/material_ui.dart' show Icons;
 
 import '../../core/feature/feature_manifest.dart';
 import '../../core/theme/tag_colors.dart' show ActionTone;
@@ -23,13 +23,13 @@ final noticesManifest = FeatureManifest(
       id: 'notices-unread',
       read: (ref) => [
         for (final n in ref.watch(unreadNoticesProvider))
-          AppAlert(id: 'notice/${n.id}', kind: AlertKind.notice, icon: Icons.campaign_rounded, title: (l, f) => n.title(l.localeName), subtitle: (l, f) => n.mustRead ? l.alertNoticeMustRead : l.alertNoticeUnread, route: '/notices/${n.id}'),
+          AppAlert(id: 'notice/${n.id}', kind: AlertKind.notice, icon: AloIcons.campaign_rounded, title: (l, f) => n.title(l.localeName), subtitle: (l, f) => n.mustRead ? l.alertNoticeMustRead : l.alertNoticeUnread, route: '/notices/${n.id}'),
       ],
     ),
   ],
   todayCards: [TodayCardDef(id: 'notices', order: 0, alert: true, builder: (_) => const NoticesTodayBanner())],
   meEntries: [MeEntryDef(id: 'notices', order: 6, builder: (_) => const NoticesMeEntry())],
   quickActions: [
-    QuickActionDef(id: 'notices', order: 50, icon: Icons.campaign_rounded, tone: ActionTone.amber, label: (l) => l.noticesTitle, route: '/notices', badge: (ref) => ref.watch(unreadNoticesProvider).length),
+    QuickActionDef(id: 'notices', order: 50, icon: AloIcons.campaign_rounded, tone: ActionTone.amber, label: (l) => l.noticesTitle, route: '/notices', badge: (ref) => ref.watch(unreadNoticesProvider).length),
   ],
 );

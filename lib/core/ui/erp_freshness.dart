@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -21,14 +22,14 @@ String erpAgeText(AppLocalizations l, Fmt f, DateTime at, DateTime now) => switc
   String age() => erpAgeText(l, f, r.lastSyncAt!, now);
   final known = r.lastSyncAt != null;
   return switch (r.kind) {
-    FreshPullKind.updated => (l.freshPullUpdated(known ? age() : l.erpAgeJustNow), Icons.check_circle_rounded),
-    FreshPullKind.partial => (l.freshPullPartial, Icons.hourglass_bottom_rounded),
-    FreshPullKind.recent => (known ? l.freshPullRecent(age()) : l.freshPullSynced, Icons.check_circle_rounded),
-    FreshPullKind.busy => (known ? l.freshPullBusy(age()) : l.freshPullSynced, Icons.hourglass_top_rounded),
-    FreshPullKind.erpUnavailable => (known ? l.freshPullErpDown(age()) : l.freshPullErpDownNoTime, Icons.cloud_off_rounded),
-    FreshPullKind.synced => (l.freshPullSynced, Icons.cloud_done_rounded),
-    FreshPullKind.offline => (l.freshPullOffline, Icons.cloud_off_rounded),
-    FreshPullKind.failed => (l.freshPullFailed(r.code ?? '—'), Icons.error_outline_rounded),
+    FreshPullKind.updated => (l.freshPullUpdated(known ? age() : l.erpAgeJustNow), AloIcons.check_circle_rounded),
+    FreshPullKind.partial => (l.freshPullPartial, AloIcons.hourglass_bottom_rounded),
+    FreshPullKind.recent => (known ? l.freshPullRecent(age()) : l.freshPullSynced, AloIcons.check_circle_rounded),
+    FreshPullKind.busy => (known ? l.freshPullBusy(age()) : l.freshPullSynced, AloIcons.hourglass_top_rounded),
+    FreshPullKind.erpUnavailable => (known ? l.freshPullErpDown(age()) : l.freshPullErpDownNoTime, AloIcons.cloud_off_rounded),
+    FreshPullKind.synced => (l.freshPullSynced, AloIcons.cloud_done_rounded),
+    FreshPullKind.offline => (l.freshPullOffline, AloIcons.cloud_off_rounded),
+    FreshPullKind.failed => (l.freshPullFailed(r.code ?? '—'), AloIcons.error_outline_rounded),
   };
 }
 
@@ -63,7 +64,7 @@ class ErpUpdatedLine extends ConsumerWidget {
       label: l.homeErpUpdatedLabel(age),
       excludeSemantics: true,
       child: Row(key: const Key('home-erp-updated'), children: [
-        Icon(Icons.history_rounded, size: 16, color: cs.onSurfaceVariant),
+        Icon(AloIcons.history_rounded, size: 16, color: cs.onSurfaceVariant),
         const SizedBox(width: Space.s4),
         Flexible(
           child: Text(l.homeErpUpdated(age), style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant), maxLines: 1, overflow: TextOverflow.ellipsis),

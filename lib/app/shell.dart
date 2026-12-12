@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,14 +10,20 @@ import '../core/settings/ui_prefs.dart';
 import '../core/theme/app_theme.dart';
 import '../core/theme/tokens.dart';
 import '../core/ui/brand.dart';
-import '../core/ui/chips.dart';
+import '../core/ui/alo_dock.dart';
+import 'status_pill.dart';
 import '../core/ui/exit_confirm.dart';
 import '../core/permissions/permission_service.dart';
 import '../features/admin/admin.dart';
-import '../features/customers/customers.dart';
 import '../l10n/app_localizations.dart';
 
-/// Bottom navigation: Today · Customers · Map · Me (FR-M-003).
+/// Dock order → shell branch. Branches keep their old indexes (0 Today, 1 Customers, 2 Map, 3 More, 4 Office,
+/// 5 Ledger); the map and the office are reached from inside Customers and More and light up their parent.
+const _dockBranches = [0, 1, 5, 3];
+int _dockIndexOf(int branch) => switch (branch) { 0 => 0, 1 || 2 => 1, 5 => 2, _ => 3 };
+
+/// The signed-in frame (design guide §3): a quiet status row on the paper, the tab's page, and the floating dock
+/// with the collect button in its centre. No coloured top bar, no Material navigation bar, no FAB.
 class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.shell});
   final StatefulNavigationShell shell;
@@ -26,69 +33,83 @@ class AppShell extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final f = ref.watch(fmtProvider);
     final problems = (ref.watch(failedCountProvider).value ?? 0) + (ref.watch(openConflictCountProvider).value ?? 0);
-    final meBadge = problems;
-    final branches = ref.watch(branchListProvider);
-    // A branch that is no longer on the phone (access changed) falls back to all.
-    final picked = ref.watch(selectedBranchIdProvider);
-    final selectedBranch = branches.containsKey(picked) ? picked : null;
-    final showBranchBar = branches.length > 1;
-    // FR-M-044: what waits for me, counted on the bell (shown also with one branch).
     final alertCount = ref.watch(alertsProvider).length;
-    // FR-M-098: a fifth tab for holders of an office key (from the server snapshot). It is the last branch, so
-    // the first four keep their indexes; without the key the bar has four and index 4 is never selected.
-    final showAdmin = hasOfficeKey(ref.watch(accessProvider));
-    final index = shell.currentIndex > 3 && !showAdmin ? 0 : shell.currentIndex;
+    final access = ref.watch(accessProvider);
+    // The office branch (4) only for holders of an office key; anyone else who lands there goes to Today.
+    final branch = shell.currentIndex == 4 && !hasOfficeKey(access) ? 0 : shell.currentIndex;
+    final canCollect = access.flag('module.collections') && access.can(Perm.collectionRecord);
+    void go(int b) => shell.goBranch(b, initialLocation: b == shell.currentIndex);
 
     final scaffold = Scaffold(
+      extendBody: true,
       body: Column(
         children: [
-          _BranchBar(
-            branches: branches,
-            selectedBranch: selectedBranch,
-            pickBranch: showBranchBar,
-            notificationCount: alertCount,
-            countLabel: f.num(alertCount),
-            onBranchChanged: (v) => ref.read(selectedBranchIdProvider.notifier).state = v,
-            onBellTap: () => context.push('/alerts'),
+          SafeArea(
+            bottom: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(Space.s16, Space.s4, Space.s8, 0),
+              child: Row(children: [
+                const Expanded(child: Align(alignment: AlignmentDirectional.centerStart, child: StatusPill())),
+                const GpsStatusIcon(),
+                IconButton(
+                  icon: Badge(isLabelVisible: alertCount > 0, label: Text(f.num(alertCount)), child: const Icon(AloIcons.notifications_rounded)),
+                  onPressed: () => context.push('/alerts'),
+                  tooltip: l.alertsTitle,
+                ),
+              ]),
+            ),
           ),
-          // The bar above already sits below the status bar; without this the
-          // screens' own app bars would leave that gap a second time.
-          // The Builder reads the MediaQuery *inside* this Scaffold's body, which
-          // has the keyboard inset already taken off. Reading the shell's own
-          // context put the full inset back, so each tab's Scaffold shrank for
-          // the keyboard a second time and left a blank band over the list.
+          // The row above already sits below the status bar; without this the screens' own app bars would leave
+          // that gap a second time. The Builder reads the MediaQuery *inside* this Scaffold's body, which has the
+          // keyboard inset already taken off.
           Expanded(child: Builder(builder: (context) => MediaQuery.removePadding(context: context, removeTop: true, child: shell))),
         ],
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: index,
-        onDestinationSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
-        destinations: [
-          NavigationDestination(icon: const Icon(Icons.today_outlined), selectedIcon: const Icon(Icons.today_rounded), label: l.navToday),
-          NavigationDestination(icon: const Icon(Icons.people_alt_outlined), selectedIcon: const Icon(Icons.people_alt_rounded), label: l.navCustomers),
-          NavigationDestination(icon: const Icon(Icons.map_outlined), selectedIcon: const Icon(Icons.map_rounded), label: l.navMap),
-          NavigationDestination(
-            icon: Badge(isLabelVisible: meBadge > 0, label: Text(f.num(meBadge)), child: const Icon(Icons.person_outline_rounded)),
-            selectedIcon: Badge(isLabelVisible: meBadge > 0, label: Text(f.num(meBadge)), child: const Icon(Icons.person_rounded)),
-            label: l.navMe,
-          ),
-          if (showAdmin) NavigationDestination(icon: const Icon(Icons.admin_panel_settings_outlined), selectedIcon: const Icon(Icons.admin_panel_settings_rounded), label: l.navOffice),
+      bottomNavigationBar: AloDock(
+        selected: _dockIndexOf(branch),
+        onSelected: (i) => go(_dockBranches[i]),
+        onCollect: canCollect ? () => context.push('/collect') : null,
+        collectLabel: l.actionCollect,
+        collectA11y: l.dockCollectA11y,
+        items: [
+          AloDockItem(icon: AloIcons.today_outlined, activeIcon: AloIcons.today_rounded, label: l.navToday),
+          AloDockItem(icon: AloIcons.people_alt_outlined, activeIcon: AloIcons.people_alt_rounded, label: l.navCustomers),
+          AloDockItem(icon: AloIcons.receipt_long_outlined, activeIcon: AloIcons.receipt_long_rounded, label: l.navKhata),
+          AloDockItem(icon: AloIcons.more_horiz_rounded, activeIcon: AloIcons.more_horiz_rounded, label: l.navMore, badge: problems > 0 ? f.num(problems) : null),
         ],
       ),
     );
-    // Back from the root of the signed-in app asks before closing it.
+    // Back from the map or the office returns to the tab they belong to; back from a tab's root asks before
+    // closing the app.
+    if (branch == 2 || branch == 4) {
+      return PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) shell.goBranch(branch == 2 ? 1 : 3);
+        },
+        child: scaffold,
+      );
+    }
     return ExitConfirmScope(child: scaffold);
   }
 }
 
+/// Paper, the mark, and the sun rising once.
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
+    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     return Scaffold(
-      backgroundColor: cs.primary,
-      body: const Center(child: BrandMark(size: 88, inverted: true)),
+      body: Center(
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: reduce ? 1 : 0, end: 1),
+          duration: reduce ? Duration.zero : Motion.slow,
+          curve: Motion.emphasized,
+          builder: (_, v, child) => Opacity(opacity: v, child: Transform.translate(offset: Offset(0, 12 * (1 - v)), child: child)),
+          child: const Padding(padding: EdgeInsets.symmetric(horizontal: Space.s32), child: BrandMark(size: 64)),
+        ),
+      ),
     );
   }
 }
@@ -105,106 +126,10 @@ class DemoRibbon extends ConsumerWidget {
     return Banner(
       message: l.demoBanner.split(' ').first,
       location: BannerLocation.topEnd,
-      color: const Color(0xFFB45309),
-      textStyle: const TextStyle(fontFamily: AppTheme.fontFamily, fontFamilyFallback: AppTheme.fontFallback, fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white),
+      color: Lamp.light,
+      textStyle: const TextStyle(fontFamily: AppTheme.fontFamily, fontFamilyFallback: AppTheme.fontFallback, fontSize: 10, fontWeight: FontWeight.w700, color: Lamp.ink),
       child: child,
     );
   }
 }
 
-/// Colored branch selector bar shown when the user has access to > 1 branch.
-/// Layout: store icon + 2/3-width dropdown | spacer | bell with badge.
-class _BranchBar extends StatelessWidget {
-  const _BranchBar({
-    required this.branches,
-    required this.selectedBranch,
-    required this.pickBranch,
-    required this.notificationCount,
-    required this.countLabel,
-    required this.onBranchChanged,
-    required this.onBellTap,
-  });
-
-  final Map<String, String> branches;
-  final String? selectedBranch;
-
-  /// More than one branch: the name is a dropdown. One branch: plain text.
-  final bool pickBranch;
-  final int notificationCount;
-
-  /// The count in the user's digits.
-  final String countLabel;
-  final ValueChanged<String?> onBranchChanged;
-  final VoidCallback onBellTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final cs = Theme.of(context).colorScheme;
-    final t = Theme.of(context).textTheme;
-
-    return Material(
-      color: cs.primaryContainer,
-      child: SafeArea(
-        bottom: false,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: Space.s12, vertical: Space.s4),
-          child: Row(children: [
-            Icon(Icons.store_rounded, size: 20, color: cs.onPrimaryContainer),
-            const SizedBox(width: Space.s8),
-            // 2/3 of remaining width
-            Expanded(
-              flex: 2,
-              child: pickBranch
-                  ? DropdownButton<String?>(
-                      value: selectedBranch,
-                      isExpanded: true,
-                      underline: const SizedBox.shrink(),
-                      dropdownColor: cs.primaryContainer,
-                      // labelMedium: branch names were too big at titleSmall (owner, 2026-11-22).
-                      // Rows keep the 48 dp default item height; long names end in "…".
-                      style: t.labelMedium!.copyWith(color: cs.onPrimaryContainer),
-                      itemHeight: Sizes.minTarget,
-                      iconEnabledColor: cs.onPrimaryContainer,
-                      items: [
-                        DropdownMenuItem<String?>(value: null, child: _BranchName(l.filterAllBranches)),
-                        for (final e in branches.entries) DropdownMenuItem<String?>(value: e.key, child: _BranchName(e.value)),
-                      ],
-                      onChanged: onBranchChanged,
-                    )
-                  : Text(
-                      branches.values.firstOrNull ?? '',
-                      style: t.labelMedium!.copyWith(color: cs.onPrimaryContainer),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-            ),
-            const Spacer(),
-            // Online / offline, just left of the GPS icon (owner request 2026-11-23; was a strip at the bottom).
-            OnlineDot(color: cs.onPrimaryContainer),
-            const GpsStatusIcon(),
-            IconButton(
-              icon: Badge(
-                isLabelVisible: notificationCount > 0,
-                label: Text(countLabel),
-                child: const Icon(Icons.notifications_rounded),
-              ),
-              color: cs.onPrimaryContainer,
-              onPressed: onBellTap,
-              tooltip: l.alertsTitle,
-            ),
-          ]),
-        ),
-      ),
-    );
-  }
-}
-
-/// One branch name in the picker: one line, "…" when it does not fit.
-class _BranchName extends StatelessWidget {
-  const _BranchName(this.name);
-  final String name;
-
-  @override
-  Widget build(BuildContext context) => Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, softWrap: false);
-}

@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -7,7 +8,7 @@ import '../theme/tokens.dart';
 /// completion, cancels on release (ADR-M07). TalkBack: double-tap activates
 /// (semantic onTap) so the flow stays accessible.
 class HoldToConfirmButton extends StatefulWidget {
-  const HoldToConfirmButton({super.key, required this.label, required this.holdingLabel, required this.onConfirmed, this.duration = const Duration(milliseconds: 800), this.enabled = true, this.icon = Icons.lock_rounded});
+  const HoldToConfirmButton({super.key, required this.label, required this.holdingLabel, required this.onConfirmed, this.duration = const Duration(milliseconds: 800), this.enabled = true, this.icon = AloIcons.lock_rounded});
   final String label;
   final String holdingLabel;
   final VoidCallback onConfirmed;
@@ -88,7 +89,7 @@ class _HoldToConfirmButtonState extends State<HoldToConfirmButton> with SingleTi
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(_c.value > 0 ? Icons.touch_app_rounded : widget.icon, color: fg, size: 22),
+                        Icon(_c.value > 0 ? AloIcons.touch_app_rounded : widget.icon, color: fg, size: 22),
                         const SizedBox(width: Space.s8),
                         Text(_c.value > 0 ? widget.holdingLabel : widget.label, style: t.copyWith(color: fg)),
                       ],

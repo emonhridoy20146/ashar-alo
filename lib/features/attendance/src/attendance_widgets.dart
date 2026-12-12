@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/services.dart';
@@ -44,7 +45,7 @@ Future<bool> recordAttendance(BuildContext context, WidgetRef ref, AttendanceEve
 
   // Check GPS is on before anything else.
   if (!await Geolocator.isLocationServiceEnabled()) {
-    if (context.mounted) showAppSnack(context, l.attendanceNeedsLocation, icon: Icons.location_off_rounded);
+    if (context.mounted) showAppSnack(context, l.attendanceNeedsLocation, icon: AloIcons.location_off_rounded);
     return false;
   }
 
@@ -54,7 +55,7 @@ Future<bool> recordAttendance(BuildContext context, WidgetRef ref, AttendanceEve
   if (service.needsSelfie(type)) {
     selfie = await ref.read(photoCapturerProvider).capture(context, front: true);
     if (selfie == null) {
-      if (context.mounted) showAppSnack(context, l.attendanceSelfieNeeded, icon: Icons.photo_camera_front_rounded);
+      if (context.mounted) showAppSnack(context, l.attendanceSelfieNeeded, icon: AloIcons.photo_camera_front_rounded);
       return false;
     }
   }
@@ -68,14 +69,14 @@ Future<bool> recordAttendance(BuildContext context, WidgetRef ref, AttendanceEve
     succeeded: (f) => f == null,
     task: () async {
       final fix = await fixFuture;
-      if (fix == null) return (text: l.attendanceNeedsLocation, icon: Icons.location_off_rounded);
+      if (fix == null) return (text: l.attendanceNeedsLocation, icon: AloIcons.location_off_rounded);
       // Block fake/mock GPS.
-      if (fix.mock) return (text: l.gpsMockWarning, icon: Icons.gps_off_rounded);
+      if (fix.mock) return (text: l.gpsMockWarning, icon: AloIcons.gps_off_rounded);
       try {
         await service.record(type, fix: fix, selfie: selfie);
         return null;
       } on InvalidAttendanceTransition {
-        return (text: l.errorGeneric, icon: Icons.error_rounded);
+        return (text: l.errorGeneric, icon: AloIcons.error_rounded);
       }
     },
   );
@@ -84,7 +85,7 @@ Future<bool> recordAttendance(BuildContext context, WidgetRef ref, AttendanceEve
     showAppSnack(context, failure.text, icon: failure.icon);
     return false;
   }
-  if (savedSnack) showAppSnack(context, type == AttendanceEventType.workOut ? l.attendanceSavedOut : l.attendanceSavedIn, icon: Icons.check_circle_rounded);
+  if (savedSnack) showAppSnack(context, type == AttendanceEventType.workOut ? l.attendanceSavedOut : l.attendanceSavedIn, icon: AloIcons.check_circle_rounded);
   return true;
 }
 
@@ -169,7 +170,7 @@ class _DutyCardState extends ConsumerState<DutyCard> {
                     if (onDuty || onBreak)
                       _PulseDot(color: fg, animate: onDuty)
                     else
-                      Icon(started ? Icons.check_circle_outline_rounded : Icons.wb_twilight_rounded, color: fg),
+                      Icon(started ? AloIcons.check_circle_outline_rounded : AloIcons.wb_twilight_rounded, color: fg),
                     const SizedBox(width: Space.s12),
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -190,7 +191,7 @@ class _DutyCardState extends ConsumerState<DutyCard> {
                 color: sem.warning.bg,
                 padding: const EdgeInsets.symmetric(horizontal: Space.s16, vertical: Space.s8),
                 child: Row(children: [
-                  Icon(Icons.nights_stay_rounded, size: 18, color: sem.warning.fg),
+                  Icon(AloIcons.nights_stay_rounded, size: 18, color: sem.warning.fg),
                   const SizedBox(width: Space.s8),
                   Expanded(child: Text(l.dutyOfficeOver, style: t.bodySmall!.copyWith(color: sem.warning.fg, fontWeight: FontWeight.w600))),
                 ]),
@@ -205,9 +206,9 @@ class _DutyCardState extends ConsumerState<DutyCard> {
                     padding: const EdgeInsets.fromLTRB(Space.s16, 0, Space.s16, Space.s12),
                     child: Column(children: [
                       const Divider(height: Space.s16),
-                      row(Icons.schedule_rounded, l.dutyRowShift, '${f.time(duty.startAt(midnight))} – ${f.time(duty.endAt(midnight))}'),
+                      row(AloIcons.schedule_rounded, l.dutyRowShift, '${f.time(duty.startAt(midnight))} – ${f.time(duty.endAt(midnight))}'),
                       row(
-                        Icons.login_rounded,
+                        AloIcons.login_rounded,
                         l.dutyRowIn,
                         day.firstIn == null
                             ? l.dutyNotYet
@@ -215,17 +216,17 @@ class _DutyCardState extends ConsumerState<DutyCard> {
                         color: day.lateKind != LateKind.none ? lateTone(context, day.lateKind).fg : null,
                       ),
                       row(
-                        Icons.coffee_rounded,
+                        AloIcons.coffee_rounded,
                         l.dutyRowBreak,
                         overBreakMin > 0 ? '$breakText · ${l.attHubOverBreak(f.minutes(overBreakMin))}' : breakText,
                         color: overBreakMin > 0 ? sem.warning.fg : null,
                       ),
-                      row(Icons.logout_rounded, l.dutyRowOut, day.lastOut == null ? l.dutyNotYet : f.time(day.lastOut!)),
-                      if (overtimeMin > 0) row(Icons.more_time_rounded, l.dutyRowOvertime, f.minutes(overtimeMin), color: sem.info.fg),
+                      row(AloIcons.logout_rounded, l.dutyRowOut, day.lastOut == null ? l.dutyNotYet : f.time(day.lastOut!)),
+                      if (overtimeMin > 0) row(AloIcons.more_time_rounded, l.dutyRowOvertime, f.minutes(overtimeMin), color: sem.info.fg),
                       if (onBreak) ...[
                         const SizedBox(height: Space.s8),
                         Row(children: [
-                          Icon(Icons.info_outline_rounded, size: 18, color: sem.warning.fg),
+                          Icon(AloIcons.info_outline_rounded, size: 18, color: sem.warning.fg),
                           const SizedBox(width: Space.s8),
                           Expanded(child: Text(l.dutyEndBreakFirst, style: t.bodySmall!.copyWith(color: sem.warning.fg))),
                         ]),
@@ -311,7 +312,7 @@ class AttendanceCard extends ConsumerWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.event_available_rounded, color: cs.primary),
+              Icon(AloIcons.event_available_rounded, color: cs.primary),
               const SizedBox(width: Space.s8),
               Expanded(child: Text(l.meAttendance, style: t.titleMedium)),
               DutyChip(state: dutyStateOf(day)),
@@ -322,8 +323,8 @@ class AttendanceCard extends ConsumerWidget {
             spacing: Space.s16,
             runSpacing: Space.s8,
             children: [
-              if (day.firstIn != null) _Fact(icon: Icons.login_rounded, text: l.meInToday(f.time(day.firstIn!))),
-              _Fact(icon: Icons.coffee_rounded, text: l.meBreakTotal(f.duration(day.breakTotal(now)))),
+              if (day.firstIn != null) _Fact(icon: AloIcons.login_rounded, text: l.meInToday(f.time(day.firstIn!))),
+              _Fact(icon: AloIcons.coffee_rounded, text: l.meBreakTotal(f.duration(day.breakTotal(now)))),
             ],
           ),
           // FR-M-087: today's late with its small / big badge.
@@ -458,7 +459,7 @@ class _GpsStatusBannerState extends State<_GpsStatusBanner> with WidgetsBindingO
         decoration: BoxDecoration(color: sem.danger.bg, borderRadius: Radii.brLg),
         child: Row(
           children: [
-            Icon(Icons.gps_off_rounded, color: sem.danger.fg),
+            Icon(AloIcons.gps_off_rounded, color: sem.danger.fg),
             const SizedBox(width: Space.s12),
             Expanded(child: Text(l.gpsMockWarning, style: TextStyle(color: sem.danger.fg))),
           ],
@@ -472,7 +473,7 @@ class _GpsStatusBannerState extends State<_GpsStatusBanner> with WidgetsBindingO
         decoration: BoxDecoration(color: sem.danger.bg, borderRadius: Radii.brLg),
         child: Row(
           children: [
-            Icon(Icons.location_off_rounded, color: sem.danger.fg),
+            Icon(AloIcons.location_off_rounded, color: sem.danger.fg),
             const SizedBox(width: Space.s12),
             Expanded(child: Text(l.gpsStatusOff, style: TextStyle(color: sem.danger.fg, fontWeight: FontWeight.w600))),
             const SizedBox(width: Space.s8),
@@ -492,7 +493,7 @@ class _GpsStatusBannerState extends State<_GpsStatusBanner> with WidgetsBindingO
       decoration: BoxDecoration(color: sem.success.bg, borderRadius: Radii.brLg),
       child: Row(
         children: [
-          Icon(Icons.location_on_rounded, color: sem.success.fg),
+          Icon(AloIcons.location_on_rounded, color: sem.success.fg),
           const SizedBox(width: Space.s12),
           Text(l.gpsStatusOn, style: TextStyle(color: sem.success.fg, fontWeight: FontWeight.w600)),
         ],
@@ -529,7 +530,7 @@ class _WorkInScreenState extends ConsumerState<WorkInScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const Spacer(),
-              Icon(Icons.wb_sunny_rounded, size: 64, color: context.semanticColors.warning.fg),
+              Icon(AloIcons.wb_sunny_rounded, size: 64, color: context.semanticColors.warning.fg),
               const SizedBox(height: Space.s16),
               Text(l.workInTitle, style: t.headlineSmall, textAlign: TextAlign.center),
               const SizedBox(height: Space.s4),
@@ -542,7 +543,7 @@ class _WorkInScreenState extends ConsumerState<WorkInScreen> {
               _GpsStatusBanner(onStatusChanged: (ok) => setState(() => _gpsReady = ok)),
               const SizedBox(height: Space.s12),
               if (ref.read(attendanceServiceProvider).needsSelfie(AttendanceEventType.workIn)) ...[
-                InfoBanner(icon: Icons.photo_camera_front_rounded, text: l.attendanceSelfieHint),
+                InfoBanner(icon: AloIcons.photo_camera_front_rounded, text: l.attendanceSelfieHint),
                 const SizedBox(height: Space.s12),
               ],
               const Spacer(),
@@ -564,14 +565,14 @@ class _WorkInScreenState extends ConsumerState<WorkInScreen> {
                             showAppSnack(
                               context,
                               late ? '${l.attendanceSavedIn} ${lateText(l, ref.read(fmtProvider), lateMin: day.lateMin, kind: day.lateKind, today: true)}' : l.attendanceSavedIn,
-                              icon: !late ? Icons.check_circle_rounded : (day.lateKind == LateKind.big ? Icons.timelapse_rounded : Icons.schedule_rounded),
+                              icon: !late ? AloIcons.check_circle_rounded : (day.lateKind == LateKind.big ? AloIcons.timelapse_rounded : AloIcons.schedule_rounded),
                             );
                             context.pop();
                           } else {
                             setState(() => _busy = false);
                           }
                         },
-                  icon: _busy ? const ButtonSpinner(size: 24) : const Icon(Icons.play_arrow_rounded, size: 28),
+                  icon: _busy ? const ButtonSpinner(size: 24) : const Icon(AloIcons.play_arrow_rounded, size: 28),
                   label: Text(l.dutyStartWork, style: t.titleMedium!.copyWith(color: cs.onPrimary)),
                 ),
               ),
@@ -639,7 +640,7 @@ class _WorkOutScreenState extends ConsumerState<WorkOutScreen> {
           if (pending + failed > 0) ...[
             const SizedBox(height: Space.cardGap),
             InfoBanner(
-              icon: Icons.cloud_upload_rounded,
+              icon: AloIcons.cloud_upload_rounded,
               text: l.workOutUnsynced(f.num(pending + failed)),
               tone: BannerTone.warning,
               onTap: () => context.push('/sync'),
@@ -662,7 +663,7 @@ class _WorkOutScreenState extends ConsumerState<WorkOutScreen> {
                         setState(() => _busy = false);
                       }
                     },
-              icon: _busy ? const ButtonSpinner(size: 24) : const Icon(Icons.stop_circle_rounded, size: 28),
+              icon: _busy ? const ButtonSpinner(size: 24) : const Icon(AloIcons.stop_circle_rounded, size: 28),
               label: Text(l.dutyEndWork),
             ),
           ),

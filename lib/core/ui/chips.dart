@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -77,18 +78,18 @@ class SyncChip extends ConsumerWidget {
     final failed = (ref.watch(failedCountProvider).value ?? 0) + (ref.watch(openConflictCountProvider).value ?? 0);
 
     if (failed > 0) {
-      return _Pill(icon: Icons.error_rounded, label: l.syncProblems(f.num(failed)), fg: cs.error, bg: cs.errorContainer, onTap: onTap);
+      return _Pill(icon: AloIcons.error_rounded, label: l.syncProblems(f.num(failed)), fg: cs.error, bg: cs.errorContainer, onTap: onTap);
     }
     if (status.running) {
-      return _Pill(icon: Icons.sync_rounded, label: l.syncSyncing, fg: cs.onSurfaceVariant, bg: cs.surfaceContainerHigh, onTap: onTap, spinning: true);
+      return _Pill(icon: AloIcons.sync_rounded, label: l.syncSyncing, fg: cs.onSurfaceVariant, bg: cs.surfaceContainerHigh, onTap: onTap, spinning: true);
     }
     if (!status.online) {
-      return _Pill(icon: Icons.cloud_off_rounded, label: pending > 0 ? '${l.syncOffline} · ${f.num(pending)}' : l.syncOffline, fg: st.of(AppStatus.pending).fg, bg: st.of(AppStatus.pending).bg, onTap: onTap);
+      return _Pill(icon: AloIcons.cloud_off_rounded, label: pending > 0 ? '${l.syncOffline} · ${f.num(pending)}' : l.syncOffline, fg: st.of(AppStatus.pending).fg, bg: st.of(AppStatus.pending).bg, onTap: onTap);
     }
     if (pending > 0) {
-      return _Pill(icon: Icons.cloud_upload_rounded, label: l.syncQueued(f.num(pending)), fg: st.of(AppStatus.pending).fg, bg: st.of(AppStatus.pending).bg, onTap: onTap);
+      return _Pill(icon: AloIcons.cloud_upload_rounded, label: l.syncQueued(f.num(pending)), fg: st.of(AppStatus.pending).fg, bg: st.of(AppStatus.pending).bg, onTap: onTap);
     }
-    return _Pill(icon: Icons.cloud_done_rounded, label: l.syncSynced, fg: cs.onSurfaceVariant, bg: cs.surfaceContainerHigh, onTap: onTap);
+    return _Pill(icon: AloIcons.cloud_done_rounded, label: l.syncSynced, fg: cs.onSurfaceVariant, bg: cs.surfaceContainerHigh, onTap: onTap);
   }
 }
 
@@ -99,7 +100,7 @@ class SyncChip extends ConsumerWidget {
 class OnlineDot extends ConsumerWidget {
   const OnlineDot({super.key, this.color});
 
-  /// Text colour; defaults to `onSurface`. The top bar passes `onPrimaryContainer`.
+  /// Text colour; defaults to `onSurface`.
   final Color? color;
 
   @override
@@ -123,7 +124,7 @@ class OnlineDot extends ConsumerWidget {
               key: const Key('online-dot'),
               width: 10,
               height: 10,
-              decoration: BoxDecoration(color: dot, shape: BoxShape.circle, border: Border.all(color: cs.surface, width: 1.5)),
+              decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
             ),
             const SizedBox(width: Space.s4),
             Text(label, style: Theme.of(context).textTheme.labelMedium!.copyWith(color: online ? fg : fg.withValues(alpha: 0.75)), maxLines: 1),
@@ -149,16 +150,16 @@ class DutyChip extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final sem = context.semanticColors;
     return switch (state) {
-      DutyState.off => _Pill(icon: Icons.work_off_rounded, label: l.dutyOff, fg: cs.onSurfaceVariant, bg: cs.surfaceContainerHigh, onTap: onTap),
+      DutyState.off => _Pill(icon: AloIcons.work_off_rounded, label: l.dutyOff, fg: cs.onSurfaceVariant, bg: cs.surfaceContainerHigh, onTap: onTap),
       DutyState.on => _Pill(
-          icon: Icons.work_rounded,
+          icon: AloIcons.work_rounded,
           label: trackingOn ? '${l.dutyOn} · ${l.dutyTracking}' : l.dutyOn,
           fg: sem.success.fg,
           bg: sem.success.bg,
           dot: sem.success.fg,
           onTap: onTap,
         ),
-      DutyState.onBreak => _Pill(icon: Icons.coffee_rounded, label: l.dutyOnBreak, fg: sem.warning.fg, bg: sem.warning.bg, onTap: onTap),
+      DutyState.onBreak => _Pill(icon: AloIcons.coffee_rounded, label: l.dutyOnBreak, fg: sem.warning.fg, bg: sem.warning.bg, onTap: onTap),
     };
   }
 }

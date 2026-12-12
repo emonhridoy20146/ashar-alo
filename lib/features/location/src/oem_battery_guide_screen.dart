@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/tokens.dart';
@@ -31,7 +32,7 @@ class OemBatteryGuideScreen extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.battery_saver_rounded, color: cs.onPrimaryContainer, size: 20),
+                Icon(AloIcons.battery_saver_rounded, color: cs.onPrimaryContainer, size: 20),
                 const SizedBox(width: Space.s12),
                 Expanded(child: Text(l.oemGuideSubtitle, style: t.bodyMedium!.copyWith(color: cs.onPrimaryContainer))),
               ],
@@ -117,11 +118,11 @@ class _OemBrandTileState extends State<OemBrandTile> {
                       width: 36,
                       height: 36,
                       decoration: BoxDecoration(color: cs.primaryContainer, borderRadius: Radii.brSm),
-                      child: const Icon(Icons.smartphone_rounded, size: 20),
+                      child: const Icon(AloIcons.smartphone_rounded, size: 20),
                     ),
                     const SizedBox(width: Space.s12),
                     Expanded(child: Text(widget.brand.name, style: t.titleSmall)),
-                    Icon(_expanded ? Icons.expand_less_rounded : Icons.expand_more_rounded, color: cs.onSurfaceVariant),
+                    Icon(_expanded ? AloIcons.expand_less_rounded : AloIcons.expand_more_rounded, color: cs.onSurfaceVariant),
                   ],
                 ),
               ),

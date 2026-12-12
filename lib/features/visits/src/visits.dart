@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -45,16 +46,16 @@ String outcomeLabel(AppLocalizations l, String o) => switch (o) {
     };
 
 IconData outcomeIcon(String o) => switch (o) {
-      'paid' => Icons.task_alt_rounded,
-      'partial_paid' => Icons.timelapse_rounded,
-      'promised' => Icons.handshake_rounded,
-      'not_home' => Icons.door_front_door_rounded,
-      'refused' => Icons.block_rounded,
-      'shifted_address' => Icons.moving_rounded,
-      'customer_dead' => Icons.sentiment_very_dissatisfied_rounded,
-      'runaway' => Icons.directions_run_rounded,
-      'product_returned_request' => Icons.assignment_return_rounded,
-      _ => Icons.more_horiz_rounded,
+      'paid' => AloIcons.task_alt_rounded,
+      'partial_paid' => AloIcons.timelapse_rounded,
+      'promised' => AloIcons.handshake_rounded,
+      'not_home' => AloIcons.door_front_door_rounded,
+      'refused' => AloIcons.block_rounded,
+      'shifted_address' => AloIcons.moving_rounded,
+      'customer_dead' => AloIcons.sentiment_very_dissatisfied_rounded,
+      'runaway' => AloIcons.directions_run_rounded,
+      'product_returned_request' => AloIcons.assignment_return_rounded,
+      _ => AloIcons.more_horiz_rounded,
     };
 
 class VisitPushHandler extends PushResultHandler {
@@ -301,21 +302,21 @@ class _VisitScreenState extends ConsumerState<VisitScreen> {
             future: _fix,
             builder: (context, s) {
               if (s.connectionState != ConnectionState.done) {
-                return InfoBanner(icon: Icons.my_location_rounded, text: l.collectGpsSearching);
+                return InfoBanner(icon: AloIcons.my_location_rounded, text: l.collectGpsSearching);
               }
               final g = s.data;
-              if (g == null) return InfoBanner(icon: Icons.location_disabled_rounded, text: l.collectGpsNone, tone: BannerTone.warning);
-              if (g.mock) return InfoBanner(icon: Icons.gpp_maybe_rounded, text: l.collectGpsMock, tone: BannerTone.danger);
+              if (g == null) return InfoBanner(icon: AloIcons.location_disabled_rounded, text: l.collectGpsNone, tone: BannerTone.warning);
+              if (g.mock) return InfoBanner(icon: AloIcons.gpp_maybe_rounded, text: l.collectGpsMock, tone: BannerTone.danger);
               final d = c.hasPin ? distanceMeters(g.lat, g.lng, c.row.lat!, c.row.lng!) : null;
               final radius = geofenceRadiusM(ref.read(serverSettingsProvider));
-              if (d != null && d > radius) return InfoBanner(icon: Icons.wrong_location_rounded, text: l.visitFar(f.distance(d)), tone: BannerTone.warning);
-              return InfoBanner(icon: Icons.gps_fixed_rounded, text: l.collectGpsAccurate(f.num(g.accuracyM.round())), tone: BannerTone.success);
+              if (d != null && d > radius) return InfoBanner(icon: AloIcons.wrong_location_rounded, text: l.visitFar(f.distance(d)), tone: BannerTone.warning);
+              return InfoBanner(icon: AloIcons.gps_fixed_rounded, text: l.collectGpsAccurate(f.num(g.accuracyM.round())), tone: BannerTone.success);
             },
           ),
           // FR-M-035: going back the same day is allowed (customer not home earlier) but said, so a second visit by mistake is noticed.
           if (sameDayVisits(ref.watch(visitsForCustomerProvider(widget.customerId)).value ?? const [], parseBusinessDateUtcStart(ref.watch(clockProvider).businessDate())) case final earlier?) ...[
             const SizedBox(height: Space.s12),
-            InfoBanner(icon: Icons.event_repeat_rounded, text: l.visitAlreadyToday(f.time(earlier.checkInAt), f.num(earlier.count)), tone: BannerTone.warning),
+            InfoBanner(icon: AloIcons.event_repeat_rounded, text: l.visitAlreadyToday(f.time(earlier.checkInAt), f.num(earlier.count)), tone: BannerTone.warning),
           ],
           const SizedBox(height: Space.s20),
           Text(l.visitOutcome, style: t.titleSmall),
@@ -335,7 +336,7 @@ class _VisitScreenState extends ConsumerState<VisitScreen> {
           ]),
           const SizedBox(height: Space.s20),
           if (_photo == null)
-            OutlinedButton.icon(onPressed: _takePhoto, icon: const Icon(Icons.photo_camera_rounded), label: Text(l.visitTakePhoto))
+            OutlinedButton.icon(onPressed: _takePhoto, icon: const Icon(AloIcons.photo_camera_rounded), label: Text(l.visitTakePhoto))
           else
             ClipRRect(
               borderRadius: Radii.brXl,
@@ -344,7 +345,7 @@ class _VisitScreenState extends ConsumerState<VisitScreen> {
                 Positioned(
                   right: Space.s8,
                   bottom: Space.s8,
-                  child: FilledButton.tonalIcon(onPressed: _takePhoto, icon: const Icon(Icons.refresh_rounded), label: Text(l.visitRetake)),
+                  child: FilledButton.tonalIcon(onPressed: _takePhoto, icon: const Icon(AloIcons.refresh_rounded), label: Text(l.visitRetake)),
                 ),
               ]),
             ),

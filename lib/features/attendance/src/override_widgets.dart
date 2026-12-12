@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -51,7 +52,7 @@ class OverrideNote extends ConsumerWidget {
         padding: const EdgeInsets.all(Space.s8),
         decoration: BoxDecoration(color: tone.bg, borderRadius: Radii.brSm, border: Border.all(color: tone.fg)),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(Icons.admin_panel_settings_rounded, size: 18, color: tone.fg),
+          Icon(AloIcons.admin_panel_settings_rounded, size: 18, color: tone.fg),
           const SizedBox(width: Space.s8),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -89,7 +90,7 @@ class OverrideSentence extends ConsumerWidget {
         padding: const EdgeInsets.all(Space.s12),
         decoration: BoxDecoration(color: tone.bg, borderRadius: Radii.brMd, border: Border.all(color: tone.fg)),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(Icons.admin_panel_settings_rounded, color: tone.fg),
+          Icon(AloIcons.admin_panel_settings_rounded, color: tone.fg),
           const SizedBox(width: Space.s8),
           Expanded(child: Text(text, style: Theme.of(context).textTheme.bodyLarge!.copyWith(color: tone.fg))),
         ]),

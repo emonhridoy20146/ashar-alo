@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -464,7 +465,7 @@ class _PromiseSheetState extends ConsumerState<_PromiseSheet> {
           if (_broken != null) ...[
             const SizedBox(height: Space.s12),
             InfoBanner(
-              icon: Icons.replay_rounded,
+              icon: AloIcons.replay_rounded,
               tone: BannerTone.warning,
               text: '${l.promiseFollowUpOf(f.money(_broken!.promisedAmountPoisha), f.date(_broken!.promisedDate))} · ${l.promiseAttempt(f.num(_broken!.attempt + 1))}',
             ),
@@ -482,7 +483,7 @@ class _PromiseSheetState extends ConsumerState<_PromiseSheet> {
               ),
             ChoiceChip(
               showCheckmark: false,
-              avatar: const Icon(Icons.calendar_month_rounded, size: 18),
+              avatar: const Icon(AloIcons.calendar_month_rounded, size: 18),
               selected: !isQuick && _date != null,
               label: Text(!isQuick && _date != null ? f.date(_date!) : l.promisePickDate),
               onSelected: (_) => _pick(),
@@ -500,19 +501,19 @@ class _PromiseSheetState extends ConsumerState<_PromiseSheet> {
           TextField(controller: _note, maxLength: 500, decoration: InputDecoration(labelText: l.promiseNote)),
           if (_loanChecked && _loanId == null) ...[
             const SizedBox(height: Space.s12),
-            InfoBanner(icon: Icons.info_outline_rounded, tone: BannerTone.warning, text: l.promiseNoActiveLoan),
+            InfoBanner(icon: AloIcons.info_outline_rounded, tone: BannerTone.warning, text: l.promiseNoActiveLoan),
           ],
           if (hasOpen) ...[
             const SizedBox(height: Space.s4),
             InfoBanner(
-              icon: Icons.swap_horiz_rounded,
+              icon: AloIcons.swap_horiz_rounded,
               tone: BannerTone.warning,
               text: l.promiseReplaces(f.money(customer!.row.openPromisePoisha ?? 0), f.date(customer.row.openPromiseDate!)),
             ),
           ],
           const SizedBox(height: Space.s12),
           Row(children: [
-            Icon(Icons.notifications_active_rounded, size: 18, color: cs.onSurfaceVariant),
+            Icon(AloIcons.notifications_active_rounded, size: 18, color: cs.onSurfaceVariant),
             const SizedBox(width: Space.s8),
             Expanded(child: Text(l.promiseReminder, style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant))),
           ]),
@@ -581,7 +582,7 @@ class PromiseFollowUpButton extends StatelessWidget {
   Widget build(BuildContext context) => TextButton.icon(
         style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
         onPressed: () => showPromiseSheet(context, promise?.customerId ?? customerId!, followUpOf: promise),
-        icon: const Icon(Icons.replay_rounded),
+        icon: const Icon(AloIcons.replay_rounded),
         label: Text(AppLocalizations.of(context).promiseFollowUpAction),
       );
 }
@@ -607,7 +608,7 @@ class BrokenPromisesCard extends ConsumerWidget {
           label: l.homeKpiLabel(l.todayBrokenTitle, f.num(rows.length)),
           excludeSemantics: true,
           child: Row(children: [
-            Icon(Icons.heart_broken_rounded, color: danger.fg),
+            Icon(AloIcons.heart_broken_rounded, color: danger.fg),
             const SizedBox(width: Space.s12),
             Expanded(child: Text(l.todayBrokenTitle, style: t.titleMedium)),
             DecoratedBox(
@@ -626,7 +627,7 @@ class BrokenPromisesCard extends ConsumerWidget {
             key: const Key('broken-card-all'),
             style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
             onPressed: () => context.push('/promises'),
-            icon: const Icon(Icons.arrow_forward_rounded),
+            icon: const Icon(AloIcons.arrow_forward_rounded),
             label: Text(l.promiseHistorySeeAll),
           ),
         ),

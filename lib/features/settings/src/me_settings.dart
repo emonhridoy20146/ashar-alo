@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -37,11 +38,10 @@ class MeScreen extends ConsumerWidget {
     final name = user?.name.of(lang) ?? '';
 
     return Scaffold(
-      backgroundColor: cs.surfaceContainerLowest,
       // Pull down: a sync refreshes what the Me entries show (cash, attendance, tasks, notices…).
       body: PullToRefresh(
         child: CustomScrollView(physics: const AlwaysScrollableScrollPhysics(), slivers: [
-        SliverAppBar(pinned: true, backgroundColor: cs.surfaceContainer, title: Text(l.meTitle)),
+        SliverAppBar(pinned: true, title: Text(l.meTitle)),
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(Space.screen, Space.s16, Space.screen, Space.s32),
           sliver: SliverList.list(children: [
@@ -65,10 +65,10 @@ class MeScreen extends ConsumerWidget {
             Card(
               child: ListTile(
                 minTileHeight: 64,
-                leading: const Icon(Icons.settings_rounded),
+                leading: const Icon(AloIcons.settings_rounded),
                 title: Text(l.meSettings),
                 subtitle: Text(l.settingsMeHint),
-                trailing: const Icon(Icons.chevron_right_rounded),
+                trailing: const Icon(AloIcons.chevron_right_rounded),
                 onTap: () => context.push('/settings'),
               ),
             ),
@@ -76,7 +76,7 @@ class MeScreen extends ConsumerWidget {
             OutlinedButton.icon(
               style: OutlinedButton.styleFrom(foregroundColor: cs.error, side: BorderSide(color: cs.error.withValues(alpha: 0.5))),
               onPressed: () => confirmLogout(context, ref),
-              icon: const Icon(Icons.logout_rounded),
+              icon: const Icon(AloIcons.logout_rounded),
               label: Text(l.meLogout),
             ),
           ]),
@@ -97,7 +97,7 @@ Future<void> confirmLogout(BuildContext context, WidgetRef ref) async {
     await showDialog<void>(
       context: context,
       builder: (d) => AlertDialog(
-        icon: const Icon(Icons.cloud_upload_rounded),
+        icon: const Icon(AloIcons.cloud_upload_rounded),
         title: Text(l.logoutTitle),
         content: Text(l.logoutBlocked(f.num(unsynced))),
         actions: [
@@ -195,14 +195,14 @@ class SettingsScreen extends ConsumerWidget {
           if (user != null)
             _SettingsRow(
               key: const ValueKey('settings-profile'),
-              icon: Icons.person_rounded,
+              icon: AloIcons.person_rounded,
               title: user.name.of(lang),
               hint: [if (user.employeeCode.isNotEmpty) l.meStaffCode(user.employeeCode), roleLabel(l, user.role)].join(' · '),
             ),
           ...from(SettingsSection.account),
           _SettingsRow(
             key: const ValueKey('settings-logout'),
-            icon: Icons.logout_rounded,
+            icon: AloIcons.logout_rounded,
             danger: true,
             title: l.meLogout,
             hint: l.settingsLogoutHint,
@@ -217,7 +217,7 @@ class SettingsScreen extends ConsumerWidget {
         [
           _SettingsRow(
             key: const ValueKey('settings-language'),
-            icon: Icons.translate_rounded,
+            icon: AloIcons.translate_rounded,
             tone: ActionTone.teal,
             title: l.settingsLanguage,
             hint: l.settingsLanguageHint,
@@ -226,7 +226,7 @@ class SettingsScreen extends ConsumerWidget {
           ),
           _SettingsRow(
             key: const ValueKey('settings-digits'),
-            icon: Icons.pin_rounded,
+            icon: AloIcons.pin_rounded,
             tone: ActionTone.violet,
             title: l.settingsDigits,
             hint: l.settingsDigitsHint,
@@ -235,7 +235,7 @@ class SettingsScreen extends ConsumerWidget {
           ),
           _SettingsRow(
             key: const ValueKey('settings-theme'),
-            icon: Icons.dark_mode_rounded,
+            icon: AloIcons.dark_mode_rounded,
             title: l.settingsTheme,
             hint: l.settingsThemeHint,
             value: themes[p.themeMode],
@@ -243,7 +243,7 @@ class SettingsScreen extends ConsumerWidget {
           ),
           _SettingsRow(
             key: const ValueKey('settings-contrast'),
-            icon: Icons.wb_sunny_rounded,
+            icon: AloIcons.wb_sunny_rounded,
             tone: ActionTone.amber,
             title: l.settingsHighContrastTitle,
             hint: l.settingsHighContrastHint,
@@ -258,7 +258,7 @@ class SettingsScreen extends ConsumerWidget {
         [
           _SettingsRow(
             key: const ValueKey('settings-privacy'),
-            icon: Icons.privacy_tip_rounded,
+            icon: AloIcons.privacy_tip_rounded,
             tone: ActionTone.violet,
             title: l.settingsPrivacy,
             hint: l.consentTitle,
@@ -271,10 +271,10 @@ class SettingsScreen extends ConsumerWidget {
         l.settingsSectionAbout,
         [
           ...from(SettingsSection.about),
-          _SettingsRow(key: const ValueKey('settings-version'), icon: Icons.info_rounded, title: l.settingsAbout, hint: l.appName, value: f.num(device.appVersion)),
+          _SettingsRow(key: const ValueKey('settings-version'), icon: AloIcons.info_rounded, title: l.settingsAbout, hint: l.appName, value: f.num(device.appVersion)),
           _SettingsRow(
             key: const ValueKey('settings-device'),
-            icon: Icons.phone_android_rounded,
+            icon: AloIcons.phone_android_rounded,
             tone: ActionTone.teal,
             title: l.settingsDeviceTitle,
             hint: l.settingsDeviceHint,
@@ -283,7 +283,7 @@ class SettingsScreen extends ConsumerWidget {
           ),
           _SettingsRow(
             key: const ValueKey('settings-server'),
-            icon: Icons.dns_rounded,
+            icon: AloIcons.dns_rounded,
             tone: ActionTone.green,
             title: l.settingsServerTitle,
             hint: l.settingsServerHint,
@@ -391,7 +391,7 @@ class _SettingsRow extends StatelessWidget {
           if (toggle != null)
             Padding(padding: const EdgeInsets.only(left: Space.s8), child: Switch(value: toggle!, onChanged: onToggle))
           else if (onTap != null)
-            Padding(padding: const EdgeInsets.only(left: Space.s4), child: Icon(Icons.chevron_right_rounded, color: cs.onSurfaceVariant)),
+            Padding(padding: const EdgeInsets.only(left: Space.s4), child: Icon(AloIcons.chevron_right_rounded, color: cs.onSurfaceVariant)),
         ]),
       ),
     );
@@ -415,7 +415,7 @@ Future<void> _pickOne<T>(BuildContext context, {required String title, required 
               ListTile(
                 key: ValueKey('settings-option-${e.key}'),
                 minTileHeight: Sizes.primaryButton,
-                leading: Icon(e.key == current ? Icons.radio_button_checked_rounded : Icons.radio_button_unchecked_rounded, color: e.key == current ? cs.primary : cs.outline),
+                leading: Icon(e.key == current ? AloIcons.radio_button_checked_rounded : AloIcons.radio_button_unchecked_rounded, color: e.key == current ? cs.primary : cs.outline),
                 title: Text(e.value, style: t.bodyLarge),
                 onTap: () {
                   Navigator.of(sheet).pop();

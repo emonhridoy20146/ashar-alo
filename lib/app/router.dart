@@ -7,6 +7,7 @@ import '../core/providers.dart';
 import '../features/admin/admin.dart';
 import '../features/auth/auth.dart';
 import '../features/customers/customers.dart';
+import '../features/khata/khata.dart';
 import '../features/map/map.dart';
 import '../features/onboarding/onboarding.dart';
 import '../features/settings/settings.dart';
@@ -77,6 +78,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [GoRoute(path: '/me', builder: (_, _) => const MeScreen())]),
           // The Admin tab (FR-MF-307): only shown for holders of an office key; the branch itself is always there.
           StatefulShellBranch(routes: [GoRoute(path: '/admin', builder: (_, _) => const AdminScreen())]),
+          // খাতা, the Ledger tab (design guide §3). Last, so the older branches keep their indexes.
+          StatefulShellBranch(routes: [GoRoute(path: '/khata', builder: (_, _) => const KhataScreen())]),
         ],
       ),
       // Feature routes open full-screen above the tab shell.

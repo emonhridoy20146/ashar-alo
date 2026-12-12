@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:drift/drift.dart' show OrderingTerm, ComparableExpr, BooleanExpressionOperators, SimpleSelectStatement;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -44,10 +45,10 @@ class TeamActivityTile extends ConsumerWidget {
 
     final (IconData icon, StatusStyle style, String title, String by) = switch (row.kind) {
       'visit' => (outcomeIcon(row.outcome ?? 'other'), sem.info, l.timelineVisit(outcomeLabel(l, row.outcome ?? 'other')), l.timelineVisitBy(row.staffName)),
-      'promise' => (Icons.handshake_rounded, sc.of(AppStatus.promised), l.timelinePromise(f.money(row.amountPoisha ?? 0), row.promisedDate == null ? '' : f.date(row.promisedDate!)), l.timelinePromiseBy(row.staffName)),
-      'collection' => (Icons.payments_rounded, sc.of(AppStatus.paid), l.timelineCollection(f.money(row.amountPoisha ?? 0)), [l.timelineCollector(row.staffName), if (row.status == 'voided' || row.status == 'resolved_voided') (row.voidedKind == 'admin' ? l.statusVoidedByOffice : l.collectionDeletedTag)].join(' · ')),
+      'promise' => (AloIcons.handshake_rounded, sc.of(AppStatus.promised), l.timelinePromise(f.money(row.amountPoisha ?? 0), row.promisedDate == null ? '' : f.date(row.promisedDate!)), l.timelinePromiseBy(row.staffName)),
+      'collection' => (AloIcons.payments_rounded, sc.of(AppStatus.paid), l.timelineCollection(f.money(row.amountPoisha ?? 0)), [l.timelineCollector(row.staffName), if (row.status == 'voided' || row.status == 'resolved_voided') (row.voidedKind == 'admin' ? l.statusVoidedByOffice : l.collectionDeletedTag)].join(' · ')),
       _ => (
-        Icons.location_on_rounded,
+        AloIcons.location_on_rounded,
         sem.success,
         switch (row.status) {
           'approved' => l.timelinePinSet,

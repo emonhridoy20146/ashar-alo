@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'dart:convert';
 import 'dart:ui' as ui;
 
@@ -65,7 +66,6 @@ class _CollectSuccessScreenState extends ConsumerState<CollectSuccessScreen> wit
     final synced = row.syncState == 'synced';
 
     return Scaffold(
-      backgroundColor: cs.surfaceContainer,
       body: SafeArea(
         child: Column(
           children: [
@@ -80,7 +80,7 @@ class _CollectSuccessScreenState extends ConsumerState<CollectSuccessScreen> wit
                         width: 88,
                         height: 88,
                         decoration: BoxDecoration(color: sem.success.fg, shape: BoxShape.circle, boxShadow: [BoxShadow(color: sem.success.fg.withValues(alpha: 0.3), blurRadius: 24, offset: const Offset(0, 8))]),
-                        child: const Icon(Icons.check_rounded, size: 52, color: Colors.white),
+                        child: const Icon(AloIcons.check_rounded, size: 52, color: Colors.white),
                       ),
                     ),
                   ),
@@ -90,7 +90,7 @@ class _CollectSuccessScreenState extends ConsumerState<CollectSuccessScreen> wit
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(synced ? Icons.cloud_done_rounded : Icons.smartphone_rounded, size: 18, color: cs.onSurfaceVariant),
+                      Icon(synced ? AloIcons.cloud_done_rounded : AloIcons.smartphone_rounded, size: 18, color: cs.onSurfaceVariant),
                       const SizedBox(width: Space.s4),
                       Text(synced ? l.reachedServer : l.savedOnPhone, style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
                     ],
@@ -99,7 +99,7 @@ class _CollectSuccessScreenState extends ConsumerState<CollectSuccessScreen> wit
                   RepaintBoundary(key: _receiptKey, child: ReceiptCard(row: row)),
                   if (row.receiptNo.contains('-OFF')) ...[
                     const SizedBox(height: Space.s12),
-                    InfoBanner(icon: Icons.info_outline_rounded, text: l.collectOfflineReceipt),
+                    InfoBanner(icon: AloIcons.info_outline_rounded, text: l.collectOfflineReceipt),
                   ],
                 ],
               ),
@@ -109,13 +109,13 @@ class _CollectSuccessScreenState extends ConsumerState<CollectSuccessScreen> wit
               child: Column(
                 children: [
                   Row(children: [
-                    Expanded(child: OutlinedButton.icon(onPressed: () => _share(row), icon: const Icon(Icons.share_rounded), label: Text(l.actionShareReceipt))),
+                    Expanded(child: OutlinedButton.icon(onPressed: () => _share(row), icon: const Icon(AloIcons.share_rounded), label: Text(l.actionShareReceipt))),
                     const SizedBox(width: Space.s8),
                     IconButton.outlined(
                       key: const Key('receipt-pdf'),
                       tooltip: l.actionReceiptPdf,
                       onPressed: () => shareReceiptPdf(_receiptKey, row.receiptNo),
-                      icon: const Icon(Icons.picture_as_pdf_rounded),
+                      icon: const Icon(AloIcons.picture_as_pdf_rounded),
                     ),
                   ]),
                   const SizedBox(height: Space.s8),
@@ -123,7 +123,7 @@ class _CollectSuccessScreenState extends ConsumerState<CollectSuccessScreen> wit
                     Expanded(
                       child: OutlinedButton.icon(
                         onPressed: () => context.pushReplacement('/customers/${row.customerId}?action=promise'),
-                        icon: const Icon(Icons.handshake_rounded),
+                        icon: const Icon(AloIcons.handshake_rounded),
                         label: Text(l.actionNewPromise),
                       ),
                     ),
@@ -182,14 +182,12 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final cs = Theme.of(context).colorScheme;
     final q = ref.watch(collectionProvider(widget.clientId));
     final row = q.value;
     return Scaffold(
-      backgroundColor: cs.surfaceContainer,
       appBar: AppBar(title: Text(l.receiptTitle)),
       body: row == null
-          ? (q.isLoading ? const Center(child: CircularProgressIndicator()) : EmptyState(icon: Icons.receipt_long_outlined, title: l.receiptNotOnPhone, body: ''))
+          ? (q.isLoading ? const Center(child: CircularProgressIndicator()) : EmptyState(icon: AloIcons.receipt_long_outlined, title: l.receiptNotOnPhone, body: ''))
           : SafeArea(
               child: Column(children: [
                 Expanded(
@@ -202,7 +200,7 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
                         RepaintBoundary(key: _receiptKey, child: ReceiptCard(row: row)),
                         if (row.receiptNo.contains('-OFF')) ...[
                           const SizedBox(height: Space.s12),
-                          InfoBanner(icon: Icons.info_outline_rounded, text: l.collectOfflineReceipt),
+                          InfoBanner(icon: AloIcons.info_outline_rounded, text: l.collectOfflineReceipt),
                         ],
                       ],
                     ),
@@ -212,18 +210,18 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
                   padding: const EdgeInsets.fromLTRB(Space.screen, Space.s8, Space.screen, Space.s16),
                   child: Row(children: [
                     Expanded(
-                      child: OutlinedButton.icon(onPressed: () => context.push('/customers/${row.customerId}'), icon: const Icon(Icons.person_rounded), label: Text(l.receiptOpenCustomer)),
+                      child: OutlinedButton.icon(onPressed: () => context.push('/customers/${row.customerId}'), icon: const Icon(AloIcons.person_rounded), label: Text(l.receiptOpenCustomer)),
                     ),
                     const SizedBox(width: Space.s8),
                     Expanded(
-                      child: FilledButton.icon(onPressed: () => shareReceiptImage(_receiptKey, row.receiptNo), icon: const Icon(Icons.share_rounded), label: Text(l.actionShareReceipt)),
+                      child: FilledButton.icon(onPressed: () => shareReceiptImage(_receiptKey, row.receiptNo), icon: const Icon(AloIcons.share_rounded), label: Text(l.actionShareReceipt)),
                     ),
                     const SizedBox(width: Space.s8),
                     IconButton.outlined(
                       key: const Key('receipt-pdf'),
                       tooltip: l.actionReceiptPdf,
                       onPressed: () => shareReceiptPdf(_receiptKey, row.receiptNo),
-                      icon: const Icon(Icons.picture_as_pdf_rounded),
+                      icon: const Icon(AloIcons.picture_as_pdf_rounded),
                     ),
                   ]),
                 ),
@@ -293,7 +291,7 @@ class ReceiptCard extends ConsumerWidget {
                         padding: const EdgeInsets.symmetric(horizontal: Space.s12, vertical: Space.s8),
                         decoration: const BoxDecoration(color: Color(0xFFEEF1F5), borderRadius: Radii.brMd),
                         child: Row(children: [
-                          const Icon(Icons.schedule_rounded, size: 16, color: Color(0xFF475569)),
+                          const Icon(AloIcons.schedule_rounded, size: 16, color: Color(0xFF475569)),
                           const SizedBox(width: Space.s8),
                           Text(l.receiptPendingErp, style: t.bodySmall!.copyWith(color: const Color(0xFF475569), fontWeight: FontWeight.w600)),
                         ]),

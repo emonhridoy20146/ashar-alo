@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -74,7 +75,7 @@ class SyncProgressView extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(vertical: Space.s2),
               child: Row(children: [
                 Icon(
-                  p.done || e.key != cur ? Icons.check_circle_rounded : Icons.downloading_rounded,
+                  p.done || e.key != cur ? AloIcons.check_circle_rounded : AloIcons.downloading_rounded,
                   size: 20,
                   color: p.done || e.key != cur ? context.semanticColors.success.fg : cs.primary,
                 ),
@@ -129,7 +130,7 @@ class SnapshotDownloadChip extends ConsumerWidget {
                   if (running)
                     SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: tone.fg))
                   else
-                    Icon(stopped ? Icons.cloud_off_rounded : Icons.cloud_download_rounded, size: 18, color: tone.fg),
+                    Icon(stopped ? AloIcons.cloud_off_rounded : AloIcons.cloud_download_rounded, size: 18, color: tone.fg),
                   const SizedBox(width: Space.s8),
                   Expanded(child: Text(text, style: t.labelLarge!.copyWith(color: tone.fg))),
                   if (stopped) ...[

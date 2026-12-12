@@ -343,6 +343,8 @@ Holidays (national + per MF branch) and shifts are MF settings objects too (`mf_
 | FR-MF-310 | OEM battery guide and background set-up screen (Xiaomi, Oppo, Vivo, Realme, Samsung, others), re-checked weekly. | active | MF-6 | M | D |
 | FR-MF-311 | Pull-to-refresh on every synced screen; honest progress for first download. | active | MF-3 | M | U |
 | FR-MF-312 | Branding: app name "আশার আলো" (en "Ashar Alo"), launcher icon and splash from the owner's logo (OQ-18), brand colours per `03-design-guide.md §2`. | active | MF-3 | M | D |
+| FR-MF-320 | **খাতা (Ledger) tab:** today's collected total with cash / mobile split and receipt count; every collection of the business day as a row (time, method, member, receipt no., amount, and whether field-api has it: "সার্ভারে জমা হয়েছে" / "ফোনে আছে · সিঙ্ক হয়নি"); tap opens the receipt; links to the other books (promises, today's work, my month). Phone data only, works offline, no new endpoint. | active | Redesign R1 | M | U |
+| FR-MF-321 | **Navigation v2:** floating dock (Today · Customers · Collect · Ledger · More); collect button only with `mf.collection.record` and opens the member picker; status pill with status sheet (branch switch, internet, GPS, sync); office section under More for office-key holders; map opened from Customers. | active | Redesign R1 | M | U |
 
 ### 6.12a Samity
 

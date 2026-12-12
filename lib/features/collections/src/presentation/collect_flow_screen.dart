@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/services.dart';
@@ -111,7 +112,7 @@ class _CollectFlowScreenState extends ConsumerState<CollectFlowScreen> {
     } catch (_) {
       if (!mounted) return;
       setState(() => _saving = false);
-      showAppSnack(context, AppLocalizations.of(context).errorGeneric, icon: Icons.error_rounded);
+      showAppSnack(context, AppLocalizations.of(context).errorGeneric, icon: AloIcons.error_rounded);
     }
   }
 
@@ -143,7 +144,7 @@ class _CollectFlowScreenState extends ConsumerState<CollectFlowScreen> {
           backgroundColor: Theme.of(context).colorScheme.surface,
           leading: IconButton(
             tooltip: _step == 0 ? l.actionCancel : l.actionBack,
-            icon: Icon(_step == 0 ? Icons.close_rounded : Icons.arrow_back_rounded),
+            icon: Icon(_step == 0 ? AloIcons.close_rounded : AloIcons.arrow_back_rounded),
             onPressed: () => _step == 0 ? context.pop() : _go(_step - 1),
           ),
           title: Text(l.collectTitle),
@@ -251,7 +252,7 @@ class _CustomerStrip extends ConsumerWidget {
       decoration: BoxDecoration(color: cs.surfaceContainer, borderRadius: Radii.brLg),
       child: Row(
         children: [
-          Icon(Icons.person_rounded, color: cs.onSurfaceVariant, size: 20),
+          Icon(AloIcons.person_rounded, color: cs.onSurfaceVariant, size: 20),
           const SizedBox(width: Space.s8),
           Expanded(
             child: Text(
@@ -352,12 +353,12 @@ class _AmountStep extends ConsumerWidget {
                 if (over)
                   Padding(
                     padding: const EdgeInsets.fromLTRB(Space.s24, Space.s8, Space.s24, 0),
-                    child: InfoBanner(icon: Icons.info_rounded, text: l.collectOverOutstanding, tone: BannerTone.warning),
+                    child: InfoBanner(icon: AloIcons.info_rounded, text: l.collectOverOutstanding, tone: BannerTone.warning),
                   ),
                 if (sameDay)
                   Padding(
                     padding: const EdgeInsets.fromLTRB(Space.s24, Space.s8, Space.s24, 0),
-                    child: InfoBanner(icon: Icons.event_repeat_rounded, text: l.collectSameDayWarning, tone: BannerTone.warning),
+                    child: InfoBanner(icon: AloIcons.event_repeat_rounded, text: l.collectSameDayWarning, tone: BannerTone.warning),
                   ),
               ],
             ),
@@ -374,7 +375,7 @@ class _AmountStep extends ConsumerWidget {
                   Padding(
                     padding: const EdgeInsets.only(right: Space.s8),
                     child: ActionChip(
-                      avatar: Icon(Icons.bolt_rounded, size: 18, color: cs.primary),
+                      avatar: Icon(AloIcons.bolt_rounded, size: 18, color: cs.primary),
                       label: Text(label),
                       onPressed: () {
                         HapticFeedback.selectionClick();
@@ -466,7 +467,7 @@ class _MethodStep extends StatelessWidget {
                     style: AppTheme.mono(t.bodyLarge!),
                     decoration: InputDecoration(
                       labelText: l.collectTxnId,
-                      prefixIcon: const Icon(Icons.tag_rounded),
+                      prefixIcon: const Icon(AloIcons.tag_rounded),
                       errorText: txn.text.length >= 8 && !isValidTxnRef(txn.text, method) ? l.collectTxnInvalid : null,
                     ),
                   ),
@@ -568,7 +569,7 @@ class _MethodTile extends StatelessWidget {
                 Positioned(
                   top: Space.s8,
                   right: Space.s8,
-                  child: Icon(Icons.check_circle_rounded, color: accent, size: 20),
+                  child: Icon(AloIcons.check_circle_rounded, color: accent, size: 20),
                 ),
             ],
           ),
@@ -658,20 +659,20 @@ class _ReviewStep extends ConsumerWidget {
                   final sem = context.semanticColors;
                   if (snap.connectionState != ConnectionState.done) {
                     return InfoBanner(
-                      icon: Icons.my_location_rounded,
+                      icon: AloIcons.my_location_rounded,
                       text: l.collectGpsSearching,
                       trailing: const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)),
                     );
                   }
                   final g = snap.data;
-                  if (g == null) return InfoBanner(icon: Icons.location_disabled_rounded, text: l.collectGpsNone, tone: BannerTone.warning);
-                  if (g.mock) return InfoBanner(icon: Icons.gpp_maybe_rounded, text: l.collectGpsMock, tone: BannerTone.danger);
+                  if (g == null) return InfoBanner(icon: AloIcons.location_disabled_rounded, text: l.collectGpsNone, tone: BannerTone.warning);
+                  if (g.mock) return InfoBanner(icon: AloIcons.gpp_maybe_rounded, text: l.collectGpsMock, tone: BannerTone.danger);
                   return Container(
                     padding: const EdgeInsets.symmetric(horizontal: Space.s16, vertical: Space.s12),
                     decoration: BoxDecoration(color: sem.success.bg, borderRadius: Radii.brLg),
                     child: Row(
                       children: [
-                        Icon(Icons.gps_fixed_rounded, color: sem.success.fg),
+                        Icon(AloIcons.gps_fixed_rounded, color: sem.success.fg),
                         const SizedBox(width: Space.s12),
                         Text(
                           l.collectGpsAccurate(f.num(g.accuracyM.round())),
@@ -684,12 +685,12 @@ class _ReviewStep extends ConsumerWidget {
               ),
               if (sameDay) ...[
                 const SizedBox(height: Space.cardGap),
-                InfoBanner(icon: Icons.event_repeat_rounded, text: l.collectSameDayWarning, tone: BannerTone.warning),
+                InfoBanner(icon: AloIcons.event_repeat_rounded, text: l.collectSameDayWarning, tone: BannerTone.warning),
               ],
               if (overLimit) ...[
                 const SizedBox(height: Space.cardGap),
                 InfoBanner(
-                  icon: Icons.account_balance_wallet_rounded,
+                  icon: AloIcons.account_balance_wallet_rounded,
                   text: blocked ? l.collectCashLimitBlocked : l.todayCashWarning(f.num(((cash.onHand + poisha) * 100 / cash.limit).round())),
                   tone: blocked ? BannerTone.danger : BannerTone.warning,
                 ),

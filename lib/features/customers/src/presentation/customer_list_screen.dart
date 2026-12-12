@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -102,7 +103,7 @@ class _CustomerListScreenState extends ConsumerState<CustomerListScreen> {
       appBar: AppBar(
         title: Text(l.customersTitle),
         actions: [
-          IconButton(tooltip: l.customersReload, icon: const Icon(Icons.refresh_rounded), onPressed: sync.running ? null : reload),
+          IconButton(tooltip: l.customersReload, icon: const Icon(AloIcons.refresh_rounded), onPressed: sync.running ? null : reload),
           const SyncChip(),
           const SizedBox(width: Space.s8),
         ],
@@ -117,12 +118,12 @@ class _CustomerListScreenState extends ConsumerState<CustomerListScreen> {
               style: t.bodyLarge,
               decoration: InputDecoration(
                 hintText: l.customersSearch,
-                prefixIcon: const Icon(Icons.search_rounded),
+                prefixIcon: const Icon(AloIcons.search_rounded),
                 suffixIcon: _q.text.isEmpty
                     ? null
                     : IconButton(
                         tooltip: l.keypadClear,
-                        icon: const Icon(Icons.close_rounded),
+                        icon: const Icon(AloIcons.close_rounded),
                         onPressed: () {
                           _q.clear();
                           ref.read(customerSearchProvider.notifier).state = '';
@@ -152,7 +153,7 @@ class _CustomerListScreenState extends ConsumerState<CustomerListScreen> {
                       key: ValueKey('kind-filter-${k.name}'),
                       selected: kind == k,
                       showCheckmark: false,
-                      avatar: Icon(k == InvoiceKind.credit ? Icons.receipt_long_rounded : Icons.event_repeat_rounded, size: 18),
+                      avatar: Icon(k == InvoiceKind.credit ? AloIcons.receipt_long_rounded : AloIcons.event_repeat_rounded, size: 18),
                       label: Text('${kindFilterLabel(l, k)} ${f.num(countKind(k))}'),
                       onSelected: (_) => ref.read(customerKindFilterProvider.notifier).state = kind == k ? null : k,
                     ),
@@ -198,7 +199,7 @@ class _CustomerListScreenState extends ConsumerState<CustomerListScreen> {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: Space.s12, vertical: Space.s12),
                     child: Row(children: [
-                      Icon(Icons.swap_vert_rounded, size: 20, color: cs.primary),
+                      Icon(AloIcons.swap_vert_rounded, size: 20, color: cs.primary),
                       const SizedBox(width: Space.s4),
                       Text(sortLabel(l, sort), style: t.labelLarge!.copyWith(color: cs.primary)),
                     ]),
@@ -219,7 +220,7 @@ class _CustomerListScreenState extends ConsumerState<CustomerListScreen> {
                     ? _Scrollable(
                         child: all.isEmpty
                             ? _NothingYet(sync: sync, onReload: reload)
-                            : EmptyState(icon: Icons.person_search_rounded, title: l.customersEmpty, body: l.customersEmptyBody),
+                            : EmptyState(icon: AloIcons.person_search_rounded, title: l.customersEmpty, body: l.customersEmptyBody),
                       )
                     : ListView.separated(
                         physics: const AlwaysScrollableScrollPhysics(),
@@ -269,18 +270,18 @@ class _NothingYet extends StatelessWidget {
     final l = AppLocalizations.of(context);
     if (sync.phase == SyncPhase.bootstrapping) {
       return EmptyState(
-        icon: Icons.cloud_download_rounded,
+        icon: AloIcons.cloud_download_rounded,
         title: l.customersLoading,
         body: l.customersLoadingBody,
         // FR-M-094: the same progress as the first download.
         action: SizedBox(width: 280, child: SyncProgressView(progress: sync.bootstrap ?? const BootstrapProgress(), compact: true)),
       );
     }
-    final button = FilledButton.icon(onPressed: sync.running ? null : onReload, icon: const Icon(Icons.refresh_rounded), label: Text(l.customersReload));
+    final button = FilledButton.icon(onPressed: sync.running ? null : onReload, icon: const Icon(AloIcons.refresh_rounded), label: Text(l.customersReload));
     final code = sync.lastErrorCode;
     return code != null
-        ? EmptyState(icon: Icons.cloud_off_rounded, title: l.customersLoadFailed, body: l.customersLoadFailedBody(code), action: button)
-        : EmptyState(icon: Icons.person_search_rounded, title: l.customersNone, body: l.customersNoneBody, action: button);
+        ? EmptyState(icon: AloIcons.cloud_off_rounded, title: l.customersLoadFailed, body: l.customersLoadFailedBody(code), action: button)
+        : EmptyState(icon: AloIcons.person_search_rounded, title: l.customersNone, body: l.customersNoneBody, action: button);
   }
 }
 

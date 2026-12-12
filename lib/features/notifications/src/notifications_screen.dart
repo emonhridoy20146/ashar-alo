@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -62,10 +63,8 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     final t = Theme.of(context).textTheme;
     final p = _page;
     return Scaffold(
-      backgroundColor: cs.surfaceContainerLowest,
       appBar: AppBar(
         title: Text(l.notifTitle),
-        backgroundColor: cs.surfaceContainer,
         actions: [if (p != null && p.unread > 0) TextButton(onPressed: _markAll, child: Text(l.notifMarkAll))],
       ),
       body: RefreshIndicator(
@@ -75,14 +74,14 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
             : p == null || p.error != null
                 ? ListView(children: [
                     EmptyState(
-                      icon: p?.error == NotificationsError.offline ? Icons.wifi_off_rounded : Icons.error_outline_rounded,
+                      icon: p?.error == NotificationsError.offline ? AloIcons.wifi_off_rounded : AloIcons.error_outline_rounded,
                       title: p?.error == NotificationsError.offline ? l.reportOffline : l.errorGeneric,
                       body: '',
-                      action: OutlinedButton.icon(onPressed: _load, icon: const Icon(Icons.refresh_rounded), label: Text(l.actionRetry)),
+                      action: OutlinedButton.icon(onPressed: _load, icon: const Icon(AloIcons.refresh_rounded), label: Text(l.actionRetry)),
                     ),
                   ])
                 : p.items.isEmpty
-                    ? ListView(children: [EmptyState(icon: Icons.notifications_none_rounded, title: l.notifEmpty, body: l.notifEmptyBody)])
+                    ? ListView(children: [EmptyState(icon: AloIcons.notifications_none_rounded, title: l.notifEmpty, body: l.notifEmptyBody)])
                     : ListView.separated(
                         physics: const AlwaysScrollableScrollPhysics(),
                         padding: const EdgeInsets.fromLTRB(Space.screen, Space.s16, Space.screen, Space.s32),
@@ -95,7 +94,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                             onTap: () => _open(n),
                             child: ListTile(
                               minTileHeight: 64,
-                              leading: Icon(n.read ? Icons.notifications_none_rounded : Icons.notifications_active_rounded, color: n.read ? cs.onSurfaceVariant : cs.primary),
+                              leading: Icon(n.read ? AloIcons.notifications_none_rounded : AloIcons.notifications_active_rounded, color: n.read ? cs.onSurfaceVariant : cs.primary),
                               title: Text(n.title, style: n.read ? t.bodyLarge : t.titleSmall),
                               subtitle: Text([if (n.body != null && n.body!.isNotEmpty) n.body!, f.dateTime(n.createdAt)].join('\n')),
                               isThreeLine: n.body != null && n.body!.isNotEmpty,

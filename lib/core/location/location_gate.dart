@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -139,7 +140,7 @@ class _LocationGateScreenState extends ConsumerState<LocationGateScreen> with Wi
           padding: const EdgeInsets.all(Space.s24),
           children: [
             const SizedBox(height: Space.s16),
-            Icon(Icons.location_off_rounded, size: 64, color: cs.error),
+            Icon(AloIcons.location_off_rounded, size: 64, color: cs.error),
             const SizedBox(height: Space.s16),
             Text(l.locationGateDutyTitle, style: t.headlineSmall, textAlign: TextAlign.center),
             const SizedBox(height: Space.s8),
@@ -150,14 +151,14 @@ class _LocationGateScreenState extends ConsumerState<LocationGateScreen> with Wi
               title: l.locationGateStepPermission,
               hint: l.locationGateStepPermissionHint,
               done: !_missing.contains(LocationGateStep.permission),
-              action: next == LocationGateStep.permission ? (label: l.locationGatePermission, icon: Icons.location_on_rounded, onPressed: _allowLocation) : null,
+              action: next == LocationGateStep.permission ? (label: l.locationGatePermission, icon: AloIcons.location_on_rounded, onPressed: _allowLocation) : null,
             ),
             _GateStepTile(
               key: const Key('gate-step-always'),
               title: l.locationGateStepAlways,
               hint: l.locationGateStepAlwaysHint,
               done: !_missing.contains(LocationGateStep.always),
-              action: next == LocationGateStep.always ? (label: l.locationGateAllowAlways, icon: Icons.share_location_rounded, onPressed: _allowAlways) : null,
+              action: next == LocationGateStep.always ? (label: l.locationGateAllowAlways, icon: AloIcons.share_location_rounded, onPressed: _allowAlways) : null,
             ),
             _GateStepTile(
               key: const Key('gate-step-gps'),
@@ -165,14 +166,14 @@ class _LocationGateScreenState extends ConsumerState<LocationGateScreen> with Wi
               hint: l.locationGateStepGpsHint,
               done: !_missing.contains(LocationGateStep.gps),
               // GPS can be turned on at any time, also before the permission steps.
-              action: _missing.contains(LocationGateStep.gps) ? (label: l.gpsTurnOn, icon: Icons.gps_fixed_rounded, onPressed: _turnOnGps) : null,
+              action: _missing.contains(LocationGateStep.gps) ? (label: l.gpsTurnOn, icon: AloIcons.gps_fixed_rounded, onPressed: _turnOnGps) : null,
             ),
             const SizedBox(height: Space.s16),
             SizedBox(
               width: double.infinity,
               child: TextButton.icon(
                 style: TextButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-                icon: const Icon(Icons.refresh_rounded),
+                icon: const Icon(AloIcons.refresh_rounded),
                 onPressed: _check,
                 label: Text(l.locationGateRetry),
               ),
@@ -209,7 +210,7 @@ class _GateStepTile extends StatelessWidget {
               Semantics(
                 label: done ? l.locationGateStepDone : l.locationGateStepTodo,
                 child: ExcludeSemantics(
-                  child: Icon(done ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded, color: done ? sem.success.fg : cs.onSurfaceVariant),
+                  child: Icon(done ? AloIcons.check_circle_rounded : AloIcons.radio_button_unchecked_rounded, color: done ? sem.success.fg : cs.onSurfaceVariant),
                 ),
               ),
               const SizedBox(width: Space.s12),

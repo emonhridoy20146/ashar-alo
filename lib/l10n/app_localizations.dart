@@ -13378,6 +13378,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Samity: {name}'**
   String samityLineLabel(String name);
+
+  /// No description provided for @navKhata.
+  ///
+  /// In en, this message translates to:
+  /// **'Ledger'**
+  String get navKhata;
+
+  /// No description provided for @navMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get navMore;
+
+  /// No description provided for @dockCollectA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect'**
+  String get dockCollectA11y;
+
+  /// No description provided for @statusSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Right now'**
+  String get statusSheetTitle;
+
+  /// No description provided for @statusBranch.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch'**
+  String get statusBranch;
+
+  /// No description provided for @statusNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Internet'**
+  String get statusNetwork;
+
+  /// No description provided for @statusGps.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS'**
+  String get statusGps;
+
+  /// No description provided for @statusSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync'**
+  String get statusSync;
+
+  /// No description provided for @statusOpenSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Open sync centre'**
+  String get statusOpenSync;
+
+  /// No description provided for @statusPillA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Status: {branch}, {network}'**
+  String statusPillA11y(String branch, String network);
+
+  /// No description provided for @khataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ledger'**
+  String get khataTitle;
+
+  /// No description provided for @khataDayTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected today'**
+  String get khataDayTotal;
+
+  /// No description provided for @khataCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get khataCash;
+
+  /// No description provided for @khataMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile & bank'**
+  String get khataMobile;
+
+  /// No description provided for @khataReceiptCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipts'**
+  String get khataReceiptCount;
+
+  /// No description provided for @khataReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s receipts'**
+  String get khataReceipts;
+
+  /// No description provided for @khataNoReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'No collection yet today'**
+  String get khataNoReceipts;
+
+  /// No description provided for @khataNoReceiptsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first collection\'s receipt will appear here.'**
+  String get khataNoReceiptsBody;
+
+  /// No description provided for @khataOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'On phone · not synced'**
+  String get khataOnPhone;
+
+  /// No description provided for @khataAtOffice.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on server'**
+  String get khataAtOffice;
+
+  /// No description provided for @khataBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'More ledgers'**
+  String get khataBooks;
+
+  /// No description provided for @khataReceiptA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {amount}, {state}'**
+  String khataReceiptA11y(String name, String amount, String state);
+
+  /// No description provided for @orgFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Ashar Alo Sarbik Gram Unnayan Samabay Samity Ltd.'**
+  String get orgFullName;
 }
 
 class _AppLocalizationsDelegate

@@ -7658,4 +7658,77 @@ class AppLocalizationsBn extends AppLocalizations {
   String samityLineLabel(String name) {
     return 'সমিতি: $name';
   }
+
+  @override
+  String get navKhata => 'খাতা';
+
+  @override
+  String get navMore => 'আরও';
+
+  @override
+  String get dockCollectA11y => 'আদায় করুন';
+
+  @override
+  String get statusSheetTitle => 'এখনকার অবস্থা';
+
+  @override
+  String get statusBranch => 'শাখা';
+
+  @override
+  String get statusNetwork => 'ইন্টারনেট';
+
+  @override
+  String get statusGps => 'জিপিএস';
+
+  @override
+  String get statusSync => 'সিঙ্ক';
+
+  @override
+  String get statusOpenSync => 'সিঙ্ক কেন্দ্র খুলুন';
+
+  @override
+  String statusPillA11y(String branch, String network) {
+    return 'অবস্থা: $branch, $network';
+  }
+
+  @override
+  String get khataTitle => 'খাতা';
+
+  @override
+  String get khataDayTotal => 'আজ মোট আদায়';
+
+  @override
+  String get khataCash => 'নগদ';
+
+  @override
+  String get khataMobile => 'মোবাইল ও ব্যাংক';
+
+  @override
+  String get khataReceiptCount => 'রসিদ';
+
+  @override
+  String get khataReceipts => 'আজকের রসিদ';
+
+  @override
+  String get khataNoReceipts => 'আজ এখনো কোনো আদায় নেই';
+
+  @override
+  String get khataNoReceiptsBody => 'প্রথম আদায়টি করলে রসিদ এখানে আসবে।';
+
+  @override
+  String get khataOnPhone => 'ফোনে আছে · সিঙ্ক হয়নি';
+
+  @override
+  String get khataAtOffice => 'সার্ভারে জমা হয়েছে';
+
+  @override
+  String get khataBooks => 'আরও খাতা';
+
+  @override
+  String khataReceiptA11y(String name, String amount, String state) {
+    return '$name, $amount, $state';
+  }
+
+  @override
+  String get orgFullName => 'আশার আলো সার্বিক গ্রাম উন্নয়ন সমবায় সমিতি লিঃ';
 }

@@ -1,3 +1,4 @@
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
@@ -10,7 +11,7 @@ Future<bool> confirmFarFromPin(BuildContext context, {required String distance})
   final ok = await showDialog<bool>(
     context: context,
     builder: (d) => AlertDialog(
-      icon: const Icon(Icons.wrong_location_rounded),
+      icon: const Icon(AloIcons.wrong_location_rounded),
       title: Text(l.farTitle),
       content: Text(l.farBody(distance)),
       actions: [
