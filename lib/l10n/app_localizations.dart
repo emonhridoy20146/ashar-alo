@@ -13516,6 +13516,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ashar Alo Sarbik Gram Unnayan Samabay Samity Ltd.'**
   String get orgFullName;
+
+  /// No description provided for @khataOwnBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection books'**
+  String get khataOwnBooks;
+
+  /// No description provided for @khataSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection sheet'**
+  String get khataSheet;
+
+  /// No description provided for @khataSheetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'By samity: who paid today and who has not'**
+  String get khataSheetHint;
+
+  /// No description provided for @khataSheetKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} samities'**
+  String khataSheetKicker(String n);
+
+  /// No description provided for @khataSheetNoSamity.
+  ///
+  /// In en, this message translates to:
+  /// **'No samity'**
+  String get khataSheetNoSamity;
+
+  /// No description provided for @khataSheetMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} members'**
+  String khataSheetMembers(String n);
+
+  /// No description provided for @khataSheetPaidOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{paid}/{due} paid'**
+  String khataSheetPaidOf(String paid, String due);
+
+  /// No description provided for @khataSheetExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get khataSheetExpected;
+
+  /// No description provided for @khataSheetCollected.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected today'**
+  String get khataSheetCollected;
+
+  /// No description provided for @khataSheetArrears.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrears'**
+  String get khataSheetArrears;
+
+  /// No description provided for @khataSheetRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Left today'**
+  String get khataSheetRemaining;
+
+  /// No description provided for @khataSheetInstalment.
+  ///
+  /// In en, this message translates to:
+  /// **'Instalment {amount}'**
+  String khataSheetInstalment(String amount);
+
+  /// No description provided for @khataSheetNotDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing due today'**
+  String get khataSheetNotDue;
+
+  /// No description provided for @khataSheetPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid today'**
+  String get khataSheetPaid;
+
+  /// No description provided for @khataSheetDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get khataSheetDue;
+
+  /// No description provided for @khataSheetEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No members in this branch'**
+  String get khataSheetEmpty;
+
+  /// No description provided for @khataSheetEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Members appear here after a sync.'**
+  String get khataSheetEmptyBody;
+
+  /// No description provided for @khataSheetFromPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s collections are this phone\'s count; final after sync.'**
+  String get khataSheetFromPhone;
+
+  /// No description provided for @khataArrears.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrears list'**
+  String get khataArrears;
+
+  /// No description provided for @khataArrearsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How long each member is late, oldest first'**
+  String get khataArrearsHint;
+
+  /// No description provided for @khataArrearsKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} members · {amount} in total'**
+  String khataArrearsKicker(String n, String amount);
+
+  /// No description provided for @khataBucketMatured.
+  ///
+  /// In en, this message translates to:
+  /// **'Matured unpaid'**
+  String get khataBucketMatured;
+
+  /// No description provided for @khataArrearsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is in arrears'**
+  String get khataArrearsNone;
+
+  /// No description provided for @khataArrearsNoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone is paying on time.'**
+  String get khataArrearsNoneBody;
+
+  /// No description provided for @khataPlanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Instalment planner'**
+  String get khataPlanner;
+
+  /// No description provided for @khataPlannerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount and number of instalments → each instalment'**
+  String get khataPlannerHint;
+
+  /// No description provided for @khataPlannerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'For working out only. No interest or service charge is included; nothing is saved or sent.'**
+  String get khataPlannerNote;
+
+  /// No description provided for @khataPlannerAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Total amount'**
+  String get khataPlannerAmount;
+
+  /// No description provided for @khataPlannerCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of instalments'**
+  String get khataPlannerCount;
+
+  /// No description provided for @khataPlannerFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'How often'**
+  String get khataPlannerFrequency;
+
+  /// No description provided for @khataPlannerWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get khataPlannerWeekly;
+
+  /// No description provided for @khataPlannerFortnightly.
+  ///
+  /// In en, this message translates to:
+  /// **'Fortnightly'**
+  String get khataPlannerFortnightly;
+
+  /// No description provided for @khataPlannerMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get khataPlannerMonthly;
+
+  /// No description provided for @khataPlannerEach.
+  ///
+  /// In en, this message translates to:
+  /// **'Each instalment'**
+  String get khataPlannerEach;
+
+  /// No description provided for @khataPlannerLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last instalment'**
+  String get khataPlannerLast;
+
+  /// No description provided for @khataPlannerEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends on'**
+  String get khataPlannerEnds;
+
+  /// No description provided for @khataPlannerEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount and the number of instalments'**
+  String get khataPlannerEmpty;
+
+  /// No description provided for @khataPlannerLineNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Instalment {n}'**
+  String khataPlannerLineNo(String n);
+
+  /// No description provided for @khataPlannerSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Instalment dates'**
+  String get khataPlannerSchedule;
+
+  /// No description provided for @khataBucketRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from}–{to} days'**
+  String khataBucketRange(String from, String to);
+
+  /// No description provided for @khataBucketOver.
+  ///
+  /// In en, this message translates to:
+  /// **'More than {n} days'**
+  String khataBucketOver(String n);
 }
 
 class _AppLocalizationsDelegate
