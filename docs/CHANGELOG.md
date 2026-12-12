@@ -1,6 +1,9 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Changed — launcher icon and first frame (FR-MF-312)
+- Launcher icon: the Alo mark (marigold half-sun over a paper horizon) on pine, as legacy PNGs and an adaptive icon. The window behind the first frame is paper (night in dark mode) instead of white. Placeholder until the owner's logo arrives (OQ-18).
+
 ### Added — three Ledger books from phone data (FR-MF-322…324)
 - **আদায় শিট (collection sheet):** samities of the branch in view with who paid today against who was due; inside a samity every member with instalment, paid / due / arrears stamps and Collect.
 - **বকেয়া তালিকা (arrears list):** late members by bucket (matured unpaid, > 90, 31–90, 8–30, 1–7 days), hardest first, with count and total.

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Alo tokens v2: pine 600 behind the launcher mark; paper / night behind the first frame. -->
+    <color name="ic_launcher_background">#0F5B48</color>
+    <color name="launch_background">#FBF7EF</color>
+</resources>
