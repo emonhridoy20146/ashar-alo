@@ -13762,6 +13762,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More than {n} days'**
   String khataBucketOver(String n);
+
+  /// No description provided for @col2ChipFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full {amount}'**
+  String col2ChipFull(String amount);
 }
 
 class _AppLocalizationsDelegate

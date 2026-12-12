@@ -2459,5 +2459,7 @@
   "khataBucketRange": "{from}–{to} দিন",
   "@khataBucketRange": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
   "khataBucketOver": "{n} দিনের বেশি",
-  "@khataBucketOver": {"placeholders": {"n": {"type": "String"}}}
+  "@khataBucketOver": {"placeholders": {"n": {"type": "String"}}},
+  "col2ChipFull": "সম্পূর্ণ {amount}",
+  "@col2ChipFull": {"placeholders": {"amount": {"type": "String"}}}
 }

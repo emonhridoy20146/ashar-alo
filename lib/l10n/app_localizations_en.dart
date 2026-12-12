@@ -7931,4 +7931,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String khataBucketOver(String n) {
     return 'More than $n days';
   }
+
+  @override
+  String col2ChipFull(String amount) {
+    return 'Full $amount';
+  }
 }

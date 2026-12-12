@@ -3,11 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/settings/ui_prefs.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../customers/customers.dart';
 
-/// Collect FAB without a customer → pick one (priorities first).
+/// The dock's collect button without a member → pick one (priorities first). Search first, then the members as
+/// ledger rows straight on the paper (design guide §3, §4.3).
 class CustomerPickerScreen extends ConsumerStatefulWidget {
   const CustomerPickerScreen({super.key});
   @override
@@ -20,6 +22,9 @@ class _CustomerPickerScreenState extends ConsumerState<CustomerPickerScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final t = Theme.of(context).textTheme;
+    final cs = Theme.of(context).colorScheme;
+    final f = ref.watch(fmtProvider);
     final all = ref.watch(branchCustomersProvider).value ?? const <Customer>[];
     final today = ref.watch(todayProvider);
     final p = prioritize(all, today, myUserId: ref.watch(myCustomerUserIdProvider));
@@ -27,20 +32,30 @@ class _CustomerPickerScreenState extends ConsumerState<CustomerPickerScreen> {
     final q = SearchQuery(_q);
     final items = q.isEmpty ? ordered : ordered.where((c) => q.matches(c.row.searchText)).toList();
     return Scaffold(
-      appBar: AppBar(title: Text(l.collectTitle)),
-      body: Column(children: [
+      appBar: AppBar(toolbarHeight: Sizes.minTarget),
+      body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        // The date as a kicker, then the title on the paper.
         Padding(
-          padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s8),
+          padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s12),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(f.date(today, withYear: true), style: t.labelLarge!.copyWith(color: cs.onSurfaceVariant)),
+            Semantics(header: true, child: Text(l.collectTitle, style: t.headlineLarge)),
+          ]),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s12),
           child: TextField(
             autofocus: true,
             onChanged: (v) => setState(() => _q = v),
             decoration: InputDecoration(hintText: l.customersSearch, prefixIcon: const Icon(AloIcons.search_rounded)),
           ),
         ),
+        // The head rule of the ledger page.
+        Padding(padding: const EdgeInsets.symmetric(horizontal: Space.screen), child: Container(height: 1.5, color: cs.onSurface)),
         Expanded(
           child: ListView.separated(
             itemCount: items.length,
-            separatorBuilder: (_, _) => const Divider(indent: 76, height: 1),
+            separatorBuilder: (_, _) => const Divider(indent: Space.screen, endIndent: Space.screen, height: 1),
             itemBuilder: (_, i) => CustomerTile(customer: items[i], onTap: () => context.pushReplacement('/collect/${items[i].id}')),
           ),
         ),

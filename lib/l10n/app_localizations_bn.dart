@@ -7872,4 +7872,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String khataBucketOver(String n) {
     return '$n দিনের বেশি';
   }
+
+  @override
+  String col2ChipFull(String amount) {
+    return 'সম্পূর্ণ $amount';
+  }
 }
