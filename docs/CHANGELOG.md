@@ -1,6 +1,10 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Changed — the map provider reads field-api's MapConfig shape (FR-MF-325)
+- The provider parser now reads field-api's `MapConfig` (contract 1.95.0) instead of field names the app had proposed: `provider` (adds `maptiler`), `tileUrl`, `styleUrl`, `attribution`, `minZoom`, `maxZoom`, `problem`, `offline`, `fallback`. A `problem` or a style-only provider draws the fallback (OSM). The stored provider uses the same shape. The app-config `mapProvider` field is no longer read (no server sent it).
+- The MF route `GET /mf/maps/config?client=app` is not called yet: it does not exist (planned field-api 1.97.x, contract first). Until it does, the provider comes from app-config `tileProvider`, else OSM — the same as today.
+
 ### Added — member statement to show or send (FR-MF-326)
 - "হিসাব বিবরণী" on the member page opens a passbook page for the member: society name, member, father's name, samity, and per loan the receivable / paid / outstanding with every instalment line. Collections on this phone that have not synced are listed apart as "ফোনে আছে · সিঙ্ক হয়নি" and are not counted in the outstanding. "বিবরণী শেয়ার" sends it as a picture (always paper-coloured). No phone number, NID or guarantor on it; the file is named by member code only. Works offline from phone data.
 - Tests: flow test (opens from the member page, loan shown, unsynced apart, no phone number) and screenshots bn light / en dark.

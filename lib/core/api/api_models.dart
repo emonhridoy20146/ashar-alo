@@ -197,7 +197,6 @@ class AppConfig {
     this.storeUrl,
     this.killSwitch = false,
     this.tileProvider,
-    this.mapProvider,
     this.privacyNoticeVersion,
     this.serverTime,
   });
@@ -207,7 +206,6 @@ class AppConfig {
         storeUrl: (j['downloadUrl'] ?? j['storeUrl']) as String?,
         killSwitch: j['enabled'] == false || ((j['killSwitch'] as bool?) ?? false),
         tileProvider: j['tileProvider'] is Json ? TileProviderConfig.fromJson(j['tileProvider'] as Json) : null,
-        mapProvider: j['mapProvider'] is Json ? j['mapProvider'] as Json : null,
         privacyNoticeVersion: j['privacyNoticeVersion'] as String?,
         serverTime: _date(j['serverTime']),
       );
@@ -217,10 +215,6 @@ class AppConfig {
   final bool killSwitch;
   final TileProviderConfig? tileProvider;
 
-  /// The office's map provider (FR-MF-325): `kind` (osm | barikoi | google | custom), `urlTemplate`, `subdomains`,
-  /// `attribution`, `maxZoom`, `fallbackUrlTemplate`. Read by `MapProviderConfig.fromAppConfig`; null from an older
-  /// server.
-  final Json? mapProvider;
   final String? privacyNoticeVersion;
   final DateTime? serverTime;
 }
