@@ -18,8 +18,8 @@ import 'secondary_address_ui.dart';
 import 'returned_mark.dart';
 import 'work_marks_row.dart';
 
-/// 88 dp customer row (design guide §5.2): status-tinted initial, name,
-/// code · area, outstanding, badge, distance; optional trailing action.
+/// Customer row as a ledger line (design guide §0.3, §2.6): a status bar in the margin, name, code · area ·
+/// distance, the samity, this month's marks and stamps; the outstanding in its column on the right.
 class CustomerTile extends ConsumerWidget {
   const CustomerTile({super.key, required this.customer, this.onTap, this.trailing, this.amountOverride, this.amountCaption});
   final Customer customer;
@@ -58,13 +58,8 @@ class CustomerTile extends ConsumerWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(color: st.bg, shape: BoxShape.circle, border: Border.all(color: st.fg.withValues(alpha: 0.25))),
-                alignment: Alignment.center,
-                child: Text(_initial(name), style: t.titleMedium!.copyWith(color: st.fg, height: 1.1)),
-              ),
+              // A ledger row: no avatar. The row's status is a short bar in the margin (and always a stamp below).
+              Container(width: 4, height: 44, decoration: BoxDecoration(color: st.fg, borderRadius: const BorderRadius.all(Radius.circular(Radii.full)))),
               const SizedBox(width: Space.s12),
               Expanded(
                 child: Column(
@@ -129,11 +124,5 @@ class CustomerTile extends ConsumerWidget {
         ),
       ),
     ));
-  }
-
-  static String _initial(String name) {
-    final cleaned = name.replaceFirst(RegExp(r'^(মোঃ|মো\.|Md\.?)\s*'), '').trim();
-    if (cleaned.isEmpty) return '?';
-    return cleaned.characters.first;
   }
 }

@@ -7731,4 +7731,145 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get orgFullName => 'আশার আলো সার্বিক গ্রাম উন্নয়ন সমবায় সমিতি লিঃ';
+
+  @override
+  String get khataOwnBooks => 'আদায়ের খাতা';
+
+  @override
+  String get khataSheet => 'আদায় শিট';
+
+  @override
+  String get khataSheetHint => 'সমিতি ধরে আজ কে দিলেন, কে বাকি';
+
+  @override
+  String khataSheetKicker(String n) {
+    return '$nটি সমিতি';
+  }
+
+  @override
+  String get khataSheetNoSamity => 'সমিতি ছাড়া';
+
+  @override
+  String khataSheetMembers(String n) {
+    return 'সদস্য $n';
+  }
+
+  @override
+  String khataSheetPaidOf(String paid, String due) {
+    return '$paid/$due জন দিয়েছেন';
+  }
+
+  @override
+  String get khataSheetExpected => 'আজ দেয়';
+
+  @override
+  String get khataSheetCollected => 'আজ আদায়';
+
+  @override
+  String get khataSheetArrears => 'বকেয়া কিস্তি';
+
+  @override
+  String get khataSheetRemaining => 'আজ বাকি';
+
+  @override
+  String khataSheetInstalment(String amount) {
+    return 'কিস্তি $amount';
+  }
+
+  @override
+  String get khataSheetNotDue => 'আজ কিস্তি নেই';
+
+  @override
+  String get khataSheetPaid => 'আজ দিয়েছেন';
+
+  @override
+  String get khataSheetDue => 'আজ দেয়';
+
+  @override
+  String get khataSheetEmpty => 'এই শাখায় কোনো সদস্য নেই';
+
+  @override
+  String get khataSheetEmptyBody => 'সিঙ্ক হলে সদস্যরা এখানে আসবেন।';
+
+  @override
+  String get khataSheetFromPhone =>
+      'আজকের আদায় এই ফোনের হিসাব; সিঙ্কের পর চূড়ান্ত।';
+
+  @override
+  String get khataArrears => 'বকেয়া তালিকা';
+
+  @override
+  String get khataArrearsHint => 'কত দিন ধরে বকেয়া, সবচেয়ে পুরনো আগে';
+
+  @override
+  String khataArrearsKicker(String n, String amount) {
+    return '$n জন · মোট $amount';
+  }
+
+  @override
+  String get khataBucketMatured => 'মেয়াদোত্তীর্ণ বকেয়া';
+
+  @override
+  String get khataArrearsNone => 'কারও কিস্তি বকেয়া নেই';
+
+  @override
+  String get khataArrearsNoneBody => 'সবাই সময়মতো দিচ্ছেন।';
+
+  @override
+  String get khataPlanner => 'কিস্তির হিসাব';
+
+  @override
+  String get khataPlannerHint => 'টাকা ও কিস্তির সংখ্যা দিলে প্রতি কিস্তি কত';
+
+  @override
+  String get khataPlannerNote =>
+      'শুধু হিসাবের জন্য। সুদ বা সার্ভিস চার্জ ধরা হয়নি; কিছুই সংরক্ষণ বা পাঠানো হয় না।';
+
+  @override
+  String get khataPlannerAmount => 'মোট টাকা';
+
+  @override
+  String get khataPlannerCount => 'কিস্তির সংখ্যা';
+
+  @override
+  String get khataPlannerFrequency => 'কত দিন পর পর';
+
+  @override
+  String get khataPlannerWeekly => 'সাপ্তাহিক';
+
+  @override
+  String get khataPlannerFortnightly => 'পাক্ষিক';
+
+  @override
+  String get khataPlannerMonthly => 'মাসিক';
+
+  @override
+  String get khataPlannerEach => 'প্রতি কিস্তি';
+
+  @override
+  String get khataPlannerLast => 'শেষ কিস্তি';
+
+  @override
+  String get khataPlannerEnds => 'শেষ হবে';
+
+  @override
+  String get khataPlannerEmpty => 'টাকা ও কিস্তির সংখ্যা লিখুন';
+
+  @override
+  String khataPlannerLineNo(String n) {
+    return 'কিস্তি $n';
+  }
+
+  @override
+  String get khataPlannerSchedule => 'কিস্তির তারিখ';
+
+  @override
+  String khataBucketRange(String from, String to) {
+    return '$from–$to দিন';
+  }
+
+  @override
+  String khataBucketOver(String n) {
+    return '$n দিনের বেশি';
+  }
 }

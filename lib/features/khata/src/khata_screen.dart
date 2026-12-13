@@ -92,6 +92,14 @@ class KhataScreen extends ConsumerWidget {
                     ),
                   ],
           ),
+          SliverToBoxAdapter(child: SectionHeader(l.khataOwnBooks)),
+          SliverList.list(children: [
+            _OwnBook(id: 'sheet', icon: AloIcons.groups_rounded, title: l.khataSheet, hint: l.khataSheetHint, route: '/khata/sheet'),
+            const Divider(height: 1, indent: Space.screen + Space.s40, endIndent: Space.screen),
+            _OwnBook(id: 'arrears', icon: AloIcons.schedule_rounded, title: l.khataArrears, hint: l.khataArrearsHint, route: '/khata/arrears'),
+            const Divider(height: 1, indent: Space.screen + Space.s40, endIndent: Space.screen),
+            _OwnBook(id: 'planner', icon: AloIcons.calendar_month_rounded, title: l.khataPlanner, hint: l.khataPlannerHint, route: '/khata/planner'),
+          ]),
           if (books.isNotEmpty) ...[
             SliverToBoxAdapter(child: SectionHeader(l.khataBooks)),
             SliverList.separated(
@@ -177,6 +185,30 @@ class _ReceiptRow extends ConsumerWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// One of the Ledger's own books.
+class _OwnBook extends StatelessWidget {
+  const _OwnBook({required this.id, required this.icon, required this.title, required this.hint, required this.route});
+  final String id;
+  final IconData icon;
+  final String title;
+  final String hint;
+  final String route;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return ListTile(
+      key: ValueKey('khata-own-$id'),
+      minTileHeight: Sizes.row2,
+      leading: Icon(icon, color: cs.primary),
+      title: Text(title),
+      subtitle: Text(hint),
+      trailing: Icon(AloIcons.chevron_right_rounded, color: cs.onSurfaceVariant, size: 20),
+      onTap: () => context.push(route),
     );
   }
 }

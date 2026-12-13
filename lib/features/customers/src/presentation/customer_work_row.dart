@@ -151,12 +151,10 @@ class OpenDetailsArrow extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     return ExcludeSemantics(
-      child: Container(
+      child: SizedBox(
         width: 40,
         height: 40,
-        decoration: BoxDecoration(color: cs.secondaryContainer, shape: BoxShape.circle),
-        alignment: Alignment.center,
-        child: Icon(AloIcons.chevron_right_rounded, size: 28, color: cs.onSecondaryContainer),
+        child: Icon(AloIcons.arrow_forward_rounded, size: 22, color: cs.primary),
       ),
     );
   }

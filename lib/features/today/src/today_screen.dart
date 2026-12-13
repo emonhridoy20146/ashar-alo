@@ -561,9 +561,16 @@ class _QuickCollect extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     // A button that looks like one (owner request 2026-11-23): tonal, icon and word, 48 dp high.
-    return FilledButton.tonalIcon(
+    // The money action wears the lamp (design guide §0.3 rule 2).
+    final b = Theme.of(context).brightness;
+    return FilledButton.icon(
       key: ValueKey('collect-$customerId'),
-      style: FilledButton.styleFrom(minimumSize: const Size(0, Sizes.minTarget), padding: const EdgeInsets.symmetric(horizontal: Space.s16)),
+      style: FilledButton.styleFrom(
+        minimumSize: const Size(0, Sizes.minTarget),
+        padding: const EdgeInsets.symmetric(horizontal: Space.s16),
+        backgroundColor: Lamp.tintOf(b),
+        foregroundColor: b == Brightness.dark ? Lamp.dark : Lamp.ink,
+      ),
       onPressed: () => context.push('/collect/$customerId'),
       icon: const Icon(AloIcons.payments_rounded),
       label: Text(l.actionCollect),

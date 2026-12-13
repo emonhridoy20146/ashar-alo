@@ -7788,4 +7788,147 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orgFullName => 'Ashar Alo Sarbik Gram Unnayan Samabay Samity Ltd.';
+
+  @override
+  String get khataOwnBooks => 'Collection books';
+
+  @override
+  String get khataSheet => 'Collection sheet';
+
+  @override
+  String get khataSheetHint => 'By samity: who paid today and who has not';
+
+  @override
+  String khataSheetKicker(String n) {
+    return '$n samities';
+  }
+
+  @override
+  String get khataSheetNoSamity => 'No samity';
+
+  @override
+  String khataSheetMembers(String n) {
+    return '$n members';
+  }
+
+  @override
+  String khataSheetPaidOf(String paid, String due) {
+    return '$paid/$due paid';
+  }
+
+  @override
+  String get khataSheetExpected => 'Due today';
+
+  @override
+  String get khataSheetCollected => 'Collected today';
+
+  @override
+  String get khataSheetArrears => 'Arrears';
+
+  @override
+  String get khataSheetRemaining => 'Left today';
+
+  @override
+  String khataSheetInstalment(String amount) {
+    return 'Instalment $amount';
+  }
+
+  @override
+  String get khataSheetNotDue => 'Nothing due today';
+
+  @override
+  String get khataSheetPaid => 'Paid today';
+
+  @override
+  String get khataSheetDue => 'Due today';
+
+  @override
+  String get khataSheetEmpty => 'No members in this branch';
+
+  @override
+  String get khataSheetEmptyBody => 'Members appear here after a sync.';
+
+  @override
+  String get khataSheetFromPhone =>
+      'Today\'s collections are this phone\'s count; final after sync.';
+
+  @override
+  String get khataArrears => 'Arrears list';
+
+  @override
+  String get khataArrearsHint => 'How long each member is late, oldest first';
+
+  @override
+  String khataArrearsKicker(String n, String amount) {
+    return '$n members · $amount in total';
+  }
+
+  @override
+  String get khataBucketMatured => 'Matured unpaid';
+
+  @override
+  String get khataArrearsNone => 'Nobody is in arrears';
+
+  @override
+  String get khataArrearsNoneBody => 'Everyone is paying on time.';
+
+  @override
+  String get khataPlanner => 'Instalment planner';
+
+  @override
+  String get khataPlannerHint =>
+      'Amount and number of instalments → each instalment';
+
+  @override
+  String get khataPlannerNote =>
+      'For working out only. No interest or service charge is included; nothing is saved or sent.';
+
+  @override
+  String get khataPlannerAmount => 'Total amount';
+
+  @override
+  String get khataPlannerCount => 'Number of instalments';
+
+  @override
+  String get khataPlannerFrequency => 'How often';
+
+  @override
+  String get khataPlannerWeekly => 'Weekly';
+
+  @override
+  String get khataPlannerFortnightly => 'Fortnightly';
+
+  @override
+  String get khataPlannerMonthly => 'Monthly';
+
+  @override
+  String get khataPlannerEach => 'Each instalment';
+
+  @override
+  String get khataPlannerLast => 'Last instalment';
+
+  @override
+  String get khataPlannerEnds => 'Ends on';
+
+  @override
+  String get khataPlannerEmpty =>
+      'Enter an amount and the number of instalments';
+
+  @override
+  String khataPlannerLineNo(String n) {
+    return 'Instalment $n';
+  }
+
+  @override
+  String get khataPlannerSchedule => 'Instalment dates';
+
+  @override
+  String khataBucketRange(String from, String to) {
+    return '$from–$to days';
+  }
+
+  @override
+  String khataBucketOver(String n) {
+    return 'More than $n days';
+  }
 }
