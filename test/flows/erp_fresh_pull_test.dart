@@ -76,9 +76,9 @@ void main() {
 
     await pull(t);
     expect(h.api.freshPullCalls, 1);
-    expect(find.text('ERP থেকে আপডেট হয়েছে · এইমাত্র'), findsOneWidget);
-    expect(find.text('ERP আপডেট এইমাত্র'), findsOneWidget);
-    expect(find.bySemanticsLabel('ERP থেকে শেষ আপডেট: এইমাত্র'), findsOneWidget);
+    expect(find.text('সার্ভার থেকে আপডেট হয়েছে · এইমাত্র'), findsOneWidget);
+    expect(find.text('আপডেট এইমাত্র'), findsOneWidget);
+    expect(find.bySemanticsLabel('সার্ভার থেকে শেষ আপডেট: এইমাত্র'), findsOneWidget);
 
     await finish(t);
   });
@@ -89,12 +89,12 @@ void main() {
     h.api.erpSyncAnswer = {'ran': false, 'skipped': 'erp_unavailable', 'lastSyncAt': tenMinAgo.toIso8601String()};
 
     await pull(t);
-    expect(find.text('ERP সাড়া দেয়নি, শেষ আপডেট 10 মিনিট আগে'), findsOneWidget);
-    expect(find.text('ERP আপডেট 10 মিনিট আগে'), findsOneWidget);
+    expect(find.text('সার্ভার সাড়া দেয়নি, শেষ আপডেট 10 মিনিট আগে'), findsOneWidget);
+    expect(find.text('আপডেট 10 মিনিট আগে'), findsOneWidget);
     // With Bangla digits, as the owner wrote it.
     await t.runAsync(() => h.read(uiPrefsProvider.notifier).update(const UiPrefs(language: 'bn', digits: DigitStyle.bangla)));
     await settle(t);
-    expect(find.text('ERP আপডেট ১০ মিনিট আগে'), findsOneWidget);
+    expect(find.text('আপডেট ১০ মিনিট আগে'), findsOneWidget);
     await finish(t);
   });
 
@@ -102,7 +102,7 @@ void main() {
     final h = await start(t);
     h.api.erpSyncAnswer = {'ran': false, 'skipped': 'recent', 'lastSyncAt': h.clock.nowUtc().subtract(const Duration(seconds: 20)).toIso8601String()};
     await pull(t);
-    expect(find.text('ERP-র তথ্য হালনাগাদ আছে · আপডেট এইমাত্র'), findsOneWidget);
+    expect(find.text('তথ্য হালনাগাদ আছে · আপডেট এইমাত্র'), findsOneWidget);
     await finish(t);
   });
 
@@ -110,7 +110,7 @@ void main() {
     final h = await start(t);
     h.api.erpSyncAnswer = {'ran': false, 'skipped': 'busy', 'lastSyncAt': h.clock.nowUtc().subtract(const Duration(hours: 2)).toIso8601String()};
     await pull(t);
-    expect(find.text('ERP আপডেট চলছে, শেষ আপডেট 2 ঘণ্টা আগে'), findsOneWidget);
+    expect(find.text('আপডেট চলছে, শেষ আপডেট 2 ঘণ্টা আগে'), findsOneWidget);
     await finish(t);
   });
 
@@ -118,7 +118,7 @@ void main() {
     final h = await start(t, route: '/customers');
     await pull(t);
     expect(h.api.freshPullCalls, 1);
-    expect(find.text('ERP থেকে আপডেট হয়েছে · এইমাত্র'), findsOneWidget);
+    expect(find.text('সার্ভার থেকে আপডেট হয়েছে · এইমাত্র'), findsOneWidget);
     await finish(t);
   });
 
@@ -141,8 +141,8 @@ void main() {
     await t.runAsync(() => h.read(uiPrefsProvider.notifier).update(const UiPrefs(language: 'en')));
     await settle(t);
     await pull(t);
-    expect(find.text('Updated from the ERP · just now'), findsOneWidget);
-    expect(find.text('ERP update just now'), findsOneWidget);
+    expect(find.text('Updated from the server · just now'), findsOneWidget);
+    expect(find.text('Updated just now'), findsOneWidget);
     await finish(t);
   });
 

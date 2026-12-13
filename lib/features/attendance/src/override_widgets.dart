@@ -6,7 +6,7 @@ import '../../../core/settings/ui_prefs.dart';
 import '../../../core/theme/status_colors.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../l10n/app_localizations.dart';
-import 'att_ui.dart';
+import '../../../core/ui/paper.dart';
 import 'attendance_domain.dart';
 
 /// An admin's override of a day on screen (FR-M-093, contract 1.60.0).

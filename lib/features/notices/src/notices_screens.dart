@@ -30,26 +30,6 @@ class NoticeReadChip extends StatelessWidget {
   }
 }
 
-/// The head of a page on the paper: a small kicker and a large Anek title (design guide §2.6).
-class _PageHead extends StatelessWidget {
-  const _PageHead({required this.kicker, required this.title});
-  final String kicker;
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = Theme.of(context).textTheme;
-    final cs = Theme.of(context).colorScheme;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s16),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(kicker, style: t.labelLarge!.copyWith(color: cs.onSurfaceVariant)),
-        Semantics(header: true, child: Text(title, style: t.headlineLarge)),
-      ]),
-    );
-  }
-}
-
 /// `/notices`: every notice from the office, newest first.
 class NoticesScreen extends ConsumerWidget {
   const NoticesScreen({super.key});
@@ -60,7 +40,7 @@ class NoticesScreen extends ConsumerWidget {
     final f = ref.watch(fmtProvider);
     final notices = ref.watch(noticesProvider).value ?? const <Notice>[];
     final unread = notices.where((n) => !n.read).length;
-    final head = _PageHead(kicker: unread > 0 ? l.noticesUnreadCount(f.num(unread)) : l.noticesAllRead, title: l.noticesTitle);
+    final head = PageHead(kicker: unread > 0 ? l.noticesUnreadCount(f.num(unread)) : l.noticesAllRead, title: l.noticesTitle);
     return Scaffold(
       appBar: AppBar(),
       body: PullToRefresh(

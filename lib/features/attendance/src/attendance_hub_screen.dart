@@ -16,7 +16,7 @@ import '../../../core/ui/common.dart';
 import '../../../core/ui/status_badge.dart';
 import '../../../core/ui/refreshable.dart';
 import '../../../l10n/app_localizations.dart';
-import 'att_ui.dart';
+import '../../../core/ui/paper.dart';
 import 'attendance_data.dart';
 import 'attendance_domain.dart';
 import 'attendance_widgets.dart' show recordAttendance;
@@ -205,10 +205,10 @@ class _Today extends ConsumerWidget {
         ),
         if (d?.firstIn != null) ...[
           const SizedBox(height: Space.s12),
-          FigureStrip(figures: [
-            (label: l.dutyStartWork, value: f.time(d!.firstIn!)),
-            (label: l.dutyRowOut, value: d.lastOut == null ? l.dutyNotYet : f.time(d.lastOut!)),
-            (label: l.attHubWorkTime, value: f.duration(d.dutyTotal(now))),
+          FigureStrip(closed: true, figures: [
+            Figure.text(label: l.dutyStartWork, value: f.time(d!.firstIn!)),
+            Figure.text(label: l.dutyRowOut, value: d.lastOut == null ? l.dutyNotYet : f.time(d.lastOut!)),
+            Figure.text(label: l.attHubWorkTime, value: f.duration(d.dutyTotal(now))),
           ]),
           if (d.breaks.isNotEmpty || overBreak) ...[
             const SizedBox(height: Space.s8),

@@ -111,6 +111,7 @@ Body ≥ 16 sp for content; 14 sp only for meta lines. Bangla needs taller lines
 | `Notice` (`InfoBanner`) | inline message: tinted, icon, one action; left edge bar in the tone colour |
 | `EmptyState` | line drawing of the horizon with the sun low, title, one sentence, one action |
 | `AloDock` | floating dock (§3) |
+| Page kit (`paper.dart`) | `paperAppBar` (back arrow only), `PageHead` (kicker + title), `LedgerRow`/`LedgerRule`, `LedgerSkeleton`, `FigureStrip`, `MarginNote`, `PaperRoundButton`, `MapFootSheet` — every page is built from these |
 | Buttons | filled pine pill (primary), marigold pill (collect only), tonal sand pill (secondary), text |
 
 **States (every screen):** *loading* — ledger-row skeletons on the sheet (no spinner in the middle of a blank page); *empty* — `EmptyState`; *error* — `Notice` danger with "আবার চেষ্টা করুন"; *offline* — the status pill turns sand with a cloud-slash icon and online-only actions show "ইন্টারনেট প্রয়োজন" in place; *unsynced money* — `pending` stamp "ফোনে আছে · সিঙ্ক হয়নি".

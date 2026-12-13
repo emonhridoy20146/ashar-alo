@@ -59,7 +59,7 @@ class TrackingSetupScreen extends ConsumerWidget {
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.only(bottom: Space.s48),
           children: [
-            PageHeader(kicker: l.trackingTitle, title: l.trackSetupTitle),
+            PageHead(kicker: l.trackingTitle, title: l.trackSetupTitle),
             Padding(padding: const EdgeInsets.symmetric(horizontal: Space.screen), child: InfoBanner(icon: AloIcons.info_outline_rounded, text: l.trackSetupWhy)),
             const SizedBox(height: Space.s20),
             // Three steps down one page, ruled apart. No cards.

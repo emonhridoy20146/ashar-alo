@@ -23,7 +23,7 @@ class OemBatteryGuideScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.only(bottom: Space.s32),
         children: [
-          PageHeader(kicker: l.trackingTitle, title: l.oemGuideTitle),
+          PageHead(kicker: l.trackingTitle, title: l.oemGuideTitle),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Space.screen),
             child: InfoBanner(icon: AloIcons.battery_saver_rounded, text: l.oemGuideSubtitle),

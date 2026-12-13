@@ -99,7 +99,7 @@ void main() {
     for (final no in c.invoiceNos) {
       expect(find.byKey(Key('header-invoice-$no')), findsOneWidget);
     }
-    expect(find.bySemanticsLabel('ইনভয়েস ${c.invoiceNos.first}'), findsOneWidget);
+    expect(find.bySemanticsLabel('ঋণ ${c.invoiceNos.first}'), findsOneWidget);
     await t.scrollUntilVisible(find.byKey(const Key('promise-history-section')), 300);
     expect(find.descendant(of: find.byKey(const Key('promise-history-section')), matching: find.textContaining('করিম উদ্দিন · BRL01')), findsOneWidget);
     await close(t, h);

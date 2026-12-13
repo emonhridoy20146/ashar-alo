@@ -101,7 +101,7 @@ class SyncCentreScreen extends ConsumerWidget {
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.only(bottom: Space.s48),
           children: [
-            PageHeader(kicker: l.navMore, title: l.syncCentreTitle, padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s16)),
+            PageHead(kicker: l.navMore, title: l.syncCentreTitle, padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s16)),
             if (upgrade) Padding(padding: side.copyWith(bottom: Space.s16), child: InfoBanner(icon: AloIcons.system_update_rounded, tone: BannerTone.danger, text: l.syncBlockedUpgrade)),
             // The state of the book: when it last reached the office, then the one action. Straight on the paper.
             Padding(

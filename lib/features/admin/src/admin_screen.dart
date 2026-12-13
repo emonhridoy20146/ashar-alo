@@ -8,7 +8,7 @@ import '../../../core/providers.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/ui/money_text.dart';
-import '../../../core/ui/paper_kit.dart';
+import '../../../core/ui/paper.dart';
 import '../../../core/settings/ui_prefs.dart';
 import '../../../l10n/app_localizations.dart';
 import 'admin_data.dart';

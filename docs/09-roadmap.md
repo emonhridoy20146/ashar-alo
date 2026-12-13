@@ -131,7 +131,7 @@ The app must not resemble the Howlader staff-app. Shipped in steps; every step k
 | R2 | Customers list (list ⇄ map), member page as a passbook, loan sheet, collect flow, receipt | ☑ |
 | R3 | More tab, settings, sync centre, attendance, leave, notices, notifications, promises, visits, notes, map, places, office screens, onboarding/PIN/consent | ☑ |
 | R4 | Phone-only features: collection sheet by samity ☑, arrears list ☑, instalment planner (no interest) ☑, day summary (Ledger tab) ☑; passbook statement on the member page ☐ | ◐ |
-| R5 | Launcher icon ☑; one shared kit for page head / figure strip / skeleton (three copies today: `core/ui/paper.dart`, `core/ui/paper_kit.dart`, `attendance/src/att_ui.dart`); goldens for every screen; device pass | ◐ |
+| R5 | Launcher icon ☑; one shared page kit (`core/ui/paper.dart`) ☑; ERP / invoice words removed ☑; goldens for every screen; device pass | ◐ |
 
 Waiting for the owner (asked through the coordinator 2026-12-12): savings, server-side cash handover, disbursement tracking, an interest method for the calculator; field-api / admin-web changes need push access in the app session.
 

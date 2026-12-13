@@ -14,6 +14,7 @@ import '../../../../core/ui/money_text.dart';
 import '../../../../core/ui/status_badge.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'passbook.dart';
+import '../../../../core/ui/paper.dart';
 
 /// "ঋণ" on the customer page (FR-MF-045): each loan of the member with the server's outstanding and arrears
 /// (official figures, as last synced), the instalment, the maturity date and the next unpaid instalments.
@@ -105,9 +106,9 @@ class _LoanCard extends ConsumerWidget {
             ),
             if (loan.arrearsPoisha > 0 || loan.instalmentPoisha != null) ...[
               const SizedBox(height: Space.s8),
-              FigureStrip(cells: [
-                if (loan.instalmentPoisha != null) FigureCell(label: l.loanInstalment, value: f.money(loan.instalmentPoisha!)),
-                if (loan.arrearsPoisha > 0) FigureCell(label: l.loanArrears, value: f.money(loan.arrearsPoisha), color: arrears),
+              FigureStrip(closed: true, compact: true, figures: [
+                if (loan.instalmentPoisha != null) Figure.text(label: l.loanInstalment, value: f.money(loan.instalmentPoisha!)),
+                if (loan.arrearsPoisha > 0) Figure.text(label: l.loanArrears, value: f.money(loan.arrearsPoisha), color: arrears),
               ]),
             ],
             if (lines.isNotEmpty) ...[

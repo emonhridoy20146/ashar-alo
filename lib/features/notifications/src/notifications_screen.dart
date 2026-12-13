@@ -11,6 +11,7 @@ import '../../../core/theme/tokens.dart';
 import '../../../core/ui/common.dart';
 import '../../../l10n/app_localizations.dart';
 import 'notifications_data.dart';
+import '../../../core/ui/paper.dart';
 
 /// `/notifications`: the server's notifications, newest first; a tap marks one read and opens what it points at.
 class NotificationsScreen extends ConsumerStatefulWidget {
@@ -64,7 +65,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     final t = Theme.of(context).textTheme;
     final p = _page;
     final offline = p?.error == NotificationsError.offline;
-    final head = _PageHead(kicker: f.date(ref.watch(clockProvider).businessDate(), withYear: true), title: l.notifTitle);
+    final head = PageHead(kicker: f.date(ref.watch(clockProvider).businessDate(), withYear: true), title: l.notifTitle);
     return Scaffold(
       appBar: AppBar(
         actions: [
@@ -76,7 +77,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         onRefresh: _load,
         child: _loading && p == null
             // Row skeletons while the first page loads.
-            ? ListView(physics: const AlwaysScrollableScrollPhysics(), children: [head, const _RowSkeletons()])
+            ? ListView(physics: const AlwaysScrollableScrollPhysics(), children: [head, const LedgerSkeleton()])
             : p == null || p.error != null
                 ? ListView(physics: const AlwaysScrollableScrollPhysics(), children: [
                     head,
@@ -132,52 +133,6 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                           );
                         },
                       ),
-      ),
-    );
-  }
-}
-
-/// The head of a page on the paper: a small kicker and a large Anek title (design guide §2.6).
-class _PageHead extends StatelessWidget {
-  const _PageHead({required this.kicker, required this.title});
-  final String kicker;
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = Theme.of(context).textTheme;
-    final cs = Theme.of(context).colorScheme;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s16),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(kicker, style: t.labelLarge!.copyWith(color: cs.onSurfaceVariant)),
-        Semantics(header: true, child: Text(title, style: t.headlineLarge)),
-      ]),
-    );
-  }
-}
-
-class _RowSkeletons extends StatelessWidget {
-  const _RowSkeletons();
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    Widget bar(double w, double h) => Container(width: w, height: h, decoration: BoxDecoration(color: cs.surfaceContainerHigh, borderRadius: Radii.brSm));
-    return ExcludeSemantics(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Space.screen),
-        child: Column(children: [
-          for (var i = 0; i < 4; i++)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: Space.s16),
-              child: Row(children: [
-                bar(22, 22),
-                const SizedBox(width: Space.s12),
-                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [bar(180, 16), const SizedBox(height: Space.s8), bar(110, 12)])),
-              ]),
-            ),
-        ]),
       ),
     );
   }

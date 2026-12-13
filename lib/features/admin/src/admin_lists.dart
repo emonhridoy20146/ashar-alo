@@ -11,7 +11,7 @@ import '../../../core/theme/status_colors.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/ui/common.dart';
 import '../../../core/ui/money_text.dart';
-import '../../../core/ui/paper_kit.dart';
+import '../../../core/ui/paper.dart';
 import '../../../l10n/app_localizations.dart';
 import 'admin_data.dart';
 import 'admin_widgets.dart';

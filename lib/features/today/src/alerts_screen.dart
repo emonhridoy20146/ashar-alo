@@ -12,6 +12,7 @@ import '../../../core/ui/refreshable.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../customers/customers.dart';
 import 'team_activity.dart';
+import '../../../core/ui/paper.dart';
 
 /// What waits for me (FR-M-044), behind the bell: promises due today, new
 /// tasks, co-work requests, unread notices and handovers. Each feature
@@ -34,7 +35,7 @@ class AlertsScreen extends ConsumerWidget {
     final today = ref.watch(todayProvider);
     final team = ref.watch(teamActivityProvider(today)).value ?? const [];
     final names = {for (final c in ref.watch(allCustomersProvider).value ?? const <Customer>[]) c.id: c.nameOf(lang)};
-    final head = _PageHead(kicker: f.date(today, withYear: true), title: l.alertsTitle);
+    final head = PageHead(kicker: f.date(today, withYear: true), title: l.alertsTitle);
     return Scaffold(
       appBar: AppBar(),
       body: PullToRefresh(
@@ -110,26 +111,6 @@ class AlertsScreen extends ConsumerWidget {
                 ],
               ),
       ),
-    );
-  }
-}
-
-/// The head of a page on the paper: a small kicker and a large Anek title (design guide §2.6).
-class _PageHead extends StatelessWidget {
-  const _PageHead({required this.kicker, required this.title});
-  final String kicker;
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = Theme.of(context).textTheme;
-    final cs = Theme.of(context).colorScheme;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s16),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(kicker, style: t.labelLarge!.copyWith(color: cs.onSurfaceVariant)),
-        Semantics(header: true, child: Text(title, style: t.headlineLarge)),
-      ]),
     );
   }
 }
