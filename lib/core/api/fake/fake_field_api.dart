@@ -230,6 +230,9 @@ class FakeFieldApi implements HttpClientAdapter {
   var _depositSeq = 0;
   final _limit = 5000000; // ৳50,000
 
+  /// The demo login that also holds a branch manager's office keys ([FakeAdmin.keys]).
+  static const demoManagerPhone = '01712345679';
+
   static const user = {
     'id': 'u-fs-014',
     'name': {'bn': 'রাকিব হাসান', 'en': 'Rakib Hasan'},
@@ -1408,9 +1411,13 @@ class FakeFieldApi implements HttpClientAdapter {
         });
       case ('POST', '/auth/login'):
         final b = body as Json;
-        if (b['password'] != _password || ((b['login'] ?? b['phone']) as String?)?.replaceAll(RegExp(r'\D'), '') != '01712345678') {
+        final who = ((b['login'] ?? b['phone']) as String?)?.replaceAll(RegExp(r'\D'), '');
+        // Demo: …678 is a field officer; …679 is the same person with a branch manager's office keys, so the office
+        // section can be tried in the demo build.
+        if (b['password'] != _password || (who != '01712345678' && who != demoManagerPhone)) {
           return _json(401, _problem(401, 'INVALID_CREDENTIALS', 'Phone or password is wrong'));
         }
+        if (who == demoManagerPhone) admin.enabled = true;
         if (loginRefusal case final r?) return _json(r.status, r.body);
         return _json(200, _loginBody());
       case ('POST', '/auth/refresh'):

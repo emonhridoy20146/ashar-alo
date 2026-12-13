@@ -156,7 +156,8 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get loginDemoHint => 'ডেমো: 01712345678 / demo1234';
+  String get loginDemoHint =>
+      'ডেমো: 01712345678 (মাঠকর্মী) বা 01712345679 (ম্যানেজার) / demo1234';
 
   @override
   String get showPassword => 'পাসওয়ার্ড দেখান';
@@ -4662,11 +4663,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get statusReturned => 'ফেরত';
 
   @override
-  String get returnedCustomerMark => 'ফেরত পণ্যের customer';
+  String get returnedCustomerMark => 'ফেরত পণ্যের গ্রাহক';
 
   @override
   String get returnedCustomerOnlyA11y =>
-      'ফেরত পণ্যের customer, সব চালান ফেরত, খোলা যাবে না';
+      'ফেরত পণ্যের গ্রাহক, সব চালান ফেরত, খোলা যাবে না';
 
   @override
   String get returnedInvoicesTitle => 'ফেরত চালান';
@@ -4687,53 +4688,53 @@ class AppLocalizationsBn extends AppLocalizations {
   String get returnedPaymentMark => 'ফেরত চালানের জমা · হিসাবে ধরা হয় না';
 
   @override
-  String get lateSmall => 'ছোট late';
+  String get lateSmall => 'ছোট দেরি';
 
   @override
-  String get lateBig => 'বড় late';
+  String get lateBig => 'বড় দেরি';
 
   @override
-  String get lateHalfDay => 'অর্ধেক duty';
+  String get lateHalfDay => 'অর্ধেক ডিউটি';
 
   @override
   String lateToday(String time) {
-    return 'আজ $time late';
+    return 'আজ $time দেরি';
   }
 
   @override
   String lateTodayHalf(String time) {
-    return 'আজ $time late · অর্ধেক duty';
+    return 'আজ $time দেরি · অর্ধেক ডিউটি';
   }
 
   @override
   String lateDay(String time) {
-    return '$time late';
+    return '$time দেরি';
   }
 
   @override
   String lateDayHalf(String time) {
-    return '$time late · অর্ধেক duty';
+    return '$time দেরি · অর্ধেক ডিউটি';
   }
 
   @override
-  String get lateMakesAbsent => 'এই late-এ ১ দিন অনুপস্থিত ধরা হলো';
+  String get lateMakesAbsent => 'এই দেরিতে ১ দিন অনুপস্থিত ধরা হলো';
 
   @override
-  String get lateSummaryTitle => 'এ মাসের late';
+  String get lateSummaryTitle => 'এ মাসের দেরি';
 
   @override
   String lateSmallProgress(String n, String per) {
-    return 'ছোট late $n/$per';
+    return 'ছোট দেরি $n/$per';
   }
 
   @override
   String lateSmallCount(String n) {
-    return 'ছোট late $n';
+    return 'ছোট দেরি $n';
   }
 
   @override
   String lateBigProgress(String n, String per) {
-    return 'বড় late $n/$per';
+    return 'বড় দেরি $n/$per';
   }
 
   @override
@@ -4742,39 +4743,39 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get lateNoneThisMonth => 'এ মাসে কোনো late নেই';
+  String get lateNoneThisMonth => 'এ মাসে কোনো দেরি নেই';
 
   @override
   String lateTotals(String small, String big) {
-    return 'ছোট late মোট $small দিন · বড় late মোট $big দিন';
+    return 'ছোট দেরি মোট $small দিন · বড় দেরি মোট $big দিন';
   }
 
   @override
   String lateRuleGrace(String grace) {
-    return '$grace পর্যন্ত late নয়';
+    return '$grace পর্যন্ত দেরি নয়';
   }
 
   @override
   String lateRuleSmall(String big, String n) {
-    return '$big-এর কম late: প্রতি $nটিতে ১ দিন অনুপস্থিত';
+    return '$big-এর কম দেরি: প্রতি $nটিতে ১ দিন অনুপস্থিত';
   }
 
   @override
   String lateRuleSmallOff(String big) {
-    return '$big-এর কম late: দিন কাটা যায় না';
+    return '$big-এর কম দেরি: দিন কাটা যায় না';
   }
 
   @override
   String lateRuleAll(String n) {
-    return 'late: প্রতি $nটিতে ১ দিন অনুপস্থিত';
+    return 'দেরি: প্রতি $nটিতে ১ দিন অনুপস্থিত';
   }
 
   @override
-  String get lateRuleAllOff => 'late-এ দিন কাটা যায় না';
+  String get lateRuleAllOff => 'দেরিতে দিন কাটা যায় না';
 
   @override
   String lateRuleBig(String big) {
-    return '$big বা বেশি late: সেদিন অর্ধেক duty (½ দিন কাটা)';
+    return '$big বা বেশি দেরি: সেদিন অর্ধেক ডিউটি (½ দিন কাটা)';
   }
 
   @override
@@ -4805,13 +4806,13 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get marksPaidEarlier => 'আগে দেওয়া, এই promise-এর জন্য নয়';
+  String get marksPaidEarlier => 'আগে দেওয়া, এই প্রতিশ্রুতির জন্য নয়';
 
   @override
-  String get marksPromiseBroken => 'শেষ promise ভেঙেছে';
+  String get marksPromiseBroken => 'শেষ প্রতিশ্রুতি ভেঙেছে';
 
   @override
-  String get marksPromisePartial => 'শেষ promise আংশিক রেখেছেন';
+  String get marksPromisePartial => 'শেষ প্রতিশ্রুতি আংশিক রেখেছেন';
 
   @override
   String promiseMarkBroken(String days) {
@@ -4830,36 +4831,36 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String promiseMarkPaidOpen(String date) {
-    return 'পরিশোধ · promise খোলা $date';
+    return 'পরিশোধ · প্রতিশ্রুতি খোলা $date';
   }
 
   @override
-  String get promiseMarkPaidOpenNoDate => 'পরিশোধ · promise খোলা';
+  String get promiseMarkPaidOpenNoDate => 'পরিশোধ · প্রতিশ্রুতি খোলা';
 
   @override
   String promiseMarkAgain(String date) {
-    return 'আবার promise $date';
+    return 'আবার প্রতিশ্রুতি $date';
   }
 
   @override
-  String get promiseMarkAgainNoDate => 'আবার promise';
+  String get promiseMarkAgainNoDate => 'আবার প্রতিশ্রুতি';
 
   @override
   String promiseMarkOpen(String date) {
-    return 'promise $date';
+    return 'প্রতিশ্রুতি $date';
   }
 
   @override
-  String get promiseMarkOpenNoDate => 'promise খোলা';
+  String get promiseMarkOpenNoDate => 'প্রতিশ্রুতি খোলা';
 
   @override
-  String get homeKpiBroken => 'ভাঙা promise';
+  String get homeKpiBroken => 'ভাঙা প্রতিশ্রুতি';
 
   @override
-  String get quickPromises => 'Promise';
+  String get quickPromises => 'প্রতিশ্রুতি';
 
   @override
-  String get promiseScreenTitle => 'Promise';
+  String get promiseScreenTitle => 'প্রতিশ্রুতি';
 
   @override
   String get promiseTabBroken => 'ভাঙা';
@@ -4879,20 +4880,20 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get promiseTabEmpty => 'এখানে কোনো promise নেই';
+  String get promiseTabEmpty => 'এখানে কোনো প্রতিশ্রুতি নেই';
 
   @override
-  String get promiseBrokenEmpty => 'কোনো ভাঙা promise নেই';
+  String get promiseBrokenEmpty => 'কোনো ভাঙা প্রতিশ্রুতি নেই';
 
   @override
   String get promiseBrokenEmptyBody =>
-      'সবাই promise রেখেছেন, বা পরে টাকা দিয়েছেন।';
+      'সবাই প্রতিশ্রুতি রেখেছেন, বা পরে টাকা দিয়েছেন।';
 
   @override
-  String get promiseResolvedKept => 'promise রেখেছেন';
+  String get promiseResolvedKept => 'প্রতিশ্রুতি রেখেছেন';
 
   @override
-  String get promiseResolvedPaid => 'promise ভাঙার পরে টাকা দিয়েছেন';
+  String get promiseResolvedPaid => 'প্রতিশ্রুতি ভাঙার পরে টাকা দিয়েছেন';
 
   @override
   String promiseForDate(String date) {
@@ -4900,13 +4901,13 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get promiseHistoryTitle => 'Promise-এর ইতিহাস';
+  String get promiseHistoryTitle => 'প্রতিশ্রুতির ইতিহাস';
 
   @override
   String get promiseHistorySeeAll => 'সব দেখুন';
 
   @override
-  String get promiseHistoryEmpty => 'এখনো কোনো promise নেই';
+  String get promiseHistoryEmpty => 'এখনো কোনো প্রতিশ্রুতি নেই';
 
   @override
   String promiseHistoryRow(String amount, String date) {
@@ -4929,7 +4930,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get promiseHistoryNotFound =>
-      'সার্ভারে এই customer আপনার তালিকায় নেই। এই ফোনে যা আছে তা দেখানো হচ্ছে।';
+      'সার্ভারে এই গ্রাহক আপনার তালিকায় নেই। এই ফোনে যা আছে তা দেখানো হচ্ছে।';
 
   @override
   String get promiseHistoryFailed =>
@@ -4939,11 +4940,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get promiseHistoryMore => 'আরও দেখুন';
 
   @override
-  String get promiseMonthNone => 'এই মাসে কোনো promise নেই';
+  String get promiseMonthNone => 'এই মাসে কোনো প্রতিশ্রুতি নেই';
 
   @override
   String promiseMonthMade(String n) {
-    return 'এই মাসে $n promise';
+    return 'এই মাসে $n প্রতিশ্রুতি';
   }
 
   @override
@@ -5216,10 +5217,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get hrAbsentDays => 'অনুপস্থিত';
 
   @override
-  String get hrHalfDays => 'অর্ধেক duty';
+  String get hrHalfDays => 'অর্ধেক ডিউটি';
 
   @override
-  String get hrLates => 'late';
+  String get hrLates => 'দেরি';
 
   @override
   String hrLateCounts(String small, String big) {
@@ -5227,7 +5228,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get hrOffDayDuties => 'off-day duty';
+  String get hrOffDayDuties => 'off-day ডিউটি';
 
   @override
   String hrOffDayDutyWithPay(String days, String money) {
@@ -5254,14 +5255,14 @@ class AppLocalizationsBn extends AppLocalizations {
   String get hrPendingDays => 'অপেক্ষায়';
 
   @override
-  String get hrHalfDay => 'অর্ধেক duty';
+  String get hrHalfDay => 'অর্ধেক ডিউটি';
 
   @override
-  String get hrOffDayDutyBadge => 'off-day duty';
+  String get hrOffDayDutyBadge => 'off-day ডিউটি';
 
   @override
   String hrDayLate(String dur) {
-    return '$dur late';
+    return '$dur দেরি';
   }
 
   @override
@@ -5276,7 +5277,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get hrStatusPresent => 'উপস্থিত';
 
   @override
-  String get hrStatusHalfDay => 'অর্ধেক duty';
+  String get hrStatusHalfDay => 'অর্ধেক ডিউটি';
 
   @override
   String get hrStatusAbsent => 'অনুপস্থিত';
@@ -5288,7 +5289,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get hrStatusWeeklyOff => 'weekly off';
 
   @override
-  String get hrStatusOffDayDuty => 'off-day duty';
+  String get hrStatusOffDayDuty => 'off-day ডিউটি';
 
   @override
   String get hrStatusPending => 'অপেক্ষায়';
@@ -5306,25 +5307,25 @@ class AppLocalizationsBn extends AppLocalizations {
   String get hrRuleAbsent => 'এক দিন অনুপস্থিত = এক দিনের বেতন কাটা';
 
   @override
-  String get hrRuleBigLate => 'বড় late = অর্ধেক duty (আধ দিনের বেতন কাটা)';
+  String get hrRuleBigLate => 'বড় দেরি = অর্ধেক ডিউটি (আধ দিনের বেতন কাটা)';
 
   @override
-  String get hrRuleSmallLate => '৩টি ছোট late = এক দিনের বেতন কাটা';
+  String get hrRuleSmallLate => '৩টি ছোট দেরি = এক দিনের বেতন কাটা';
 
   @override
   String get hrRuleOffDayDuty =>
-      'weekly off-এ বিকাল ৪টার আগে হাজিরা দিলে off-day duty: ৩০০ টাকা (বা আপনার নিজের rate)';
+      'weekly off-এ বিকাল ৪টার আগে হাজিরা দিলে off-day ডিউটি: ৩০০ টাকা (বা আপনার নিজের rate)';
 
   @override
   String hrRuleOffDayDutyPaid(String money) {
-    return 'weekly off-এ বিকাল ৪টার আগে হাজিরা দিলে off-day duty; এ মাসে $money';
+    return 'weekly off-এ বিকাল ৪টার আগে হাজিরা দিলে off-day ডিউটি; এ মাসে $money';
   }
 
   @override
   String get hrRuleOvertime => 'off day-তে রাত ৯টার পরে overtime গোনা হয়';
 
   @override
-  String get hrOffDayDutyHint => '৪টার আগে হাজিরা দিলে ৩০০ টাকা off-day duty';
+  String get hrOffDayDutyHint => '৪টার আগে হাজিরা দিলে ৩০০ টাকা off-day ডিউটি';
 
   @override
   String get hrOffDayChooseWork => 'কাজ করব';
@@ -5447,10 +5448,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get hrPayDeductAbsent => 'অনুপস্থিত';
 
   @override
-  String get hrPayDeductHalfDay => 'অর্ধেক duty';
+  String get hrPayDeductHalfDay => 'অর্ধেক ডিউটি';
 
   @override
-  String get hrPayDeductLate => 'late';
+  String get hrPayDeductLate => 'দেরি';
 
   @override
   String get hrPayDeductNotEmployed => 'চাকরিতে ছিলেন না';
@@ -5475,7 +5476,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get hrPayNoAdditions => 'এ মাসে কিছু যোগ হয়নি';
 
   @override
-  String get hrPayOffDayPay => 'off-day duty';
+  String get hrPayOffDayPay => 'off-day ডিউটি';
 
   @override
   String hrPayOffDayPayExplain(String days) {

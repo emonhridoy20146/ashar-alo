@@ -27,7 +27,7 @@ Future<void> seedTags(Harness h) async {
   await tag('c-1017', 'bad', 'refused_to_pay', 'বারবার বলার পরও দিতে চান না');
   await tag('c-1018', 'legal', 'refused_to_pay', 'উকিল নোটিশ পাঠানো হয়েছে');
   await tag('c-1020', 'bad', 'fraud_suspected', 'ভুয়া ঠিকানা দিয়েছিলেন');
-  await tag('c-1022', 'bad', 'repeated_broken_promise', 'চারবার কথা দিয়ে রাখেননি');
+  await tag('c-1022', 'bad', 'repeated_broken_প্রতিশ্রুতি', 'চারবার কথা দিয়ে রাখেননি');
   await tag('c-1024', 'bad', 'plan_ended_unpaid', 'মেয়াদ শেষ, টাকা বাকি');
 }
 
@@ -62,10 +62,8 @@ void main() {
   });
   testWidgets('customer header bn light', (t) async => takeShot(t, await readyShot(t, setup: seedTags), 'tags/customer-header-bn-light', go: '/customers/c-1013'));
   testWidgets('customer header en dark', (t) async => takeShot(t, await readyShot(t, lang: 'en', dark: true, setup: seedTags), 'tags/customer-header-en-dark', go: '/customers/c-1018'));
-  testWidgets('tag sheet', (t) async {
-    final h = await readyShot(t, size: const Size(412, 1100));
-    await takeShot(t, h, 'tags/tag-sheet-bn-light', go: '/customers/c-1002?action=tag', then: () async {
-      await t.tap(find.byKey(const ValueKey('tag-reason-absconded')));
-    });
-  });
+  // The member page of the hardest case (absconded), on a small phone at text scale 1.3 — replaces the "tag sheet"
+  // shot: this app has no tag action (tags are set in the office), so that sheet never opened.
+  testWidgets('customer header absconded 360 text 1.3', (t) async =>
+      takeShot(t, await readyShot(t, size: const Size(360, 1100), textScale: 1.3, setup: seedTags), 'tags/customer-header-bn-360-scale130', go: '/customers/c-1013'));
 }

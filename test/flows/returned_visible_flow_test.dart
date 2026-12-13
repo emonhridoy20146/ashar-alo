@@ -84,7 +84,7 @@ void main() {
     await t.scrollUntilVisible(row(only), 300, scrollable: find.byType(Scrollable).last);
     await settle(t, rounds: 2);
     expect(find.descendant(of: row(only), matching: find.byType(ReturnedCustomerMark)), findsOneWidget);
-    expect(find.descendant(of: row(only), matching: find.text('ফেরত পণ্যের customer')), findsOneWidget);
+    expect(find.descendant(of: row(only), matching: find.text('ফেরত পণ্যের গ্রাহক')), findsOneWidget);
     expect(find.descendant(of: row(only), matching: find.byIcon(AloIcons.assignment_return_rounded)), findsOneWidget);
     // Not clickable: no tap handler, and a tap leaves the list where it is.
     final ink = t.widget<InkWell>(find.descendant(of: row(only), matching: find.byType(InkWell)).first);
