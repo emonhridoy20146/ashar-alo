@@ -11,17 +11,13 @@ class FakeAdmin {
   bool enabled = false;
   final denied = <String>{};
 
-  /// Office keys a super admin holds by default (master catalog §3.1), as far as the app's admin screens use them.
+  /// Office keys of an Ashar Alo branch manager in the demo (MF permission catalog, `docs/mf-permission-catalog.json`):
+  /// what the app's office section reads and decides. Were Howlader keys until 2026-12-13, so the demo office user saw an
+  /// almost empty office.
   static const keys = [
-    'report.view', 'location.view', 'attendance.view', 'attendance.override', 'user.view', //
-    // Phase 2 (FR-M-099).
-    'inbox.view', 'collection.void', 'collection.resolve', 'tag.approve', 'device.manage', 'target.view', 'attendance.manage',
-    'customer.location.approve', 'location.history.view',
-    // Phase 3 (FR-M-100).
-    'payroll.view', 'settings.manage', 'notification.broadcast', 'audit.view', 'user.manage', 'erp.sync',
-    'target.manage',
-    // 1.65.0 (FR-CUS-025).
-    'mf.customer.edit',
+    'mf.report.view', 'mf.location.view', 'mf.location.history.view', 'mf.attendance.view', 'mf.attendance.manage', //
+    'mf.user.view', 'mf.inbox.view', 'mf.collection.view', 'mf.collection.void', 'mf.collection.resolve', 'mf.pin.approve',
+    'mf.cash.view', 'mf.customer.edit', 'mf.loan.view', 'mf.audit.view', 'mf.notice.broadcast',
   ];
 
   /// Every `GET /reports/staff-activity` query.

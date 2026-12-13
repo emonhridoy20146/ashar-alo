@@ -72,7 +72,7 @@
       }
     }
   },
-  "loginDemoHint": "Demo: 01712345678 / demo1234",
+  "loginDemoHint": "Demo: 01712345678 (field officer) or 01712345679 (manager) / demo1234",
   "showPassword": "Show password",
   "hidePassword": "Hide password",
   "changePasswordTitle": "Set a new password",

@@ -365,7 +365,7 @@ abstract class AppLocalizations {
   /// No description provided for @loginDemoHint.
   ///
   /// In en, this message translates to:
-  /// **'Demo: 01712345678 / demo1234'**
+  /// **'Demo: 01712345678 (field officer) or 01712345679 (manager) / demo1234'**
   String get loginDemoHint;
 
   /// No description provided for @showPassword.

@@ -1,6 +1,12 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Fixed — audit round 1 (walk-through as field officer and as branch manager)
+- **Demo office user had an empty office:** the demo server gave Howlader office keys (`report.view`…) instead of MF keys (`mf.report.view`…), so the office section showed almost nothing. The demo now gives a branch manager's MF keys, and a second demo login **01712345679 / demo1234** opens the app as a manager (…678 stays the field officer). The login hint says so.
+- **English words inside Bangla text:** "promise", "late", "duty", "customer" in 60 Bangla strings are now প্রতিশ্রুতি, দেরি, ডিউটি, গ্রাহক (glossary, design guide §7). Android menu names in the battery guide stay in English on purpose (that is what the phone shows).
+- **Search on a small phone:** while the members search field has the keyboard, the big title steps aside so results stay above the keyboard (found by `customer_search_keyboard_test` once the Bangla words made rows taller).
+- **Stale screenshot tests replaced, not dropped:** `admin_test` drew Howlader office screens this app never had (dashboard, live, payroll, targets…; 8 of them failed). It now covers the five office screens that exist (hub, inbox, on duty, broken promises, pin approvals) in bn/en, light/dark, 360 dp at 1.3, plus the offline hub. `tags_test` "tag sheet" (no tag action in this app) is replaced by the absconded member page at 360 dp, 1.3. The whole screenshot suite passes again.
+
 ### Changed — one shared page kit; no more ERP or invoice words on screen
 - `lib/core/ui/paper.dart` is the one kit of design v2 pages: `paperAppBar`, `PageHead` (kicker, title, optional sentence, trailing), `LedgerRow` / `LedgerRule` / `LedgerRows`, `LedgerSkeleton`, `FigureStrip` (+ `Figure.text`, `closed`, `compact`), `MarginNote`, the map surfaces. The three copies made during the redesign (`paper_kit.dart`, `attendance/src/att_ui.dart`, the member page's own strip) and the private page heads of notices, notifications and alerts are gone.
 - 45 Bangla and English strings left over from the Howlader app said "ERP" or "invoice". Ashar Alo has no ERP: they now say ঋণ (loan), অফিস (office) or সার্ভার (server), e.g. "কোন ঋণের টাকা", "সার্ভার অনুযায়ী · …", "আদায় হয়েছে, সিঙ্কের অপেক্ষায়". Only the words changed; four flow tests now look for the new words.

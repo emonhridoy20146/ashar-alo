@@ -156,7 +156,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get loginDemoHint => 'Demo: 01712345678 / demo1234';
+  String get loginDemoHint =>
+      'Demo: 01712345678 (field officer) or 01712345679 (manager) / demo1234';
 
   @override
   String get showPassword => 'Show password';

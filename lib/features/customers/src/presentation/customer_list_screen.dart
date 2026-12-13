@@ -52,9 +52,14 @@ class CustomerListScreen extends ConsumerStatefulWidget {
 class _CustomerListScreenState extends ConsumerState<CustomerListScreen> {
   late final TextEditingController _q = TextEditingController(text: ref.read(customerSearchProvider));
 
+  /// The search field's focus: while it has the keyboard, the big title steps aside so a small phone still shows
+  /// results above the keyboard.
+  final _searchFocus = FocusNode();
+
   @override
   void initState() {
     super.initState();
+    _searchFocus.addListener(() => setState(() {}));
     // Owner request 2026-11-19: opening the tab with no customer on the phone loads them, no tap needed.
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final all = await ref.read(allCustomersProvider.future);
@@ -67,6 +72,7 @@ class _CustomerListScreenState extends ConsumerState<CustomerListScreen> {
   @override
   void dispose() {
     _q.dispose();
+    _searchFocus.dispose();
     super.dispose();
   }
 
@@ -100,6 +106,7 @@ class _CustomerListScreenState extends ConsumerState<CustomerListScreen> {
     Future<void> reload() => freshPullFromGesture(context, ref);
 
     final count = l.customersCount(f.num(list.value?.length ?? 0));
+    final typing = _searchFocus.hasFocus;
     return Scaffold(
       body: Column(
         children: [
@@ -124,7 +131,8 @@ class _CustomerListScreenState extends ConsumerState<CustomerListScreen> {
               ],
             ),
           ),
-          Padding(
+          // Same slot either way, so the search field below keeps its state and focus.
+          typing ? const SizedBox.shrink() : Padding(
             padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s4),
             child: Row(
               children: [
@@ -138,6 +146,7 @@ class _CustomerListScreenState extends ConsumerState<CustomerListScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s8),
             child: TextField(
+              focusNode: _searchFocus,
               controller: _q,
               onChanged: (v) => ref.read(customerSearchProvider.notifier).state = v,
               style: t.bodyLarge,

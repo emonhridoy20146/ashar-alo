@@ -195,12 +195,12 @@ void main() {
 
     testWidgets('hub: today\'s big late in words with its badge, and the month card with the rule', (t) async {
       final h = await open(t, '/attendance', setup: bigLateToday);
-      expect(find.text('আজ 2 ঘণ্টা 10 মিনিট late · অর্ধেক duty'), findsOneWidget);
+      expect(find.text('আজ 2 ঘণ্টা 10 মিনিট দেরি · অর্ধেক ডিউটি'), findsOneWidget);
       expect(find.descendant(of: find.byKey(const Key('late-today')), matching: find.byKey(const Key('late-badge-big'))), findsOneWidget);
-      expect(find.bySemanticsLabel('বড় late. আজ 2 ঘণ্টা 10 মিনিট late · অর্ধেক duty'), findsOneWidget);
-      expect(find.text('ছোট late 2/3 · বড় late 1/2 · কাটা যাবে 1.5 দিন'), findsOneWidget);
+      expect(find.bySemanticsLabel('বড় দেরি. আজ 2 ঘণ্টা 10 মিনিট দেরি · অর্ধেক ডিউটি'), findsOneWidget);
+      expect(find.text('ছোট দেরি 2/3 · বড় দেরি 1/2 · কাটা যাবে 1.5 দিন'), findsOneWidget);
       expect(
-        find.text('15 মিনিট পর্যন্ত late নয় · 2 ঘণ্টা-এর কম late: প্রতি 3টিতে ১ দিন অনুপস্থিত · 2 ঘণ্টা বা বেশি late: সেদিন অর্ধেক duty (½ দিন কাটা) · প্রতি মাসে নতুন করে গোনা'),
+        find.text('15 মিনিট পর্যন্ত দেরি নয় · 2 ঘণ্টা-এর কম দেরি: প্রতি 3টিতে ১ দিন অনুপস্থিত · 2 ঘণ্টা বা বেশি দেরি: সেদিন অর্ধেক ডিউটি (½ দিন কাটা) · প্রতি মাসে নতুন করে গোনা'),
         findsOneWidget,
       );
       expect(t.getSize(find.byKey(const Key('late-summary'))).height, greaterThanOrEqualTo(48));
@@ -217,13 +217,13 @@ void main() {
         h.api.myMonths['2026-11'] = novemberAnswer(rules: {'bigLateAfterMin': 90, 'smallLatesPerAbsent': 4, 'bigLateIsHalfDay': true});
       });
       expect(find.byKey(const Key('month-day-2026-11-15')), findsOneWidget);
-      expect(find.text('2 ঘণ্টা 10 মিনিট late · অর্ধেক duty'), findsOneWidget);
-      expect(find.text('20 মিনিট late'), findsOneWidget);
+      expect(find.text('2 ঘণ্টা 10 মিনিট দেরি · অর্ধেক ডিউটি'), findsOneWidget);
+      expect(find.text('20 মিনিট দেরি'), findsOneWidget);
       expect(find.byKey(const Key('late-badge-big')), findsOneWidget);
       expect(find.byKey(const Key('late-badge-small')), findsNWidgets(5));
       // 4 small lates per absent day this time: 5 → 1 towards the next, and the 4th (11 Nov) made the absent day.
-      expect(find.text('ছোট late 1/4 · বড় late 1/2 · কাটা যাবে 1.5 দিন'), findsOneWidget);
-      expect(find.textContaining('1 ঘণ্টা 30 মিনিট-এর কম late: প্রতি 4টিতে'), findsOneWidget);
+      expect(find.text('ছোট দেরি 1/4 · বড় দেরি 1/2 · কাটা যাবে 1.5 দিন'), findsOneWidget);
+      expect(find.textContaining('1 ঘণ্টা 30 মিনিট-এর কম দেরি: প্রতি 4টিতে'), findsOneWidget);
       expect(find.descendant(of: find.byKey(const Key('month-day-2026-11-11')), matching: find.byKey(const Key('late-makes-absent'))), findsOneWidget);
       expect(find.byKey(const Key('late-makes-absent')), findsOneWidget);
       // Back a month: nothing on the phone, offline estimate says so.
@@ -231,7 +231,7 @@ void main() {
       await t.tap(find.byKey(const Key('month-prev')));
       await settle(t);
       expect(find.text('এ মাসের কোনো দিন এই ফোনে নেই'), findsOneWidget);
-      expect(find.text('এ মাসে কোনো late নেই'), findsOneWidget);
+      expect(find.text('এ মাসে কোনো দেরি নেই'), findsOneWidget);
       expect(find.text('অফলাইন: এই ফোনের দিনগুলো থেকে হিসাব। নেট এলে সার্ভারের হিসাব আসবে।'), findsOneWidget);
       expect(t.takeException(), isNull);
       await close(t, h);
