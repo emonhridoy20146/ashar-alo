@@ -45,6 +45,9 @@ class TrackingSetupScreen extends ConsumerWidget {
     };
     final (statusLabel, statusStyle, statusIcon) = !onDuty
         ? (l.trackSetupOffDuty, StatusStyle(fg: cs.onSurfaceVariant, bg: cs.surfaceContainerHigh), AloIcons.location_disabled_rounded)
+        // FR-MF-170: a break that pauses location is expected, never the red "not running".
+        : ref.watch(trackingBreakPausedProvider)
+            ? (l.dutyBreakLocationOff, sem.warning, AloIcons.coffee_rounded)
         : probe.authFailed == true
             ? (l.trackSetupAuthFailed, sem.warning, AloIcons.sync_problem_rounded)
             : running

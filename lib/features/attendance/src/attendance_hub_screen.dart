@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/db/app_database.dart';
+import '../../../core/location/tracking/break_policy.dart';
 import '../../../core/providers.dart';
 import '../../../core/settings/ui_prefs.dart';
 import '../../../core/time/clock.dart';
@@ -199,7 +200,12 @@ class _Today extends ConsumerWidget {
           alignment: AlignmentDirectional.centerStart,
           child: StatusPill(
             icon: onDuty ? AloIcons.work_rounded : (onBreak ? AloIcons.coffee_rounded : AloIcons.work_off_rounded),
-            label: notStarted ? l.attHubStatusNotStarted : (ended ? l.attHubStatusOffDuty : (onBreak ? l.attHubStatusOnBreak : l.attHubStatusOnDuty)),
+            label: notStarted
+                ? l.attHubStatusNotStarted
+                : (ended
+                    ? l.attHubStatusOffDuty
+                    // FR-MF-170: a break pauses location unless the office keeps it on.
+                    : (onBreak ? (breakPausesTracking(onBreak: true, settings: ref.watch(serverSettingsProvider)) ? l.dutyBreakLocationOff : l.attHubStatusOnBreak) : l.attHubStatusOnDuty)),
             status: onDuty ? AppStatus.paid : (onBreak ? AppStatus.dueToday : AppStatus.pending),
           ),
         ),

@@ -5096,7 +5096,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'On the screen that opens: Permissions → Location → \"Allow all the time\". Then come back to the app.';
 
   @override
-  String get locationGateStepGps => '3. Turn on GPS';
+  String get locationGateStepGps => '4. Turn on GPS';
 
   @override
   String get locationGateStepGpsHint =>
@@ -7992,4 +7992,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String stmtPrinted(String time) {
     return 'Made: $time';
   }
+
+  @override
+  String get dutyBreakLocationOff => 'Break — location off';
+
+  @override
+  String get fixGradeGood => 'Good';
+
+  @override
+  String get fixGradeFair => 'Fair';
+
+  @override
+  String get fixGradePoor => 'Poor';
+
+  @override
+  String fixAccuracyMetres(String m) {
+    return '±$m m';
+  }
+
+  @override
+  String fixGradeSemantics(String label) {
+    return 'Location quality: $label';
+  }
+
+  @override
+  String get locationGateStepPrecise => '3. Turn on \"Precise location\"';
+
+  @override
+  String get locationGateStepPreciseHint =>
+      'The phone now gives only an \"approximate location\", which can be 1–3 km off. Press the button, then: Settings → Apps → Ashar Alo → Permissions → Location → turn on \"Use precise location\". Then come back to the app.';
+
+  @override
+  String get locationGatePreciseOpen => 'Open app settings';
+
+  @override
+  String pinPoorFix(String m) {
+    return 'Your phone\'s position is poor (±$m m). A pin placed from it may land in the wrong spot. Step into the open and try again, or move the map and place the pin yourself.';
+  }
+
+  @override
+  String get pinRetryFix => 'Try again';
+
+  @override
+  String get pinPlaceOnMap => 'Place on map';
+
+  @override
+  String get pinPlaceOnMapHint =>
+      'Drag the map until the pin sits on the customer\'s door, or tap that spot on the map. Then press the button below.';
 }

@@ -104,6 +104,7 @@ class FakeFieldApi implements HttpClientAdapter {
   bool upgradeRequired = false;
   bool uploadsFail = false; // the storage host refuses photos (e.g. a misconfigured server)
   String trackingProvider = 'free'; // admin setting location.trackingProvider
+  bool trackDuringBreak = false; // MF setting mf.location.trackDuringBreak (default false: breaks pause tracking)
   bool selfieRequired = true; // attendance.selfieRequired (master switch)
   /// Contract 1.45.0 `attendanceRequired` on login, `/auth/me` and the sync snapshot; null = not sent (older server).
   bool? attendanceRequired;
@@ -276,6 +277,7 @@ class FakeFieldApi implements HttpClientAdapter {
         'reports.leaderboardMinPresentDays': 1,
         'hotline': '০১৭০০-০০০০০০',
         'location.trackingProvider': trackingProvider,
+        'location.trackDuringBreak': trackDuringBreak,
         'attendance.selfieRequired': selfieRequired,
         if (selfieEvents != null) 'attendance.selfieEvents': selfieEvents,
         if (lateRules != null)

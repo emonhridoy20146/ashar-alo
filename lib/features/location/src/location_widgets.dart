@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/location/fix_grade.dart';
 import '../../../core/settings/ui_prefs.dart';
 import '../../../core/theme/status_colors.dart';
 import '../../../core/theme/tokens.dart';
@@ -81,14 +82,22 @@ class TrackingStatusCard extends ConsumerWidget {
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Padding(
               padding: const EdgeInsets.only(top: Space.s2),
-              child: Icon(s.running ? AloIcons.my_location_rounded : AloIcons.location_disabled_rounded, color: s.running ? sem.success.fg : cs.onSurfaceVariant),
+              child: Icon(s.running ? AloIcons.my_location_rounded : (s.paused ? AloIcons.coffee_rounded : AloIcons.location_disabled_rounded), color: s.running ? sem.success.fg : cs.onSurfaceVariant),
             ),
             const SizedBox(width: Space.s16),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(l.trackingTitle, style: t.bodyLarge!.copyWith(fontWeight: FontWeight.w600)),
-                Text(s.running ? l.trackingOn(provider) : l.trackingOff, style: meta.copyWith(color: s.running ? sem.success.fg : cs.onSurfaceVariant)),
+                Text(
+                  s.running ? l.trackingOn(provider) : (s.paused ? l.dutyBreakLocationOff : l.trackingOff),
+                  style: meta.copyWith(color: s.running ? sem.success.fg : cs.onSurfaceVariant),
+                ),
                 if (s.lastPointAt != null) Text(l.trackingLastPoint(f.time(s.lastPointAt!)), style: meta),
+                // FR-MF-176: how good the last point was (no new GPS read for it).
+                if (s.running && s.lastAccuracyM != null) ...[
+                  const SizedBox(height: Space.s4),
+                  FixGradeBadge(accuracyM: s.lastAccuracyM!),
+                ],
                 if (pending > 0) Text(l.trackingPending(f.num(pending)), style: meta),
               ]),
             ),

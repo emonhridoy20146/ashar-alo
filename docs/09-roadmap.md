@@ -98,6 +98,14 @@ MF-1 starts when **all** of these are true:
 | W5 | W | Attendance grid/month, events with selfies, correct/override, leave queue, live map, tracking health, routes. | 162–165, 173, 174 | ☐ |
 | M6 | M | Work-in/out/breaks with selfie, duty chip + persistent notification, native tracking service (ported Kotlin) with MF tracking token, location gate, OEM battery guide, attendance history and month. | 160–173, 310 | ☐ |
 
+**Device checks (MF-6, breaks / precise / fix grade — ADR-MF-021; cannot be run in tests):**
+- [ ] Break on a real phone (Xiaomi / Oppo / Samsung): break start removes the tracking notification and no point is taken for the whole break (server route shows none); break end brings the notification and a point back within a minute, also with the app in the background or the screen off.
+- [ ] App killed by the OEM during a break: nothing restarts tracking (boot, wake push); after break end from a fresh app start sampling resumes.
+- [ ] Points taken before the break but not yet sent (flight mode) go out during the break once online.
+- [ ] Android 12+: grant "Approximate" in the permission dialog → the gate shows step 3 on duty only; turning on "Use precise location" in Settings and coming back opens the gate; off duty the app is never blocked.
+- [ ] Android 11 and older (no approximate option): step 3 never shows.
+- [ ] Real GPS accuracy: indoors (> 100 m) the set-pin screen shows "দুর্বল ±N মি" with the warning, "আবার চেষ্টা" asks again, "ম্যাপে বসান" lets the pin be dragged and sent; outdoors (≤ 30 m) "ভালো"; a collection and a work-in with a poor fix still save.
+
 **Acceptance (MF-6):** no location point is stored before work-in or after work-out (server refuses `OFF_DUTY`; device test with app killed); closing the app on duty keeps points flowing (live map fresh < 5 min); GPS off on duty raises a tracking incident and an alert; late and absent are correct for a Friday weekly off and a holiday.
 
 ## Phase MF-7 — Notifications, dashboard, reports, inbox, admin tab (≈ 2 weeks)

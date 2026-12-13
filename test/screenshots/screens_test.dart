@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ashar_alo/app/app.dart';
 import 'package:ashar_alo/app/router.dart';
+import 'package:ashar_alo/core/location/location_engine.dart';
 import 'package:ashar_alo/core/providers.dart';
 import 'package:ashar_alo/core/settings/ui_prefs.dart';
 import 'package:ashar_alo/features/attendance/attendance.dart';
@@ -152,6 +153,30 @@ void main() {
   testWidgets('22 my performance', (t) async => _shot(t, await _ready(t), '22-performance', go: '/performance'));
   testWidgets('23 leaderboard', (t) async => _shot(t, await _ready(t), '23-leaderboard', go: '/leaderboard'));
   testWidgets('14 set location', (t) async => _shot(t, await _ready(t), '14-set-location', go: '/customers/c-1010/pin'));
+  // FR-MF-176: a poor fix (> 100 m) on the set-pin screen: the mark, the warning, retry and place on the map.
+  testWidgets('14b set location, poor GPS fix', (t) async {
+    final h = await _ready(t, setup: (h) async {
+      (h.read(locationEngineProvider) as FakeLocationEngine).fix = GeoFix(lat: 22.7105, lng: 90.3495, accuracyM: 220, fixAt: h.clock.nowUtc());
+    });
+    await _shot(t, h, '14b-set-location-poor-fix', go: '/customers/c-1010/pin');
+  });
+  // FR-MF-175: on duty with Android "approximate" location the gate stops at the precise step.
+  testWidgets('33 location gate, precise step', (t) async {
+    final h = await _ready(t, setup: (h) async {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+        const MethodChannel('flutter.baseflow.com/geolocator'),
+        (call) async => switch (call.method) {
+          'isLocationServiceEnabled' => true,
+          'checkPermission' || 'requestPermission' => 3,
+          'getLocationAccuracy' => 0, // LocationAccuracyStatus.reduced
+          _ => throw UnsupportedError(call.method),
+        },
+      );
+    });
+    await _shot(t, h, '33-location-gate-precise', then: () async {
+      await t.ensureVisible(find.byKey(const Key('gate-step-precise')));
+    });
+  });
   testWidgets('24 notices', (t) async => _shot(t, await _ready(t), '24-notices', go: '/notices'));
   // Contract 1.13.0, the real ERP shape: risk grade, detailed address, directions, invoice with products and a late fee.
   testWidgets('29 customer ERP details', (t) async => _shot(t, await _ready(t), '29-customer-erp', go: '/customers/c-1021'));

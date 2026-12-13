@@ -10,6 +10,7 @@ import '../../../core/api/api_models.dart';
 import '../../../core/api/field_api.dart' show ApiException;
 import '../../../core/db/app_database.dart';
 import '../../../core/location/location_engine.dart';
+import '../../../core/location/tracking/break_policy.dart';
 import '../../../core/location/tracking/filters.dart';
 import '../../../core/location/tracking/free_tracking_provider.dart';
 import '../../../core/location/tracking/native_tracking_service.dart';
@@ -50,8 +51,11 @@ const dwellRadiusM = 60;
 final trackingProvidersProvider = Provider<List<TrackingProvider>>((ref) => [FreeTrackingProvider(), PaidTrackingProvider()]);
 
 class TrackingStatus {
-  const TrackingStatus({this.running = false, this.providerId, this.fellBack = false, this.lastPointAt, this.dropped = 0});
+  const TrackingStatus({this.running = false, this.paused = false, this.providerId, this.fellBack = false, this.lastPointAt, this.lastAccuracyM, this.dropped = 0});
   final bool running;
+
+  /// On a break and sampling is stopped for it (FR-MF-170, ADR-MF-021): not a problem, the break ends it.
+  final bool paused;
 
   /// `free` | `paid` — the one actually running.
   final String? providerId;
@@ -59,13 +63,18 @@ class TrackingStatus {
   /// Admin chose `paid` but this build does not include it.
   final bool fellBack;
   final DateTime? lastPointAt;
+
+  /// Accuracy (m) of the last point taken, for the fix grade on the tracking card (FR-MF-176).
+  final double? lastAccuracyM;
   final int dropped;
 
-  TrackingStatus copyWith({bool? running, String? providerId, bool? fellBack, DateTime? lastPointAt, int? dropped}) => TrackingStatus(
+  TrackingStatus copyWith({bool? running, bool? paused, String? providerId, bool? fellBack, DateTime? lastPointAt, double? lastAccuracyM, int? dropped}) => TrackingStatus(
         running: running ?? this.running,
+        paused: paused ?? this.paused,
         providerId: providerId ?? this.providerId,
         fellBack: fellBack ?? this.fellBack,
         lastPointAt: lastPointAt ?? this.lastPointAt,
+        lastAccuracyM: lastAccuracyM ?? this.lastAccuracyM,
         dropped: dropped ?? this.dropped,
       );
 }
@@ -82,8 +91,11 @@ class VisitSuggestion {
 final visitSuggestionProvider = StateProvider<VisitSuggestion?>((ref) => null);
 
 /// Duty-aware tracking (FR-M-011, FR-LOC-*): runs only while the staff is
-/// on duty (work-in → work-out, breaks included) and within the shift end
-/// + 3 h; never off duty, for any feature (CLAUDE.md §2.6).
+/// on duty (work-in → work-out) and within the shift end + 3 h; never off
+/// duty, for any feature (CLAUDE.md §2.6). During a break sampling is paused
+/// unless `location.trackDuringBreak` (FR-MF-170, ADR-MF-021): the provider and
+/// the native service stop, queued points are still uploaded, and break end
+/// starts sampling again at once.
 class LocationTracker {
   LocationTracker(this._ref);
   final Ref _ref;
@@ -97,6 +109,9 @@ class LocationTracker {
   bool _uploading = false;
   bool _wantRunning = false;
 
+  /// On a break with sampling paused for it. [_wantRunning] stays true (still on duty: the tracking token is kept).
+  bool _paused = false;
+
   // Dwell detection for visit suggestions.
   RawLocation? _anchor;
   final _dismissed = <String>{};
@@ -109,11 +124,17 @@ class LocationTracker {
 
   bool get isRunning => _provider?.isRunning ?? false;
 
-  /// Evaluates duty, flag and setting; starts / stops / switches provider.
-  Future<void> reconcile({required bool onDuty}) async {
+  /// Evaluates duty, break, flag and setting; starts / pauses / stops / switches provider. [onDuty] is true on duty
+  /// and on a break; [onBreak] says it is a break.
+  Future<void> reconcile({required bool onDuty, bool onBreak = false}) async {
     final allowed = onDuty && _ref.read(accessProvider).flag('module.location') && _withinShift();
     _wantRunning = allowed;
-    if (!allowed) return stop();
+    if (!allowed) {
+      _paused = false;
+      return stop();
+    }
+    if (breakPausesTracking(onBreak: onBreak, settings: _settings)) return _pause();
+    _paused = false;
     final choice = selectTrackingProvider(_settings['location.trackingProvider'] as String?, _ref.read(trackingProvidersProvider));
     if (_provider != null && _provider!.id != choice.provider.id) await stop();
     if (_provider == null || !_provider!.isRunning) await _start(choice.provider, fellBack: choice.fellBack);
@@ -150,9 +171,10 @@ class LocationTracker {
       _provider = null;
       return;
     }
-    _uploadTimer = Timer.periodic(uploadEvery, (_) => unawaited(_everyFewMinutes()));
-    _heartbeatTimer = Timer.periodic(heartbeatEvery, (_) => unawaited(_tick()));
-    _ref.read(trackingStatusProvider.notifier).state = TrackingStatus(running: true, providerId: provider.id, fellBack: fellBack);
+    _startTimers();
+    final was = _ref.read(trackingStatusProvider);
+    _ref.read(trackingStatusProvider.notifier).state =
+        TrackingStatus(running: true, providerId: provider.id, fellBack: fellBack, lastPointAt: was.lastPointAt, lastAccuracyM: was.lastAccuracyM);
     // FR-M-077: the native service uploads with a long-lived, points-only tracking token (contract 1.49.0),
     // so live location keeps going while the app is closed. Obtained at duty start, renewed on app open.
     unawaited(ensureTrackingToken());
@@ -163,6 +185,44 @@ class LocationTracker {
     // First position right away, so the office sees the staff member within seconds of the work-in.
     unawaited(_everyFewMinutes());
   }
+
+  void _startTimers() {
+    _uploadTimer?.cancel();
+    _heartbeatTimer?.cancel();
+    _uploadTimer = Timer.periodic(uploadEvery, (_) => unawaited(_everyFewMinutes()));
+    _heartbeatTimer = Timer.periodic(heartbeatEvery, (_) => unawaited(_tick()));
+  }
+
+  /// Break without `location.trackDuringBreak` (FR-MF-170, ADR-MF-021): no sampling at all — the provider and the
+  /// native service stop, no one-off fixes are taken. Still on duty, so the tracking token is kept and the timers
+  /// keep uploading the points already on the phone (also those the native service buffered) and the heartbeat.
+  Future<void> _pause() async {
+    final wasPaused = _paused;
+    _paused = true;
+    await _sub?.cancel();
+    _sub = null;
+    final p = _provider;
+    _provider = null;
+    _prev = null;
+    _anchor = null;
+    if (p != null && p.isRunning) await p.stop();
+    final s = _ref.read(trackingStatusProvider);
+    if (wasPaused && p == null && s.paused) return;
+    await NativeTrackingService.stop();
+    if (_uploadTimer == null || _heartbeatTimer == null) _startTimers();
+    _ref.read(trackingStatusProvider.notifier).state = TrackingStatus(
+      paused: true,
+      providerId: p?.id ?? s.providerId,
+      fellBack: s.fellBack,
+      lastPointAt: s.lastPointAt,
+      lastAccuracyM: s.lastAccuracyM,
+      dropped: s.dropped,
+    );
+    unawaited(_importBufferedPoints().then((_) => uploadPending()));
+  }
+
+  /// Sampling paused for a break (see [_pause]).
+  bool get isPaused => _paused;
 
   bool _renewing = false;
 
@@ -210,7 +270,7 @@ class LocationTracker {
 
   /// Takes a one-off fix when the stream has been quiet, then uploads.
   Future<void> ensureRecentPoint() async {
-    if (!_wantRunning || !isRunning) return;
+    if (!_wantRunning || _paused || !isRunning) return;
     final last = _ref.read(trackingStatusProvider).lastPointAt;
     if (last != null && _clock.nowUtc().difference(last) < pointAtLeastEvery) return;
     final fix = await _ref.read(locationEngineProvider).currentFix();
@@ -258,7 +318,8 @@ class LocationTracker {
   /// FR-M-090: one event with the phone's location state now (`gps_on` / `gps_off` with permission and battery
   /// optimisation), queued with the native events and sent at once. Only on duty.
   Future<void> reportCurrentState({String? reason}) async {
-    if (!_wantRunning) return;
+    // A paused break sends no location state (the server stores none during a break without trackDuringBreak).
+    if (!_wantRunning || _paused) return;
     final s = await NativeTrackingService.locationState();
     if (s == null) return; // no native side (tests, other platforms): nothing known to report
     final gpsOn = s['gpsOn'] as bool? ?? true;
@@ -277,7 +338,8 @@ class LocationTracker {
   /// off). On duty only: (re)start the native service, report the state, and send a fresh point and a heartbeat.
   /// Off duty it does nothing at all (CLAUDE.md §2.6).
   Future<void> onWake(String? kind) async {
-    if (!_wantRunning) return;
+    // A paused break is not a lost signal: nothing is restarted (the break end does that).
+    if (!_wantRunning || _paused) return;
     final l = lookupAppLocalizations(Locale(_ref.read(languageCodeProvider)));
     await NativeTrackingService.start(title: l.trackingNotificationTitle, text: l.trackingNotificationText, reason: 'wake');
     final p = _provider;
@@ -308,9 +370,10 @@ class LocationTracker {
     unawaited(NativeTrackingService.stop());
     unawaited(NativeTrackingService.clearCredentials());
     unawaited(_ref.read(trackingTokenStoreProvider).clear());
+    _paused = false;
     final s = _ref.read(trackingStatusProvider);
-    if (s.running) {
-      _ref.read(trackingStatusProvider.notifier).state = TrackingStatus(providerId: s.providerId, fellBack: s.fellBack, lastPointAt: s.lastPointAt);
+    if (s.running || s.paused) {
+      _ref.read(trackingStatusProvider.notifier).state = TrackingStatus(providerId: s.providerId, fellBack: s.fellBack, lastPointAt: s.lastPointAt, lastAccuracyM: s.lastAccuracyM);
       // Import any native-buffered points before flushing.
       unawaited(_importBufferedPoints().then((_) => uploadPending()));
     }
@@ -348,7 +411,7 @@ class LocationTracker {
 
   /// One point from the provider → guard, filter, queue, adapt sampling.
   Future<void> handle(RawLocation p) async {
-    if (!_wantRunning || !isRunning) return; // never store off-duty points
+    if (!_wantRunning || _paused || !isRunning) return; // never store off-duty (or paused break) points
     final drop = checkPoint(p, _prev, now: _clock.nowUtc());
     if (drop != null) {
       final s = _ref.read(trackingStatusProvider);
@@ -373,7 +436,7 @@ class LocationTracker {
           mock: Value(p.mock),
         ));
     await _enforceCap();
-    _ref.read(trackingStatusProvider.notifier).state = _ref.read(trackingStatusProvider).copyWith(lastPointAt: p.t);
+    _ref.read(trackingStatusProvider.notifier).state = _ref.read(trackingStatusProvider).copyWith(lastPointAt: p.t, lastAccuracyM: p.acc);
 
     final next = profileFor(act, _config);
     if (next != _profile) {
@@ -536,16 +599,15 @@ final locationTrackerProvider = Provider<LocationTracker>((ref) {
 /// change. Watched by the app root.
 final locationBackgroundProvider = Provider<void>((ref) {
   final tracker = ref.watch(locationTrackerProvider);
-  bool onDuty() {
-    final s = ref.read(todayAttendanceProvider).value?.status;
-    return s == DayStatus.onDuty || s == DayStatus.onBreak;
-  }
+  DayStatus? status() => ref.read(todayAttendanceProvider).value?.status;
+  bool onDuty() => status() == DayStatus.onDuty || status() == DayStatus.onBreak;
 
   // While today's attendance is still loading (app start) nothing is decided: before, the first evaluation saw
   // "not on duty", stopped the native service and dropped its token, only to start both again a moment later.
   void go() {
     if (!ref.read(todayAttendanceProvider).hasValue) return;
-    unawaited(tracker.reconcile(onDuty: onDuty()));
+    // Break start pauses sampling, break end resumes it at once (FR-MF-170, ADR-MF-021).
+    unawaited(tracker.reconcile(onDuty: onDuty(), onBreak: status() == DayStatus.onBreak));
   }
 
   ref.listen(todayAttendanceProvider, (_, _) => go());
