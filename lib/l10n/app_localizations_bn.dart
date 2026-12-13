@@ -7893,4 +7893,43 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get pinNoFix =>
       'আপনার অবস্থান পাওয়া যায়নি। GPS চালু আছে কি না দেখুন, খোলা জায়গায় গিয়ে আবার চাপুন।';
+
+  @override
+  String get stmtAction => 'হিসাব বিবরণী';
+
+  @override
+  String get stmtTitle => 'হিসাব বিবরণী';
+
+  @override
+  String get stmtShare => 'বিবরণী শেয়ার';
+
+  @override
+  String get stmtMember => 'সদস্য';
+
+  @override
+  String get stmtSamity => 'সমিতি';
+
+  @override
+  String get stmtPaid => 'পরিশোধ';
+
+  @override
+  String get stmtOutstanding => 'বকেয়া';
+
+  @override
+  String get stmtDate => 'তারিখ';
+
+  @override
+  String get stmtDue => 'কিস্তি';
+
+  @override
+  String get stmtNoLoans => 'এই সদস্যের কোনো ঋণ ফোনে নেই';
+
+  @override
+  String get stmtOnPhone =>
+      'ফোনে আছে · সিঙ্ক হয়নি — নিচের আদায়গুলো এখনো সার্ভারে যায়নি, বকেয়ায় ধরা হয়নি';
+
+  @override
+  String stmtPrinted(String time) {
+    return 'তৈরি: $time';
+  }
 }

@@ -1,6 +1,10 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Added — member statement to show or send (FR-MF-326)
+- "হিসাব বিবরণী" on the member page opens a passbook page for the member: society name, member, father's name, samity, and per loan the receivable / paid / outstanding with every instalment line. Collections on this phone that have not synced are listed apart as "ফোনে আছে · সিঙ্ক হয়নি" and are not counted in the outstanding. "বিবরণী শেয়ার" sends it as a picture (always paper-coloured). No phone number, NID or guarantor on it; the file is named by member code only. Works offline from phone data.
+- Tests: flow test (opens from the member page, loan shown, unsynced apart, no phone number) and screenshots bn light / en dark.
+
 ### Fixed — a page opened from a notification has a way home
 - Pages opened with nothing under them (a notification, a link) showed an empty top bar. Every page now uses the shared `paperAppBar`: the back button when there is a page to go back to, otherwise a Today button. Test: `paper_app_bar_test`.
 

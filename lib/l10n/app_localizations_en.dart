@@ -7953,4 +7953,43 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pinNoFix =>
       'Your position was not found. Check that GPS is on, step into the open and tap again.';
+
+  @override
+  String get stmtAction => 'Statement';
+
+  @override
+  String get stmtTitle => 'Statement';
+
+  @override
+  String get stmtShare => 'Share statement';
+
+  @override
+  String get stmtMember => 'Member';
+
+  @override
+  String get stmtSamity => 'Samity';
+
+  @override
+  String get stmtPaid => 'Paid';
+
+  @override
+  String get stmtOutstanding => 'Outstanding';
+
+  @override
+  String get stmtDate => 'Date';
+
+  @override
+  String get stmtDue => 'Instalment';
+
+  @override
+  String get stmtNoLoans => 'No loan of this member is on the phone';
+
+  @override
+  String get stmtOnPhone =>
+      'On phone · not synced — the collections below have not reached the server and are not in the outstanding yet';
+
+  @override
+  String stmtPrinted(String time) {
+    return 'Made: $time';
+  }
 }

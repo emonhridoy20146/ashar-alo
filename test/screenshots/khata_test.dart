@@ -25,4 +25,6 @@ void main() {
       await t.enterText(find.byKey(const Key('planner-count')), '12');
     });
   });
+  testWidgets('statement bn light', (t) async => takeShot(t, await readyShot(t, size: const Size(412, 1600)), 'khata/statement-bn-light', go: '/khata/statement/c-1001'));
+  testWidgets('statement en dark', (t) async => takeShot(t, await readyShot(t, size: const Size(412, 1600), lang: 'en', dark: true), 'khata/statement-en-dark', go: '/khata/statement/c-1001'));
 }
