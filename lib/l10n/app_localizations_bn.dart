@@ -7877,4 +7877,15 @@ class AppLocalizationsBn extends AppLocalizations {
   String col2ChipFull(String amount) {
     return 'সম্পূর্ণ $amount';
   }
+
+  @override
+  String get cust2ViewList => 'তালিকা';
+
+  @override
+  String cust2Father(String name) {
+    return 'পিতা: $name';
+  }
+
+  @override
+  String get cust2Contact => 'যোগাযোগ ও ঠিকানা';
 }

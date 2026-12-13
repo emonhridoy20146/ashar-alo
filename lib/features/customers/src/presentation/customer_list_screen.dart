@@ -99,17 +99,42 @@ class _CustomerListScreenState extends ConsumerState<CustomerListScreen> {
     // FR-M-088: and the server reads the ERP first, then a short line says how fresh the data is.
     Future<void> reload() => freshPullFromGesture(context, ref);
 
+    final count = l.customersCount(f.num(list.value?.length ?? 0));
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l.customersTitle),
-        actions: [
-          IconButton(tooltip: l.customersReload, icon: const Icon(AloIcons.refresh_rounded), onPressed: sync.running ? null : reload),
-          const SyncChip(),
-          const SizedBox(width: Space.s8),
-        ],
-      ),
       body: Column(
         children: [
+          // Root header (design guide §2.6): the count as a kicker, the title in Anek on the paper, and list ⇄ map.
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.s8, 0),
+            child: Row(
+              children: [
+                // FR-M-052: how many invoices the customers in view have (the picked branch or all my branches), as on the customer page.
+                Expanded(
+                  child: Text(
+                    invoices.total > 0 ? '$count · ${l.monthInvoices(f.num(invoices.total), f.num(invoices.open))}' : count,
+                    key: const Key('customers-count-line'),
+                    style: t.labelLarge!.copyWith(color: cs.onSurfaceVariant),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                IconButton(tooltip: l.customersReload, icon: const Icon(AloIcons.refresh_rounded), onPressed: sync.running ? null : reload),
+                const SyncChip(),
+                const SizedBox(width: Space.s8),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s4),
+            child: Row(
+              children: [
+                Expanded(child: Semantics(header: true, child: Text(l.customersTitle, style: t.headlineLarge, maxLines: 1, overflow: TextOverflow.ellipsis))),
+                const SizedBox(width: Space.s8),
+                // The map is no longer a dock tab (design guide §3): it opens from here.
+                _ViewToggle(onMap: () => context.go('/map')),
+              ],
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s8),
             child: TextField(
@@ -129,10 +154,6 @@ class _CustomerListScreenState extends ConsumerState<CustomerListScreen> {
                           ref.read(customerSearchProvider.notifier).state = '';
                         },
                       ),
-                border: const OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(Radii.full)), borderSide: BorderSide.none),
-                enabledBorder: const OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(Radii.full)), borderSide: BorderSide.none),
-                focusedBorder: OutlineInputBorder(borderRadius: const BorderRadius.all(Radius.circular(Radii.full)), borderSide: BorderSide(color: cs.primary, width: 2)),
-                fillColor: cs.surfaceContainerHigh,
               ),
             ),
           ),
@@ -177,32 +198,26 @@ class _CustomerListScreenState extends ConsumerState<CustomerListScreen> {
               ],
             ),
           ),
+          // The head of the ledger: a rule across the page and, at its end, the order of the rows.
           Padding(
-            padding: const EdgeInsets.fromLTRB(Space.screen, Space.s4, Space.s4, 0),
+            padding: const EdgeInsets.only(left: Space.screen, right: Space.s8),
             child: Row(
               children: [
-                // FR-M-052: how many invoices the customers in view have (the picked branch or all my branches), as on the customer page.
-                Expanded(
-                  child: Text(
-                    invoices.total > 0
-                        ? '${l.customersCount(f.num(list.value?.length ?? 0))} · ${l.monthInvoices(f.num(invoices.total), f.num(invoices.open))}'
-                        : l.customersCount(f.num(list.value?.length ?? 0)),
-                    key: const Key('customers-count-line'),
-                    style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant),
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
+                Expanded(child: Container(height: 1, color: cs.outlineVariant)),
                 PopupMenuButton<CustomerSort>(
                   initialValue: sort,
                   onSelected: (s) => ref.read(customerSortProvider.notifier).state = s,
                   itemBuilder: (_) => [for (final s in CustomerSort.values) PopupMenuItem(value: s, child: Text(sortLabel(l, s)))],
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: Space.s12, vertical: Space.s12),
-                    child: Row(children: [
-                      Icon(AloIcons.swap_vert_rounded, size: 20, color: cs.primary),
-                      const SizedBox(width: Space.s4),
-                      Text(sortLabel(l, sort), style: t.labelLarge!.copyWith(color: cs.primary)),
-                    ]),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: Sizes.minTarget),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: Space.s12),
+                      child: Row(mainAxisSize: MainAxisSize.min, children: [
+                        Icon(AloIcons.swap_vert_rounded, size: 20, color: cs.primary),
+                        const SizedBox(width: Space.s4),
+                        Text(sortLabel(l, sort), style: t.labelLarge!.copyWith(color: cs.primary)),
+                      ]),
+                    ),
                   ),
                 ),
               ],
@@ -214,8 +229,8 @@ class _CustomerListScreenState extends ConsumerState<CustomerListScreen> {
             child: RefreshIndicator(
               onRefresh: reload,
               child: list.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (e, _) => _Scrollable(child: Text(l.errorGeneric)),
+                loading: () => const _RowSkeleton(),
+                error: (e, _) => _Scrollable(child: EmptyState(icon: AloIcons.error_outline_rounded, title: l.errorGeneric, body: '')),
                 data: (items) => items.isEmpty
                     ? _Scrollable(
                         child: all.isEmpty
@@ -224,7 +239,8 @@ class _CustomerListScreenState extends ConsumerState<CustomerListScreen> {
                       )
                     : ListView.separated(
                         physics: const AlwaysScrollableScrollPhysics(),
-                        padding: const EdgeInsets.only(bottom: 96),
+                        // Room for the floating dock.
+                        padding: const EdgeInsets.only(bottom: Sizes.dock + Space.s48),
                         itemCount: items.length,
                         separatorBuilder: (_, _) => const Divider(indent: Space.s16, endIndent: Space.s16, height: 1),
                         // Owner request 2026-11-23: the Home row layout, with an arrow to the details page instead of Collect.
@@ -241,6 +257,79 @@ class _CustomerListScreenState extends ConsumerState<CustomerListScreen> {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// "তালিকা | ম্যাপ" at the top right of the header: the list is this page, the map opens the map page.
+class _ViewToggle extends StatelessWidget {
+  const _ViewToggle({required this.onMap});
+  final VoidCallback onMap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final t = Theme.of(context).textTheme;
+    final cs = Theme.of(context).colorScheme;
+    // On a narrow phone with large text the words alone must fit beside the title.
+    final icons = MediaQuery.sizeOf(context).width >= 400 && MediaQuery.textScalerOf(context).scale(10) <= 11.5;
+    Widget seg({required Key key, required String label, required IconData icon, required bool on, VoidCallback? onTap}) => Semantics(
+          button: true,
+          selected: on,
+          label: label,
+          excludeSemantics: true,
+          child: Material(
+            key: key,
+            color: on ? cs.primary : Colors.transparent,
+            shape: const StadiumBorder(),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: onTap,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Space.s12),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  if (icons) ...[Icon(icon, size: 18, color: on ? cs.onPrimary : cs.onSurfaceVariant), const SizedBox(width: Space.s4)],
+                  Text(label, style: t.labelLarge!.copyWith(color: on ? cs.onPrimary : cs.onSurface), maxLines: 1),
+                ]),
+              ),
+            ),
+          ),
+        );
+    return Container(
+      key: const Key('cust2-view-toggle'),
+      constraints: const BoxConstraints(minHeight: Sizes.minTarget),
+      padding: const EdgeInsets.all(Space.s4),
+      decoration: BoxDecoration(color: cs.surfaceContainerHigh, borderRadius: const BorderRadius.all(Radius.circular(Radii.full))),
+      child: IntrinsicHeight(
+        child: Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          seg(key: const Key('cust2-view-list'), label: l.cust2ViewList, icon: AloIcons.view_list_rounded, on: true),
+          seg(key: const Key('cust2-view-map'), label: l.mapViewMap, icon: AloIcons.map_outlined, on: false, onTap: onMap),
+        ]),
+      ),
+    );
+  }
+}
+
+/// Ledger-row skeletons while the list is read from the phone (no spinner in the middle of a blank page).
+class _RowSkeleton extends StatelessWidget {
+  const _RowSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    Widget bar(double w, double h) => Container(width: w, height: h, decoration: BoxDecoration(color: cs.surfaceContainerHigh, borderRadius: Radii.brSm));
+    return ListView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      padding: const EdgeInsets.symmetric(horizontal: Space.screen),
+      children: [
+        for (var i = 0; i < 4; i++) ...[
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: Space.s20),
+            child: Row(children: [Expanded(child: Align(alignment: AlignmentDirectional.centerStart, child: bar(160, 16))), bar(72, 16)]),
+          ),
+          const Divider(height: 1),
+        ],
+      ],
     );
   }
 }
@@ -298,8 +387,9 @@ class _StillLoading extends StatelessWidget {
     return Semantics(
       liveRegion: true,
       child: Container(
-        color: cs.secondaryContainer,
-        padding: const EdgeInsets.fromLTRB(Space.screen, Space.s8, Space.screen, Space.s8),
+        margin: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s8),
+        decoration: BoxDecoration(color: cs.secondaryContainer, borderRadius: Radii.brLg),
+        padding: const EdgeInsets.fromLTRB(Space.s12, Space.s8, Space.s12, Space.s12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

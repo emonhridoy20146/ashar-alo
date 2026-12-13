@@ -13768,6 +13768,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Full {amount}'**
   String col2ChipFull(String amount);
+
+  /// No description provided for @cust2ViewList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get cust2ViewList;
+
+  /// No description provided for @cust2Father.
+  ///
+  /// In en, this message translates to:
+  /// **'Father: {name}'**
+  String cust2Father(String name);
+
+  /// No description provided for @cust2Contact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact & address'**
+  String get cust2Contact;
 }
 
 class _AppLocalizationsDelegate

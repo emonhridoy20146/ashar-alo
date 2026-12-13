@@ -112,10 +112,11 @@ class _SamityPicker extends ConsumerWidget {
                     key: const Key('samity-pick-all'),
                     selected: picked.isEmpty,
                     title: Text(l.samityFilterAll, style: t.bodyLarge),
-                    trailing: picked.isEmpty ? const Icon(AloIcons.check_rounded) : null,
+                    trailing: picked.isEmpty ? Icon(AloIcons.check_rounded, color: cs.primary) : null,
                     onTap: () => ref.read(customerSamityFilterProvider.notifier).state = const {},
                   ),
-                  for (final s in all)
+                  for (final s in all) ...[
+                    const Divider(height: 1, indent: Space.screen, endIndent: Space.screen),
                     CheckboxListTile(
                       key: ValueKey('samity-pick-${s.id}'),
                       value: picked.contains(s.id),
@@ -123,12 +124,17 @@ class _SamityPicker extends ConsumerWidget {
                       subtitle: s.active ? null : Text(l.samityInactive, style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
                       onChanged: (v) => toggle(s.id, v ?? false),
                     ),
+                  ],
                 ],
               ),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(Space.screen, Space.s8, Space.screen, Space.s8),
-              child: FilledButton(onPressed: () => Navigator.of(context).pop(), child: Text(l.actionDone)),
+              child: FilledButton(
+                onPressed: () => Navigator.of(context).pop(),
+                style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(Sizes.primaryButton)),
+                child: Text(l.actionDone),
+              ),
             ),
           ],
         ),

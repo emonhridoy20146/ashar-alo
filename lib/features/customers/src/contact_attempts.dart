@@ -149,17 +149,21 @@ class _OutcomeSheet extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final t = Theme.of(context).textTheme;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(Space.s24, 0, Space.s24, Space.s24),
+      padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s16),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text(l.callHowWasIt, style: t.titleLarge),
         const SizedBox(height: Space.s12),
-        for (final o in callOutcomes)
+        // One answer per ruled row.
+        for (final (i, o) in callOutcomes.indexed) ...[
+          if (i > 0) const Divider(height: 1),
           ListTile(
             minTileHeight: 56,
-            leading: Icon(callOutcomeIcon(o)),
+            contentPadding: EdgeInsets.zero,
+            leading: Icon(callOutcomeIcon(o), color: Theme.of(context).colorScheme.primary),
             title: Text(callOutcomeLabel(l, o)),
             onTap: () => Navigator.of(context).pop(o),
           ),
+        ],
       ]),
     );
   }

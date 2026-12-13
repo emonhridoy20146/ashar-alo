@@ -2461,5 +2461,8 @@
   "khataBucketOver": "{n} দিনের বেশি",
   "@khataBucketOver": {"placeholders": {"n": {"type": "String"}}},
   "col2ChipFull": "সম্পূর্ণ {amount}",
-  "@col2ChipFull": {"placeholders": {"amount": {"type": "String"}}}
+  "@col2ChipFull": {"placeholders": {"amount": {"type": "String"}}},
+  "cust2ViewList": "তালিকা",
+  "cust2Father": "পিতা: {name}",
+  "cust2Contact": "যোগাযোগ ও ঠিকানা"
 }

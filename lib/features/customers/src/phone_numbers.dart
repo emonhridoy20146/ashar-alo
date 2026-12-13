@@ -213,7 +213,7 @@ class _AddPhonesSheetState extends ConsumerState<_AddPhonesSheet> {
     final check = _check;
     final room = phoneRoom(widget.existing);
     return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(Space.s24, 0, Space.s24, MediaQuery.of(context).viewInsets.bottom + Space.s24),
+      padding: EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, MediaQuery.of(context).viewInsets.bottom + Space.s24),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text(l.phoneAddTitle, style: t.titleLarge),
         const SizedBox(height: Space.s4),
