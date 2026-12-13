@@ -18,6 +18,7 @@ import '../../../core/notifications/reminders.dart';
 import '../../../core/providers.dart';
 import '../../../core/settings/ui_prefs.dart';
 import '../../../core/sync/sync_handlers.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/status_colors.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/time/clock.dart';
@@ -457,11 +458,12 @@ class _PromiseSheetState extends ConsumerState<_PromiseSheet> {
     final hasOpen = customer?.row.openPromiseDate != null;
 
     return Padding(
-      padding: EdgeInsets.fromLTRB(Space.s24, 0, Space.s24, MediaQuery.of(context).viewInsets.bottom + Space.s24),
+      padding: EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, MediaQuery.of(context).viewInsets.bottom + Space.s20),
       child: SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text(_broken == null ? l.promiseTitle : l.promiseFollowUpAction, style: t.titleLarge),
-          if (customer != null) Text(customer.nameOf(Localizations.localeOf(context).languageCode), style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
+          // The member as the kicker, the sheet's name as its title.
+          if (customer != null) Text(customer.nameOf(Localizations.localeOf(context).languageCode), style: t.labelLarge!.copyWith(color: cs.onSurfaceVariant), maxLines: 1, overflow: TextOverflow.ellipsis),
+          Semantics(header: true, child: Text(_broken == null ? l.promiseTitle : l.promiseFollowUpAction, style: t.titleLarge)),
           if (_broken != null) ...[
             const SizedBox(height: Space.s12),
             InfoBanner(
@@ -471,7 +473,7 @@ class _PromiseSheetState extends ConsumerState<_PromiseSheet> {
             ),
           ],
           const SizedBox(height: Space.s16),
-          Text(l.promiseDate, style: t.titleSmall),
+          Text(l.promiseDate, style: t.labelLarge!.copyWith(color: cs.onSurfaceVariant)),
           const SizedBox(height: Space.s8),
           Wrap(spacing: Space.s8, runSpacing: Space.s8, children: [
             for (final q in quick)
@@ -489,22 +491,28 @@ class _PromiseSheetState extends ConsumerState<_PromiseSheet> {
               onSelected: (_) => _pick(),
             ),
           ]),
-          const SizedBox(height: Space.s16),
-          TextField(
-            controller: _amount,
-            keyboardType: TextInputType.number,
-            style: t.headlineSmall,
-            onChanged: (_) => setState(() {}),
-            decoration: InputDecoration(prefixText: '৳ ', labelText: l.promiseAmount, helperText: poisha > 0 ? f.words(poisha) : null),
+          const SizedBox(height: Space.s20),
+          // The label sits above the field (design guide §2.3), not floating inside it.
+          Text(l.promiseAmount, style: t.labelLarge!.copyWith(color: cs.onSurfaceVariant)),
+          const SizedBox(height: Space.s8),
+          Semantics(
+            label: l.promiseAmount,
+            child: TextField(
+              controller: _amount,
+              keyboardType: TextInputType.number,
+              style: AppTheme.tabular(t.headlineSmall!),
+              onChanged: (_) => setState(() {}),
+              decoration: InputDecoration(prefixText: '৳ ', helperText: poisha > 0 ? f.words(poisha) : null),
+            ),
           ),
           const SizedBox(height: Space.s12),
-          TextField(controller: _note, maxLength: 500, decoration: InputDecoration(labelText: l.promiseNote)),
+          TextField(controller: _note, maxLength: 500, decoration: InputDecoration(hintText: l.promiseNote)),
           if (_loanChecked && _loanId == null) ...[
             const SizedBox(height: Space.s12),
             InfoBanner(icon: AloIcons.info_outline_rounded, tone: BannerTone.warning, text: l.promiseNoActiveLoan),
           ],
           if (hasOpen) ...[
-            const SizedBox(height: Space.s4),
+            const SizedBox(height: Space.s8),
             InfoBanner(
               icon: AloIcons.swap_horiz_rounded,
               tone: BannerTone.warning,
@@ -512,12 +520,15 @@ class _PromiseSheetState extends ConsumerState<_PromiseSheet> {
             ),
           ],
           const SizedBox(height: Space.s12),
-          Row(children: [
-            Icon(AloIcons.notifications_active_rounded, size: 18, color: cs.onSurfaceVariant),
-            const SizedBox(width: Space.s8),
-            Expanded(child: Text(l.promiseReminder, style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant))),
-          ]),
-          const SizedBox(height: Space.s16),
+          const Divider(height: 1),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: Space.s12),
+            child: Row(children: [
+              Icon(AloIcons.notifications_active_rounded, size: 18, color: cs.onSurfaceVariant),
+              const SizedBox(width: Space.s8),
+              Expanded(child: Text(l.promiseReminder, style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant))),
+            ]),
+          ),
           FilledButton(
             onPressed: poisha <= 0 || _date == null || _busy || customer == null || _loanId == null
                 ? null
@@ -601,38 +612,39 @@ class BrokenPromisesCard extends ConsumerWidget {
     final t = Theme.of(context).textTheme;
     final f = ref.watch(fmtProvider);
     final danger = context.semanticColors.danger;
-    return AppCard(
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Semantics(
-          header: true,
-          label: l.homeKpiLabel(l.todayBrokenTitle, f.num(rows.length)),
-          excludeSemantics: true,
-          child: Row(children: [
-            Icon(AloIcons.heart_broken_rounded, color: danger.fg),
-            const SizedBox(width: Space.s12),
-            Expanded(child: Text(l.todayBrokenTitle, style: t.titleMedium)),
-            DecoratedBox(
-              decoration: BoxDecoration(color: danger.bg, borderRadius: const BorderRadius.all(Radius.circular(Radii.full))),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Space.s8 + 2, vertical: Space.s2),
-                child: Text(f.num(rows.length), key: const Key('broken-card-count'), style: t.titleMedium!.copyWith(color: danger.fg, fontWeight: FontWeight.w700)),
-              ),
-            ),
-          ]),
+    final cs = Theme.of(context).colorScheme;
+    // Not a card: a ledger column head on the paper (mark, name, count, a rule to the edge), the members as ruled
+    // rows under it, and "see all" at the foot.
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+      const SizedBox(height: Space.s8),
+      Semantics(
+        header: true,
+        label: l.homeKpiLabel(l.todayBrokenTitle, f.num(rows.length)),
+        excludeSemantics: true,
+        child: Row(children: [
+          Icon(AloIcons.heart_broken_rounded, size: 20, color: danger.fg),
+          const SizedBox(width: Space.s8),
+          Expanded(child: Text(l.todayBrokenTitle, style: t.titleMedium, maxLines: 2, overflow: TextOverflow.ellipsis)),
+          const SizedBox(width: Space.s8),
+          Text(f.num(rows.length), key: const Key('broken-card-count'), style: AppTheme.tabular(t.titleMedium!).copyWith(color: danger.fg)),
+        ]),
+      ),
+      const SizedBox(height: Space.s8),
+      Container(height: 1.5, color: cs.onSurface),
+      for (final (i, c) in rows.take(_max).indexed) ...[if (i > 0) const Divider(height: 1), _BrokenRow(customer: c)],
+      const Divider(height: 1),
+      Align(
+        alignment: AlignmentDirectional.centerEnd,
+        child: TextButton.icon(
+          key: const Key('broken-card-all'),
+          style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+          onPressed: () => context.push('/promises'),
+          icon: const Icon(AloIcons.arrow_forward_rounded),
+          iconAlignment: IconAlignment.end,
+          label: Text(l.promiseHistorySeeAll),
         ),
-        for (final c in rows.take(_max)) _BrokenRow(customer: c),
-        Align(
-          alignment: AlignmentDirectional.centerEnd,
-          child: TextButton.icon(
-            key: const Key('broken-card-all'),
-            style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
-            onPressed: () => context.push('/promises'),
-            icon: const Icon(AloIcons.arrow_forward_rounded),
-            label: Text(l.promiseHistorySeeAll),
-          ),
-        ),
-      ]),
-    );
+      ),
+    ]);
   }
 }
 
@@ -659,7 +671,7 @@ class _BrokenRow extends ConsumerWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 48),
             child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(name, style: t.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+              Text(name, style: t.bodyLarge!.copyWith(fontWeight: FontWeight.w600), maxLines: 1, overflow: TextOverflow.ellipsis),
               if (mark != null) ...[
                 const SizedBox(height: Space.s4),
                 PromiseMarkerChip(marker: marker, text: mark),

@@ -94,30 +94,36 @@ class _NoteSheetState extends ConsumerState<_NoteSheet> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final t = Theme.of(context).textTheme;
+    final cs = Theme.of(context).colorScheme;
     return Padding(
-      padding: EdgeInsets.fromLTRB(Space.s24, 0, Space.s24, MediaQuery.of(context).viewInsets.bottom + Space.s24),
-      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(l.noteTitle, style: t.titleLarge),
-        const SizedBox(height: Space.s12),
-        Wrap(spacing: Space.s8, children: [
-          for (final c in noteCategories)
-            ChoiceChip(selected: _cat == c, showCheckmark: false, label: Text(noteCategoryLabel(l, c)), onSelected: (_) => setState(() => _cat = c)),
+      padding: EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, MediaQuery.of(context).viewInsets.bottom + Space.s20),
+      child: SingleChildScrollView(
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Semantics(header: true, child: Text(l.noteTitle, style: t.titleLarge)),
+          const SizedBox(height: Space.s16),
+          // What the note is about, as pills on one ruled line.
+          Wrap(spacing: Space.s8, runSpacing: Space.s8, children: [
+            for (final c in noteCategories)
+              ChoiceChip(selected: _cat == c, showCheckmark: false, label: Text(noteCategoryLabel(l, c)), onSelected: (_) => setState(() => _cat = c)),
+          ]),
+          const SizedBox(height: Space.s12),
+          Divider(height: 1, color: cs.outlineVariant),
+          const SizedBox(height: Space.s12),
+          TextField(controller: _text, autofocus: true, maxLines: 4, maxLength: 2000, onChanged: (_) => setState(() {}), decoration: InputDecoration(hintText: l.noteHint)),
+          const SizedBox(height: Space.s12),
+          FilledButton(
+            onPressed: _text.text.trim().isEmpty
+                ? null
+                : () async {
+                    await addNote(ref, customerId: widget.customerId, text: _text.text.trim(), category: _cat);
+                    if (!context.mounted) return;
+                    Navigator.of(context).pop();
+                    showAppSnack(context, l.noteSaved);
+                  },
+            child: Text(l.actionSave),
+          ),
         ]),
-        const SizedBox(height: Space.s12),
-        TextField(controller: _text, autofocus: true, maxLines: 4, maxLength: 2000, onChanged: (_) => setState(() {}), decoration: InputDecoration(hintText: l.noteHint)),
-        const SizedBox(height: Space.s12),
-        FilledButton(
-          onPressed: _text.text.trim().isEmpty
-              ? null
-              : () async {
-                  await addNote(ref, customerId: widget.customerId, text: _text.text.trim(), category: _cat);
-                  if (!context.mounted) return;
-                  Navigator.of(context).pop();
-                  showAppSnack(context, l.noteSaved);
-                },
-          child: Text(l.actionSave),
-        ),
-      ]),
+      ),
     );
   }
 }

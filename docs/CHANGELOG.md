@@ -1,6 +1,16 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Changed — design v2, step 3 "office": office hub and lists, promises, visit, note, map chrome, pin, today's work (ADR-MF-020)
+Presentation only: no provider, route, permission, API call, sync handler or domain rule changed; every key and user-visible string that tests use is kept; no new strings.
+- **New shared pieces (`lib/core/ui/paper_kit.dart`):** `PageHead` (kicker + Anek title on the paper), `paperAppBar` (back arrow and actions only), `LedgerSkeleton` (loading rows), `FigureStrip` (ruled figures, replaces KPI grids), `PaperRoundButton` (round paper button with the `dock` shadow, for maps), `PaperPlate` and `MapFootSheet` (paper over / under a map).
+- **Office hub (`/admin`):** today's collection as the one large figure, outstanding and active loans on a ruled figure strip, broken promises / pins waiting / conflicts as ledger rows with the number in its column, the "as of" line, then the lists as plain rows. No card grid. Offline / not allowed / failed are notices (retry as a pill; none for 403).
+- **Office lists (inbox, on duty, broken promises, pin approvals):** kicker "অ্যাডমিন · N" and title, ledger rows ruled off on the paper with a toned mark, amount right-aligned; pin approvals show reject / approve as two pills.
+- **Promises:** the screen opens with the day and the title on the paper, tabs under it, rows directly on the paper; the promise sheet has the member as kicker, labels above the fields and the save pill at the foot; history is ledger rows (day left, amount right, status stamp); the Home broken list is a ruled group, not a card.
+- **Visit and note:** kicker + member as title, ruled section labels, tonal camera pill, save pill at the foot.
+- **Map:** the controls are one band of paper hanging from the top with the dock shadow; the count is a plain kicker line; the locate button is a round paper button; the picked member is a paper sheet with navigate + the marigold collect pill, clear of the dock; pins keep their status colours with a paper ring and the token shadow (the raw `Color(0x33000000)` is gone). Places sheets and the move screen follow the same sheet pattern; set-pin has a paper foot sheet over the map.
+- **Today's work:** day and title on the paper, a figure strip for the day, one ledger row per thing done (time and mark, who and what, amount), the same row for colleagues' work.
+- Tests: none changed. The set-pin sheet is no longer a lazy list, so its notice exists even when scrolled out of view.
 ### Changed — design system v2, step 3: "আরও", settings, sync centre, gates, location set-up, my month, keypads (ADR-MF-020)
 Presentation only: no provider, route, permission, string or data flow changed; the sign-out guard is untouched.
 - **New building blocks (`lib/core/ui/paper.dart`):** `PageHeader` (kicker + large Anek title), `LedgerRow`, `LedgerRule`, `LedgerRows`, `FigureStrip`, `RowSkeletons`.
