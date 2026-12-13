@@ -1325,7 +1325,7 @@ abstract class AppLocalizations {
   /// No description provided for @detailPlans.
   ///
   /// In en, this message translates to:
-  /// **'Plans'**
+  /// **'Loans'**
   String get detailPlans;
 
   /// No description provided for @detailInstallment.
@@ -1613,7 +1613,7 @@ abstract class AppLocalizations {
   /// No description provided for @collectReviewPlan.
   ///
   /// In en, this message translates to:
-  /// **'Plan'**
+  /// **'Loan'**
   String get collectReviewPlan;
 
   /// No description provided for @collectReviewAmount.

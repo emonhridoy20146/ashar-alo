@@ -387,7 +387,7 @@
       }
     }
   },
-  "detailPlans": "Plans",
+  "detailPlans": "Loans",
   "detailInstallment": "Installment",
   "detailInstallments": "{paid} of {total} paid",
   "@detailInstallments": {
@@ -537,7 +537,7 @@
   "collectPayerName": "Paid by (if not the customer)",
   "collectNote": "Note (optional)",
   "collectReviewCustomer": "Customer",
-  "collectReviewPlan": "Plan",
+  "collectReviewPlan": "Loan",
   "collectReviewAmount": "Amount",
   "collectReviewMethod": "Method",
   "collectReviewReceipt": "Receipt no.",

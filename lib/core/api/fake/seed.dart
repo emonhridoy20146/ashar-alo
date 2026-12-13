@@ -60,20 +60,29 @@ class DemoSeed {
   /// ERP "directions" text (how to find the house), for some customers.
   static const _directions = ['মসজিদের পরের দ্বিতীয় বাড়ি, নীল গেট', 'স্কুলের সামনের গলি দিয়ে ঢুকে বাম দিকে', 'বাজারের পূর্ব পাশে, দোতলা বাড়ি'];
 
-  /// Model codes for the products (fake), as the ERP's invoice items carry them.
-  static const _models = ['FR-252', 'TV-43U', 'TV-32H', 'WM-7KG', 'AC-15T', 'MC-125', 'MW-20L', 'CF-56', 'SP-A15'];
-
+  /// Ashar Alo loan products (demo): name and amount receivable at entry, in poisha.
   static const _products = [
-    ['ফ্রিজ ২৫২ লিটার', 4500000],
-    ['এলইডি টিভি ৪৩"', 3800000],
-    ['এলইডি টিভি ৩২"', 2200000],
-    ['ওয়াশিং মেশিন ৭ কেজি', 3600000],
-    ['এসি ১.৫ টন', 6800000],
-    ['মোটরসাইকেল ১২৫ সিসি', 16500000],
-    ['মাইক্রোওয়েভ ওভেন', 1450000],
-    ['সিলিং ফ্যান (২টি)', 760000],
-    ['স্মার্টফোন', 1850000],
+    ['সাধারণ ঋণ', 3000000],
+    ['ক্ষুদ্র ব্যবসা ঋণ', 5000000],
+    ['কৃষি ঋণ', 2500000],
+    ['গাভী পালন ঋণ', 6000000],
+    ['হাঁস-মুরগি পালন ঋণ', 1500000],
+    ['সেলাই মেশিন ঋণ', 1200000],
+    ['ভ্যান-রিকশা ঋণ', 4000000],
+    ['মৌসুমি ঋণ', 2000000],
+    ['জরুরি ঋণ', 1000000],
   ];
+
+  /// The samities of the demo branch (FR-MF-230): code and name; members are spread over them, one has none.
+  static const samities = [
+    ['sm-01', 'S-01', 'উত্তর পাড়া মহিলা সমিতি', 'Uttar Para Women\'s Samity'],
+    ['sm-02', 'S-02', 'নদীর পাড় সমিতি', 'Nodir Par Samity'],
+    ['sm-03', 'S-03', 'বাজার ব্যবসায়ী সমিতি', 'Bazar Traders Samity'],
+    ['sm-04', 'S-04', 'কাশীপুর কৃষক সমিতি', 'Kashipur Farmers Samity'],
+  ];
+
+  /// Fathers' / husbands' names (fake) for the member header.
+  static const _fathers = ['আব্দুল করিম', 'মোঃ ইউসুফ আলী', 'হাবিবুর রহমান', 'নূর মোহাম্মদ', 'আজিজুল হক', 'সিরাজুল ইসলাম', 'মোঃ মোস্তফা', 'রহমত উল্লাহ'];
 
   String _date(int offsetDays) {
     final d = parseBusinessDate(today).add(Duration(days: offsetDays));
@@ -243,6 +252,11 @@ class DemoSeed {
         'erpRisk': {'grade': grade, 'level': grade == 'A' || grade == 'B' ? 'Low' : grade == 'C' ? 'Medium' : 'High', 'overdueCount': schedule.where((l) => l['status'] == 'overdue').length, 'maxDaysLate': daysOver},
         'areaId': area[0],
         'areaName': area[1],
+        // Every eighth member has no samity (the sheet's "no samity" group).
+        'samity': i % 8 == 7
+            ? null
+            : {'id': samities[i % 4][0], 'code': samities[i % 4][1], 'name': {'bn': samities[i % 4][2], 'en': samities[i % 4][3]}},
+        'fatherName': _fathers[i % _fathers.length],
         'location': {'lat': hasPin ? lat : null, 'lng': hasPin ? lng : null, 'status': hasPin ? 'ok' : 'missing', 'source': 'erp'},
         'totalOutstandingPoisha': max(0, outstanding),
         'installmentPoisha': inst,
@@ -280,12 +294,10 @@ class DemoSeed {
           {
             'erpPlanId': planId,
             'kind': 'installment',
-            'invoiceNo': 'INV-${30100 + i}',
+            // A loan number like the server's (`GLC-yy-nnnnn`), not an invoice.
+            'invoiceNo': 'GLC-${today.substring(2, 4)}-${(i + 1).toString().padLeft(5, '0')}',
             'saleDate': _date(startOffset),
             'frequency': 'monthly',
-            'items': [
-              {'name': prod[0], 'model': _models[_products.indexOf(prod)], 'qty': 1, 'serials': ['SN${740000 + i * 37}']},
-            ],
             'writtenOffPoisha': 0,
             'product': prod[0],
             'startDate': _date(startOffset),

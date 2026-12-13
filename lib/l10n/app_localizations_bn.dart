@@ -704,7 +704,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get detailPlans => 'প্ল্যান';
+  String get detailPlans => 'ঋণ';
 
   @override
   String get detailInstallment => 'কিস্তি';
@@ -874,7 +874,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get collectReviewCustomer => 'গ্রাহক';
 
   @override
-  String get collectReviewPlan => 'প্ল্যান';
+  String get collectReviewPlan => 'ঋণ';
 
   @override
   String get collectReviewAmount => 'টাকা';

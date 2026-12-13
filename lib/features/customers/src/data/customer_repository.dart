@@ -109,6 +109,13 @@ class CustomerPullHandler implements PullHandler {
             address: Value(d['address'] as String?),
             areaId: Value(d['areaId'] as String?),
             areaName: Value(d['areaName'] as String?),
+            // The member's samity and father's name when this (older, demo) payload carries them; absent keys keep
+            // what the phone has, like the MF handler (FR-MF-230).
+            samityId: d.containsKey('samity') ? Value((d['samity'] as Json?)?['id'] as String?) : const Value.absent(),
+            samityCode: d.containsKey('samity') ? Value((d['samity'] as Json?)?['code'] as String?) : const Value.absent(),
+            samityNameBn: d.containsKey('samity') ? Value(((d['samity'] as Json?)?['name'] as Json?)?['bn'] as String?) : const Value.absent(),
+            samityNameEn: d.containsKey('samity') ? Value(((d['samity'] as Json?)?['name'] as Json?)?['en'] as String?) : const Value.absent(),
+            fatherName: d.containsKey('fatherName') ? Value(d['fatherName'] as String?) : const Value.absent(),
             lat: Value((loc['lat'] as num?)?.toDouble()),
             lng: Value((loc['lng'] as num?)?.toDouble()),
             locationStatus: Value((loc['status'] as String?) ?? (loc['lat'] == null ? 'missing' : 'ok')),
