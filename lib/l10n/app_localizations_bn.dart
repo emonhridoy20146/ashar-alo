@@ -7889,4 +7889,8 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get cust2Contact => 'যোগাযোগ ও ঠিকানা';
+
+  @override
+  String get pinNoFix =>
+      'আপনার অবস্থান পাওয়া যায়নি। GPS চালু আছে কি না দেখুন, খোলা জায়গায় গিয়ে আবার চাপুন।';
 }

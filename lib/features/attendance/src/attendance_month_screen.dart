@@ -78,7 +78,7 @@ class _AttendanceMonthScreenState extends ConsumerState<AttendanceMonthScreen> {
         );
     if (!ref.watch(attendanceShownProvider)) {
       return Scaffold(
-        appBar: AppBar(),
+        appBar: paperAppBar(context),
         body: ListView(children: [
           head(arrows: false),
           Padding(padding: const EdgeInsets.symmetric(horizontal: Space.screen), child: InfoBanner(icon: AloIcons.info_rounded, tone: BannerTone.info, text: l.attNotRequired)),
@@ -97,7 +97,7 @@ class _AttendanceMonthScreenState extends ConsumerState<AttendanceMonthScreen> {
     const side = EdgeInsets.symmetric(horizontal: Space.screen);
 
     return Scaffold(
-      appBar: AppBar(),
+      appBar: paperAppBar(context),
       body: Column(children: [
         if (opened != null)
           Padding(padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s12), child: OverrideSentence(date: widget.day!, change: opened)),

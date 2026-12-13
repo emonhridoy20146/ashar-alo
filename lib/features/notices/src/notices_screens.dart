@@ -42,7 +42,7 @@ class NoticesScreen extends ConsumerWidget {
     final unread = notices.where((n) => !n.read).length;
     final head = PageHead(kicker: unread > 0 ? l.noticesUnreadCount(f.num(unread)) : l.noticesAllRead, title: l.noticesTitle);
     return Scaffold(
-      appBar: AppBar(),
+      appBar: paperAppBar(context),
       body: PullToRefresh(
         child: notices.isEmpty
             ? PullableFill(
@@ -111,11 +111,11 @@ class NoticeDetailScreen extends ConsumerWidget {
     final lang = Localizations.localeOf(context).languageCode;
     final n = ref.watch(noticeProvider(id)).value;
     if (n == null) {
-      return Scaffold(appBar: AppBar(), body: PullToRefresh(child: PullableFill(child: Text(l.noticesEmpty))));
+      return Scaffold(appBar: paperAppBar(context), body: PullToRefresh(child: PullableFill(child: Text(l.noticesEmpty))));
     }
     final s = context.semanticColors;
     return Scaffold(
-      appBar: AppBar(),
+      appBar: paperAppBar(context),
       body: PullToRefresh(
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),

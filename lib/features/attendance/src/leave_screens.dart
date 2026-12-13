@@ -75,7 +75,7 @@ class LeaveScreen extends ConsumerWidget {
     final data = res.value;
     final items = data?.value ?? const <LeaveRequest>[];
     return Scaffold(
-      appBar: AppBar(),
+      appBar: paperAppBar(context),
       body: RefreshIndicator(
         onRefresh: () => ref.refresh(myLeaveProvider.future),
         child: ListView(
@@ -269,7 +269,7 @@ class _LeaveRequestScreenState extends ConsumerState<LeaveRequestScreen> {
     final f = ref.watch(fmtProvider);
     final days = leaveDays(_from, _to);
     return Scaffold(
-      appBar: AppBar(),
+      appBar: paperAppBar(context),
       body: ListView(
         padding: const EdgeInsets.only(bottom: Space.s32),
         children: [
@@ -447,7 +447,7 @@ class _WorkCalendarScreenState extends ConsumerState<WorkCalendarScreen> {
     const side = EdgeInsets.symmetric(horizontal: Space.screen);
     final tint = Lamp.tintOf(Theme.of(context).brightness);
     return Scaffold(
-      appBar: AppBar(),
+      appBar: paperAppBar(context),
       body: RefreshIndicator(
         onRefresh: () => ref.refresh(_calendarProvider(_year).future),
         child: ListView(

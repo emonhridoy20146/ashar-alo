@@ -13786,6 +13786,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Contact & address'**
   String get cust2Contact;
+
+  /// No description provided for @pinNoFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Your position was not found. Check that GPS is on, step into the open and tap again.'**
+  String get pinNoFix;
 }
 
 class _AppLocalizationsDelegate

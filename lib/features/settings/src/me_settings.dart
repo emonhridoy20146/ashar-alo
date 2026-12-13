@@ -322,7 +322,7 @@ class SettingsScreen extends ConsumerWidget {
     ];
 
     return Scaffold(
-      appBar: AppBar(),
+      appBar: paperAppBar(context),
       body: ListView(
         padding: const EdgeInsets.only(bottom: Space.s48),
         children: [

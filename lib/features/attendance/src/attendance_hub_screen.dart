@@ -73,7 +73,7 @@ class _AttendanceHubState extends ConsumerState<AttendanceHubScreen> with Widget
     if (!ref.watch(attendanceRequiredProvider)) {
       // FR-M-070: a user who gives no attendance (super admin) never sees the work-in button, even by a link.
       return Scaffold(
-        appBar: AppBar(),
+        appBar: paperAppBar(context),
         body: ListView(children: [
           PageHead(kicker: f.date(businessDate, withYear: true), title: l.attHubTitle),
           Padding(padding: const EdgeInsets.symmetric(horizontal: Space.screen), child: InfoBanner(icon: AloIcons.info_rounded, tone: BannerTone.info, text: l.attNotRequired)),
@@ -111,7 +111,7 @@ class _AttendanceHubState extends ConsumerState<AttendanceHubScreen> with Widget
 
     const side = EdgeInsets.symmetric(horizontal: Space.screen);
     return Scaffold(
-      appBar: AppBar(),
+      appBar: paperAppBar(context),
       body: PullToRefresh(
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),

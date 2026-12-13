@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../theme/alo_icons.dart';
 import '../theme/app_theme.dart';
 import '../theme/status_colors.dart';
@@ -14,10 +16,26 @@ import 'back_button.dart';
 /// colour: the page's name is the [PageHead] on the paper.
 PreferredSizeWidget paperAppBar(BuildContext context, {List<Widget>? actions}) => AppBar(
   automaticallyImplyLeading: false,
-  leading: Navigator.of(context).canPop() ? const AppBackButton() : null,
+  // Opened from a notification or a link with nothing under it: a way home instead of an empty bar.
+  leading: Navigator.of(context).canPop() ? const AppBackButton() : const _HomeButton(),
   leadingWidth: Sizes.minTarget + Space.s16 + Space.s8,
   actions: actions,
 );
+
+class _HomeButton extends StatelessWidget {
+  const _HomeButton();
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsetsDirectional.only(start: Space.s8),
+    child: IconButton(
+      key: const Key('paper-home'),
+      tooltip: AppLocalizations.of(context).navToday,
+      icon: const Icon(AloIcons.today_outlined),
+      onPressed: () => GoRouter.of(context).go('/today'),
+    ),
+  );
+}
 
 /// How a page opens: a kicker line (date / count / branch) and a large Anek title on the paper, with an optional
 /// line under it.

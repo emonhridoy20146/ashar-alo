@@ -52,7 +52,7 @@ class TrackingSetupScreen extends ConsumerWidget {
                 : (l.trackSetupNotRunning, sem.danger, AloIcons.location_off_rounded);
 
     return Scaffold(
-      appBar: AppBar(),
+      appBar: paperAppBar(context),
       body: RefreshIndicator(
         onRefresh: recheck,
         child: ListView(

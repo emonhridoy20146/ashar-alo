@@ -1,6 +1,16 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Fixed — a page opened from a notification has a way home
+- Pages opened with nothing under them (a notification, a link) showed an empty top bar. Every page now uses the shared `paperAppBar`: the back button when there is a page to go back to, otherwise a Today button. Test: `paper_app_bar_test`.
+
+### Added — map provider layer, OSM fallback and offline tiles (FR-MF-325); pin screen GPS fixes
+- One tile layer (`core/map/map_tiles.dart`, `AloTileLayer`) for the members map, the set-pin map and the place map. It reads the office's provider from app-config `mapProvider` (new, field-api is adding it; the app accepts osm / barikoi / google / custom with an https `{z}/{x}/{y}` template), falls back to the older `tileProvider` and then to OSM, and fetches a failed tile from the fallback (OSM unless the server names one). The provider is stored on the phone, so an offline start still uses it.
+- Tiles stay on the phone for 30 days (300 MB cap, flutter_map's built-in cache), so villages visited recently show their roads without network.
+- Attribution: the provider's, plus OSM's when OSM may be drawn; now also on the place map (it had none).
+- Set pin: a circle shows how far the phone's GPS position may be off, and "my location" says when no position was found instead of doing nothing.
+- Tests: `map_provider_test` (parsing, fallbacks, unusable configs, storage, app-config).
+
 ### Changed — demo data reads like Ashar Alo (audit round 2)
 - The demo members now have **loans** (সাধারণ ঋণ, ক্ষুদ্র ব্যবসা ঋণ, গাভী পালন ঋণ…) with loan numbers `GLC-26-000NN`, a father's name, and a **samity** (four demo samities; every eighth member has none). Before, the demo looked like an electronics shop (invoices `INV-30101`, "microwave oven", product items), so a walk-through read as the Howlader app.
 - The demo feeds the four samities as `samity` sync rows, so the samity filter, the samity line and the collection sheet have data. The older customer payload the demo uses now also carries `samity` and `fatherName` (read like the MF payload; absent keys keep what the phone has).
