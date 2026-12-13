@@ -21,7 +21,7 @@ import '../../../core/ui/expand_hint.dart';
 import '../../../core/ui/money_text.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../collections/collections.dart';
-import 'att_ui.dart';
+import '../../../core/ui/paper.dart';
 import 'attendance_data.dart';
 import 'attendance_domain.dart';
 import 'late_widgets.dart';
@@ -598,10 +598,10 @@ class _WorkOutScreenState extends ConsumerState<WorkOutScreen> {
                 Text(l.workOutCollections, style: t.labelLarge!.copyWith(color: cs.onSurfaceVariant)),
                 MoneyText(totals.total, style: t.displayMedium),
                 const SizedBox(height: Space.s12),
-                FigureStrip(figures: [
-                  (label: l.workOutCash, value: f.money(totals.cash)),
-                  (label: l.workOutMobile, value: f.money(totals.mobile)),
-                  (label: l.khataReceiptCount, value: f.num(totals.count)),
+                FigureStrip(closed: true, figures: [
+                  Figure.text(label: l.workOutCash, value: f.money(totals.cash)),
+                  Figure.text(label: l.workOutMobile, value: f.money(totals.mobile)),
+                  Figure.text(label: l.khataReceiptCount, value: f.num(totals.count)),
                 ]),
                 if (cash != null) ...[
                   KeyValueRow(label: l.todayCashOnHand, value: MoneyText(cash.onHand, style: t.titleMedium)),

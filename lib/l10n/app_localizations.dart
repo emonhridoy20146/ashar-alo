@@ -1019,7 +1019,7 @@ abstract class AppLocalizations {
   /// No description provided for @customersSearch.
   ///
   /// In en, this message translates to:
-  /// **'Name, code, mobile or invoice no.'**
+  /// **'Name, code, mobile or loan no.'**
   String get customersSearch;
 
   /// No description provided for @filterAll.
@@ -1247,7 +1247,7 @@ abstract class AppLocalizations {
   /// No description provided for @statusSent.
   ///
   /// In en, this message translates to:
-  /// **'Waiting for ERP'**
+  /// **'Waiting at the office'**
   String get statusSent;
 
   /// No description provided for @statusPosted.
@@ -1313,13 +1313,13 @@ abstract class AppLocalizations {
   /// No description provided for @detailAsOfErp.
   ///
   /// In en, this message translates to:
-  /// **'As per ERP · {time}'**
+  /// **'As per the server · {time}'**
   String detailAsOfErp(String time);
 
   /// No description provided for @detailPendingField.
   ///
   /// In en, this message translates to:
-  /// **'Your {amount} is waiting to post in ERP'**
+  /// **'Your {amount} is waiting to be posted by the office'**
   String detailPendingField(String amount);
 
   /// No description provided for @detailPlans.
@@ -4181,7 +4181,7 @@ abstract class AppLocalizations {
   /// No description provided for @perfPendingErp.
   ///
   /// In en, this message translates to:
-  /// **'Pending in ERP'**
+  /// **'Pending at the office'**
   String get perfPendingErp;
 
   /// No description provided for @perfVisitCredit.
@@ -4853,13 +4853,13 @@ abstract class AppLocalizations {
   /// No description provided for @planReturned.
   ///
   /// In en, this message translates to:
-  /// **'Returned in the ERP · not collectable'**
+  /// **'Returned by the office · not collectable'**
   String get planReturned;
 
   /// No description provided for @planCancelled.
   ///
   /// In en, this message translates to:
-  /// **'Cancelled in the ERP · not collectable'**
+  /// **'Cancelled by the office · not collectable'**
   String get planCancelled;
 
   /// No description provided for @planFreqMonthly.
@@ -4961,7 +4961,7 @@ abstract class AppLocalizations {
   /// No description provided for @planTotal.
   ///
   /// In en, this message translates to:
-  /// **'Invoice total'**
+  /// **'Loan total'**
   String get planTotal;
 
   /// No description provided for @planPaidSoFar.
@@ -4985,7 +4985,7 @@ abstract class AppLocalizations {
   /// No description provided for @phoneErpPrimary.
   ///
   /// In en, this message translates to:
-  /// **'ERP'**
+  /// **'Office'**
   String get phoneErpPrimary;
 
   /// No description provided for @phoneAdded.
@@ -5009,7 +5009,7 @@ abstract class AppLocalizations {
   /// No description provided for @phoneAddHint.
   ///
   /// In en, this message translates to:
-  /// **'You can add several numbers at once. The ERP number stays as it is.'**
+  /// **'You can add several numbers at once. The office\'s number stays as it is.'**
   String get phoneAddHint;
 
   /// No description provided for @phoneNumberN.
@@ -5069,7 +5069,7 @@ abstract class AppLocalizations {
   /// No description provided for @phoneKeptHere.
   ///
   /// In en, this message translates to:
-  /// **'These numbers stay in the field system. They are not sent to the ERP.'**
+  /// **'These numbers are for field work only; they do not change the member\'s main record.'**
   String get phoneKeptHere;
 
   /// No description provided for @phoneSave.
@@ -5519,7 +5519,7 @@ abstract class AppLocalizations {
   /// No description provided for @workPosted.
   ///
   /// In en, this message translates to:
-  /// **'Posted in ERP'**
+  /// **'Posted by the office'**
   String get workPosted;
 
   /// No description provided for @workPromises.
@@ -5621,13 +5621,13 @@ abstract class AppLocalizations {
   /// No description provided for @marksPaid.
   ///
   /// In en, this message translates to:
-  /// **'Money in the ERP this month'**
+  /// **'Paid this month'**
   String get marksPaid;
 
   /// No description provided for @marksPending.
   ///
   /// In en, this message translates to:
-  /// **'Collected, pending in ERP'**
+  /// **'Collected, waiting to sync'**
   String get marksPending;
 
   /// No description provided for @marksPaidNone.
@@ -5681,7 +5681,7 @@ abstract class AppLocalizations {
   /// No description provided for @monthPending.
   ///
   /// In en, this message translates to:
-  /// **'Pending in ERP: {amount}'**
+  /// **'Waiting to sync: {amount}'**
   String monthPending(String amount);
 
   /// No description provided for @monthPromise.
@@ -5693,13 +5693,13 @@ abstract class AppLocalizations {
   /// No description provided for @monthInvoices.
   ///
   /// In en, this message translates to:
-  /// **'Invoices: {total} · with a balance: {open}'**
+  /// **'Loans: {total} · with a balance: {open}'**
   String monthInvoices(String total, String open);
 
   /// No description provided for @planRolledHidden.
   ///
   /// In en, this message translates to:
-  /// **'{n} unpaid installments were moved to a later one in the ERP and are hidden'**
+  /// **'{n} unpaid instalments were moved to a later one and are hidden'**
   String planRolledHidden(String n);
 
   /// No description provided for @detailDirections.
@@ -5711,13 +5711,13 @@ abstract class AppLocalizations {
   /// No description provided for @detailNoAddress.
   ///
   /// In en, this message translates to:
-  /// **'No address in the ERP'**
+  /// **'No address'**
   String get detailNoAddress;
 
   /// No description provided for @erpRiskBadge.
   ///
   /// In en, this message translates to:
-  /// **'ERP grade {grade}'**
+  /// **'Risk grade {grade}'**
   String erpRiskBadge(String grade);
 
   /// No description provided for @erpRiskLow.
@@ -5789,13 +5789,13 @@ abstract class AppLocalizations {
   /// No description provided for @timelineRemoved.
   ///
   /// In en, this message translates to:
-  /// **'removed in the ERP'**
+  /// **'removed by the office'**
   String get timelineRemoved;
 
   /// No description provided for @collectSameDayWarning.
   ///
   /// In en, this message translates to:
-  /// **'This invoice already has a payment today. The ERP takes one a day, so the office may need to decide on this one.'**
+  /// **'This loan already has a collection today. The office may need to decide on this one.'**
   String get collectSameDayWarning;
 
   /// No description provided for @customerAssignedToMe.
@@ -6449,13 +6449,13 @@ abstract class AppLocalizations {
   /// No description provided for @collectWhichInvoice.
   ///
   /// In en, this message translates to:
-  /// **'Which invoice'**
+  /// **'Which loan'**
   String get collectWhichInvoice;
 
   /// No description provided for @collectInvoiceCount.
   ///
   /// In en, this message translates to:
-  /// **'{count} open invoices for this customer — pick the right one'**
+  /// **'{count} active loans for this member — pick the right one'**
   String collectInvoiceCount(String count);
 
   /// No description provided for @customerRefresh.
@@ -6479,7 +6479,7 @@ abstract class AppLocalizations {
   /// No description provided for @customerRefreshBusy.
   ///
   /// In en, this message translates to:
-  /// **'The ERP is busy. Try again in a minute.'**
+  /// **'The server is busy. Try again in a minute.'**
   String get customerRefreshBusy;
 
   /// No description provided for @customerRefreshNotFound.
@@ -6863,7 +6863,7 @@ abstract class AppLocalizations {
   /// No description provided for @kindLabelA11y.
   ///
   /// In en, this message translates to:
-  /// **'Open invoices: {kinds}'**
+  /// **'Active loans: {kinds}'**
   String kindLabelA11y(String kinds);
 
   /// No description provided for @monthVisitWho.
@@ -8237,7 +8237,7 @@ abstract class AppLocalizations {
   /// No description provided for @returnedInvoicesNote.
   ///
   /// In en, this message translates to:
-  /// **'Returned in the ERP. Counted in no total and nothing can be collected on them.'**
+  /// **'Returned by the office. Counted in no total and nothing can be collected on them.'**
   String get returnedInvoicesNote;
 
   /// No description provided for @returnedInvoiceNoPayments.
@@ -8705,37 +8705,37 @@ abstract class AppLocalizations {
   /// No description provided for @freshPullUpdated.
   ///
   /// In en, this message translates to:
-  /// **'Updated from the ERP · {age}'**
+  /// **'Updated from the server · {age}'**
   String freshPullUpdated(String age);
 
   /// No description provided for @freshPullPartial.
   ///
   /// In en, this message translates to:
-  /// **'Partly updated from the ERP; the rest comes with the next sync'**
+  /// **'Partly updated from the server; the rest comes with the next sync'**
   String get freshPullPartial;
 
   /// No description provided for @freshPullRecent.
   ///
   /// In en, this message translates to:
-  /// **'ERP data is up to date · updated {age}'**
+  /// **'Data is up to date · updated {age}'**
   String freshPullRecent(String age);
 
   /// No description provided for @freshPullBusy.
   ///
   /// In en, this message translates to:
-  /// **'The ERP update is running, last update {age}'**
+  /// **'An update is running, last update {age}'**
   String freshPullBusy(String age);
 
   /// No description provided for @freshPullErpDown.
   ///
   /// In en, this message translates to:
-  /// **'The ERP didn\'t answer, last update {age}'**
+  /// **'The server didn\'t answer, last update {age}'**
   String freshPullErpDown(String age);
 
   /// No description provided for @freshPullErpDownNoTime.
   ///
   /// In en, this message translates to:
-  /// **'The ERP didn\'t answer. Showing the office\'s latest data.'**
+  /// **'The server didn\'t answer. Showing the latest data on the phone.'**
   String get freshPullErpDownNoTime;
 
   /// No description provided for @freshPullSynced.
@@ -8759,25 +8759,25 @@ abstract class AppLocalizations {
   /// No description provided for @homeErpUpdated.
   ///
   /// In en, this message translates to:
-  /// **'ERP update {age}'**
+  /// **'Updated {age}'**
   String homeErpUpdated(String age);
 
   /// No description provided for @homeErpUpdatedLabel.
   ///
   /// In en, this message translates to:
-  /// **'Last update from the ERP: {age}'**
+  /// **'Last update from the server: {age}'**
   String homeErpUpdatedLabel(String age);
 
   /// No description provided for @customerFreshErp.
   ///
   /// In en, this message translates to:
-  /// **'From the ERP · {age}'**
+  /// **'From the server · {age}'**
   String customerFreshErp(String age);
 
   /// No description provided for @customerFreshNotInErp.
   ///
   /// In en, this message translates to:
-  /// **'Not found in the ERP, last update {age}'**
+  /// **'Not found on the server, last update {age}'**
   String customerFreshNotInErp(String age);
 
   /// No description provided for @locationGateDutyTitle.
@@ -12387,7 +12387,7 @@ abstract class AppLocalizations {
   /// No description provided for @detailInvoiceNo.
   ///
   /// In en, this message translates to:
-  /// **'Invoice {no}'**
+  /// **'Loan {no}'**
   String detailInvoiceNo(String no);
 
   /// No description provided for @promiseOwnerIs.
@@ -12405,7 +12405,7 @@ abstract class AppLocalizations {
   /// No description provided for @promisePaidByErp.
   ///
   /// In en, this message translates to:
-  /// **'ERP payment {amount} on {date}'**
+  /// **'Paid {amount} on {date}'**
   String promisePaidByErp(String amount, String date);
 
   /// No description provided for @promiseCollectedBy.
@@ -12423,13 +12423,13 @@ abstract class AppLocalizations {
   /// No description provided for @promiseRegisteredBy.
   ///
   /// In en, this message translates to:
-  /// **'in the ERP by {name}'**
+  /// **'recorded by {name}'**
   String promiseRegisteredBy(String name);
 
   /// No description provided for @promisePendingInErp.
   ///
   /// In en, this message translates to:
-  /// **'pending in ERP'**
+  /// **'waiting to be posted'**
   String get promisePendingInErp;
 
   /// No description provided for @adminTargetsMonthly.
@@ -12609,7 +12609,7 @@ abstract class AppLocalizations {
   /// No description provided for @attOverrideStatusErp.
   ///
   /// In en, this message translates to:
-  /// **'Corrected in the ERP: {status}'**
+  /// **'Corrected by the office: {status}'**
   String attOverrideStatusErp(String status);
 
   /// No description provided for @adminStatsTitle.
@@ -12908,13 +12908,13 @@ abstract class AppLocalizations {
   /// No description provided for @addrErpLabel.
   ///
   /// In en, this message translates to:
-  /// **'ERP'**
+  /// **'Main'**
   String get addrErpLabel;
 
   /// No description provided for @addrErpLabelLong.
   ///
   /// In en, this message translates to:
-  /// **'ERP address'**
+  /// **'Main address'**
   String get addrErpLabelLong;
 
   /// No description provided for @addrSecondaryLabel.
@@ -13076,7 +13076,7 @@ abstract class AppLocalizations {
   /// No description provided for @addrAddNote.
   ///
   /// In en, this message translates to:
-  /// **'The ERP address stays as it is. Once added, changing or removing this address needs approval.'**
+  /// **'The main address stays as it is. Once added, changing or removing this address needs approval.'**
   String get addrAddNote;
 
   /// No description provided for @addrRequestEditTitle.

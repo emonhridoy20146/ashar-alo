@@ -15,7 +15,7 @@ import '../../../core/time/clock.dart';
 import '../../../core/ui/common.dart';
 import '../../../core/ui/refreshable.dart';
 import '../../../core/ui/money_text.dart';
-import '../../../core/ui/paper_kit.dart';
+import '../../../core/ui/paper.dart';
 import '../../../core/ui/status_badge.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../customers/customers.dart';

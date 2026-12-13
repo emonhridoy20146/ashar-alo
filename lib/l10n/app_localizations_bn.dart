@@ -534,7 +534,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get customersTitle => 'গ্রাহক';
 
   @override
-  String get customersSearch => 'নাম, কোড, মোবাইল বা ইনভয়েস নম্বর';
+  String get customersSearch => 'নাম, কোড, মোবাইল বা ঋণ নম্বর';
 
   @override
   String get filterAll => 'সব';
@@ -658,7 +658,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get statusQueued => 'ফোনে আছে';
 
   @override
-  String get statusSent => 'ইআরপি-তে অপেক্ষমাণ';
+  String get statusSent => 'অফিসে অপেক্ষমাণ';
 
   @override
   String get statusPosted => 'গৃহীত';
@@ -694,12 +694,12 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String detailAsOfErp(String time) {
-    return 'ইআরপি অনুযায়ী · $time';
+    return 'সার্ভার অনুযায়ী · $time';
   }
 
   @override
   String detailPendingField(String amount) {
-    return 'আপনার $amount ইআরপি-তে অপেক্ষমাণ';
+    return 'আপনার $amount অফিসে জমা হওয়ার অপেক্ষায়';
   }
 
   @override
@@ -2325,7 +2325,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get perfPosted => 'ইআরপি-তে জমা';
 
   @override
-  String get perfPendingErp => 'ইআরপি-তে অপেক্ষমাণ';
+  String get perfPendingErp => 'অফিসে অপেক্ষমাণ';
 
   @override
   String get perfVisitCredit => 'ভিজিট ক্রেডিট (আজ পর্যন্ত লক্ষ্যের তুলনায়)';
@@ -2707,10 +2707,10 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get planReturned => 'ইআরপি-তে ফেরত · আদায়যোগ্য নয়';
+  String get planReturned => 'অফিসে ফেরত · আদায়যোগ্য নয়';
 
   @override
-  String get planCancelled => 'ইআরপি-তে বাতিল · আদায়যোগ্য নয়';
+  String get planCancelled => 'অফিসে বাতিল · আদায়যোগ্য নয়';
 
   @override
   String get planFreqMonthly => 'মাসিক';
@@ -2779,7 +2779,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get planTotal => 'ইনভয়েস মোট';
+  String get planTotal => 'ঋণের মোট';
 
   @override
   String get planPaidSoFar => 'মোট পরিশোধ';
@@ -2793,7 +2793,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get phoneErpPrimary => 'ইআরপি';
+  String get phoneErpPrimary => 'অফিসের';
 
   @override
   String get phoneAdded => 'যোগকৃত';
@@ -2806,7 +2806,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get phoneAddHint =>
-      'একসাথে কয়েকটি নম্বর দিতে পারেন। ERP-র নম্বর আগের মতোই থাকবে।';
+      'একসাথে কয়েকটি নম্বর দিতে পারেন। অফিসের নম্বর আগের মতোই থাকবে।';
 
   @override
   String phoneNumberN(String n) {
@@ -2841,7 +2841,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get phoneKeptHere =>
-      'এই নম্বরগুলো ফিল্ড সিস্টেমে থাকে; ERP-তে পাঠানো হয় না।';
+      'এই নম্বরগুলো শুধু মাঠের কাজের জন্য; সদস্যের মূল তথ্যে বসে না।';
 
   @override
   String get phoneSave => 'নম্বর সংরক্ষণ';
@@ -3107,7 +3107,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get perfWorkHistory => 'দিন অনুযায়ী কাজের ইতিহাস';
 
   @override
-  String get workPosted => 'ERP-তে পোস্ট';
+  String get workPosted => 'অফিসে জমা';
 
   @override
   String get workPromises => 'প্রতিশ্রুতি';
@@ -3162,10 +3162,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get marksVisitNone => 'এ মাসে ভিজিট হয়নি';
 
   @override
-  String get marksPaid => 'এ মাসে ERP-তে টাকা জমা হয়েছে';
+  String get marksPaid => 'এ মাসে টাকা জমা হয়েছে';
 
   @override
-  String get marksPending => 'আদায় হয়েছে, ERP-তে অপেক্ষমাণ';
+  String get marksPending => 'আদায় হয়েছে, সিঙ্কের অপেক্ষায়';
 
   @override
   String get marksPaidNone => 'এ মাসে টাকা জমা হয়নি';
@@ -3197,7 +3197,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String monthPending(String amount) {
-    return 'ERP-তে অপেক্ষমাণ $amount';
+    return 'সিঙ্কের অপেক্ষায় $amount';
   }
 
   @override
@@ -3207,23 +3207,23 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String monthInvoices(String total, String open) {
-    return 'ইনভয়েস $totalটি · বাকি আছে $openটি';
+    return 'ঋণ $totalটি · বাকি আছে $openটি';
   }
 
   @override
   String planRolledHidden(String n) {
-    return 'ইআরপি-তে $nটি অপরিশোধিত কিস্তি পরের কিস্তিতে সরানো হয়েছে, তাই দেখানো হচ্ছে না';
+    return '$nটি অপরিশোধিত কিস্তি পরের কিস্তিতে সরানো হয়েছে, তাই দেখানো হচ্ছে না';
   }
 
   @override
   String get detailDirections => 'যাওয়ার পথ';
 
   @override
-  String get detailNoAddress => 'ERP তে ঠিকানা নেই';
+  String get detailNoAddress => 'ঠিকানা নেই';
 
   @override
   String erpRiskBadge(String grade) {
-    return 'ইআরপি গ্রেড $grade';
+    return 'ঝুঁকি গ্রেড $grade';
   }
 
   @override
@@ -3269,11 +3269,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get timelineAdvance => 'অগ্রিম';
 
   @override
-  String get timelineRemoved => 'ইআরপি থেকে মুছে ফেলা';
+  String get timelineRemoved => 'অফিস থেকে মুছে ফেলা';
 
   @override
   String get collectSameDayWarning =>
-      'এই ইনভয়েসে আজ আগেই একটি পেমেন্ট আছে। ইআরপি দিনে একটিই নেয়, তাই অফিসকে সিদ্ধান্ত নিতে হতে পারে।';
+      'এই ঋণে আজ আগেই একটি আদায় আছে। অফিসকে সিদ্ধান্ত নিতে হতে পারে।';
 
   @override
   String get customerAssignedToMe => 'আপনার গ্রাহক';
@@ -3660,11 +3660,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get depositAgain => 'আবার জমা দিন';
 
   @override
-  String get collectWhichInvoice => 'কোন ইনভয়েসের টাকা';
+  String get collectWhichInvoice => 'কোন ঋণের টাকা';
 
   @override
   String collectInvoiceCount(String count) {
-    return 'এই গ্রাহকের $countটি খোলা ইনভয়েস — সঠিকটি বেছে নিন';
+    return 'এই সদস্যের $countটি চালু ঋণ — সঠিকটি বেছে নিন';
   }
 
   @override
@@ -3679,7 +3679,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get customerRefreshBusy =>
-      'ইআরপি এখন ব্যস্ত। এক মিনিট পরে আবার চেষ্টা করুন।';
+      'সার্ভার এখন ব্যস্ত। এক মিনিট পরে আবার চেষ্টা করুন।';
 
   @override
   String get customerRefreshNotFound =>
@@ -3901,7 +3901,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String kindLabelA11y(String kinds) {
-    return 'খোলা ইনভয়েস: $kinds';
+    return 'চালু ঋণ: $kinds';
   }
 
   @override
@@ -4673,7 +4673,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get returnedInvoicesNote =>
-      'ইআরপি-তে ফেরত। কোনো হিসাবে ধরা হয় না, আদায়ও নেওয়া যায় না।';
+      'অফিসে ফেরত। কোনো হিসাবে ধরা হয় না, আদায়ও নেওয়া যায় না।';
 
   @override
   String get returnedInvoiceNoPayments => 'এই চালানে কোনো জমা নেই';
@@ -4981,31 +4981,31 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String freshPullUpdated(String age) {
-    return 'ERP থেকে আপডেট হয়েছে · $age';
+    return 'সার্ভার থেকে আপডেট হয়েছে · $age';
   }
 
   @override
   String get freshPullPartial =>
-      'ERP থেকে কিছু আপডেট হয়েছে, বাকিটা পরের সিঙ্কে আসবে';
+      'সার্ভার থেকে কিছু আপডেট হয়েছে, বাকিটা পরের সিঙ্কে আসবে';
 
   @override
   String freshPullRecent(String age) {
-    return 'ERP-র তথ্য হালনাগাদ আছে · আপডেট $age';
+    return 'তথ্য হালনাগাদ আছে · আপডেট $age';
   }
 
   @override
   String freshPullBusy(String age) {
-    return 'ERP আপডেট চলছে, শেষ আপডেট $age';
+    return 'আপডেট চলছে, শেষ আপডেট $age';
   }
 
   @override
   String freshPullErpDown(String age) {
-    return 'ERP সাড়া দেয়নি, শেষ আপডেট $age';
+    return 'সার্ভার সাড়া দেয়নি, শেষ আপডেট $age';
   }
 
   @override
   String get freshPullErpDownNoTime =>
-      'ERP সাড়া দেয়নি। অফিসের সর্বশেষ তথ্য দেখানো হচ্ছে।';
+      'সার্ভার সাড়া দেয়নি। ফোনে থাকা সর্বশেষ তথ্য দেখানো হচ্ছে।';
 
   @override
   String get freshPullSynced => 'সার্ভারের সাথে সিঙ্ক হয়েছে';
@@ -5020,22 +5020,22 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String homeErpUpdated(String age) {
-    return 'ERP আপডেট $age';
+    return 'আপডেট $age';
   }
 
   @override
   String homeErpUpdatedLabel(String age) {
-    return 'ERP থেকে শেষ আপডেট: $age';
+    return 'সার্ভার থেকে শেষ আপডেট: $age';
   }
 
   @override
   String customerFreshErp(String age) {
-    return 'ERP থেকে · $age';
+    return 'সার্ভার থেকে · $age';
   }
 
   @override
   String customerFreshNotInErp(String age) {
-    return 'ERP-তে পাওয়া যায়নি, শেষ আপডেট $age';
+    return 'সার্ভারে পাওয়া যায়নি, শেষ আপডেট $age';
   }
 
   @override
@@ -7077,7 +7077,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String detailInvoiceNo(String no) {
-    return 'ইনভয়েস $no';
+    return 'ঋণ $no';
   }
 
   @override
@@ -7092,7 +7092,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String promisePaidByErp(String amount, String date) {
-    return 'ERP তে $date এ $amount জমা';
+    return '$date এ $amount জমা';
   }
 
   @override
@@ -7105,11 +7105,11 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String promiseRegisteredBy(String name) {
-    return 'ERP তে তুলেছেন $name';
+    return 'অফিসে তুলেছেন $name';
   }
 
   @override
-  String get promisePendingInErp => 'ERP তে বাকি';
+  String get promisePendingInErp => 'জমার অপেক্ষায়';
 
   @override
   String get adminTargetsMonthly => 'মাসিক (ERP)';
@@ -7221,7 +7221,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String attOverrideStatusErp(String status) {
-    return 'ERP তে সংশোধন করা হয়েছে: $status';
+    return 'অফিস সংশোধন করেছে: $status';
   }
 
   @override
@@ -7391,10 +7391,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get adminStatsPinSet => 'সরাসরি বসানো';
 
   @override
-  String get addrErpLabel => 'ERP';
+  String get addrErpLabel => 'মূল';
 
   @override
-  String get addrErpLabelLong => 'ERP ঠিকানা';
+  String get addrErpLabelLong => 'মূল ঠিকানা';
 
   @override
   String get addrSecondaryLabel => 'দ্বিতীয় ঠিকানা';
@@ -7491,7 +7491,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get addrAddNote =>
-      'ERP-র ঠিকানা যেমন আছে তেমনই থাকবে। একবার যোগ করলে এই ঠিকানা পরিবর্তন বা মুছতে অনুমোদন লাগবে।';
+      'মূল ঠিকানা যেমন আছে তেমনই থাকবে। একবার যোগ করলে এই ঠিকানা পরিবর্তন বা মুছতে অনুমোদন লাগবে।';
 
   @override
   String get addrRequestEditTitle => 'দ্বিতীয় ঠিকানা পরিবর্তনের অনুরোধ';

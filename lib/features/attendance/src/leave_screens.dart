@@ -13,10 +13,9 @@ import '../../../core/ui/busy.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/ui/common.dart';
 import '../../../core/ui/status_badge.dart';
-import '../../../core/ui/paper.dart' show LedgerRow, LedgerRows;
+import '../../../core/ui/paper.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/auth.dart';
-import 'att_ui.dart';
 import 'leave_data.dart';
 
 String leaveTypeLabel(AppLocalizations l, LeaveType t) => switch (t) {
@@ -84,7 +83,7 @@ class LeaveScreen extends ConsumerWidget {
           padding: const EdgeInsets.only(bottom: Space.s32),
           children: [
             PageHead(kicker: l.attHubTitle, title: l.leaveTitle),
-            if (res.isLoading && data == null) const RowSkeletons(),
+            if (res.isLoading && data == null) const LedgerSkeleton(),
             if (data?.error != null)
               Padding(
                 padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s12),
@@ -461,7 +460,7 @@ class _WorkCalendarScreenState extends ConsumerState<WorkCalendarScreen> {
                 padding: side.copyWith(bottom: Space.s12),
                 child: InfoBanner(icon: AloIcons.cloud_off_rounded, tone: BannerTone.warning, text: cachedAt != null ? l.leaveCachedAt(f.dateTime(cachedAt)) : l.leaveNeedsInternet),
               ),
-            if (res.isLoading && data == null) const RowSkeletons(rows: 4),
+            if (res.isLoading && data == null) const LedgerSkeleton(rows: 4),
             // My shift: the hours as the figure, between an ink rule and a hairline. Not a card.
             if (shift != null)
               Padding(

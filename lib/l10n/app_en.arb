@@ -291,7 +291,7 @@
     }
   },
   "customersTitle": "Customers",
-  "customersSearch": "Name, code, mobile or invoice no.",
+  "customersSearch": "Name, code, mobile or loan no.",
   "filterAll": "All",
   "filterDueToday": "Due today",
   "filterOverdue": "Overdue",
@@ -357,7 +357,7 @@
   "statusPending": "Pending",
   "statusMock": "Fake GPS",
   "statusQueued": "On phone",
-  "statusSent": "Waiting for ERP",
+  "statusSent": "Waiting at the office",
   "statusPosted": "Recorded",
   "statusConflict": "Manager is reviewing",
   "statusRejected": "Not accepted",
@@ -371,7 +371,7 @@
     "placeholders": { "name": { "type": "String" } }
   },
   "detailOutstanding": "Total outstanding",
-  "detailAsOfErp": "As per ERP · {time}",
+  "detailAsOfErp": "As per the server · {time}",
   "@detailAsOfErp": {
     "placeholders": {
       "time": {
@@ -379,7 +379,7 @@
       }
     }
   },
-  "detailPendingField": "Your {amount} is waiting to post in ERP",
+  "detailPendingField": "Your {amount} is waiting to be posted by the office",
   "@detailPendingField": {
     "placeholders": {
       "amount": {
@@ -1339,7 +1339,7 @@
     }
   },
   "perfPosted": "Posted in ERP",
-  "perfPendingErp": "Pending in ERP",
+  "perfPendingErp": "Pending at the office",
   "perfVisitCredit": "Visit credit (against target to date)",
   "perfSoloVisits": "Single visits",
   "perfCoWorkVisits": "Co-work visits",
@@ -1607,8 +1607,8 @@
       }
     }
   },
-  "planReturned": "Returned in the ERP · not collectable",
-  "planCancelled": "Cancelled in the ERP · not collectable",
+  "planReturned": "Returned by the office · not collectable",
+  "planCancelled": "Cancelled by the office · not collectable",
   "planFreqMonthly": "Monthly",
   "planFreqWeekly": "Weekly",
   "planFreqDaily": "Daily",
@@ -1671,7 +1671,7 @@
       "left": { "type": "String" }
     }
   },
-  "planTotal": "Invoice total",
+  "planTotal": "Loan total",
   "planPaidSoFar": "Paid so far",
   "planLeft": "Outstanding",
   "planRemainingInstallments": "{n} remaining",
@@ -1680,11 +1680,11 @@
       "n": { "type": "String" }
     }
   },
-  "phoneErpPrimary": "ERP",
+  "phoneErpPrimary": "Office",
   "phoneAdded": "Added",
   "phoneAddNumber": "Add number",
   "phoneAddTitle": "Add phone numbers",
-  "phoneAddHint": "You can add several numbers at once. The ERP number stays as it is.",
+  "phoneAddHint": "You can add several numbers at once. The office's number stays as it is.",
   "phoneNumberN": "Number {n}",
   "@phoneNumberN": {
     "placeholders": {
@@ -1704,7 +1704,7 @@
   "phoneErrDuplicate": "The customer already has this number",
   "phoneErrRepeated": "This number is typed twice",
   "phoneErrEmpty": "Type at least one number",
-  "phoneKeptHere": "These numbers stay in the field system. They are not sent to the ERP.",
+  "phoneKeptHere": "These numbers are for field work only; they do not change the member's main record.",
   "phoneSave": "Save numbers",
   "phoneSavedN": "Numbers added: {n}",
   "@phoneSavedN": {
@@ -1845,7 +1845,7 @@
   "attTilePending": "Not given yet",
   "attTileDone": "Given",
   "perfWorkHistory": "Work of each day",
-  "workPosted": "Posted in ERP",
+  "workPosted": "Posted by the office",
   "workPromises": "Promises",
   "workEmptyTitle": "No work recorded on this day",
   "workTabMine": "My work",
@@ -1867,8 +1867,8 @@
   "marksVisitToday": "Visited today",
   "marksVisitMonth": "Visited this month",
   "marksVisitNone": "Not visited this month",
-  "marksPaid": "Money in the ERP this month",
-  "marksPending": "Collected, pending in ERP",
+  "marksPaid": "Paid this month",
+  "marksPending": "Collected, waiting to sync",
   "marksPaidNone": "Nothing paid this month",
   "marksPromiseOpen": "Has an open promise",
   "marksPromiseNone": "No open promise",
@@ -1887,7 +1887,7 @@
       "amount": { "type": "String" }
     }
   },
-  "monthPending": "Pending in ERP: {amount}",
+  "monthPending": "Waiting to sync: {amount}",
   "@monthPending": {
     "placeholders": {
       "amount": { "type": "String" }
@@ -1899,14 +1899,14 @@
       "date": { "type": "String" }
     }
   },
-  "monthInvoices": "Invoices: {total} · with a balance: {open}",
+  "monthInvoices": "Loans: {total} · with a balance: {open}",
   "@monthInvoices": {
     "placeholders": {
       "total": { "type": "String" },
       "open": { "type": "String" }
     }
   },
-  "planRolledHidden": "{n} unpaid installments were moved to a later one in the ERP and are hidden",
+  "planRolledHidden": "{n} unpaid instalments were moved to a later one and are hidden",
   "@planRolledHidden": {
     "placeholders": {
       "n": {
@@ -1915,8 +1915,8 @@
     }
   },
   "detailDirections": "Directions",
-  "detailNoAddress": "No address in the ERP",
-  "erpRiskBadge": "ERP grade {grade}",
+  "detailNoAddress": "No address",
+  "erpRiskBadge": "Risk grade {grade}",
   "@erpRiskBadge": {
     "placeholders": {
       "grade": {
@@ -1951,8 +1951,8 @@
   "timelinePinPending": "Customer pin proposed · waiting for approval",
   "timelinePinRejected": "Customer pin not approved",
   "timelineAdvance": "advance",
-  "timelineRemoved": "removed in the ERP",
-  "collectSameDayWarning": "This invoice already has a payment today. The ERP takes one a day, so the office may need to decide on this one.",
+  "timelineRemoved": "removed by the office",
+  "collectSameDayWarning": "This loan already has a collection today. The office may need to decide on this one.",
   "customerAssignedToMe": "Your customer",
   "customerUnassigned": "Not assigned to anyone",
   "customerAssignedTo": "{name}'s customer",
@@ -2181,13 +2181,13 @@
   },
   "depositFailedBack": "The collections are back in your hand and can be changed. Deposit again.",
   "depositAgain": "Deposit again",
-  "collectWhichInvoice": "Which invoice",
-  "collectInvoiceCount": "{count} open invoices for this customer — pick the right one",
+  "collectWhichInvoice": "Which loan",
+  "collectInvoiceCount": "{count} active loans for this member — pick the right one",
   "@collectInvoiceCount": {"placeholders": {"count": {"type": "String"}}},
   "customerRefresh": "Reload from server",
   "customerRefreshDone": "Updated from the server",
   "customerRefreshOffline": "Needs internet. Showing the data saved on this phone.",
-  "customerRefreshBusy": "The ERP is busy. Try again in a minute.",
+  "customerRefreshBusy": "The server is busy. Try again in a minute.",
   "customerRefreshNotFound": "The server no longer has this customer for you. The data on this phone is kept.",
   "customerRefreshDenied": "You don't have permission to reload this customer.",
   "customerRefreshFailed": "Couldn't reload. Showing the saved data. Code: {code}",
@@ -2296,7 +2296,7 @@
   "@kindCreditCount": {
     "placeholders": { "n": { "type": "String" } }
   },
-  "kindLabelA11y": "Open invoices: {kinds}",
+  "kindLabelA11y": "Active loans: {kinds}",
   "@kindLabelA11y": {
     "placeholders": { "kinds": { "type": "String" } }
   },
@@ -2616,7 +2616,7 @@
   "returnedCustomerMark": "Returned product customer",
   "returnedCustomerOnlyA11y": "Returned product customer, every invoice returned, cannot be opened",
   "returnedInvoicesTitle": "Returned invoices",
-  "returnedInvoicesNote": "Returned in the ERP. Counted in no total and nothing can be collected on them.",
+  "returnedInvoicesNote": "Returned by the office. Counted in no total and nothing can be collected on them.",
   "returnedInvoiceNoPayments": "No payments on this invoice",
   "returnedPaymentsTitle": "Payments ({count})",
   "returnedPaymentMark": "Payment to a returned invoice · not counted",
@@ -2764,27 +2764,27 @@
   "@erpAgeHours": {"placeholders": {"n": {"type": "String"}}},
   "erpAgeDays": "{n} days ago",
   "@erpAgeDays": {"placeholders": {"n": {"type": "String"}}},
-  "freshPullUpdated": "Updated from the ERP · {age}",
+  "freshPullUpdated": "Updated from the server · {age}",
   "@freshPullUpdated": {"placeholders": {"age": {"type": "String"}}},
-  "freshPullPartial": "Partly updated from the ERP; the rest comes with the next sync",
-  "freshPullRecent": "ERP data is up to date · updated {age}",
+  "freshPullPartial": "Partly updated from the server; the rest comes with the next sync",
+  "freshPullRecent": "Data is up to date · updated {age}",
   "@freshPullRecent": {"placeholders": {"age": {"type": "String"}}},
-  "freshPullBusy": "The ERP update is running, last update {age}",
+  "freshPullBusy": "An update is running, last update {age}",
   "@freshPullBusy": {"placeholders": {"age": {"type": "String"}}},
-  "freshPullErpDown": "The ERP didn't answer, last update {age}",
+  "freshPullErpDown": "The server didn't answer, last update {age}",
   "@freshPullErpDown": {"placeholders": {"age": {"type": "String"}}},
-  "freshPullErpDownNoTime": "The ERP didn't answer. Showing the office's latest data.",
+  "freshPullErpDownNoTime": "The server didn't answer. Showing the latest data on the phone.",
   "freshPullSynced": "Synced with the server",
   "freshPullOffline": "No internet. Showing the data saved on this phone.",
   "freshPullFailed": "Couldn't sync. Showing the saved data. Code: {code}",
   "@freshPullFailed": {"placeholders": {"code": {"type": "String"}}},
-  "homeErpUpdated": "ERP update {age}",
+  "homeErpUpdated": "Updated {age}",
   "@homeErpUpdated": {"placeholders": {"age": {"type": "String"}}},
-  "homeErpUpdatedLabel": "Last update from the ERP: {age}",
+  "homeErpUpdatedLabel": "Last update from the server: {age}",
   "@homeErpUpdatedLabel": {"placeholders": {"age": {"type": "String"}}},
-  "customerFreshErp": "From the ERP · {age}",
+  "customerFreshErp": "From the server · {age}",
   "@customerFreshErp": {"placeholders": {"age": {"type": "String"}}},
-  "customerFreshNotInErp": "Not found in the ERP, last update {age}",
+  "customerFreshNotInErp": "Not found on the server, last update {age}",
   "@customerFreshNotInErp": {"placeholders": {"age": {"type": "String"}}},
   "locationGateDutyTitle": "Location is needed for duty",
   "locationGateDutyBody": "Your work is recorded with your location, also while the app is closed. Do the steps below; the app opens again by itself.",
@@ -3482,20 +3482,20 @@
   "adminBrokenTruncated": "Only the 500 largest are shown.",
   "promiseByMe": "Me",
   "detailInvoices": "Invoice",
-  "detailInvoiceNo": "Invoice {no}",
+  "detailInvoiceNo": "Loan {no}",
   "@detailInvoiceNo": {"placeholders": {"no": {"type": "String"}}},
   "promiseOwnerIs": "customer of {name}",
   "@promiseOwnerIs": {"placeholders": {"name": {"type": "String"}}},
   "promisePaidByCollection": "Paid {amount} on {date}, collected by {name}",
   "@promisePaidByCollection": {"placeholders": {"amount": {"type": "String"}, "date": {"type": "String"}, "name": {"type": "String"}}},
-  "promisePaidByErp": "ERP payment {amount} on {date}",
+  "promisePaidByErp": "Paid {amount} on {date}",
   "@promisePaidByErp": {"placeholders": {"amount": {"type": "String"}, "date": {"type": "String"}}},
   "promiseCollectedBy": "collected by {name}",
   "@promiseCollectedBy": {"placeholders": {"name": {"type": "String"}}},
   "promisePaidAtOffice": "paid at the office",
-  "promiseRegisteredBy": "in the ERP by {name}",
+  "promiseRegisteredBy": "recorded by {name}",
   "@promiseRegisteredBy": {"placeholders": {"name": {"type": "String"}}},
-  "promisePendingInErp": "pending in ERP",
+  "promisePendingInErp": "waiting to be posted",
   "adminTargetsMonthly": "Monthly (ERP)",
   "adminTargetsDaily": "Daily (field)",
   "adminPaceAhead": "Ahead",
@@ -3534,7 +3534,7 @@
   "adminErpSource": "ERP: {name}",
   "@adminErpSource": {"placeholders": {"name": {"type": "String"}}},
   "adminErpCorrectionTitle": "Corrected in the ERP",
-  "attOverrideStatusErp": "Corrected in the ERP: {status}",
+  "attOverrideStatusErp": "Corrected by the office: {status}",
   "@attOverrideStatusErp": {"placeholders": {"status": {"type": "String"}}},
   "adminStatsTitle": "Work and ranking",
   "adminStatsDay": "Day",
@@ -3592,8 +3592,8 @@
   "adminStatsPinRejected": "Rejected",
   "adminStatsPinAuto": "Applied automatically",
   "adminStatsPinSet": "Set directly",
-  "addrErpLabel": "ERP",
-  "addrErpLabelLong": "ERP address",
+  "addrErpLabel": "Main",
+  "addrErpLabelLong": "Main address",
   "addrSecondaryLabel": "Second address",
   "addrAddedBy": "Added by {who}",
   "@addrAddedBy": {"placeholders": {"who": {"type": "String"}}},
@@ -3627,7 +3627,7 @@
   "@addrErrReasonLong": {"placeholders": {"max": {"type": "String"}}},
   "addrSendRequest": "Send request",
   "addrAddTitle": "Add a second address",
-  "addrAddNote": "The ERP address stays as it is. Once added, changing or removing this address needs approval.",
+  "addrAddNote": "The main address stays as it is. Once added, changing or removing this address needs approval.",
   "addrRequestEditTitle": "Ask to change the second address",
   "addrRequestRemoveTitle": "Ask to remove the second address",
   "addrRequestNote": "The current address stays until a manager decides. Works without internet; it is sent when you are online.",

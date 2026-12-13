@@ -1,6 +1,10 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Changed — one shared page kit; no more ERP or invoice words on screen
+- `lib/core/ui/paper.dart` is the one kit of design v2 pages: `paperAppBar`, `PageHead` (kicker, title, optional sentence, trailing), `LedgerRow` / `LedgerRule` / `LedgerRows`, `LedgerSkeleton`, `FigureStrip` (+ `Figure.text`, `closed`, `compact`), `MarginNote`, the map surfaces. The three copies made during the redesign (`paper_kit.dart`, `attendance/src/att_ui.dart`, the member page's own strip) and the private page heads of notices, notifications and alerts are gone.
+- 45 Bangla and English strings left over from the Howlader app said "ERP" or "invoice". Ashar Alo has no ERP: they now say ঋণ (loan), অফিস (office) or সার্ভার (server), e.g. "কোন ঋণের টাকা", "সার্ভার অনুযায়ী · …", "আদায় হয়েছে, সিঙ্কের অপেক্ষায়". Only the words changed; four flow tests now look for the new words.
+
 ### Changed — design v2: member list and member page as a passbook
 - Member list: count as kicker, large title, a "তালিকা | ম্যাপ" switch (the map is no longer a dock tab), search, chips, a ruled head with sort, rows on the paper, row skeletons while loading.
 - Member page: code as kicker, name, father's name, samity, stamps; the outstanding as the display figure with its sync line and the unsynced line in `pending` colour; instalment / arrears on a ruled strip; tag, runaway and promise notes in the margin; sections (month, contact & address, guarantor, loans, returned, timeline) under ledger column heads. Loans are passbook pages (number in mono, receivable / collected / outstanding strip, instalment lines as rows). The action bar floats like the dock; Collect is the marigold pill.
@@ -8,7 +12,7 @@ All notable changes. Format: Keep a Changelog. Contract version = field-api `doc
 
 ### Changed — design v2, step 3 "office": office hub and lists, promises, visit, note, map chrome, pin, today's work (ADR-MF-020)
 Presentation only: no provider, route, permission, API call, sync handler or domain rule changed; every key and user-visible string that tests use is kept; no new strings.
-- **New shared pieces (`lib/core/ui/paper_kit.dart`):** `PageHead` (kicker + Anek title on the paper), `paperAppBar` (back arrow and actions only), `LedgerSkeleton` (loading rows), `FigureStrip` (ruled figures, replaces KPI grids), `PaperRoundButton` (round paper button with the `dock` shadow, for maps), `PaperPlate` and `MapFootSheet` (paper over / under a map).
+- **New shared pieces (now in `lib/core/ui/paper.dart`):** `PageHead` (kicker + Anek title on the paper), `paperAppBar` (back arrow and actions only), `LedgerSkeleton` (loading rows), `FigureStrip` (ruled figures, replaces KPI grids), `PaperRoundButton` (round paper button with the `dock` shadow, for maps), `PaperPlate` and `MapFootSheet` (paper over / under a map).
 - **Office hub (`/admin`):** today's collection as the one large figure, outstanding and active loans on a ruled figure strip, broken promises / pins waiting / conflicts as ledger rows with the number in its column, the "as of" line, then the lists as plain rows. No card grid. Offline / not allowed / failed are notices (retry as a pill; none for 403).
 - **Office lists (inbox, on duty, broken promises, pin approvals):** kicker "অ্যাডমিন · N" and title, ledger rows ruled off on the paper with a toned mark, amount right-aligned; pin approvals show reject / approve as two pills.
 - **Promises:** the screen opens with the day and the title on the paper, tabs under it, rows directly on the paper; the promise sheet has the member as kicker, labels above the fields and the save pill at the foot; history is ledger rows (day left, amount right, status stamp); the Home broken list is a ruled group, not a card.

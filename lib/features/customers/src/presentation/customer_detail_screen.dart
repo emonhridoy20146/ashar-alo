@@ -43,6 +43,7 @@ import 'bad_tag_frame.dart';
 import 'invoice_kind_label.dart';
 import 'secondary_address_ui.dart';
 import 'returned_mark.dart';
+import '../../../../core/ui/paper.dart';
 
 Future<void> launchCall(String phone) => launchUrl(Uri(scheme: 'tel', path: phone));
 
@@ -443,10 +444,10 @@ class _Header extends ConsumerWidget {
           ],
           if (customer.overdueAmount > 0 || customer.installment != null) ...[
             const SizedBox(height: Space.s12),
-            FigureStrip(cells: [
-              if (customer.installment != null) FigureCell(label: l.detailInstallment, value: f.money(customer.installment!)),
+            FigureStrip(closed: true, compact: true, figures: [
+              if (customer.installment != null) Figure.text(label: l.detailInstallment, value: f.money(customer.installment!)),
               if (customer.overdueAmount > 0)
-                FigureCell(label: l.statusOverdue, value: f.money(customer.overdueAmount), color: context.statusColors.of(AppStatus.overdue).fg),
+                Figure.text(label: l.statusOverdue, value: f.money(customer.overdueAmount), color: context.statusColors.of(AppStatus.overdue).fg),
             ]),
           ],
         ],
@@ -952,10 +953,10 @@ class _Plans extends ConsumerWidget {
                     ],
                     const SizedBox(height: Space.s12),
                     // Receivable · collected · outstanding, on the ruled totals line.
-                    FigureStrip(cells: [
-                      FigureCell(label: l.planTotal, value: f.money(p.plan.totalPayablePoisha)),
-                      FigureCell(label: l.planPaidSoFar, value: f.money(p.plan.paidPoisha)),
-                      FigureCell(
+                    FigureStrip(closed: true, compact: true, figures: [
+                      Figure.text(label: l.planTotal, value: f.money(p.plan.totalPayablePoisha)),
+                      Figure.text(label: l.planPaidSoFar, value: f.money(p.plan.paidPoisha)),
+                      Figure.text(
                         label: l.planLeft,
                         value: f.money(p.plan.outstandingPoisha),
                         color: p.plan.outstandingPoisha > 0 && !p.closedInErp ? cs.error : null,

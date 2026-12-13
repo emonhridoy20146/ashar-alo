@@ -42,7 +42,7 @@ class MeScreen extends ConsumerWidget {
       body: PullToRefresh(
         child: CustomScrollView(physics: const AlwaysScrollableScrollPhysics(), slivers: [
           SliverToBoxAdapter(
-            child: PageHeader(
+            child: PageHead(
               kicker: ref.watch(fmtProvider).date(ref.watch(clockProvider).businessDate(), withYear: true),
               title: l.navMore,
               padding: const EdgeInsets.fromLTRB(Space.screen, Space.s12, Space.screen, Space.s20),
@@ -326,7 +326,7 @@ class SettingsScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.only(bottom: Space.s48),
         children: [
-          PageHeader(kicker: l.navMore, title: l.settingsTitle, padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, 0)),
+          PageHead(kicker: l.navMore, title: l.settingsTitle, padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, 0)),
           for (final (title, rows) in sections)
             if (rows.isNotEmpty) ...[
               SectionHeader(title),

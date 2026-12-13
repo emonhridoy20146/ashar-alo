@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../core/ui/dashed_border.dart';
 
@@ -28,57 +27,6 @@ class PassbookHead extends StatelessWidget {
         if (trailing != null) ...[const SizedBox(width: Space.s12), trailing!],
       ]),
     );
-  }
-}
-
-/// One figure of a [FigureStrip]: a small label over a tabular value.
-class FigureCell {
-  const FigureCell({required this.label, required this.value, this.color});
-  final String label;
-  final String value;
-
-  /// Colour of the value (e.g. the arrears tone); the ink by default.
-  final Color? color;
-}
-
-/// Two or three figures on one ruled line, divided by vertical rules (design guide §2.6 `FigureStrip`): an ink rule
-/// above, a hairline below, like the totals line of a ledger page.
-class FigureStrip extends StatelessWidget {
-  const FigureStrip({super.key, required this.cells, this.strong = true});
-  final List<FigureCell> cells;
-
-  /// Draw the upper rule in ink (the totals line); a hairline otherwise.
-  final bool strong;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = Theme.of(context).textTheme;
-    final cs = Theme.of(context).colorScheme;
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
-      Container(height: strong ? 1.5 : 1, color: strong ? cs.onSurface : cs.outlineVariant),
-      IntrinsicHeight(
-        child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          for (var i = 0; i < cells.length; i++) ...[
-            if (i > 0) VerticalDivider(width: 1, color: cs.outlineVariant),
-            Expanded(
-              child: Padding(
-                padding: EdgeInsets.fromLTRB(i == 0 ? 0 : Space.s8, Space.s8, Space.s8, Space.s8),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(cells[i].label, style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant), maxLines: 2, overflow: TextOverflow.ellipsis),
-                  const SizedBox(height: Space.s2),
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: AlignmentDirectional.centerStart,
-                    child: Text(cells[i].value, style: AppTheme.tabular(t.titleMedium!).copyWith(color: cells[i].color), maxLines: 1),
-                  ),
-                ]),
-              ),
-            ),
-          ],
-        ]),
-      ),
-      Container(height: 1, color: cs.outlineVariant),
-    ]);
   }
 }
 

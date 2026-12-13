@@ -535,7 +535,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get customersTitle => 'Customers';
 
   @override
-  String get customersSearch => 'Name, code, mobile or invoice no.';
+  String get customersSearch => 'Name, code, mobile or loan no.';
 
   @override
   String get filterAll => 'All';
@@ -659,7 +659,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusQueued => 'On phone';
 
   @override
-  String get statusSent => 'Waiting for ERP';
+  String get statusSent => 'Waiting at the office';
 
   @override
   String get statusPosted => 'Recorded';
@@ -695,12 +695,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String detailAsOfErp(String time) {
-    return 'As per ERP · $time';
+    return 'As per the server · $time';
   }
 
   @override
   String detailPendingField(String amount) {
-    return 'Your $amount is waiting to post in ERP';
+    return 'Your $amount is waiting to be posted by the office';
   }
 
   @override
@@ -2331,7 +2331,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get perfPosted => 'Posted in ERP';
 
   @override
-  String get perfPendingErp => 'Pending in ERP';
+  String get perfPendingErp => 'Pending at the office';
 
   @override
   String get perfVisitCredit => 'Visit credit (against target to date)';
@@ -2716,10 +2716,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get planReturned => 'Returned in the ERP · not collectable';
+  String get planReturned => 'Returned by the office · not collectable';
 
   @override
-  String get planCancelled => 'Cancelled in the ERP · not collectable';
+  String get planCancelled => 'Cancelled by the office · not collectable';
 
   @override
   String get planFreqMonthly => 'Monthly';
@@ -2788,7 +2788,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get planTotal => 'Invoice total';
+  String get planTotal => 'Loan total';
 
   @override
   String get planPaidSoFar => 'Paid so far';
@@ -2802,7 +2802,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get phoneErpPrimary => 'ERP';
+  String get phoneErpPrimary => 'Office';
 
   @override
   String get phoneAdded => 'Added';
@@ -2815,7 +2815,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get phoneAddHint =>
-      'You can add several numbers at once. The ERP number stays as it is.';
+      'You can add several numbers at once. The office\'s number stays as it is.';
 
   @override
   String phoneNumberN(String n) {
@@ -2851,7 +2851,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get phoneKeptHere =>
-      'These numbers stay in the field system. They are not sent to the ERP.';
+      'These numbers are for field work only; they do not change the member\'s main record.';
 
   @override
   String get phoneSave => 'Save numbers';
@@ -3120,7 +3120,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get perfWorkHistory => 'Work of each day';
 
   @override
-  String get workPosted => 'Posted in ERP';
+  String get workPosted => 'Posted by the office';
 
   @override
   String get workPromises => 'Promises';
@@ -3175,10 +3175,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get marksVisitNone => 'Not visited this month';
 
   @override
-  String get marksPaid => 'Money in the ERP this month';
+  String get marksPaid => 'Paid this month';
 
   @override
-  String get marksPending => 'Collected, pending in ERP';
+  String get marksPending => 'Collected, waiting to sync';
 
   @override
   String get marksPaidNone => 'Nothing paid this month';
@@ -3210,7 +3210,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String monthPending(String amount) {
-    return 'Pending in ERP: $amount';
+    return 'Waiting to sync: $amount';
   }
 
   @override
@@ -3220,23 +3220,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String monthInvoices(String total, String open) {
-    return 'Invoices: $total · with a balance: $open';
+    return 'Loans: $total · with a balance: $open';
   }
 
   @override
   String planRolledHidden(String n) {
-    return '$n unpaid installments were moved to a later one in the ERP and are hidden';
+    return '$n unpaid instalments were moved to a later one and are hidden';
   }
 
   @override
   String get detailDirections => 'Directions';
 
   @override
-  String get detailNoAddress => 'No address in the ERP';
+  String get detailNoAddress => 'No address';
 
   @override
   String erpRiskBadge(String grade) {
-    return 'ERP grade $grade';
+    return 'Risk grade $grade';
   }
 
   @override
@@ -3282,11 +3282,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get timelineAdvance => 'advance';
 
   @override
-  String get timelineRemoved => 'removed in the ERP';
+  String get timelineRemoved => 'removed by the office';
 
   @override
   String get collectSameDayWarning =>
-      'This invoice already has a payment today. The ERP takes one a day, so the office may need to decide on this one.';
+      'This loan already has a collection today. The office may need to decide on this one.';
 
   @override
   String get customerAssignedToMe => 'Your customer';
@@ -3677,11 +3677,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depositAgain => 'Deposit again';
 
   @override
-  String get collectWhichInvoice => 'Which invoice';
+  String get collectWhichInvoice => 'Which loan';
 
   @override
   String collectInvoiceCount(String count) {
-    return '$count open invoices for this customer — pick the right one';
+    return '$count active loans for this member — pick the right one';
   }
 
   @override
@@ -3695,7 +3695,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Needs internet. Showing the data saved on this phone.';
 
   @override
-  String get customerRefreshBusy => 'The ERP is busy. Try again in a minute.';
+  String get customerRefreshBusy =>
+      'The server is busy. Try again in a minute.';
 
   @override
   String get customerRefreshNotFound =>
@@ -3923,7 +3924,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String kindLabelA11y(String kinds) {
-    return 'Open invoices: $kinds';
+    return 'Active loans: $kinds';
   }
 
   @override
@@ -4705,7 +4706,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get returnedInvoicesNote =>
-      'Returned in the ERP. Counted in no total and nothing can be collected on them.';
+      'Returned by the office. Counted in no total and nothing can be collected on them.';
 
   @override
   String get returnedInvoiceNoPayments => 'No payments on this invoice';
@@ -5014,31 +5015,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String freshPullUpdated(String age) {
-    return 'Updated from the ERP · $age';
+    return 'Updated from the server · $age';
   }
 
   @override
   String get freshPullPartial =>
-      'Partly updated from the ERP; the rest comes with the next sync';
+      'Partly updated from the server; the rest comes with the next sync';
 
   @override
   String freshPullRecent(String age) {
-    return 'ERP data is up to date · updated $age';
+    return 'Data is up to date · updated $age';
   }
 
   @override
   String freshPullBusy(String age) {
-    return 'The ERP update is running, last update $age';
+    return 'An update is running, last update $age';
   }
 
   @override
   String freshPullErpDown(String age) {
-    return 'The ERP didn\'t answer, last update $age';
+    return 'The server didn\'t answer, last update $age';
   }
 
   @override
   String get freshPullErpDownNoTime =>
-      'The ERP didn\'t answer. Showing the office\'s latest data.';
+      'The server didn\'t answer. Showing the latest data on the phone.';
 
   @override
   String get freshPullSynced => 'Synced with the server';
@@ -5054,22 +5055,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String homeErpUpdated(String age) {
-    return 'ERP update $age';
+    return 'Updated $age';
   }
 
   @override
   String homeErpUpdatedLabel(String age) {
-    return 'Last update from the ERP: $age';
+    return 'Last update from the server: $age';
   }
 
   @override
   String customerFreshErp(String age) {
-    return 'From the ERP · $age';
+    return 'From the server · $age';
   }
 
   @override
   String customerFreshNotInErp(String age) {
-    return 'Not found in the ERP, last update $age';
+    return 'Not found on the server, last update $age';
   }
 
   @override
@@ -7130,7 +7131,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String detailInvoiceNo(String no) {
-    return 'Invoice $no';
+    return 'Loan $no';
   }
 
   @override
@@ -7145,7 +7146,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String promisePaidByErp(String amount, String date) {
-    return 'ERP payment $amount on $date';
+    return 'Paid $amount on $date';
   }
 
   @override
@@ -7158,11 +7159,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String promiseRegisteredBy(String name) {
-    return 'in the ERP by $name';
+    return 'recorded by $name';
   }
 
   @override
-  String get promisePendingInErp => 'pending in ERP';
+  String get promisePendingInErp => 'waiting to be posted';
 
   @override
   String get adminTargetsMonthly => 'Monthly (ERP)';
@@ -7274,7 +7275,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String attOverrideStatusErp(String status) {
-    return 'Corrected in the ERP: $status';
+    return 'Corrected by the office: $status';
   }
 
   @override
@@ -7446,10 +7447,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminStatsPinSet => 'Set directly';
 
   @override
-  String get addrErpLabel => 'ERP';
+  String get addrErpLabel => 'Main';
 
   @override
-  String get addrErpLabelLong => 'ERP address';
+  String get addrErpLabelLong => 'Main address';
 
   @override
   String get addrSecondaryLabel => 'Second address';
@@ -7547,7 +7548,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addrAddNote =>
-      'The ERP address stays as it is. Once added, changing or removing this address needs approval.';
+      'The main address stays as it is. Once added, changing or removing this address needs approval.';
 
   @override
   String get addrRequestEditTitle => 'Ask to change the second address';

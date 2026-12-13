@@ -11,7 +11,7 @@ import '../../../core/theme/tokens.dart';
 import '../../../core/ui/common.dart';
 import '../../../core/ui/refreshable.dart';
 import '../../../l10n/app_localizations.dart';
-import 'att_ui.dart';
+import '../../../core/ui/paper.dart';
 import 'attendance_data.dart';
 import 'attendance_domain.dart';
 import 'late_widgets.dart';
@@ -110,7 +110,7 @@ class _AttendanceMonthScreenState extends ConsumerState<AttendanceMonthScreen> {
               children: [
                 head(current: current),
                 if (view == null)
-                  const RowSkeletons(rows: 5)
+                  const LedgerSkeleton(rows: 5)
                 else if (!view.exempt) ...[
                   Padding(padding: side, child: LateSummaryCard(view: view)),
                   // FR-M-093: present days as the server counts them (`countedPresent`, admin overrides included).

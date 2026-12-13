@@ -74,7 +74,7 @@ class _PerformanceScreenState extends ConsumerState<PerformanceScreen> {
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.only(bottom: Space.s48),
           children: [
-            PageHeader(kicker: l.khataTitle, title: l.perfTitle, padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s8)),
+            PageHead(kicker: l.khataTitle, title: l.perfTitle, padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s8)),
             // Which month: the name between two arrows, on a ruled line.
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: Space.s8),
@@ -92,7 +92,7 @@ class _PerformanceScreenState extends ConsumerState<PerformanceScreen> {
                 child: InfoBanner(icon: AloIcons.cloud_off_rounded, tone: BannerTone.warning, text: l.perfCachedAt(f.dateTime(d.fetchedAt!))),
               ),
             if (d == null && _loading)
-              const RowSkeletons(rows: 4)
+              const LedgerSkeleton(rows: 4)
             else if (d == null)
               Padding(
                 padding: side,
@@ -112,8 +112,8 @@ class _PerformanceScreenState extends ConsumerState<PerformanceScreen> {
                   FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: MoneyText(d.collectedPoisha, style: t.displayMedium)),
                   Text(l.perfReceipts(f.num(d.receipts)), style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
                   const SizedBox(height: Space.s16),
-                  FigureStrip(figures: [(l.perfVisitsTotal, f.num(d.visits)), (l.perfPromisesMade, f.num(d.promises)), (l.perfPromisesKept, f.num(d.promisesKept))]),
-                  FigureStrip(heavyTop: false, figures: [(l.perfPresentDays, f.num(d.presentDays)), (l.perfLateDays, f.num(d.lateDays))]),
+                  FigureStrip(closed: true, figures: [Figure.text(label: l.perfVisitsTotal, value: f.num(d.visits)), Figure.text(label: l.perfPromisesMade, value: f.num(d.promises)), Figure.text(label: l.perfPromisesKept, value: f.num(d.promisesKept))]),
+                  FigureStrip(heavyTop: false, closed: true, figures: [Figure.text(label: l.perfPresentDays, value: f.num(d.presentDays)), Figure.text(label: l.perfLateDays, value: f.num(d.lateDays))]),
                 ]),
               ),
           ],

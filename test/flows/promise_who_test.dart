@@ -97,8 +97,8 @@ void main() {
     final tile = find.byKey(const ValueKey('promise-history-srv-w1'));
     expect(tile, findsOneWidget);
     expect(find.descendant(of: tile, matching: find.textContaining('করিম উদ্দিন · BRL01')), findsOneWidget);
-    expect(find.descendant(of: tile, matching: find.textContaining('নিয়েছেন সজীব আহমেদ · BRL01 · ERP তে বাকি')), findsOneWidget);
-    expect(find.descendant(of: tile, matching: find.textContaining('ERP তে তুলেছেন Office Clerk · E-12')), findsOneWidget);
+    expect(find.descendant(of: tile, matching: find.textContaining('নিয়েছেন সজীব আহমেদ · BRL01 · জমার অপেক্ষায়')), findsOneWidget);
+    expect(find.descendant(of: tile, matching: find.textContaining('অফিসে তুলেছেন Office Clerk · E-12')), findsOneWidget);
     expect(h.api.promiseHistoryCalls, greaterThan(0));
     await close(t, h);
   });

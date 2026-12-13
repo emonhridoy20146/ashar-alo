@@ -61,7 +61,7 @@ void main() {
     await t.tap(find.byTooltip(tooltip));
     await settle(t);
     expect(h.api.customerFreshCalls, 1);
-    expect(find.text('ERP থেকে · এইমাত্র'), findsOneWidget);
+    expect(find.text('সার্ভার থেকে · এইমাত্র'), findsOneWidget);
     final r = await row(t, h);
     expect(r.totalOutstandingPoisha, server);
     expect(r.erpFetchedAt, isNotNull);
@@ -74,7 +74,7 @@ void main() {
     await t.fling(find.byType(CustomScrollView), const Offset(0, 400), 1500);
     await settle(t);
     expect(h.api.customerFreshCalls, 1);
-    expect(find.text('ERP থেকে · এইমাত্র'), findsOneWidget);
+    expect(find.text('সার্ভার থেকে · এইমাত্র'), findsOneWidget);
     expect((await row(t, h)).totalOutstandingPoisha, server);
   });
 
@@ -87,7 +87,7 @@ void main() {
     await t.tap(find.byTooltip(tooltip));
     await settle(t);
     expect(h.api.customerFreshCalls, 1);
-    expect(find.text('ERP সাড়া দেয়নি, শেষ আপডেট 10 মিনিট আগে'), findsOneWidget);
+    expect(find.text('সার্ভার সাড়া দেয়নি, শেষ আপডেট 10 মিনিট আগে'), findsOneWidget);
     expect((await row(t, h)).totalOutstandingPoisha, server, reason: "the server's copy is still newer than the phone's");
   });
 
@@ -96,7 +96,7 @@ void main() {
     h.api.customerFreshnessAnswer = {'source': 'cache', 'reason': 'erp_unavailable', 'erpFetchedAt': null};
     await t.tap(find.byTooltip(tooltip));
     await settle(t);
-    expect(find.text('ERP সাড়া দেয়নি। অফিসের সর্বশেষ তথ্য দেখানো হচ্ছে।'), findsOneWidget);
+    expect(find.text('সার্ভার সাড়া দেয়নি। ফোনে থাকা সর্বশেষ তথ্য দেখানো হচ্ছে।'), findsOneWidget);
   });
 
   testWidgets('offline: says it needs internet and keeps the saved data and the outbox', (t) async {
