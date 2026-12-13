@@ -3776,5 +3776,18 @@
   "cust2Father": "Father: {name}",
   "@cust2Father": {"placeholders": {"name": {"type": "String"}}},
   "cust2Contact": "Contact & address",
-  "pinNoFix": "Your position was not found. Check that GPS is on, step into the open and tap again."
+  "pinNoFix": "Your position was not found. Check that GPS is on, step into the open and tap again.",
+  "stmtAction": "Statement",
+  "stmtTitle": "Statement",
+  "stmtShare": "Share statement",
+  "stmtMember": "Member",
+  "stmtSamity": "Samity",
+  "stmtPaid": "Paid",
+  "stmtOutstanding": "Outstanding",
+  "stmtDate": "Date",
+  "stmtDue": "Instalment",
+  "stmtNoLoans": "No loan of this member is on the phone",
+  "stmtOnPhone": "On phone · not synced — the collections below have not reached the server and are not in the outstanding yet",
+  "stmtPrinted": "Made: {time}",
+  "@stmtPrinted": {"placeholders": {"time": {"type": "String"}}}
 }

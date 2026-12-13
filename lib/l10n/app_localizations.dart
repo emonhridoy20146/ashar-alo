@@ -13792,6 +13792,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your position was not found. Check that GPS is on, step into the open and tap again.'**
   String get pinNoFix;
+
+  /// No description provided for @stmtAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Statement'**
+  String get stmtAction;
+
+  /// No description provided for @stmtTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Statement'**
+  String get stmtTitle;
+
+  /// No description provided for @stmtShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share statement'**
+  String get stmtShare;
+
+  /// No description provided for @stmtMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get stmtMember;
+
+  /// No description provided for @stmtSamity.
+  ///
+  /// In en, this message translates to:
+  /// **'Samity'**
+  String get stmtSamity;
+
+  /// No description provided for @stmtPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get stmtPaid;
+
+  /// No description provided for @stmtOutstanding.
+  ///
+  /// In en, this message translates to:
+  /// **'Outstanding'**
+  String get stmtOutstanding;
+
+  /// No description provided for @stmtDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get stmtDate;
+
+  /// No description provided for @stmtDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Instalment'**
+  String get stmtDue;
+
+  /// No description provided for @stmtNoLoans.
+  ///
+  /// In en, this message translates to:
+  /// **'No loan of this member is on the phone'**
+  String get stmtNoLoans;
+
+  /// No description provided for @stmtOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'On phone · not synced — the collections below have not reached the server and are not in the outstanding yet'**
+  String get stmtOnPhone;
+
+  /// No description provided for @stmtPrinted.
+  ///
+  /// In en, this message translates to:
+  /// **'Made: {time}'**
+  String stmtPrinted(String time);
 }
 
 class _AppLocalizationsDelegate

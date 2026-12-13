@@ -138,4 +138,28 @@ void main() {
     expect((await t.runAsync(() => h.read(outboxReaderProvider).unsyncedCount()))!, 0);
     expect(t.takeException(), isNull);
   });
+
+  testWidgets('statement (FR-MF-326): opens from the member page, shows the loan, keeps unsynced money apart, no phone number', (t) async {
+    final h = await open(t, setup: (h) => collectOffline(h, 'c-1002', 50000));
+    h.read(routerProvider).go('/customers/c-1002');
+    await settle(t);
+    final action = find.text('হিসাব বিবরণী');
+    if (action.evaluate().isEmpty) {
+      // Behind "more" when the bar is full.
+      await t.tap(find.text('আরও').last);
+      await settle(t);
+    }
+    await t.tap(find.text('হিসাব বিবরণী').last);
+    await settle(t);
+    expect(h.read(routerProvider).state.uri.path, '/khata/statement/c-1002');
+    expect(find.textContaining('GLC-'), findsWidgets);
+    expect(find.byKey(const Key('statement-unsynced')), findsOneWidget);
+    expect(find.byKey(const Key('statement-share')), findsOneWidget);
+    final db = h.read(databaseProvider);
+    final c = (await t.runAsync(() => (db.select(db.customers)..where((x) => x.serverId.equals('c-1002'))).getSingle()))!;
+    for (final phone in RegExp(r'01\d{9}').allMatches(c.phonesJson).map((m) => m.group(0)!)) {
+      expect(find.textContaining(phone), findsNothing, reason: 'no phone number on the statement');
+    }
+    expect(t.takeException(), isNull);
+  });
 }
