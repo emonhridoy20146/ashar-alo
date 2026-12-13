@@ -8,11 +8,10 @@ import '../../../core/db/app_database.dart';
 import '../../../core/providers.dart';
 import '../../../core/settings/ui_prefs.dart';
 import '../../../core/theme/status_colors.dart';
-import '../../../core/theme/tokens.dart';
 import '../../../core/time/clock.dart';
-import '../../../core/ui/money_text.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../visits/visits.dart';
+import 'today_work_screen.dart' show WorkLedgerRow;
 
 /// What the branch's other staff did on one business day (FR-M-057): their
 /// visits, promises, collections and pins, latest first, from the phone's own
@@ -38,8 +37,6 @@ class TeamActivityTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final f = ref.watch(fmtProvider);
     final l = AppLocalizations.of(context);
-    final t = Theme.of(context).textTheme;
-    final cs = Theme.of(context).colorScheme;
     final sem = context.semanticColors;
     final sc = context.statusColors;
 
@@ -58,25 +55,15 @@ class TeamActivityTile extends ConsumerWidget {
         l.timelinePinBy(row.staffName),
       ),
     };
-    return ListTile(
+    // The same ledger row as my own work log (design guide §0.3: rows read like a ledger).
+    return WorkLedgerRow(
       onTap: row.customerId.isEmpty ? null : () => context.push('/customers/${row.customerId}'),
-      minTileHeight: Sizes.row3,
-      leading: Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(color: style.bg, borderRadius: Radii.brMd),
-        child: Icon(icon, size: 20, color: style.fg),
-      ),
-      title: Text(customerName ?? title, style: t.bodyLarge, maxLines: 1, overflow: TextOverflow.ellipsis),
-      subtitle: Text([if (customerName != null) title, by].join(' · '), style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant), maxLines: 2, overflow: TextOverflow.ellipsis),
-      trailing: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          Text(f.time(row.at), style: t.labelMedium),
-          if (row.kind == 'collection' && row.amountPoisha != null) MoneyText(row.amountPoisha!, style: t.titleSmall!),
-        ],
-      ),
+      time: f.time(row.at),
+      icon: icon,
+      tone: style,
+      title: customerName ?? title,
+      meta: [if (customerName != null) title, by].join(' · '),
+      amountPoisha: row.kind == 'collection' ? row.amountPoisha : null,
     );
   }
 }

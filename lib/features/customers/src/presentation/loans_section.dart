@@ -7,9 +7,13 @@ import '../../../../core/db/app_database.dart';
 import '../../../../core/providers.dart';
 import '../../../../core/settings/ui_prefs.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/theme/status_colors.dart';
 import '../../../../core/theme/tokens.dart';
+import '../../../../core/ui/common.dart';
 import '../../../../core/ui/money_text.dart';
+import '../../../../core/ui/status_badge.dart';
 import '../../../../l10n/app_localizations.dart';
+import 'passbook.dart';
 
 /// "ঋণ" on the customer page (FR-MF-045): each loan of the member with the server's outstanding and arrears
 /// (official figures, as last synced), the instalment, the maturity date and the next unpaid instalments.
@@ -22,22 +26,18 @@ class LoansSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final db = ref.watch(databaseProvider);
     final l = AppLocalizations.of(context);
-    final t = Theme.of(context).textTheme;
     return StreamBuilder<List<MfLoanRow>>(
       stream: (db.select(db.mfLoans)..where((x) => x.customerId.equals(customerId))).watch(),
       builder: (context, snap) {
         final loans = snap.data ?? const <MfLoanRow>[];
         if (loans.isEmpty) return const SizedBox.shrink();
-        return Padding(
-          padding: const EdgeInsets.fromLTRB(Space.screen, Space.s12, Space.screen, 0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(l.loansTitle, style: t.titleMedium),
-              const SizedBox(height: Space.s8),
-              for (final loan in loans) _LoanCard(loan: loan),
-            ],
-          ),
+        // The host page gives the margin; each loan is one sheet, a page of the passbook (design guide §4.2).
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            PassbookHead(l.loansTitle, top: Space.s8),
+            for (final loan in loans) _LoanCard(loan: loan),
+          ],
         );
       },
     );
@@ -75,31 +75,54 @@ class _LoanCard extends ConsumerWidget {
     final t = Theme.of(context).textTheme;
     final cs = Theme.of(context).colorScheme;
     final lines = nextLines(loan);
-    Widget row(String label, Widget value) => Padding(
-          padding: const EdgeInsets.symmetric(vertical: 2),
-          child: Row(children: [Expanded(child: Text(label, style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant))), value]),
-        );
-    return Card(
-      margin: const EdgeInsets.only(bottom: Space.s8),
-      child: Padding(
-        padding: const EdgeInsets.all(Space.s12),
+    final live = loan.status == 'active';
+    final arrears = context.statusColors.of(AppStatus.overdue).fg;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Space.cardGap),
+      child: AppCard(
+        padding: const EdgeInsets.fromLTRB(Space.s16, Space.s12, Space.s16, Space.s12),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(children: [
-              Expanded(child: Text(loan.loanNo, style: t.titleSmall)),
-              Text(loanStatusLabel(l, loan.status), style: t.labelLarge),
+              Expanded(child: Text(loan.loanNo, style: AppTheme.mono(t.titleSmall!))),
+              const SizedBox(width: Space.s8),
+              // A stamp for a running or paid-off loan; any other state in plain words (no borrowed icon).
+              if (live || loan.status == 'paid_off')
+                StatusBadge(live ? AppStatus.current : AppStatus.paid, label: loanStatusLabel(l, loan.status), dense: true)
+              else
+                Text(loanStatusLabel(l, loan.status), style: t.labelLarge!.copyWith(color: cs.onSurfaceVariant)),
             ]),
-            const SizedBox(height: Space.s4),
-            row(l.loanOutstanding, MoneyText(loan.outstandingPoisha, style: AppTheme.tabular(t.titleSmall!))),
-            if (loan.arrearsPoisha > 0) row(l.loanArrears, MoneyText(loan.arrearsPoisha, style: AppTheme.tabular(t.bodyMedium!))),
-            if (loan.instalmentPoisha != null) row(l.loanInstalment, MoneyText(loan.instalmentPoisha!, style: AppTheme.tabular(t.bodyMedium!))),
-            if (loan.maturityDate != null) row(l.loanMaturity, Text(f.date(loan.maturityDate!), style: t.bodyMedium)),
-            if (lines.isNotEmpty) ...[
+            if (loan.maturityDate != null)
+              Text('${l.loanMaturity} · ${f.date(loan.maturityDate!, withYear: true)}', style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
+            const SizedBox(height: Space.s12),
+            // The official outstanding, as last synced: the largest figure of the page.
+            Text(l.loanOutstanding, style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: MoneyText(loan.outstandingPoisha, style: t.headlineSmall),
+            ),
+            if (loan.arrearsPoisha > 0 || loan.instalmentPoisha != null) ...[
               const SizedBox(height: Space.s8),
-              Text(l.loanNextInstalments, style: t.labelLarge),
-              for (final x in lines)
-                row(f.date(x.dueDate), MoneyText(x.amountPoisha - x.paidPoisha, style: AppTheme.tabular(t.bodyMedium!))),
+              FigureStrip(cells: [
+                if (loan.instalmentPoisha != null) FigureCell(label: l.loanInstalment, value: f.money(loan.instalmentPoisha!)),
+                if (loan.arrearsPoisha > 0) FigureCell(label: l.loanArrears, value: f.money(loan.arrearsPoisha), color: arrears),
+              ]),
+            ],
+            if (lines.isNotEmpty) ...[
+              PassbookHead(l.loanNextInstalments, top: Space.s12),
+              for (final (i, x) in lines.indexed) ...[
+                if (i > 0) const Divider(height: 1),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 40),
+                  child: Row(children: [
+                    Expanded(child: Text(f.date(x.dueDate, withYear: true), style: AppTheme.tabular(t.bodyMedium!))),
+                    const SizedBox(width: Space.s8),
+                    MoneyText(x.amountPoisha - x.paidPoisha, style: t.bodyMedium!.copyWith(fontWeight: FontWeight.w600)),
+                  ]),
+                ),
+              ],
             ],
           ],
         ),

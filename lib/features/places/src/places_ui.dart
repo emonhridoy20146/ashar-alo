@@ -9,10 +9,12 @@ import '../../../core/feature/feature_manifest.dart';
 import '../../../core/permissions/permission_service.dart';
 import '../../../core/providers.dart';
 import '../../../core/settings/ui_prefs.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/status_colors.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/ui/busy.dart';
 import '../../../core/ui/common.dart';
+import '../../../core/ui/paper_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/auth.dart';
 import 'places_data.dart';
@@ -221,7 +223,7 @@ class _PlaceEditorSheetState extends ConsumerState<PlaceEditorSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(widget.place == null ? l.placeNewTitle : l.placeEditTitle, style: t.titleLarge),
+            Semantics(header: true, child: Text(widget.place == null ? l.placeNewTitle : l.placeEditTitle, style: t.titleLarge)),
             const SizedBox(height: Space.s4),
             Text(l.placeNewHint, style: t.bodyMedium!.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)),
             const SizedBox(height: Space.s16),
@@ -234,7 +236,11 @@ class _PlaceEditorSheetState extends ConsumerState<PlaceEditorSheet> {
               onChanged: (_) => setState(() {}),
             ),
             const SizedBox(height: Space.s8),
-            Text(l.placeKind, style: t.titleSmall),
+            Row(children: [
+              Text(l.placeKind, style: t.labelLarge!.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)),
+              const SizedBox(width: Space.s12),
+              Expanded(child: Container(height: 1, color: Theme.of(context).colorScheme.outlineVariant)),
+            ]),
             const SizedBox(height: Space.s8),
             Wrap(
               spacing: Space.s8,
@@ -244,7 +250,8 @@ class _PlaceEditorSheetState extends ConsumerState<PlaceEditorSheet> {
                   ChoiceChip(
                     key: Key('place-icon-$i'),
                     materialTapTargetSize: MaterialTapTargetSize.padded,
-                    avatar: Icon(placeIconData(i), size: 20),
+                    showCheckmark: false,
+                    avatar: Icon(placeIconData(i), size: 18, color: _icon == i ? Theme.of(context).colorScheme.onPrimary : Theme.of(context).colorScheme.onSurfaceVariant),
                     label: Text(placeIconLabel(l, i)),
                     selected: _icon == i,
                     onSelected: (_) => setState(() => _icon = i),
@@ -262,7 +269,7 @@ class _PlaceEditorSheetState extends ConsumerState<PlaceEditorSheet> {
             const SizedBox(height: Space.s8),
             FilledButton.icon(
               key: const Key('place-save'),
-              style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(Sizes.minTarget)),
+              style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(Sizes.primaryButton)),
               onPressed: _busy ? null : _save,
               icon: _busy ? const ButtonSpinner() : const Icon(AloIcons.check_rounded),
               label: Text(widget.place == null ? l.placeAdd : l.placeSave),
@@ -305,56 +312,75 @@ class PlaceDetailsSheet extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
+            // The kind as the kicker (its symbol and its name), the place's name as the title.
             Row(children: [
-              Icon(placeIconData(p.icon), color: sem.info.fg),
+              Icon(placeIconData(p.icon), size: 18, color: sem.info.fg),
               const SizedBox(width: Space.s8),
-              Expanded(child: Text(p.name, style: t.titleLarge)),
+              Expanded(child: Text(placeIconLabel(l, p.icon), style: t.labelLarge!.copyWith(color: cs.onSurfaceVariant))),
             ]),
-            const SizedBox(height: Space.s4),
-            Text(placeIconLabel(l, p.icon), style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
-            if (p.row.note != null) ...[const SizedBox(height: Space.s12), Text(p.row.note!, style: t.bodyLarge)],
+            Semantics(header: true, child: Text(p.name, style: t.titleLarge)),
+            if (p.row.note != null) ...[const SizedBox(height: Space.s8), Text(p.row.note!, style: t.bodyLarge)],
             const SizedBox(height: Space.s12),
-            Text(mine ? l.placeAddedByMe : l.placeAddedBy(p.row.createdByName ?? ''), style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
-            if (p.createQueued || p.editQueued || p.movedUnsent) ...[const SizedBox(height: Space.s8), _Note(icon: AloIcons.cloud_upload_rounded, text: l.placeWaitingToSend, style: sem.info)],
+            const Divider(height: 1),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: Space.s12),
+              child: Row(children: [
+                Icon(AloIcons.person_rounded, size: 18, color: cs.onSurfaceVariant),
+                const SizedBox(width: Space.s8),
+                Expanded(child: Text(mine ? l.placeAddedByMe : l.placeAddedBy(p.row.createdByName ?? ''), style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant))),
+              ]),
+            ),
+            if (p.row.updatedAt != null) ...[
+              const Divider(height: 1),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: Space.s12),
+                child: Row(children: [
+                  Icon(AloIcons.schedule_rounded, size: 18, color: cs.onSurfaceVariant),
+                  const SizedBox(width: Space.s8),
+                  Expanded(child: Text(l.placeUpdatedAt(f.dateTime(p.row.updatedAt!)), style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant))),
+                ]),
+              ),
+            ],
+            if (p.createQueued || p.editQueued || p.movedUnsent) ...[const SizedBox(height: Space.s8), InfoBanner(icon: AloIcons.cloud_upload_rounded, text: l.placeWaitingToSend)],
             if (p.movePending) ...[
               const SizedBox(height: Space.s8),
-              _Note(icon: AloIcons.hourglass_top_rounded, text: p.moveQueued ? l.placeMoveQueued : l.placeMovePending(p.pendingByName ?? ''), style: sem.warning),
+              InfoBanner(icon: AloIcons.hourglass_top_rounded, text: p.moveQueued ? l.placeMoveQueued : l.placeMovePending(p.pendingByName ?? ''), tone: BannerTone.warning),
             ],
             if (!p.movePending && decision != null) ...[
               const SizedBox(height: Space.s8),
-              _Note(
+              InfoBanner(
                 icon: decision['decision'] == 'approve' ? AloIcons.check_circle_rounded : AloIcons.cancel_rounded,
                 text: decision['decision'] == 'approve' ? l.placeMoveApproved : l.placeMoveRejected((decision['reason'] as String?) ?? ''),
-                style: decision['decision'] == 'approve' ? sem.success : sem.danger,
+                tone: decision['decision'] == 'approve' ? BannerTone.success : BannerTone.danger,
               ),
             ],
-            if (error != null) ...[const SizedBox(height: Space.s8), _Note(icon: AloIcons.error_rounded, text: error, style: sem.danger)],
-            const SizedBox(height: Space.s16),
-            Wrap(spacing: Space.s12, runSpacing: Space.s8, children: [
-              if (mine)
-                OutlinedButton.icon(
-                  key: const Key('place-edit'),
-                  style: OutlinedButton.styleFrom(minimumSize: const Size(Sizes.minTarget, Sizes.minTarget)),
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                    showModalBottomSheet<void>(context: context, isScrollControlled: true, showDragHandle: true, builder: (_) => PlaceEditorSheet(place: p));
-                  },
-                  icon: const Icon(AloIcons.edit_rounded),
-                  label: Text(l.placeEdit),
-                ),
-              if (manage && !p.createFailed)
-                FilledButton.tonalIcon(
-                  key: const Key('place-move'),
-                  style: FilledButton.styleFrom(minimumSize: const Size(Sizes.minTarget, Sizes.minTarget)),
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                    context.push('/places/${Uri.encodeComponent(p.id)}/move');
-                  },
-                  icon: const Icon(AloIcons.open_with_rounded),
-                  label: Text(manage ? l.placeMoveNow : l.placeRequestMove),
-                ),
-            ]),
-            if (p.row.updatedAt != null) ...[const SizedBox(height: Space.s12), Text(l.placeUpdatedAt(f.dateTime(p.row.updatedAt!)), style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant))],
+            if (error != null) ...[const SizedBox(height: Space.s8), InfoBanner(icon: AloIcons.error_rounded, text: error, tone: BannerTone.danger)],
+            // What I may do, as full-width pills at the foot: the stronger one filled.
+            if (manage && !p.createFailed) ...[
+              const SizedBox(height: Space.s16),
+              FilledButton.icon(
+                key: const Key('place-move'),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  context.push('/places/${Uri.encodeComponent(p.id)}/move');
+                },
+                icon: const Icon(AloIcons.open_with_rounded),
+                label: Text(manage ? l.placeMoveNow : l.placeRequestMove),
+              ),
+            ],
+            if (mine) ...[
+              SizedBox(height: manage && !p.createFailed ? Space.s8 : Space.s16),
+              OutlinedButton.icon(
+                key: const Key('place-edit'),
+                style: OutlinedButton.styleFrom(minimumSize: const Size(Sizes.minTarget, Sizes.minTarget)),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  showModalBottomSheet<void>(context: context, isScrollControlled: true, showDragHandle: true, builder: (_) => PlaceEditorSheet(place: p));
+                },
+                icon: const Icon(AloIcons.edit_rounded),
+                label: Text(l.placeEdit),
+              ),
+            ],
           ],
         ),
       ),
@@ -371,23 +397,6 @@ String placeErrorText(AppLocalizations l, String? code) => switch (code) {
       'NOT_FOUND' || 'PLACE_DELETED' => l.placeGone,
       _ => l.placeErrGeneric,
     };
-
-class _Note extends StatelessWidget {
-  const _Note({required this.icon, required this.text, required this.style});
-  final IconData icon;
-  final String text;
-  final StatusStyle style;
-  @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.all(Space.s12),
-        decoration: BoxDecoration(color: style.bg, borderRadius: Radii.brMd),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(icon, size: 20, color: style.fg),
-          const SizedBox(width: Space.s8),
-          Expanded(child: Text(text, style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: style.fg))),
-        ]),
-      );
-}
 
 /// FR-PLC-004: move the map under the fixed pin to the right spot, say why, send. The marker stays
 /// where it is until the office approves. An office user (place.manage) moves it at once instead
@@ -438,7 +447,7 @@ class _PlaceMoveScreenState extends ConsumerState<PlaceMoveScreen> {
     final direct = ref.watch(accessProvider).can(Perm.placeManage);
     final t = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: Text(l.placeMoveTitle(p.name))),
+      appBar: paperAppBar(context),
       body: Column(children: [
         Expanded(
           child: Stack(children: [
@@ -468,24 +477,36 @@ class _PlaceMoveScreenState extends ConsumerState<PlaceMoveScreen> {
             IgnorePointer(child: Center(child: Padding(padding: const EdgeInsets.only(bottom: 40), child: Icon(AloIcons.location_on_rounded, size: 48, color: sem.warning.fg)))),
           ]),
         ),
-        SafeArea(
-          top: false,
-          child: Padding(
-            padding: const EdgeInsets.all(Space.screen),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
-              Text(direct ? l.placeMoveNowHint : l.placeMoveHint, style: t.bodyMedium),
-              const SizedBox(height: Space.s4),
-              Text(l.placeMoveDistance(ref.watch(fmtProvider).num(metres)), style: t.titleSmall),
-              const SizedBox(height: Space.s8),
-              if (!direct) TextField(key: const Key('place-move-reason'), controller: _reason, maxLength: placeNoteMax, decoration: InputDecoration(labelText: l.placeMoveReason)),
-              FilledButton.icon(
-                key: const Key('place-move-send'),
-                style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(Sizes.minTarget)),
-                onPressed: tooShort || _busy ? null : () => _send(p, to, direct: direct),
-                icon: Icon(direct ? AloIcons.check_rounded : AloIcons.send_rounded),
-                label: BusyLabel(busy: _busy, label: tooShort ? l.placeMoveDragFirst : direct ? l.placeMoveNowSave : l.placeMoveSend),
-              ),
-            ]),
+        // The sheet under the map: its paper cap overlaps the map's foot, the title, what to do, how far, and the
+        // one action as a full-width pill.
+        MapFootSheet(
+          child: SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s16),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+                Semantics(header: true, child: Text(l.placeMoveTitle(p.name), style: t.titleLarge, maxLines: 2, overflow: TextOverflow.ellipsis)),
+                const SizedBox(height: Space.s4),
+                Text(direct ? l.placeMoveNowHint : l.placeMoveHint, style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
+                const SizedBox(height: Space.s12),
+                const Divider(height: 1),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: Space.s12),
+                  child: Row(children: [
+                    Icon(AloIcons.open_with_rounded, size: 18, color: cs.onSurfaceVariant),
+                    const SizedBox(width: Space.s8),
+                    Expanded(child: Text(l.placeMoveDistance(ref.watch(fmtProvider).num(metres)), style: AppTheme.tabular(t.titleSmall!))),
+                  ]),
+                ),
+                if (!direct) TextField(key: const Key('place-move-reason'), controller: _reason, maxLength: placeNoteMax, decoration: InputDecoration(labelText: l.placeMoveReason)),
+                FilledButton.icon(
+                  key: const Key('place-move-send'),
+                  onPressed: tooShort || _busy ? null : () => _send(p, to, direct: direct),
+                  icon: Icon(direct ? AloIcons.check_rounded : AloIcons.send_rounded),
+                  label: BusyLabel(busy: _busy, label: tooShort ? l.placeMoveDragFirst : direct ? l.placeMoveNowSave : l.placeMoveSend),
+                ),
+              ]),
+            ),
           ),
         ),
       ]),

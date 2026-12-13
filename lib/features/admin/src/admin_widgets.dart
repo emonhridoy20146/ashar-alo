@@ -2,28 +2,32 @@ import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/theme/tokens.dart';
 import '../../../core/ui/common.dart';
 import '../../../l10n/app_localizations.dart';
 import 'admin_data.dart';
 
-/// One line that opens an admin list.
+/// One line that opens an admin list: a plain ledger row on the paper (the hub rules them off itself).
 class AdminLinkTile extends StatelessWidget {
   const AdminLinkTile({super.key, required this.icon, required this.label, required this.route});
   final IconData icon;
   final String label;
   final String route;
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: AppCard(
-          padding: EdgeInsets.zero,
-          onTap: () => context.push(route),
-          child: ListTile(minTileHeight: 56, leading: Icon(icon), title: Text(label), trailing: const Icon(AloIcons.chevron_right_rounded)),
-        ),
-      );
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return ListTile(
+      minTileHeight: Sizes.row2 - Space.s8,
+      leading: Icon(icon, color: cs.primary),
+      title: Text(label),
+      trailing: Icon(AloIcons.chevron_right_rounded, color: cs.onSurfaceVariant, size: 20),
+      onTap: () => context.push(route),
+    );
+  }
 }
 
-/// Why an online read gave nothing, with a retry.
+/// Why an online read gave nothing, with a retry: a notice in the tone of the cause (no internet: warning; not
+/// allowed: info, no retry, asking again would not help; failed: danger) and the retry as a pill under it.
 class AdminErrorView extends StatelessWidget {
   const AdminErrorView({super.key, required this.error, required this.onRetry});
   final AdminError error;
@@ -31,16 +35,28 @@ class AdminErrorView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final (icon, title) = switch (error) {
-      AdminError.offline => (AloIcons.wifi_off_rounded, l.reportOffline),
-      AdminError.forbidden => (AloIcons.lock_outline_rounded, l.reportNotAllowed),
-      AdminError.failed => (AloIcons.error_outline_rounded, l.errorGeneric),
+    final (icon, title, tone) = switch (error) {
+      AdminError.offline => (AloIcons.wifi_off_rounded, l.reportOffline, BannerTone.warning),
+      AdminError.forbidden => (AloIcons.lock_outline_rounded, l.reportNotAllowed, BannerTone.info),
+      AdminError.failed => (AloIcons.error_outline_rounded, l.errorGeneric, BannerTone.danger),
     };
-    return EmptyState(
-      icon: icon,
-      title: title,
-      body: '',
-      action: error == AdminError.forbidden ? null : OutlinedButton.icon(onPressed: onRetry, icon: const Icon(AloIcons.refresh_rounded), label: Text(l.actionRetry)),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(Space.screen, Space.s8, Space.screen, Space.s16),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+        InfoBanner(icon: icon, text: title, tone: tone),
+        if (error != AdminError.forbidden) ...[
+          const SizedBox(height: Space.s12),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: FilledButton.tonalIcon(
+              style: FilledButton.styleFrom(minimumSize: const Size(Sizes.minTarget, Sizes.minTarget)),
+              onPressed: onRetry,
+              icon: const Icon(AloIcons.refresh_rounded),
+              label: Text(l.actionRetry),
+            ),
+          ),
+        ],
+      ]),
     );
   }
 }

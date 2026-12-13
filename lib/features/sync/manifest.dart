@@ -1,10 +1,10 @@
 import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_ui/material_ui.dart';
 
 import '../../core/feature/feature_manifest.dart';
 import '../../core/providers.dart';
 import '../../core/theme/tag_colors.dart' show ActionTone;
+import '../../core/ui/paper.dart';
 import '../../l10n/app_localizations.dart';
 import 'src/sync_centre.dart';
 
@@ -46,15 +46,7 @@ final syncManifest = FeatureManifest(
     MeEntryDef(
       id: 'sync',
       order: 40,
-      builder: (c) => Card(
-        child: ListTile(
-          minTileHeight: 64,
-          leading: const Icon(AloIcons.cloud_sync_rounded),
-          title: Text(AppLocalizations.of(c).meSyncCentre),
-          trailing: const Icon(AloIcons.chevron_right_rounded),
-          onTap: () => c.push('/sync'),
-        ),
-      ),
+      builder: (c) => LedgerRow(icon: AloIcons.cloud_sync_rounded, title: AppLocalizations.of(c).meSyncCentre, onTap: () => c.push('/sync')),
     ),
   ],
 );

@@ -22,9 +22,11 @@ import '../../../core/providers.dart';
 import '../../../core/settings/ui_prefs.dart';
 import '../../../core/sync/outbox.dart';
 import '../../../core/sync/sync_handlers.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/ui/busy.dart';
 import '../../../core/ui/common.dart';
+import '../../../core/ui/paper_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../customers/customers.dart';
 
@@ -289,15 +291,27 @@ class _VisitScreenState extends ConsumerState<VisitScreen> {
     final f = ref.watch(fmtProvider);
     final lang = Localizations.localeOf(context).languageCode;
     final c = ref.watch(customerProvider(widget.customerId)).value;
-    if (c == null) return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    if (c == null) return Scaffold(appBar: paperAppBar(context), body: const LedgerSkeleton());
+    Widget label(String text) => Padding(
+          padding: const EdgeInsets.only(bottom: Space.s8),
+          child: Row(children: [
+            Semantics(header: true, child: Text(text, style: t.labelLarge!.copyWith(color: cs.onSurfaceVariant))),
+            const SizedBox(width: Space.s12),
+            Expanded(child: Container(height: 1, color: cs.outlineVariant)),
+          ]),
+        );
     return Scaffold(
-      appBar: AppBar(title: Text(l.visitTitle)),
+      appBar: paperAppBar(context),
       body: ListView(
-        padding: const EdgeInsets.all(Space.screen),
+        padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s24),
         children: [
-          Text(c.nameOf(lang), style: t.titleLarge),
-          Text(c.code, style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
-          const SizedBox(height: Space.s16),
+          // What this page is as the kicker, the member as the title, their number under it.
+          PageHead(
+            padding: const EdgeInsets.only(top: Space.s4, bottom: Space.s16),
+            kicker: l.visitTitle,
+            title: c.nameOf(lang),
+            below: Text(c.code, style: AppTheme.mono(t.bodySmall!).copyWith(color: cs.onSurfaceVariant)),
+          ),
           FutureBuilder<GeoFix?>(
             future: _fix,
             builder: (context, s) {
@@ -318,14 +332,13 @@ class _VisitScreenState extends ConsumerState<VisitScreen> {
             const SizedBox(height: Space.s12),
             InfoBanner(icon: AloIcons.event_repeat_rounded, text: l.visitAlreadyToday(f.time(earlier.checkInAt), f.num(earlier.count)), tone: BannerTone.warning),
           ],
-          const SizedBox(height: Space.s20),
-          Text(l.visitOutcome, style: t.titleSmall),
-          const SizedBox(height: Space.s8),
+          const SizedBox(height: Space.s24),
+          label(l.visitOutcome),
           Wrap(spacing: Space.s8, runSpacing: Space.s8, children: [
             for (final o in visitOutcomes)
               ChoiceChip(
                 selected: _outcome == o,
-                avatar: Icon(outcomeIcon(o), size: 18),
+                avatar: Icon(outcomeIcon(o), size: 18, color: _outcome == o ? cs.onPrimary : cs.onSurfaceVariant),
                 showCheckmark: false,
                 label: Text(outcomeLabel(l, o)),
                 onSelected: (_) {
@@ -334,25 +347,36 @@ class _VisitScreenState extends ConsumerState<VisitScreen> {
                 },
               ),
           ]),
-          const SizedBox(height: Space.s20),
+          const SizedBox(height: Space.s24),
           if (_photo == null)
-            OutlinedButton.icon(onPressed: _takePhoto, icon: const Icon(AloIcons.photo_camera_rounded), label: Text(l.visitTakePhoto))
+            // The camera as one quiet row: a tonal pill, and under it the plain rule that it is the camera only.
+            FilledButton.tonalIcon(onPressed: _takePhoto, icon: const Icon(AloIcons.photo_camera_rounded), label: Text(l.visitTakePhoto))
           else
             ClipRRect(
-              borderRadius: Radii.brXl,
+              borderRadius: Radii.brLg,
               child: Stack(children: [
                 Image.memory(_photo!, height: 200, width: double.infinity, fit: BoxFit.cover),
                 Positioned(
                   right: Space.s8,
                   bottom: Space.s8,
-                  child: FilledButton.tonalIcon(onPressed: _takePhoto, icon: const Icon(AloIcons.refresh_rounded), label: Text(l.visitRetake)),
+                  child: FilledButton.tonalIcon(
+                    style: FilledButton.styleFrom(minimumSize: const Size(Sizes.minTarget, Sizes.minTarget)),
+                    onPressed: _takePhoto,
+                    icon: const Icon(AloIcons.refresh_rounded),
+                    label: Text(l.visitRetake),
+                  ),
                 ),
               ]),
             ),
-          const SizedBox(height: Space.s4),
-          Text(l.visitCameraOnly, style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
-          const SizedBox(height: Space.s16),
-          TextField(controller: _note, maxLines: 3, maxLength: 2000, decoration: InputDecoration(hintText: l.noteHint, labelText: l.actionNote)),
+          const SizedBox(height: Space.s8),
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Padding(padding: const EdgeInsets.only(top: Space.s2), child: Icon(AloIcons.info_outline_rounded, size: 16, color: cs.onSurfaceVariant)),
+            const SizedBox(width: Space.s8),
+            Expanded(child: Text(l.visitCameraOnly, style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant))),
+          ]),
+          const SizedBox(height: Space.s24),
+          label(l.actionNote),
+          TextField(controller: _note, maxLines: 3, maxLength: 2000, decoration: InputDecoration(hintText: l.noteHint)),
         ],
       ),
       bottomNavigationBar: SafeArea(

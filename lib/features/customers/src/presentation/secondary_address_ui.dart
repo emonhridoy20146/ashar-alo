@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/api/field_api.dart';
 import '../../../../core/settings/ui_prefs.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/status_colors.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../core/ui/common.dart';
@@ -12,6 +13,7 @@ import '../domain/customer.dart';
 import '../domain/promise_cycle.dart' show PersonRef;
 import '../domain/secondary_address.dart';
 import '../secondary_address_service.dart';
+import 'passbook.dart';
 
 /// "Name · code" of a person, or the name alone.
 String _person(PersonRef p) => p.branchCode == null ? p.name : '${p.name} · ${p.branchCode}';
@@ -72,8 +74,8 @@ class _SourceLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: Space.s8, vertical: 1),
-      decoration: BoxDecoration(color: erp ? cs.surfaceContainerHighest : cs.secondaryContainer, borderRadius: Radii.brSm),
+      padding: const EdgeInsets.symmetric(horizontal: Space.s4 + 2, vertical: 1),
+      decoration: BoxDecoration(color: erp ? cs.surfaceContainerHigh : cs.secondaryContainer, borderRadius: Radii.brXs),
       child: Text(text, style: Theme.of(context).textTheme.labelSmall!.copyWith(color: erp ? cs.onSurfaceVariant : cs.onSecondaryContainer, fontWeight: FontWeight.w700)),
     );
   }
@@ -101,9 +103,9 @@ class CustomerAddresses extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(padding: const EdgeInsets.only(top: 2), child: Icon(AloIcons.place_rounded, size: 20, color: cs.onSurfaceVariant)),
-            const SizedBox(width: Space.s8),
+            const SizedBox(width: Space.s12),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [label, const SizedBox(height: 2), body])),
-            ?trailing,
+            if (trailing != null) ...[const SizedBox(width: Space.s8), trailing],
           ],
         );
 
@@ -115,14 +117,16 @@ class CustomerAddresses extends ConsumerWidget {
           Text(
             customer.address ?? l.detailNoAddress,
             key: const Key('detail-address'),
-            style: customer.address == null ? t.bodyMedium!.copyWith(color: cs.onSurfaceVariant, fontStyle: FontStyle.italic) : t.bodyMedium,
+            style: customer.address == null ? t.bodyLarge!.copyWith(color: cs.onSurfaceVariant, fontStyle: FontStyle.italic) : t.bodyLarge,
           ),
           if (customer.detailedAddress != null) Text(customer.detailedAddress!, style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
         ]),
-        trailing: customer.distanceM == null ? null : Text(f.distance(customer.distanceM!), style: t.labelMedium!.copyWith(color: cs.onSurfaceVariant)),
+        trailing: customer.distanceM == null ? null : Text(f.distance(customer.distanceM!), style: AppTheme.tabular(t.labelLarge!).copyWith(color: cs.onSurfaceVariant)),
       ),
       if (second != null) ...[
-        const SizedBox(height: Space.s12),
+        const SizedBox(height: Space.s8),
+        const Divider(height: 1),
+        const SizedBox(height: Space.s8),
         line(
           label: Wrap(spacing: Space.s8, runSpacing: Space.s4, crossAxisAlignment: WrapCrossAlignment.center, children: [
             _SourceLabel(l.addrSecondaryLabel, erp: false),
@@ -130,7 +134,7 @@ class CustomerAddresses extends ConsumerWidget {
             if (pending != null) _Chip(l.addrPendingChip, status: AppStatus.dueToday, icon: AloIcons.hourglass_top_rounded),
           ]),
           body: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(second.text, key: const Key('detail-secondary-address'), style: t.bodyMedium),
+            Text(second.text, key: const Key('detail-secondary-address'), style: t.bodyLarge),
             if (second.by != null)
               Text(
                 [
@@ -164,16 +168,13 @@ class _PendingCard extends ConsumerWidget {
     final f = ref.watch(fmtProvider);
     final t = Theme.of(context).textTheme;
     final st = context.statusColors.of(AppStatus.dueToday);
-    return Container(
+    return PassbookNote(
       key: const Key('detail-address-pending'),
-      padding: const EdgeInsets.all(Space.s12),
-      decoration: BoxDecoration(color: st.bg, borderRadius: Radii.brMd),
+      icon: pending.local ? AloIcons.cloud_upload_rounded : AloIcons.hourglass_top_rounded,
+      fg: st.fg,
+      bg: st.bg,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Icon(pending.local ? AloIcons.cloud_upload_rounded : AloIcons.hourglass_top_rounded, size: 18, color: st.fg),
-          const SizedBox(width: Space.s8),
-          Expanded(child: Text(pending.local ? l.addrRequestWaitingSend : l.addrPendingChip, style: t.labelLarge!.copyWith(color: st.fg))),
-        ]),
+        Text(pending.local ? l.addrRequestWaitingSend : l.addrPendingChip, style: t.labelLarge!.copyWith(color: st.fg)),
         const SizedBox(height: Space.s4),
         Text(pending.remove ? l.addrPendingRemove : l.addrPendingEdit(pending.text ?? ''), style: t.bodyMedium!.copyWith(color: st.fg)),
         if (pending.offlineConflict)
@@ -337,7 +338,7 @@ class _AddressSheetState extends ConsumerState<_AddressSheet> {
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(Space.screen, Space.s16, Space.screen, Space.s24),
+        padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s24),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
           Text(title, style: t.titleLarge),
           const SizedBox(height: Space.s4),
@@ -354,7 +355,7 @@ class _AddressSheetState extends ConsumerState<_AddressSheet> {
               maxLines: 4,
               maxLength: secondaryAddressMax,
               textInputAction: TextInputAction.next,
-              decoration: InputDecoration(labelText: l.addrSecondaryLabel, errorText: _textError(l), border: const OutlineInputBorder()),
+              decoration: InputDecoration(labelText: l.addrSecondaryLabel, errorText: _textError(l)),
               onChanged: (_) => _tried ? setState(() {}) : null,
             ),
           if (_needsReason) ...[
@@ -365,7 +366,7 @@ class _AddressSheetState extends ConsumerState<_AddressSheet> {
               minLines: 1,
               maxLines: 3,
               maxLength: addressReasonMax,
-              decoration: InputDecoration(labelText: l.addrReasonLabel, errorText: _reasonError(l), border: const OutlineInputBorder()),
+              decoration: InputDecoration(labelText: l.addrReasonLabel, errorText: _reasonError(l)),
               onChanged: (_) => _tried ? setState(() {}) : null,
             ),
           ],
@@ -420,17 +421,17 @@ class AddressHistoryScreen extends ConsumerWidget {
                   physics: const AlwaysScrollableScrollPhysics(),
                   padding: const EdgeInsets.fromLTRB(Space.screen, Space.s8, Space.screen, Space.s32),
                   itemCount: items.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: Space.cardGap),
+                  separatorBuilder: (_, _) => const Divider(height: 1),
                   itemBuilder: (_, i) {
                     final c = items[i];
-                    return Card(
+                    return KeyedSubtree(
                       key: ValueKey('address-history-${c.id}'),
-                      margin: EdgeInsets.zero,
                       child: Padding(
-                        padding: const EdgeInsets.all(Space.s12),
+                        padding: const EdgeInsets.symmetric(vertical: Space.s12),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Row(children: [
                             Expanded(child: Text(addressChangeKindLabel(l, c), style: t.titleSmall)),
+                            const SizedBox(width: Space.s8),
                             _Chip(addressStatusLabel(l, c.status), status: _statusTone(c.status)),
                           ]),
                           if (c.text != null) ...[const SizedBox(height: Space.s4), Text(c.text!, style: t.bodyMedium)],

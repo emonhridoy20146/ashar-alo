@@ -7,8 +7,9 @@ import '../../../core/settings/ui_prefs.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/status_colors.dart';
 import '../../../core/theme/tokens.dart';
-import '../../../core/ui/back_button.dart';
 import '../../../core/ui/common.dart';
+import '../../../core/ui/money_text.dart';
+import '../../../core/ui/paper_kit.dart';
 import '../../../core/ui/refreshable.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../customers/customers.dart';
@@ -80,37 +81,54 @@ class PromiseHistorySection extends ConsumerWidget {
     final c = ref.watch(customerProvider(customerId)).value;
     final items = knownPromises(ref.watch(localPromiseHistoryProvider(customerId)).value ?? const <PromiseHistoryItem>[], c?.promiseCycle ?? PromiseCycle.none);
     final month = (c?.promiseCycle ?? PromiseCycle.none).monthOn(ref.watch(todayProvider));
+    // One sheet for the whole group: a ledger head, the month in a line, then the promises as ruled rows.
     return Card(
       key: const Key('promise-history-section'),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(Space.s16, Space.s16, Space.s16, Space.s8),
+        padding: const EdgeInsets.only(top: Space.s16, bottom: Space.s4),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Row(children: [
-            Icon(AloIcons.handshake_rounded, size: 20, color: cs.onSurfaceVariant),
-            const SizedBox(width: Space.s8),
-            Expanded(child: Semantics(header: true, child: Text(l.promiseHistoryTitle, style: t.titleSmall))),
-          ]),
-          const SizedBox(height: Space.s8),
-          Text(monthSummaryText(l, f, month), key: const Key('promise-month-summary'), style: t.bodyMedium),
-          if (c != null) ...[
-            const SizedBox(height: Space.s8),
-            Align(alignment: AlignmentDirectional.centerStart, child: PromiseCycleMark(customer: c)),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Space.screen),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Row(children: [
+                Icon(AloIcons.handshake_rounded, size: 20, color: cs.onSurfaceVariant),
+                const SizedBox(width: Space.s8),
+                Flexible(child: Semantics(header: true, child: Text(l.promiseHistoryTitle, style: t.labelLarge!.copyWith(color: cs.onSurfaceVariant)))),
+                const SizedBox(width: Space.s12),
+                Expanded(child: Container(height: 1, color: cs.outlineVariant)),
+              ]),
+              const SizedBox(height: Space.s8),
+              Text(monthSummaryText(l, f, month), key: const Key('promise-month-summary'), style: t.bodyMedium),
+              if (c != null) ...[
+                const SizedBox(height: Space.s8),
+                Align(alignment: AlignmentDirectional.centerStart, child: PromiseCycleMark(customer: c)),
+              ],
+              if (items.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: Space.s8),
+                  child: Text(l.promiseHistoryEmpty, style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
+                )
+              else
+                const SizedBox(height: Space.s12),
+            ]),
+          ),
+          for (final p in items.take(_latest)) ...[
+            const Divider(height: 1, indent: Space.screen, endIndent: Space.screen),
+            Padding(padding: const EdgeInsets.symmetric(horizontal: Space.screen), child: PromiseHistoryTile(item: p, dense: true, branchCode: c?.row.branchCode)),
           ],
-          if (items.isEmpty)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: Space.s8),
-              child: Text(l.promiseHistoryEmpty, style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
-            )
-          else
-            for (final p in items.take(_latest)) ...[const Divider(height: Space.s16), PromiseHistoryTile(item: p, dense: true, branchCode: c?.row.branchCode)],
+          if (items.isNotEmpty) const Divider(height: 1, indent: Space.screen, endIndent: Space.screen),
           Align(
             alignment: AlignmentDirectional.centerEnd,
-            child: TextButton.icon(
-              key: const Key('promise-history-all'),
-              style: TextButton.styleFrom(minimumSize: const Size(Sizes.minTarget, Sizes.minTarget)),
-              onPressed: () => context.push('/promises/history/$customerId'),
-              icon: const Icon(AloIcons.arrow_forward_rounded),
-              label: Text(l.promiseHistorySeeAll),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Space.s8),
+              child: TextButton.icon(
+                key: const Key('promise-history-all'),
+                style: TextButton.styleFrom(minimumSize: const Size(Sizes.minTarget, Sizes.minTarget)),
+                onPressed: () => context.push('/promises/history/$customerId'),
+                icon: const Icon(AloIcons.arrow_forward_rounded),
+                iconAlignment: IconAlignment.end,
+                label: Text(l.promiseHistorySeeAll),
+              ),
             ),
           ),
         ]),
@@ -172,23 +190,32 @@ class PromiseHistoryTile extends ConsumerWidget {
       excludeSemantics: true,
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: Sizes.minTarget),
+        // A ledger row: the promised day on the left with its stamp, the amount in its column on the right, then
+        // who and what was paid as meta lines.
         child: Padding(
-          padding: EdgeInsets.symmetric(vertical: dense ? Space.s4 : Space.s12),
-          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Container(
-              width: Space.s32,
-              height: Space.s32,
-              decoration: BoxDecoration(color: look.style.bg, borderRadius: Radii.brMd),
-              child: Icon(look.icon, size: 18, color: look.style.fg),
+          padding: EdgeInsets.symmetric(vertical: dense ? Space.s12 : Space.s16),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
+              Expanded(
+                child: Text(item.promisedDate.isEmpty ? '—' : f.date(item.promisedDate), style: AppTheme.tabular(t.bodyLarge!).copyWith(fontWeight: FontWeight.w600), maxLines: 1, overflow: TextOverflow.ellipsis),
+              ),
+              const SizedBox(width: Space.s8),
+              MoneyText(item.amountPoisha, style: t.titleMedium),
+            ]),
+            const SizedBox(height: Space.s4),
+            DecoratedBox(
+              decoration: BoxDecoration(color: look.style.bg, borderRadius: Radii.brSm),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Space.s8, vertical: Space.s2),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  Icon(look.icon, size: 16, color: look.style.fg),
+                  const SizedBox(width: Space.s4),
+                  Flexible(child: Text(status, style: t.labelMedium!.copyWith(color: look.style.fg), maxLines: 2, overflow: TextOverflow.ellipsis)),
+                ]),
+              ),
             ),
-            const SizedBox(width: Space.s12),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(title, style: AppTheme.tabular(t.titleSmall!)),
-                Text(status, style: t.labelMedium!.copyWith(color: look.style.fg, fontWeight: FontWeight.w700)),
-                for (final x in lines) Text(x, style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
-              ]),
-            ),
+            if (lines.isNotEmpty) const SizedBox(height: Space.s4),
+            for (final x in lines) Text(x, style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
           ]),
         ),
       ),
@@ -244,75 +271,66 @@ class _PromiseHistoryScreenState extends ConsumerState<PromiseHistoryScreen> {
     final local = ref.watch(localPromiseHistoryProvider(widget.customerId)).value ?? const <PromiseHistoryItem>[];
     final items = mergeHistory(_server, knownPromises(local, c?.promiseCycle ?? PromiseCycle.none));
     final lang = Localizations.localeOf(context).languageCode;
+    const rule = Divider(height: 1, indent: Space.screen, endIndent: Space.screen);
     return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        leading: Navigator.of(context).canPop() ? const AppBackButton() : null,
-        leadingWidth: Sizes.minTarget + Space.s16 + Space.s8,
-        title: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(l.promiseHistoryTitle),
-          if (c != null) Text(c.nameOf(lang), style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant), maxLines: 1, overflow: TextOverflow.ellipsis),
-        ]),
-      ),
+      appBar: paperAppBar(context),
       body: PullToRefresh(
         onRefresh: () => _load(first: true),
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(Space.screen, Space.s8, Space.screen, Space.s48),
+          padding: const EdgeInsets.only(bottom: Space.s48),
           children: [
-            if (_error != null) ...[
-              InfoBanner(
-                icon: _error == HistoryError.offline ? AloIcons.cloud_off_rounded : AloIcons.error_outline_rounded,
-                tone: BannerTone.warning,
-                text: switch (_error!) {
-                  HistoryError.offline => l.promiseHistoryOffline,
-                  HistoryError.notFound => l.promiseHistoryNotFound,
-                  HistoryError.failed => l.promiseHistoryFailed,
-                },
-              ),
-              const SizedBox(height: Space.cardGap),
-            ],
-            if (c != null) ...[
-              Card(
-                margin: EdgeInsets.zero,
-                child: Padding(
-                  padding: const EdgeInsets.all(Space.s16),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(monthSummaryText(l, ref.watch(fmtProvider), c.promiseCycle.monthOn(ref.watch(todayProvider))), style: t.bodyLarge),
-                    const SizedBox(height: Space.s8),
-                    PromiseCycleMark(customer: c),
-                  ]),
+            // The member as the kicker, the book's name as the title, where they stand as the stamp under it.
+            PageHead(
+              kicker: c?.nameOf(lang),
+              title: l.promiseHistoryTitle,
+              below: c == null
+                  ? null
+                  : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(monthSummaryText(l, ref.watch(fmtProvider), c.promiseCycle.monthOn(ref.watch(todayProvider))), style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
+                      const SizedBox(height: Space.s8),
+                      PromiseCycleMark(customer: c),
+                    ]),
+            ),
+            if (_error != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s16),
+                child: InfoBanner(
+                  icon: _error == HistoryError.offline ? AloIcons.cloud_off_rounded : AloIcons.error_outline_rounded,
+                  tone: BannerTone.warning,
+                  text: switch (_error!) {
+                    HistoryError.offline => l.promiseHistoryOffline,
+                    HistoryError.notFound => l.promiseHistoryNotFound,
+                    HistoryError.failed => l.promiseHistoryFailed,
+                  },
                 ),
               ),
-              const SizedBox(height: Space.cardGap),
-            ],
             if (items.isEmpty && _loading)
-              const Padding(padding: EdgeInsets.all(Space.s48), child: Center(child: CircularProgressIndicator()))
+              const LedgerSkeleton()
             else if (items.isEmpty)
               EmptyState(icon: AloIcons.handshake_outlined, title: l.promiseHistoryEmpty, body: '')
-            else
-              Card(
-                margin: EdgeInsets.zero,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: Space.s16),
-                  child: Column(children: [
-                    for (var i = 0; i < items.length; i++) ...[
-                      if (i > 0) const Divider(height: 1),
-                      PromiseHistoryTile(key: ValueKey('promise-history-${items[i].id}'), item: items[i], branchCode: c?.row.branchCode),
-                    ],
-                  ]),
+            else ...[
+              Padding(padding: const EdgeInsets.symmetric(horizontal: Space.screen), child: Container(height: 1.5, color: cs.onSurface)),
+              for (var i = 0; i < items.length; i++) ...[
+                if (i > 0) rule,
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: Space.screen),
+                  child: PromiseHistoryTile(key: ValueKey('promise-history-${items[i].id}'), item: items[i], branchCode: c?.row.branchCode),
+                ),
+              ],
+              rule,
+            ],
+            if (_loaded && _cursor != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(Space.screen, Space.s16, Space.screen, 0),
+                child: OutlinedButton.icon(
+                  key: const Key('promise-history-more'),
+                  style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(Sizes.minTarget)),
+                  onPressed: _loading ? null : () => _load(first: false),
+                  icon: _loading ? const SizedBox.square(dimension: Space.s20, child: CircularProgressIndicator(strokeWidth: 2.5)) : const Icon(AloIcons.expand_more_rounded),
+                  label: Text(l.promiseHistoryMore),
                 ),
               ),
-            if (_loaded && _cursor != null) ...[
-              const SizedBox(height: Space.s12),
-              OutlinedButton.icon(
-                key: const Key('promise-history-more'),
-                style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(Sizes.minTarget)),
-                onPressed: _loading ? null : () => _load(first: false),
-                icon: _loading ? const SizedBox.square(dimension: Space.s20, child: CircularProgressIndicator(strokeWidth: 2.5)) : const Icon(AloIcons.expand_more_rounded),
-                label: Text(l.promiseHistoryMore),
-              ),
-            ],
           ],
         ),
       ),

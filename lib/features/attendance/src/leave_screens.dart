@@ -10,9 +10,13 @@ import '../../../core/theme/status_colors.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/ui/busy.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../core/ui/common.dart';
+import '../../../core/ui/status_badge.dart';
+import '../../../core/ui/paper.dart' show LedgerRow, LedgerRows;
 import '../../../l10n/app_localizations.dart';
 import '../../auth/auth.dart';
+import 'att_ui.dart';
 import 'leave_data.dart';
 
 String leaveTypeLabel(AppLocalizations l, LeaveType t) => switch (t) {
@@ -47,23 +51,13 @@ class LeaveStatusChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final s = context.semanticColors;
-    final cs = Theme.of(context).colorScheme;
-    final (fg, bg, icon, label) = switch (status) {
-      LeaveStatus.pending => (s.warning.fg, s.warning.bg, AloIcons.hourglass_top_rounded, l.leavePending),
-      LeaveStatus.approved => (s.success.fg, s.success.bg, AloIcons.check_circle_rounded, l.leaveApproved),
-      LeaveStatus.rejected => (s.danger.fg, s.danger.bg, AloIcons.cancel_rounded, l.leaveRejected),
-      LeaveStatus.cancelled => (cs.onSurfaceVariant, cs.surfaceContainerHigh, AloIcons.block_rounded, l.leaveCancelled),
+    final (st, icon, label) = switch (status) {
+      LeaveStatus.pending => (AppStatus.dueToday, AloIcons.hourglass_top_rounded, l.leavePending),
+      LeaveStatus.approved => (AppStatus.paid, AloIcons.check_circle_rounded, l.leaveApproved),
+      LeaveStatus.rejected => (AppStatus.overdue, AloIcons.cancel_rounded, l.leaveRejected),
+      LeaveStatus.cancelled => (AppStatus.pending, AloIcons.block_rounded, l.leaveCancelled),
     };
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: Space.s8, vertical: Space.s2),
-      decoration: BoxDecoration(color: bg, borderRadius: const BorderRadius.all(Radius.circular(Radii.full))),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Icon(icon, size: 14, color: fg),
-        const SizedBox(width: Space.s4),
-        Text(label, style: Theme.of(context).textTheme.labelMedium!.copyWith(color: fg, height: 1.2)),
-      ]),
-    );
+    return StatusPill(icon: icon, label: label, status: st);
   }
 }
 
@@ -82,35 +76,51 @@ class LeaveScreen extends ConsumerWidget {
     final data = res.value;
     final items = data?.value ?? const <LeaveRequest>[];
     return Scaffold(
-      appBar: AppBar(title: Text(l.leaveTitle)),
-      floatingActionButton: FloatingActionButton.extended(
-        heroTag: 'leave-new',
-        onPressed: () async {
-          final sent = await context.push<bool>('/attendance/leave/new');
-          if (sent == true) ref.invalidate(myLeaveProvider);
-        },
-        icon: const Icon(AloIcons.add_rounded),
-        label: Text(l.leaveNew),
-      ),
+      appBar: AppBar(),
       body: RefreshIndicator(
         onRefresh: () => ref.refresh(myLeaveProvider.future),
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(Space.screen, Space.s16, Space.screen, 120),
+          padding: const EdgeInsets.only(bottom: Space.s32),
           children: [
-            if (res.isLoading && data == null) const Padding(padding: EdgeInsets.all(Space.s32), child: Center(child: CircularProgressIndicator())),
-            if (data?.error != null) ...[
-              InfoBanner(
-                icon: AloIcons.cloud_off_rounded,
-                tone: BannerTone.warning,
-                text: data!.fetchedAt != null ? l.leaveCachedAt(f.dateTime(data.fetchedAt!)) : leaveErrorText(l, data.error!),
+            PageHead(kicker: l.attHubTitle, title: l.leaveTitle),
+            if (res.isLoading && data == null) const RowSkeletons(),
+            if (data?.error != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s12),
+                child: InfoBanner(
+                  icon: AloIcons.cloud_off_rounded,
+                  tone: BannerTone.warning,
+                  text: data!.fetchedAt != null ? l.leaveCachedAt(f.dateTime(data.fetchedAt!)) : leaveErrorText(l, data.error!),
+                ),
               ),
-              const SizedBox(height: Space.cardGap),
-            ],
             if (data != null && items.isEmpty && data.error == null)
               EmptyState(icon: AloIcons.beach_access_rounded, title: l.leaveEmpty, body: l.leaveEmptyBody),
-            for (final r in items) ...[_LeaveCard(request: r), const SizedBox(height: Space.cardGap)],
+            // Ledger rows on the paper, one per request.
+            if (items.isNotEmpty) Padding(padding: const EdgeInsets.symmetric(horizontal: Space.screen), child: Container(height: 1.5, color: Theme.of(context).colorScheme.onSurface)),
+            for (var i = 0; i < items.length; i++) ...[
+              if (i > 0) rowRule,
+              _LeaveCard(request: items[i]),
+            ],
           ],
+        ),
+      ),
+      // The one action of the page, as a pill above the system bar (no floating button).
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(Space.screen, Space.s12, Space.screen, Space.s12),
+          child: SizedBox(
+            height: Sizes.primaryButton,
+            child: FilledButton.icon(
+              key: const Key('leave-new'),
+              onPressed: () async {
+                final sent = await context.push<bool>('/attendance/leave/new');
+                if (sent == true) ref.invalidate(myLeaveProvider);
+              },
+              icon: const Icon(AloIcons.add_rounded),
+              label: Text(l.leaveNew),
+            ),
+          ),
         ),
       ),
     );
@@ -149,13 +159,15 @@ class _LeaveCard extends ConsumerWidget {
     final cs = Theme.of(context).colorScheme;
     final f = ref.watch(fmtProvider);
     final range = request.from == request.to ? f.date(request.from, withYear: true) : '${f.date(request.from)} – ${f.date(request.to, withYear: true)}';
-    return AppCard(
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(Space.screen, Space.s12, Space.screen, Space.s8),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Expanded(child: Text('${leaveTypeLabel(l, request.type)} · ${l.leaveDays(f.num(request.days))}', style: t.titleMedium)),
+          const SizedBox(width: Space.s8),
           LeaveStatusChip(status: request.status),
         ]),
-        const SizedBox(height: Space.s4),
+        const SizedBox(height: Space.s2),
         Text(range, style: t.bodyLarge),
         if (request.reason.isNotEmpty) ...[
           const SizedBox(height: Space.s4),
@@ -174,7 +186,9 @@ class _LeaveCard extends ConsumerWidget {
               onPressed: () => _cancel(context, ref),
               icon: const Icon(AloIcons.undo_rounded),
               label: Text(l.leaveCancelAction),
-            ),
+            )
+          else
+            const SizedBox(height: Space.s4),
         ]),
       ]),
     );
@@ -256,66 +270,78 @@ class _LeaveRequestScreenState extends ConsumerState<LeaveRequestScreen> {
     final f = ref.watch(fmtProvider);
     final days = leaveDays(_from, _to);
     return Scaffold(
-      appBar: AppBar(title: Text(l.leaveNew)),
+      appBar: AppBar(),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(Space.screen, Space.s16, Space.screen, Space.s32),
+        padding: const EdgeInsets.only(bottom: Space.s32),
         children: [
-          Text(l.leaveType, style: t.titleSmall),
-          const SizedBox(height: Space.s8),
-          Wrap(spacing: Space.s8, runSpacing: Space.s8, children: [
-            for (final type in LeaveType.values)
-              ChoiceChip(showCheckmark: false, selected: _type == type, label: Text(leaveTypeLabel(l, type)), onSelected: (_) => setState(() => _type = type)),
-          ]),
-          const SizedBox(height: Space.s20),
-          Row(children: [
-            Expanded(
-              child: _DateField(
-                label: l.leaveFrom,
-                value: '${f.date(_from, withYear: true)} · ${weekdayName(l, weekdayOf(_from))}',
-                onTap: () async {
-                  // Sick leave is often asked for afterwards; the server takes past days.
-                  final d = await _pick(_from, addDaysYmd(_today, -30));
-                  if (d == null) return;
-                  setState(() {
-                    _from = d;
-                    if (_to.compareTo(d) < 0) _to = d;
-                    _error = null;
-                  });
-                },
+          PageHead(kicker: l.leaveTitle, title: l.leaveNew),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Space.screen),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(l.leaveType, style: t.labelLarge!.copyWith(color: cs.onSurfaceVariant)),
+              const SizedBox(height: Space.s8),
+              Wrap(spacing: Space.s8, runSpacing: Space.s8, children: [
+                for (final type in LeaveType.values)
+                  ChoiceChip(showCheckmark: false, selected: _type == type, label: Text(leaveTypeLabel(l, type)), onSelected: (_) => setState(() => _type = type)),
+              ]),
+              const SizedBox(height: Space.s20),
+              // The two dates as rows of one sheet, each the full width (a long Bangla date never wraps in half a row).
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: Column(children: [
+                  _DateField(
+                    label: l.leaveFrom,
+                    value: '${f.date(_from, withYear: true)} · ${weekdayName(l, weekdayOf(_from))}',
+                    onTap: () async {
+                      // Sick leave is often asked for afterwards; the server takes past days.
+                      final d = await _pick(_from, addDaysYmd(_today, -30));
+                      if (d == null) return;
+                      setState(() {
+                        _from = d;
+                        if (_to.compareTo(d) < 0) _to = d;
+                        _error = null;
+                      });
+                    },
+                  ),
+                  const Divider(height: 1, indent: Space.screen),
+                  _DateField(
+                    label: l.leaveTo,
+                    value: '${f.date(_to, withYear: true)} · ${weekdayName(l, weekdayOf(_to))}',
+                    onTap: () async {
+                      final d = await _pick(_to, _from);
+                      if (d == null) return;
+                      setState(() {
+                        _to = d;
+                        _error = null;
+                      });
+                    },
+                  ),
+                ]),
               ),
-            ),
-            const SizedBox(width: Space.s12),
-            Expanded(
-              child: _DateField(
-                label: l.leaveTo,
-                value: '${f.date(_to, withYear: true)} · ${weekdayName(l, weekdayOf(_to))}',
-                onTap: () async {
-                  final d = await _pick(_to, _from);
-                  if (d == null) return;
-                  setState(() {
-                    _to = d;
-                    _error = null;
-                  });
-                },
+              const SizedBox(height: Space.s12),
+              Text(days > 0 ? l.leaveTotalDays(f.num(days)) : l.leaveErrToBeforeFrom, style: t.titleLarge!.copyWith(color: days > 0 ? null : context.semanticColors.danger.fg)),
+              const SizedBox(height: Space.s24),
+              // Label above the field, not floating inside it (design guide §2.3).
+              Text(l.leaveReason, style: t.labelLarge!.copyWith(color: cs.onSurfaceVariant)),
+              const SizedBox(height: Space.s8),
+              Semantics(
+                label: l.leaveReason,
+                child: TextField(
+                  controller: _reason,
+                  maxLength: 500,
+                  minLines: 2,
+                  maxLines: 5,
+                  decoration: InputDecoration(hintText: l.leaveReasonHint),
+                ),
               ),
-            ),
-          ]),
-          const SizedBox(height: Space.s8),
-          Text(days > 0 ? l.leaveTotalDays(f.num(days)) : l.leaveErrToBeforeFrom, style: t.titleMedium!.copyWith(color: days > 0 ? cs.primary : context.semanticColors.danger.fg)),
-          const SizedBox(height: Space.s20),
-          TextField(
-            controller: _reason,
-            maxLength: 500,
-            minLines: 2,
-            maxLines: 5,
-            decoration: InputDecoration(labelText: l.leaveReason, hintText: l.leaveReasonHint, border: const OutlineInputBorder()),
+              const SizedBox(height: Space.s8),
+              InfoBanner(icon: AloIcons.wifi_rounded, text: l.leaveOnlineNote),
+              if (_error != null) ...[
+                const SizedBox(height: Space.s12),
+                InfoBanner(icon: AloIcons.error_rounded, tone: BannerTone.danger, text: _error!),
+              ],
+            ]),
           ),
-          const SizedBox(height: Space.s8),
-          InfoBanner(icon: AloIcons.wifi_rounded, text: l.leaveOnlineNote),
-          if (_error != null) ...[
-            const SizedBox(height: Space.s12),
-            InfoBanner(icon: AloIcons.error_rounded, tone: BannerTone.danger, text: _error!),
-          ],
         ],
       ),
       bottomNavigationBar: SafeArea(
@@ -345,24 +371,23 @@ class _DateField extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
     final cs = Theme.of(context).colorScheme;
-    return Material(
-      color: cs.surface,
-      shape: RoundedRectangleBorder(borderRadius: Radii.brMd, side: BorderSide(color: cs.outline)),
+    return Semantics(
+      button: true,
       child: InkWell(
-        borderRadius: Radii.brMd,
         onTap: onTap,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: Sizes.row2),
           child: Padding(
-            padding: const EdgeInsets.all(Space.s12),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-              Row(children: [
-                Icon(AloIcons.calendar_month_rounded, size: 18, color: cs.onSurfaceVariant),
-                const SizedBox(width: Space.s4),
-                Text(label, style: t.labelMedium!.copyWith(color: cs.onSurfaceVariant)),
-              ]),
-              const SizedBox(height: Space.s4),
-              Text(value, style: t.bodyLarge),
+            padding: const EdgeInsets.fromLTRB(Space.screen, Space.s12, Space.s16, Space.s12),
+            child: Row(children: [
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+                  Text(label, style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
+                  Text(value, style: t.bodyLarge!.copyWith(fontWeight: FontWeight.w600)),
+                ]),
+              ),
+              const SizedBox(width: Space.s8),
+              Icon(AloIcons.calendar_month_rounded, color: cs.primary),
             ]),
           ),
         ),
@@ -420,85 +445,119 @@ class _WorkCalendarScreenState extends ConsumerState<WorkCalendarScreen> {
         if (r.status == LeaveStatus.approved && r.to.compareTo(today) >= 0) r,
     ]..sort((a, b) => a.from.compareTo(b.from));
 
+    const side = EdgeInsets.symmetric(horizontal: Space.screen);
+    final tint = Lamp.tintOf(Theme.of(context).brightness);
     return Scaffold(
-      appBar: AppBar(title: Text(l.calendarTitle)),
+      appBar: AppBar(),
       body: RefreshIndicator(
         onRefresh: () => ref.refresh(_calendarProvider(_year).future),
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(Space.screen, Space.s16, Space.screen, Space.s32),
+          padding: const EdgeInsets.only(bottom: Space.s32),
           children: [
-            if (offline) ...[
-              InfoBanner(icon: AloIcons.cloud_off_rounded, tone: BannerTone.warning, text: cachedAt != null ? l.leaveCachedAt(f.dateTime(cachedAt)) : l.leaveNeedsInternet),
-              const SizedBox(height: Space.cardGap),
-            ],
-            if (res.isLoading && data == null) const Padding(padding: EdgeInsets.all(Space.s32), child: Center(child: CircularProgressIndicator())),
+            PageHead(kicker: f.date(today, withYear: true), title: l.calendarTitle),
+            if (offline)
+              Padding(
+                padding: side.copyWith(bottom: Space.s12),
+                child: InfoBanner(icon: AloIcons.cloud_off_rounded, tone: BannerTone.warning, text: cachedAt != null ? l.leaveCachedAt(f.dateTime(cachedAt)) : l.leaveNeedsInternet),
+              ),
+            if (res.isLoading && data == null) const RowSkeletons(rows: 4),
+            // My shift: the hours as the figure, between an ink rule and a hairline. Not a card.
             if (shift != null)
-              AppCard(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Row(children: [
-                    Icon(AloIcons.schedule_rounded, color: cs.primary),
-                    const SizedBox(width: Space.s8),
-                    Expanded(child: Text(l.calendarMyShift, style: t.titleMedium)),
+              Padding(
+                padding: side,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(vertical: Space.s12),
+                  decoration: BoxDecoration(border: Border(top: BorderSide(color: cs.onSurface, width: 1.5), bottom: BorderSide(color: cs.outlineVariant))),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(l.calendarMyShift, style: t.labelLarge!.copyWith(color: cs.onSurfaceVariant)),
+                    Text(l.calendarShiftHours(f.num(shift.start), f.num(shift.end)), style: AppTheme.tabular(t.headlineMedium!)),
+                    Text(shift.isDefault || shift.name.isEmpty ? l.calendarDefaultShift : shift.name, style: t.bodyLarge!.copyWith(fontWeight: FontWeight.w600)),
+                    const SizedBox(height: Space.s8),
+                    Text(
+                      shift.weeklyOff.isEmpty ? l.calendarNoWeeklyOff : l.calendarWeeklyOff(shift.weeklyOff.map((d) => weekdayName(l, d)).join(', ')),
+                      style: t.bodyMedium,
+                    ),
+                    Text(l.calendarLateGrace(f.minutes(shift.lateGraceMin), f.minutes(shift.maxBreakMin)), style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
                   ]),
-                  const SizedBox(height: Space.s8),
-                  Text(shift.isDefault || shift.name.isEmpty ? l.calendarDefaultShift : shift.name, style: t.bodyLarge!.copyWith(fontWeight: FontWeight.w600)),
-                  Text(l.calendarShiftHours(f.num(shift.start), f.num(shift.end)), style: t.headlineSmall),
-                  const SizedBox(height: Space.s4),
-                  Text(
-                    shift.weeklyOff.isEmpty ? l.calendarNoWeeklyOff : l.calendarWeeklyOff(shift.weeklyOff.map((d) => weekdayName(l, d)).join(', ')),
-                    style: t.bodyMedium,
-                  ),
-                  Text(l.calendarLateGrace(f.minutes(shift.lateGraceMin), f.minutes(shift.maxBreakMin)), style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
-                ]),
+                ),
               ),
             if (approved.isNotEmpty) ...[
               SectionHeader(l.calendarMyLeave, count: f.num(approved.length)),
-              AppCard(
-                padding: EdgeInsets.zero,
-                child: Column(children: [
-                  for (final r in approved)
-                    ListTile(
-                      minTileHeight: Sizes.minTarget + 8,
-                      leading: Icon(AloIcons.beach_access_rounded, color: context.semanticColors.success.fg),
-                      title: Text(r.from == r.to ? f.date(r.from, withYear: true) : '${f.date(r.from)} – ${f.date(r.to, withYear: true)}'),
-                      subtitle: Text('${leaveTypeLabel(l, r.type)} · ${l.leaveDays(f.num(r.days))}'),
-                    ),
-                ]),
-              ),
+              for (var i = 0; i < approved.length; i++) ...[
+                if (i > 0) rowRule,
+                _CalendarRow(
+                  title: approved[i].from == approved[i].to ? f.date(approved[i].from, withYear: true) : '${f.date(approved[i].from)} – ${f.date(approved[i].to, withYear: true)}',
+                  meta: '${leaveTypeLabel(l, approved[i].type)} · ${l.leaveDays(f.num(approved[i].days))}',
+                  trailing: Icon(AloIcons.beach_access_rounded, size: 22, color: context.semanticColors.success.fg),
+                ),
+              ],
             ],
             SectionHeader(
               l.calendarHolidays,
               count: data == null ? null : f.num(data.holidays.value.length),
-              trailing: SegmentedButton<int>(
-                showSelectedIcon: false,
-                segments: [for (final y in [thisYear, thisYear + 1]) ButtonSegment(value: y, label: Text(f.num(y)))],
-                selected: {_year},
-                onSelectionChanged: (s) => setState(() => _year = s.first),
+              trailing: Padding(
+                padding: const EdgeInsets.only(right: Space.s12),
+                child: SegmentedButton<int>(
+                  showSelectedIcon: false,
+                  segments: [for (final y in [thisYear, thisYear + 1]) ButtonSegment(value: y, label: Text(f.num(y)))],
+                  selected: {_year},
+                  onSelectionChanged: (s) => setState(() => _year = s.first),
+                ),
               ),
             ),
             if (data != null && data.holidays.value.isEmpty)
               EmptyState(icon: AloIcons.event_busy_rounded, title: l.calendarNoHolidays, body: l.calendarNoHolidaysBody)
             else if (data != null)
-              AppCard(
-                padding: EdgeInsets.zero,
-                child: Column(children: [
-                  for (final h in data.holidays.value)
-                    Opacity(
-                      opacity: h.date.compareTo(today) < 0 ? 0.6 : 1,
-                      child: ListTile(
-                        minTileHeight: Sizes.minTarget + 8,
-                        leading: Icon(h.date == today ? AloIcons.today_rounded : AloIcons.event_rounded, color: h.date == today ? cs.primary : cs.onSurfaceVariant),
-                        title: Text(h.name.of(lang)),
-                        subtitle: Text('${f.date(h.date, withYear: true)} · ${weekdayName(l, weekdayOf(h.date))}'),
-                        trailing: Text(h.national ? l.calendarNational : l.calendarBranch, style: t.labelMedium!.copyWith(color: cs.onSurfaceVariant)),
-                      ),
+              // Flat rows divided by hairlines; today carries the lamp tint, days gone by fade.
+              for (var i = 0; i < data.holidays.value.length; i++) ...[
+                if (i > 0) rowRule,
+                Builder(builder: (context) {
+                  final h = data.holidays.value[i];
+                  return Opacity(
+                    opacity: h.date.compareTo(today) < 0 ? 0.6 : 1,
+                    child: _CalendarRow(
+                      color: h.date == today ? tint : null,
+                      title: h.name.of(lang),
+                      meta: '${f.date(h.date, withYear: true)} · ${weekdayName(l, weekdayOf(h.date))}',
+                      trailing: Text(h.national ? l.calendarNational : l.calendarBranch, style: t.labelMedium!.copyWith(color: cs.onSurfaceVariant)),
                     ),
-                ]),
-              ),
+                  );
+                }),
+              ],
           ],
         ),
       ),
+    );
+  }
+}
+
+/// One day (or span) of the work calendar as a ledger row: what, when, and a mark on the right.
+class _CalendarRow extends StatelessWidget {
+  const _CalendarRow({required this.title, required this.meta, required this.trailing, this.color});
+  final String title;
+  final String meta;
+  final Widget trailing;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final cs = Theme.of(context).colorScheme;
+    return Container(
+      color: color,
+      constraints: const BoxConstraints(minHeight: Sizes.row2),
+      padding: const EdgeInsets.symmetric(horizontal: Space.screen, vertical: Space.s12),
+      child: Row(children: [
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+            Text(title, style: t.bodyLarge!.copyWith(fontWeight: FontWeight.w600)),
+            Text(meta, style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
+          ]),
+        ),
+        const SizedBox(width: Space.s12),
+        trailing,
+      ]),
     );
   }
 }
@@ -511,29 +570,9 @@ class LeaveMeEntry extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final canLeave = ref.watch(accessProvider).can(Perm.leaveRequest);
-    return AppCard(
-      padding: EdgeInsets.zero,
-      child: Column(children: [
-        if (canLeave) ...[
-          ListTile(
-            minTileHeight: 64,
-            leading: const Icon(AloIcons.beach_access_rounded),
-            title: Text(l.leaveTitle),
-            subtitle: Text(l.leaveMeSubtitle),
-            trailing: const Icon(AloIcons.chevron_right_rounded),
-            onTap: () => context.push('/attendance/leave'),
-          ),
-          const Divider(height: 1, indent: Space.s16, endIndent: Space.s16),
-        ],
-        ListTile(
-          minTileHeight: 64,
-          leading: const Icon(AloIcons.calendar_month_rounded),
-          title: Text(l.calendarTitle),
-          subtitle: Text(l.calendarMeSubtitle),
-          trailing: const Icon(AloIcons.chevron_right_rounded),
-          onTap: () => context.push('/attendance/calendar'),
-        ),
-      ]),
-    );
+    return LedgerRows(children: [
+      if (canLeave) LedgerRow(icon: AloIcons.beach_access_rounded, title: l.leaveTitle, subtitle: l.leaveMeSubtitle, onTap: () => context.push('/attendance/leave')),
+      LedgerRow(icon: AloIcons.calendar_month_rounded, title: l.calendarTitle, subtitle: l.calendarMeSubtitle, onTap: () => context.push('/attendance/calendar')),
+    ]);
   }
 }

@@ -12,6 +12,7 @@ import '../../../core/theme/status_colors.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/ui/brand.dart';
 import '../../../core/ui/common.dart';
+import '../../../core/ui/status_badge.dart';
 import '../../../core/ui/sync_progress.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/auth.dart';
@@ -40,38 +41,30 @@ class ConsentScreen extends ConsumerWidget {
           children: [
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(Space.s24, Space.s32, Space.s24, Space.s16),
+                padding: const EdgeInsets.only(bottom: Space.s16),
                 children: [
-                  Container(
-                    width: 64,
-                    height: 64,
-                    decoration: BoxDecoration(color: cs.primaryContainer, borderRadius: Radii.brXl),
-                    child: Icon(AloIcons.privacy_tip_rounded, size: 32, color: cs.onPrimaryContainer),
-                  ),
-                  const SizedBox(height: Space.s20),
-                  Text(l.consentTitle, style: t.headlineSmall),
-                  const SizedBox(height: Space.s8),
-                  Text(l.consentIntro, style: t.bodyLarge!.copyWith(color: cs.onSurfaceVariant)),
-                  const SizedBox(height: Space.s24),
-                  for (final (icon, text) in items)
+                  BrandHero(title: l.consentTitle, subtitle: l.consentIntro),
+                  // What is recorded, as the lines of a page: a rule above, a hairline between.
+                  Padding(padding: const EdgeInsets.symmetric(horizontal: Space.s24), child: Container(height: 1.5, color: cs.onSurface)),
+                  for (final (i, (icon, text)) in items.indexed) ...[
+                    if (i > 0) const Divider(height: 1, indent: Space.s24, endIndent: Space.s24),
                     Padding(
-                      padding: const EdgeInsets.only(bottom: Space.s16),
+                      padding: const EdgeInsets.symmetric(horizontal: Space.s24, vertical: Space.s16),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Container(
-                            width: 40,
-                            height: 40,
-                            decoration: BoxDecoration(color: cs.surfaceContainer, shape: BoxShape.circle),
-                            child: Icon(icon, size: 20, color: cs.primary),
-                          ),
+                          Padding(padding: const EdgeInsets.only(top: Space.s2), child: Icon(icon, size: 24, color: cs.primary)),
                           const SizedBox(width: Space.s16),
-                          Expanded(child: Padding(padding: const EdgeInsets.only(top: Space.s8), child: Text(text, style: t.bodyLarge))),
+                          Expanded(child: Text(text, style: t.bodyLarge)),
                         ],
                       ),
                     ),
-                  const SizedBox(height: Space.s8),
-                  Text(l.consentVersion('2026-11-v1'), style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
+                  ],
+                  const Divider(height: 1, indent: Space.s24, endIndent: Space.s24),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(Space.s24, Space.s12, Space.s24, 0),
+                    child: Text(l.consentVersion('2026-11-v1'), style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
+                  ),
                 ],
               ),
             ),
@@ -200,50 +193,48 @@ class _PermissionsPrimerScreenState extends ConsumerState<PermissionsPrimerScree
           children: [
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(Space.s24, Space.s32, Space.s24, Space.s16),
+                padding: const EdgeInsets.only(bottom: Space.s16),
                 children: [
-                  Text(l.primerTitle, style: t.headlineSmall),
-                  const SizedBox(height: Space.s8),
-                  Text(l.primerRequired, style: t.bodyLarge!.copyWith(color: cs.onSurfaceVariant)),
-                  const SizedBox(height: Space.s24),
-                  for (final (id, icon, title, body) in items) ...[
-                    AppCard(
-                      child: Column(
+                  BrandHero(title: l.primerTitle, subtitle: l.primerRequired),
+                  // One ledger row per permission: what it is, why, and "allow" or the stamp once it is given.
+                  Padding(padding: const EdgeInsets.symmetric(horizontal: Space.s24), child: Container(height: 1.5, color: cs.onSurface)),
+                  for (final (i, (id, icon, title, body)) in items.indexed) ...[
+                    if (i > 0) const Divider(height: 1, indent: Space.s24, endIndent: Space.s24),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: Space.s24, vertical: Space.s16),
+                      child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Row(
-                            children: [
-                              Icon(icon, color: cs.primary),
-                              const SizedBox(width: Space.s12),
-                              Expanded(child: Text(title, style: t.titleMedium)),
+                          Padding(padding: const EdgeInsets.only(top: Space.s2), child: Icon(icon, color: cs.primary)),
+                          const SizedBox(width: Space.s16),
+                          Expanded(
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                              Text(title, style: t.titleMedium),
+                              const SizedBox(height: Space.s2),
+                              Text(body, style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
+                              if (!_granted.contains(id) && _permanentlyDenied.contains(id)) ...[
+                                const SizedBox(height: Space.s4),
+                                Text(l.primerDeniedForever, style: t.bodySmall!.copyWith(color: sem.warning.fg)),
+                              ] else if (!_granted.contains(id)) ...[
+                                const SizedBox(height: Space.s4),
+                                Text(deniedHints[id] ?? '', style: t.bodySmall!.copyWith(color: cs.error)),
+                              ],
+                              const SizedBox(height: Space.s8),
                               if (_granted.contains(id))
-                                Row(mainAxisSize: MainAxisSize.min, children: [
-                                  Icon(AloIcons.check_circle_rounded, color: sem.success.fg, size: 20),
-                                  const SizedBox(width: Space.s4),
-                                  Text(l.primerAllowed, style: t.labelMedium!.copyWith(color: sem.success.fg)),
-                                ])
+                                StatusBadge(AppStatus.paid, label: l.primerAllowed)
                               else
                                 FilledButton.tonal(
                                   style: FilledButton.styleFrom(minimumSize: const Size(96, Sizes.minTarget)),
                                   onPressed: () => _ask(id),
                                   child: Text(_permanentlyDenied.contains(id) ? l.primerOpenSettings : l.primerAllow),
                                 ),
-                            ],
+                            ]),
                           ),
-                          const SizedBox(height: Space.s8),
-                          Text(body, style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
-                          if (!_granted.contains(id) && _permanentlyDenied.contains(id)) ...[
-                            const SizedBox(height: Space.s8),
-                            Text(l.primerDeniedForever, style: t.bodySmall!.copyWith(color: sem.warning.fg)),
-                          ] else if (!_granted.contains(id)) ...[
-                            const SizedBox(height: Space.s8),
-                            Text(deniedHints[id] ?? '', style: t.bodySmall!.copyWith(color: cs.error)),
-                          ],
                         ],
                       ),
                     ),
-                    const SizedBox(height: Space.cardGap),
                   ],
+                  const Divider(height: 1, indent: Space.s24, endIndent: Space.s24),
                 ],
               ),
             ),
@@ -300,36 +291,33 @@ class _BootstrapScreenState extends ConsumerState<BootstrapScreen> {
     final status = ref.watch(syncStatusProvider).value ?? const SyncStatus();
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(Space.s32),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const BrandMark(size: 64),
-              const SizedBox(height: Space.s32),
-              Text(l.bootstrapTitle, style: t.headlineSmall, textAlign: TextAlign.center),
-              const SizedBox(height: Space.s8),
-              Text(l.bootstrapBody, style: t.bodyLarge!.copyWith(color: cs.onSurfaceVariant), textAlign: TextAlign.center),
-              const SizedBox(height: Space.s32),
-              if (_failed) ...[
-                // Owner report 2026-12-03: why it stopped (no internet / the server slow / a server problem), and
-                // that a retry continues from what is already downloaded.
-                InfoBanner(
-                  key: const Key('bootstrap-failed'),
-                  icon: status.lastErrorKind == ApiFailureKind.offline ? AloIcons.wifi_off_rounded : AloIcons.cloud_off_rounded,
-                  text: bootstrapFailureText(l, status),
-                  tone: BannerTone.warning,
-                ),
-                if ((ref.watch(snapshotProgressProvider).value?.total ?? 0) > 0) ...[
-                  const SizedBox(height: Space.s8),
-                  Text(l.bootstrapResumeNote(ref.watch(fmtProvider).count(ref.watch(snapshotProgressProvider).value!.total)), key: const Key('bootstrap-resume'), style: t.bodyMedium, textAlign: TextAlign.center),
-                ],
-                const SizedBox(height: Space.s16),
-                FilledButton(onPressed: _run, child: Text(l.actionRetry)),
-              ] else
-                SyncProgressView(progress: status.bootstrap ?? const BootstrapProgress()),
-            ],
-          ),
+        child: ListView(
+          padding: const EdgeInsets.only(bottom: Space.s32),
+          children: [
+            BrandHero(title: l.bootstrapTitle, subtitle: l.bootstrapBody),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Space.s24),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                if (_failed) ...[
+                  // Owner report 2026-12-03: why it stopped (no internet / the server slow / a server problem), and
+                  // that a retry continues from what is already downloaded.
+                  InfoBanner(
+                    key: const Key('bootstrap-failed'),
+                    icon: status.lastErrorKind == ApiFailureKind.offline ? AloIcons.wifi_off_rounded : AloIcons.cloud_off_rounded,
+                    text: bootstrapFailureText(l, status),
+                    tone: BannerTone.warning,
+                  ),
+                  if ((ref.watch(snapshotProgressProvider).value?.total ?? 0) > 0) ...[
+                    const SizedBox(height: Space.s12),
+                    Text(l.bootstrapResumeNote(ref.watch(fmtProvider).count(ref.watch(snapshotProgressProvider).value!.total)), key: const Key('bootstrap-resume'), style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
+                  ],
+                  const SizedBox(height: Space.s24),
+                  FilledButton.icon(onPressed: _run, icon: const Icon(AloIcons.refresh_rounded), label: Text(l.actionRetry)),
+                ] else
+                  SyncProgressView(progress: status.bootstrap ?? const BootstrapProgress()),
+              ]),
+            ),
+          ],
         ),
       ),
     );
@@ -342,25 +330,26 @@ class UpdateRequiredScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final t = Theme.of(context).textTheme;
     final cs = Theme.of(context).colorScheme;
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(Space.s32),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(AloIcons.system_update_rounded, size: 64, color: cs.primary),
-              const SizedBox(height: Space.s24),
-              Text(l.updateTitle, style: t.headlineSmall),
-              const SizedBox(height: Space.s8),
-              Text(l.updateBody, style: t.bodyLarge!.copyWith(color: cs.onSurfaceVariant), textAlign: TextAlign.center),
-              const SizedBox(height: Space.s32),
-              SizedBox(width: double.infinity, child: FilledButton(onPressed: () {}, child: Text(l.updateButton))),
-            ],
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                BrandHero(title: l.updateTitle, subtitle: l.updateBody),
+                // The horizon: nothing else to do on this page.
+                Padding(padding: const EdgeInsets.symmetric(horizontal: Space.s24), child: Container(height: 1.5, color: cs.outline)),
+                const SizedBox(height: Space.s4 + 2),
+                Padding(padding: const EdgeInsets.symmetric(horizontal: Space.s64), child: Container(height: 1.5, color: cs.outlineVariant)),
+              ]),
+            ),
           ),
-        ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Space.s24, Space.s8, Space.s24, Space.s24),
+            child: FilledButton.icon(onPressed: () {}, icon: const Icon(AloIcons.system_update_rounded), label: Text(l.updateButton)),
+          ),
+        ]),
       ),
     );
   }

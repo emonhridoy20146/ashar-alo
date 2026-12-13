@@ -15,6 +15,8 @@ import '../../../core/settings/ui_prefs.dart';
 import '../../../core/theme/status_colors.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/ui/chips.dart';
+import '../../../core/ui/common.dart';
+import '../../../core/ui/paper_kit.dart';
 import '../../../core/ui/status_badge.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../customers/customers.dart';
@@ -130,22 +132,29 @@ class _CustomerMapScreenState extends ConsumerState<CustomerMapScreen> {
       noPin: unpinned.isNotEmpty && canPropose && !listMode ? _NoPinChip(count: unpinned.length, onTap: () => _showUnpinned(context, unpinned)) : null,
     );
 
+    final t = Theme.of(context).textTheme;
+    // The dock floats over this page (the shell extends the body under it): what sits at the bottom clears it.
+    final bottomRoom = MediaQuery.paddingOf(context).bottom + Space.s12;
+
     if (listMode) {
       final list = byDistance(all);
       return Scaffold(
         body: SafeArea(
-          child: Column(children: [
-            Padding(padding: const EdgeInsets.fromLTRB(Space.screen, Space.screen, Space.screen, Space.s8), child: controls),
+          bottom: false,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Padding(padding: const EdgeInsets.fromLTRB(Space.screen, Space.s8, Space.screen, Space.s12), child: controls),
             if (fix == null)
               Padding(
                 padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s8),
-                child: Text(l.mapListNoFix, style: Theme.of(context).textTheme.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
+                child: Text(l.mapListNoFix, style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
               ),
+            // The head of the ledger: an ink rule, then the members nearest first.
+            Padding(padding: const EdgeInsets.symmetric(horizontal: Space.screen), child: Container(height: 1.5, color: cs.onSurface)),
             Expanded(
               child: list.isEmpty
-                  ? Center(child: Padding(padding: const EdgeInsets.all(Space.s24), child: Text(l.mapListEmpty, textAlign: TextAlign.center)))
+                  ? SingleChildScrollView(child: EmptyState(icon: AloIcons.view_list_rounded, title: l.mapListEmpty, body: ''))
                   : ListView.separated(
-                      padding: const EdgeInsets.only(bottom: Space.s24),
+                      padding: EdgeInsets.only(bottom: bottomRoom + Space.s24),
                       itemCount: list.length,
                       separatorBuilder: (_, _) => const Divider(height: 1, indent: Space.screen, endIndent: Space.screen),
                       itemBuilder: (_, i) => CustomerTile(customer: list[i], onTap: () => context.push('/customers/${list[i].id}')),
@@ -191,41 +200,59 @@ class _CustomerMapScreenState extends ConsumerState<CustomerMapScreen> {
                 Align(
                   alignment: Alignment.bottomLeft,
                   child: Padding(
-                    padding: const EdgeInsets.all(4),
-                    child: Text(tiles.attribution, style: Theme.of(context).textTheme.labelSmall!.copyWith(color: cs.onSurfaceVariant)),
+                    padding: EdgeInsets.fromLTRB(Space.s4, Space.s4, Space.s4, MediaQuery.paddingOf(context).bottom + Space.s4),
+                    child: Text(tiles.attribution, style: t.labelSmall!.copyWith(color: cs.onSurfaceVariant)),
                   ),
                 ),
             ],
           ),
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.all(Space.screen),
-              child: controls,
+          // The controls are one band of paper that hangs from the top edge (under the shell's status row), with
+          // the dock shadow falling on the map: no chip floats on the tiles by itself.
+          Align(
+            alignment: Alignment.topCenter,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: Theme.of(context).scaffoldBackgroundColor,
+                borderRadius: const BorderRadius.vertical(bottom: Radius.circular(Radii.xl)),
+                border: Border(bottom: BorderSide(color: cs.outlineVariant)),
+                boxShadow: Shadows.of(Theme.of(context).brightness, Shadows.dock),
+              ),
+              child: SafeArea(
+                bottom: false,
+                child: Padding(padding: const EdgeInsets.fromLTRB(Space.screen, Space.s8, Space.screen, Space.s12), child: SizedBox(width: double.infinity, child: controls)),
+              ),
             ),
           ),
           if (pinned.isEmpty)
             Center(
-              child: Card(
-                child: Padding(padding: const EdgeInsets.all(Space.s16), child: Text(filters.isEmpty ? l.mapNoPins : l.mapListEmpty)),
+              child: Padding(
+                padding: const EdgeInsets.all(Space.s32),
+                child: PaperPlate(
+                  borderRadius: Radii.brLg,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Space.s16, vertical: Space.s12),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      Icon(AloIcons.location_off_rounded, size: 20, color: cs.onSurfaceVariant),
+                      const SizedBox(width: Space.s8),
+                      Flexible(child: Text(filters.isEmpty ? l.mapNoPins : l.mapListEmpty, style: t.bodyMedium)),
+                    ]),
+                  ),
+                ),
               ),
             ),
+          // The locate button rides on top of the picked member's sheet, both clear of the dock.
           Positioned(
-            right: Space.screen,
-            bottom: (selected == null ? 0 : 196) + Space.screen,
-            child: FloatingActionButton.small(
-              heroTag: 'my-location',
-              tooltip: l.mapMyLocation,
-              onPressed: _locating ? null : () => _locate(bringHere: true),
-              child: _locating ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(AloIcons.my_location_rounded),
-            ),
+            left: Space.s12,
+            right: Space.s12,
+            bottom: bottomRoom,
+            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
+              Padding(
+                padding: const EdgeInsets.only(right: Space.s8),
+                child: PaperRoundButton(icon: AloIcons.my_location_rounded, tooltip: l.mapMyLocation, busy: _locating, onPressed: _locating ? null : () => _locate(bringHere: true)),
+              ),
+              if (selected != null) ...[const SizedBox(height: Space.s12), _Preview(customer: selected)],
+            ]),
           ),
-          if (selected != null)
-            Positioned(
-              left: Space.screen,
-              right: Space.screen,
-              bottom: Space.screen,
-              child: _Preview(customer: selected),
-            ),
         ],
       ),
     );
@@ -248,26 +275,23 @@ class _Controls extends ConsumerWidget {
     final cs = Theme.of(context).colorScheme;
     final today = ref.watch(todayProvider);
     final filters = ref.watch(mapFiltersProvider);
+    final t = Theme.of(context).textTheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: [
         // A Wrap, not a Row: on a 412 dp phone the two did not fit side by side (88 px overflow); the sync
         // chip now drops to its own line instead of being cut off.
         Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center, spacing: Space.s8, runSpacing: Space.s8, children: [
-          Material(
-            color: cs.surface,
-            elevation: 2,
-            borderRadius: const BorderRadius.all(Radius.circular(Radii.full)),
-            child: SegmentedButton<bool>(
-              showSelectedIcon: false,
-              style: SegmentedButton.styleFrom(minimumSize: const Size(48, 48), side: BorderSide.none),
-              segments: [
-                ButtonSegment(value: false, icon: const Icon(AloIcons.map_rounded), label: Text(l.mapViewMap)),
-                ButtonSegment(value: true, icon: const Icon(AloIcons.view_list_rounded), label: Text(l.mapViewList)),
-              ],
-              selected: {listMode},
-              onSelectionChanged: (s) => ref.read(mapListModeProvider.notifier).state = s.first,
-            ),
+          SegmentedButton<bool>(
+            showSelectedIcon: false,
+            style: SegmentedButton.styleFrom(minimumSize: const Size(48, 48), side: BorderSide.none),
+            segments: [
+              ButtonSegment(value: false, icon: const Icon(AloIcons.map_rounded), label: Text(l.mapViewMap)),
+              ButtonSegment(value: true, icon: const Icon(AloIcons.view_list_rounded), label: Text(l.mapViewList)),
+            ],
+            selected: {listMode},
+            onSelectionChanged: (s) => ref.read(mapListModeProvider.notifier).state = s.first,
           ),
           SyncChip(onTap: () => context.push('/sync')),
         ]),
@@ -282,8 +306,6 @@ class _Controls extends ConsumerWidget {
                 Padding(
                   padding: const EdgeInsets.only(right: Space.s8),
                   child: FilterChip(
-                    elevation: listMode ? 0 : 2,
-                    backgroundColor: cs.surface,
                     selected: filters.contains(x),
                     label: Text('${filterLabel(l, x)} ${f.num(everyone.where((c) => matchesFilter(c, x, today: today)).length)}'),
                     onSelected: (on) {
@@ -295,9 +317,7 @@ class _Controls extends ConsumerWidget {
                 ),
               if (filters.isNotEmpty)
                 ActionChip(
-                  elevation: listMode ? 0 : 2,
-                  backgroundColor: cs.surface,
-                  avatar: const Icon(AloIcons.close_rounded, size: 18),
+                  avatar: Icon(AloIcons.close_rounded, size: 18, color: cs.onSurfaceVariant),
                   label: Text(l.mapFilterClear),
                   onPressed: () => ref.read(mapFiltersProvider.notifier).state = const {},
                 ),
@@ -306,29 +326,21 @@ class _Controls extends ConsumerWidget {
         ),
         // Owner 2026-12-02: the counts sit tight under the chips, and "no location" is a compact chip beside the pin
         // count instead of a full-width banner below it. A Wrap: at 320 dp / 130 % text the chip drops to the next line.
-        const SizedBox(height: Space.s4),
-        Wrap(spacing: Space.s8, runSpacing: Space.s4, crossAxisAlignment: WrapCrossAlignment.center, children: [
-          Material(
-            color: cs.surface,
-            elevation: listMode ? 0 : 2,
-            borderRadius: const BorderRadius.all(Radius.circular(Radii.full)),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: Sizes.minTarget),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Space.s16),
-                child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  Flexible(
-                    child: Text(
-                      listMode ? l.customersCount(f.num(shown)) : l.mapPinsCount(f.num(shown)),
-                      key: const Key('map-count'),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.titleSmall,
-                    ),
-                  ),
-                ]),
+        // The count reads as the page's kicker line: plain words on the paper, no pill around it.
+        Wrap(spacing: Space.s12, runSpacing: Space.s4, crossAxisAlignment: WrapCrossAlignment.center, children: [
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: Sizes.minTarget),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              Flexible(
+                child: Text(
+                  listMode ? l.customersCount(f.num(shown)) : l.mapPinsCount(f.num(shown)),
+                  key: const Key('map-count'),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: t.labelLarge!.copyWith(color: cs.onSurfaceVariant),
+                ),
               ),
-            ),
+            ]),
           ),
           ?noPin,
         ]),
@@ -349,15 +361,18 @@ extension on _CustomerMapScreenState {
         initialChildSize: 0.6,
         maxChildSize: 0.9,
         builder: (_, scroll) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s8),
-              child: Text(l.mapNoPinTitle, style: Theme.of(context).textTheme.titleMedium),
+              padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s12),
+              child: Semantics(header: true, child: Text(l.mapNoPinTitle, style: Theme.of(context).textTheme.titleLarge)),
             ),
+            const Divider(height: 1),
             Expanded(
-              child: ListView.builder(
+              child: ListView.separated(
                 controller: scroll,
                 itemCount: unpinned.length,
+                separatorBuilder: (_, _) => const Divider(height: 1, indent: Space.screen, endIndent: Space.screen),
                 itemBuilder: (_, i) => CustomerTile(
                   customer: unpinned[i],
                   onTap: () {
@@ -392,7 +407,6 @@ class _NoPinChip extends ConsumerWidget {
       child: Material(
         key: const Key('map-no-pin'),
         color: st.bg,
-        elevation: 2,
         borderRadius: const BorderRadius.all(Radius.circular(Radii.full)),
         child: InkWell(
           onTap: onTap,
@@ -411,7 +425,7 @@ class _NoPinChip extends ConsumerWidget {
                       l.mapNoPinShort(n),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.titleSmall!.copyWith(color: st.fg),
+                      style: Theme.of(context).textTheme.labelLarge!.copyWith(color: st.fg),
                     ),
                   ),
                   Icon(AloIcons.chevron_right_rounded, size: 18, color: st.fg),
@@ -440,6 +454,7 @@ class _Pin extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final st = context.statusColors.of(status);
     final rt = context.statusColors.of(AppStatus.returned);
+    final paper = Theme.of(context).colorScheme.surface;
     final size = selected ? 44.0 : 34.0;
     return Semantics(
       button: onTap != null,
@@ -457,10 +472,11 @@ class _Pin extends StatelessWidget {
             decoration: BoxDecoration(
               color: st.fg,
               shape: BoxShape.circle,
-              border: Border.all(color: Colors.white, width: selected ? 4 : 3),
-              boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 6, offset: Offset(0, 2))],
+              // A paper ring and the warm contact shadow of the token set (the near layer of `Shadows.dock`).
+              border: Border.all(color: paper, width: selected ? 4 : 3),
+              boxShadow: Shadows.of(Theme.of(context).brightness, [Shadows.dock.last]),
             ),
-            child: Icon(statusIcon(status), size: size * 0.5, color: Colors.white),
+            child: Icon(statusIcon(status), size: size * 0.5, color: paper),
           ),
           if (returned && status != AppStatus.returned)
             PositionedDirectional(
@@ -494,44 +510,56 @@ class _MeDot extends StatelessWidget {
         decoration: BoxDecoration(
           color: cs.primary,
           shape: BoxShape.circle,
-          border: Border.all(color: Colors.white, width: 2),
+          border: Border.all(color: cs.surface, width: 2),
         ),
       ),
     );
   }
 }
 
+/// The picked member, as a sheet over the map: their ledger row (a tap opens them), a rule, then the two things to
+/// do from here: go there, and collect (the one marigold action).
 class _Preview extends ConsumerWidget {
   const _Preview({required this.customer});
   final Customer customer;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    return Material(
-      elevation: 6,
-      color: Theme.of(context).colorScheme.surface,
-      borderRadius: Radii.brXl,
-      clipBehavior: Clip.antiAlias,
+    final cs = Theme.of(context).colorScheme;
+    return PaperPlate(
+      borderRadius: Radii.brXxl,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           CustomerTile(customer: customer, onTap: () => context.push('/customers/${customer.id}')),
+          const Divider(height: 1, indent: Space.screen, endIndent: Space.screen),
           Padding(
-            padding: const EdgeInsets.fromLTRB(Space.s16, 0, Space.s16, Space.s16),
+            padding: const EdgeInsets.fromLTRB(Space.s16, Space.s12, Space.s16, Space.s16),
             child: Row(
               children: [
                 Expanded(
                   child: OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(minimumSize: const Size(0, Sizes.minTarget), padding: const EdgeInsets.symmetric(horizontal: Space.s12)),
                     onPressed: () => launchNavigate(customer.row.lat!, customer.row.lng!, customer.nameOf(Localizations.localeOf(context).languageCode)),
                     icon: const Icon(AloIcons.directions_rounded),
-                    label: Text(l.actionNavigate),
+                    label: Text(l.actionNavigate, maxLines: 1, overflow: TextOverflow.ellipsis),
                   ),
                 ),
                 if (!customer.onlyReturned) const SizedBox(width: Space.s12),
                 // FR-M-085: nothing to collect from a customer whose every invoice was returned.
                 if (!customer.onlyReturned)
                   Expanded(
-                    child: FilledButton.icon(onPressed: () => context.push('/collect/${customer.id}'), icon: const Icon(AloIcons.payments_rounded), label: Text(l.actionCollect)),
+                    child: FilledButton.icon(
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size(0, Sizes.minTarget),
+                        padding: const EdgeInsets.symmetric(horizontal: Space.s12),
+                        backgroundColor: cs.tertiary,
+                        foregroundColor: cs.onTertiary,
+                      ),
+                      onPressed: () => context.push('/collect/${customer.id}'),
+                      icon: const Icon(AloIcons.payments_rounded),
+                      label: Text(l.actionCollect, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    ),
                   ),
               ],
             ),

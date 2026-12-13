@@ -6,8 +6,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/api/api_models.dart';
 import '../../../core/permissions/permission_service.dart';
 import '../../../core/settings/ui_prefs.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/status_colors.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/ui/common.dart';
+import '../../../core/ui/money_text.dart';
+import '../../../core/ui/paper_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import 'admin_data.dart';
 import 'admin_widgets.dart';
@@ -51,28 +55,50 @@ class _AdminListScreenState extends ConsumerState<_AdminListScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final f = ref.watch(fmtProvider);
     final rows = _r?.data;
+    // The page head: the office as the kicker (with how many rows once they are read), the list's name as the title.
+    final head = PageHead(kicker: rows == null || rows.isEmpty ? l.officeTitle : '${l.officeTitle} · ${f.num(rows.length)}', title: widget.title);
     return Scaffold(
-      appBar: AppBar(title: Text(widget.title)),
+      appBar: paperAppBar(context),
       body: RefreshIndicator(
         onRefresh: _reload,
         child: _loading && rows == null
-            ? const Center(child: CircularProgressIndicator())
+            ? ListView(physics: const AlwaysScrollableScrollPhysics(), children: [head, const LedgerSkeleton()])
             : _r?.error != null
-                ? ListView(children: [AdminErrorView(error: _r!.error!, onRetry: _reload)])
+                ? ListView(physics: const AlwaysScrollableScrollPhysics(), children: [head, AdminErrorView(error: _r!.error!, onRetry: _reload)])
                 : rows!.isEmpty
-                    ? ListView(children: [EmptyState(icon: widget.emptyIcon, title: widget.emptyText, body: '')])
+                    ? ListView(physics: const AlwaysScrollableScrollPhysics(), children: [head, EmptyState(icon: widget.emptyIcon, title: widget.emptyText, body: '')])
                     : ListView.separated(
                         physics: const AlwaysScrollableScrollPhysics(),
-                        padding: const EdgeInsets.fromLTRB(Space.screen, Space.s16, Space.screen, Space.s32),
-                        itemCount: rows.length,
-                        separatorBuilder: (_, _) => const SizedBox(height: Space.cardGap),
-                        itemBuilder: (c, i) => widget.row(c, ref, rows[i], _reload),
+                        padding: const EdgeInsets.only(bottom: Space.s48),
+                        itemCount: rows.length + 1,
+                        // Ledger rows on the paper, ruled off; the first "row" is the page head.
+                        separatorBuilder: (_, i) => i == 0 ? Padding(padding: const EdgeInsets.symmetric(horizontal: Space.screen), child: Container(height: 1.5, color: Theme.of(context).colorScheme.onSurface)) : const Divider(height: 1, indent: Space.screen, endIndent: Space.screen),
+                        itemBuilder: (c, i) => i == 0 ? head : widget.row(c, ref, rows[i - 1], _reload),
                       ),
       ),
     );
   }
 }
+
+/// The leading mark of an office row: an icon in the tone of what the row says.
+class _Mark extends StatelessWidget {
+  const _Mark(this.icon, this.style);
+  final IconData icon;
+  final StatusStyle style;
+  @override
+  Widget build(BuildContext context) => Container(
+        width: Space.s40,
+        height: Space.s40,
+        decoration: BoxDecoration(color: style.bg, shape: BoxShape.circle),
+        child: Icon(icon, size: 20, color: style.fg),
+      );
+}
+
+/// An ISO date of the office answer in the user's format; anything else as it came.
+String _date(Fmt f, Object? d) => d is String && RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(d) ? f.date(d) : '${d ?? ''}';
 
 String _name(Object? ref) => (((ref as Map?)?['name'] as Map?)?['bn'] as String?) ?? '';
 
@@ -90,24 +116,24 @@ class AdminInboxScreen extends StatelessWidget {
       emptyText: l.officeInboxEmpty,
       row: (context, ref, r, reload) {
         final link = r['link'] as String?;
-        return AppCard(
-          padding: EdgeInsets.zero,
+        final critical = r['severity'] == 'critical';
+        final sem = context.semanticColors;
+        return ListTile(
+          minTileHeight: Sizes.row2,
+          contentPadding: const EdgeInsetsDirectional.only(start: Space.screen, end: Space.s8),
           onTap: link != null && link.startsWith('/') && !link.startsWith('/mf') ? () => context.push(link) : null,
-          child: ListTile(
-            minTileHeight: 64,
-            leading: Icon(r['severity'] == 'critical' ? AloIcons.error_rounded : AloIcons.warning_amber_rounded),
-            title: Text((r['title'] as String?) ?? (r['type'] as String? ?? '')),
-            trailing: TextButton(
-              onPressed: () async {
-                final res = await ref.read(adminServiceProvider).resolveInbox(r['id'] as String);
-                if (res.error == null) {
-                  await reload();
-                } else if (context.mounted) {
-                  showAppSnack(context, res.error == AdminError.offline ? l.reportOffline : l.errorGeneric);
-                }
-              },
-              child: Text(l.officeResolve),
-            ),
+          leading: _Mark(critical ? AloIcons.error_rounded : AloIcons.warning_amber_rounded, critical ? sem.danger : sem.warning),
+          title: Text((r['title'] as String?) ?? (r['type'] as String? ?? '')),
+          trailing: TextButton(
+            onPressed: () async {
+              final res = await ref.read(adminServiceProvider).resolveInbox(r['id'] as String);
+              if (res.error == null) {
+                await reload();
+              } else if (context.mounted) {
+                showAppSnack(context, res.error == AdminError.offline ? l.reportOffline : l.errorGeneric);
+              }
+            },
+            child: Text(l.officeResolve),
           ),
         );
       },
@@ -131,15 +157,17 @@ class AdminOnDutyScreen extends StatelessWidget {
         final f = ref.watch(fmtProvider);
         final age = (r['ageSec'] as num?)?.toInt();
         final bat = r['battery'] as num?;
-        return AppCard(
-          padding: EdgeInsets.zero,
-          child: ListTile(
-            minTileHeight: 64,
-            leading: const Icon(AloIcons.person_pin_circle_rounded),
-            title: Text('${_name(r)} ${r['employeeCode'] ?? ''}'.trim()),
-            subtitle: Text(age == null ? l.officeNoFix : l.officeSeenAgo(f.num((age / 60).round()))),
-            trailing: bat == null ? null : Text('${f.num(bat.toInt())}%'),
-          ),
+        final t = Theme.of(context).textTheme;
+        final cs = Theme.of(context).colorScheme;
+        final sem = context.semanticColors;
+        return ListTile(
+          minTileHeight: Sizes.row2,
+          leading: _Mark(AloIcons.person_pin_circle_rounded, age == null ? StatusStyle(fg: cs.onSurfaceVariant, bg: cs.surfaceContainerHigh) : sem.success),
+          title: Text('${_name(r)} ${r['employeeCode'] ?? ''}'.trim()),
+          subtitle: Text(age == null ? l.officeNoFix : l.officeSeenAgo(f.num((age / 60).round()))),
+          trailing: bat == null
+              ? null
+              : Text('${f.num(bat.toInt())}%', style: AppTheme.tabular(t.titleSmall!).copyWith(color: cs.onSurface)),
         );
       },
     );
@@ -161,16 +189,22 @@ class AdminBrokenPromisesScreen extends StatelessWidget {
       row: (context, ref, r, _) {
         final f = ref.watch(fmtProvider);
         final cid = r['customerId'] as String?;
-        return AppCard(
-          padding: EdgeInsets.zero,
+        final t = Theme.of(context).textTheme;
+        final cs = Theme.of(context).colorScheme;
+        final who = _name(r['createdBy']);
+        final date = _date(f, r['promisedDate']);
+        // Who took the promise and for which day on the left, the amount in its column on the right.
+        return ListTile(
+          minTileHeight: Sizes.row2,
+          contentPadding: const EdgeInsetsDirectional.only(start: Space.screen, end: Space.s12),
           onTap: cid == null ? null : () => context.push('/customers/$cid'),
-          child: ListTile(
-            minTileHeight: 64,
-            leading: const Icon(AloIcons.heart_broken_rounded),
-            title: Text(f.money(((r['promisedAmountPoisha'] as num?) ?? 0).toInt())),
-            subtitle: Text('${_name(r['createdBy'])} · ${r['promisedDate'] ?? ''}'),
-            trailing: const Icon(AloIcons.chevron_right_rounded),
-          ),
+          leading: _Mark(AloIcons.heart_broken_rounded, context.semanticColors.danger),
+          title: Text(who.isEmpty ? date : who, maxLines: 1, overflow: TextOverflow.ellipsis),
+          subtitle: who.isEmpty || date.isEmpty ? null : Text(date),
+          trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+            MoneyText(((r['promisedAmountPoisha'] as num?) ?? 0).toInt(), style: t.titleMedium),
+            Icon(AloIcons.chevron_right_rounded, size: 20, color: cid == null ? Colors.transparent : cs.onSurfaceVariant),
+          ]),
         );
       },
     );
@@ -201,15 +235,38 @@ class AdminPinsScreen extends StatelessWidget {
           }
         }
 
-        return AppCard(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(_name(r['proposedBy']), style: Theme.of(context).textTheme.titleSmall),
-            if (d != null) Text(l.officePinDistance(f.num(d))),
-            const SizedBox(height: Space.s8),
-            Wrap(spacing: Space.s8, runSpacing: Space.s8, crossAxisAlignment: WrapCrossAlignment.center, children: [
-              OutlinedButton(onPressed: () => decide(false), child: Text(l.officeReject)),
-              FilledButton(onPressed: () => decide(true), child: Text(l.officeApprove)),
-              TextButton(onPressed: () => context.push('/customers/${r['customerId']}'), child: Text(l.officeOpenCustomer)),
+        final t = Theme.of(context).textTheme;
+        final cs = Theme.of(context).colorScheme;
+        // One ledger row: who asked and how far the pin moves, the member as a row link, then the two decisions as
+        // pills side by side (reject on the left, approve as the filled one).
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(Space.screen, Space.s12, Space.screen, Space.s16),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              _Mark(AloIcons.pin_drop_rounded, context.semanticColors.info),
+              const SizedBox(width: Space.s12),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(_name(r['proposedBy']), style: t.bodyLarge!.copyWith(fontWeight: FontWeight.w600)),
+                  if (d != null) Text(l.officePinDistance(f.num(d)), style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
+                ]),
+              ),
+            ]),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                style: TextButton.styleFrom(padding: const EdgeInsetsDirectional.only(start: Space.s40 + Space.s12, end: Space.s12)),
+                onPressed: () => context.push('/customers/${r['customerId']}'),
+                icon: const Icon(AloIcons.arrow_forward_rounded, size: 18),
+                iconAlignment: IconAlignment.end,
+                label: Text(l.officeOpenCustomer),
+              ),
+            ),
+            const SizedBox(height: Space.s4),
+            Row(children: [
+              Expanded(child: OutlinedButton(style: OutlinedButton.styleFrom(minimumSize: const Size(0, Sizes.minTarget)), onPressed: () => decide(false), child: Text(l.officeReject))),
+              const SizedBox(width: Space.s12),
+              Expanded(child: FilledButton(style: FilledButton.styleFrom(minimumSize: const Size(0, Sizes.minTarget)), onPressed: () => decide(true), child: Text(l.officeApprove))),
             ]),
           ]),
         );

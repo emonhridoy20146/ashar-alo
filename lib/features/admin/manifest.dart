@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/feature/feature_manifest.dart';
 import '../../core/permissions/permission_service.dart';
 import '../../core/theme/alo_icons.dart';
+import '../../core/ui/paper.dart';
 import '../../l10n/app_localizations.dart';
 import 'src/admin_lists.dart';
 import 'src/admin_screen.dart' show hasOfficeKey;
@@ -30,15 +31,6 @@ class _OfficeEntry extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return Card(
-      child: ListTile(
-        key: const Key('me-office'),
-        minTileHeight: 64,
-        leading: const Icon(AloIcons.admin_panel_settings_rounded),
-        title: Text(l.navOffice),
-        trailing: const Icon(AloIcons.chevron_right_rounded),
-        onTap: () => context.go('/admin'),
-      ),
-    );
+    return LedgerRow(key: const Key('me-office'), icon: AloIcons.admin_panel_settings_rounded, title: l.navOffice, onTap: () => context.go('/admin'));
   }
 }

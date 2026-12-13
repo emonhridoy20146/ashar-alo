@@ -3769,5 +3769,11 @@
   "khataBucketRange": "{from}–{to} days",
   "@khataBucketRange": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
   "khataBucketOver": "More than {n} days",
-  "@khataBucketOver": {"placeholders": {"n": {"type": "String"}}}
+  "@khataBucketOver": {"placeholders": {"n": {"type": "String"}}},
+  "col2ChipFull": "Full {amount}",
+  "@col2ChipFull": {"placeholders": {"amount": {"type": "String"}}},
+  "cust2ViewList": "List",
+  "cust2Father": "Father: {name}",
+  "@cust2Father": {"placeholders": {"name": {"type": "String"}}},
+  "cust2Contact": "Contact & address"
 }

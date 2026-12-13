@@ -10,11 +10,13 @@ import '../../../core/db/app_database.dart';
 import '../../../core/media/media.dart';
 import '../../../core/providers.dart';
 import '../../../core/settings/ui_prefs.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/status_colors.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/ui/chips.dart';
 import '../../../core/ui/common.dart';
 import '../../../core/ui/money_text.dart';
+import '../../../core/ui/paper.dart';
 import '../../../core/ui/refreshable.dart';
 import '../../../core/ui/status_badge.dart';
 import '../../../l10n/app_localizations.dart';
@@ -86,78 +88,78 @@ class SyncCentreScreen extends ConsumerWidget {
     final last = meta?.lastSuccessAt ?? status.lastSuccessAt;
     final waiting = byEntity.values.fold(0, (a, b) => a + b);
 
+    final problems = failed.length + conflicts.length + stuck.length;
+    Widget count(String n) => Text(n, style: AppTheme.tabular(t.titleMedium!));
+    const side = EdgeInsets.symmetric(horizontal: Space.screen);
+
     return Scaffold(
-      appBar: AppBar(title: Text(l.syncCentreTitle)),
+      appBar: AppBar(),
       // Pull down = "Sync now" (blocked like the button while an update is required).
       body: PullToRefresh(
         onRefresh: upgrade ? () async {} : null,
         child: ListView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(Space.screen, Space.s8, Space.screen, Space.s32),
-        children: [
-          if (upgrade) ...[InfoBanner(icon: AloIcons.system_update_rounded, tone: BannerTone.danger, text: l.syncBlockedUpgrade), const SizedBox(height: Space.cardGap)],
-          AppCard(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [const SyncChip(), const Spacer(), if (status.running) const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2.5))]),
-              const SizedBox(height: Space.s12),
-              Text(last == null ? l.syncNever : l.syncLastSuccess(f.dateTime(last)), style: t.titleMedium),
-              if (oldest != null) ...[const SizedBox(height: Space.s4), Text(l.syncOldest(f.dateTime(oldest)), style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant))],
-              const SizedBox(height: Space.s16),
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton.icon(
-                  onPressed: status.running || upgrade ? null : () => ref.read(syncEngineProvider).syncNow(),
-                  icon: const Icon(AloIcons.sync_rounded),
-                  label: Text(l.actionSyncNow),
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.only(bottom: Space.s48),
+          children: [
+            PageHeader(kicker: l.navMore, title: l.syncCentreTitle, padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s16)),
+            if (upgrade) Padding(padding: side.copyWith(bottom: Space.s16), child: InfoBanner(icon: AloIcons.system_update_rounded, tone: BannerTone.danger, text: l.syncBlockedUpgrade)),
+            // The state of the book: when it last reached the office, then the one action. Straight on the paper.
+            Padding(
+              padding: side,
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Row(children: [const SyncChip(), const Spacer(), if (status.running) const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2.5))]),
+                const SizedBox(height: Space.s12),
+                Text(last == null ? l.syncNever : l.syncLastSuccess(f.dateTime(last)), style: t.titleLarge),
+                if (oldest != null) ...[const SizedBox(height: Space.s4), Text(l.syncOldest(f.dateTime(oldest)), style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant))],
+                const SizedBox(height: Space.s16),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: status.running || upgrade ? null : () => ref.read(syncEngineProvider).syncNow(),
+                    icon: const Icon(AloIcons.sync_rounded),
+                    label: Text(l.actionSyncNow),
+                  ),
                 ),
-              ),
-            ]),
-          ),
-          SectionHeader(l.syncWaitingTitle, count: waiting > 0 ? f.num(waiting) : null),
-          AppCard(
-            padding: const EdgeInsets.symmetric(vertical: Space.s4),
-            child: waiting == 0 && media == 0
-                ? ListTile(leading: Icon(AloIcons.cloud_done_rounded, color: context.semanticColors.success.fg), title: Text(l.syncNothingWaiting))
-                : Column(children: [
-                    for (final e in byEntity.entries)
-                      ListTile(
-                        leading: Icon(syncEntityIcon(e.key)),
-                        title: Text(syncEntityLabel(l, e.key)),
-                        trailing: Text(f.num(e.value), style: t.titleMedium),
-                      ),
-                    if (media > 0)
-                      ListTile(leading: const Icon(AloIcons.photo_camera_rounded), title: Text(l.syncMediaTitle), trailing: Text(l.syncMediaCount(f.num(media)), style: t.titleSmall)),
+              ]),
+            ),
+            SectionHeader(l.syncWaitingTitle, count: waiting > 0 ? f.num(waiting) : null),
+            if (waiting == 0 && media == 0)
+              LedgerRow(icon: AloIcons.cloud_done_rounded, iconColor: context.semanticColors.success.fg, title: l.syncNothingWaiting)
+            else
+              LedgerRows(children: [
+                for (final e in byEntity.entries) LedgerRow(icon: syncEntityIcon(e.key), title: syncEntityLabel(l, e.key), trailing: count(f.num(e.value))),
+                if (media > 0) LedgerRow(icon: AloIcons.photo_camera_rounded, title: l.syncMediaTitle, value: l.syncMediaCount(f.num(media))),
+              ]),
+            if (photos.isNotEmpty) ...[const LedgerRule(), MediaQueueCard(photos: photos)],
+            SectionHeader(l.syncProblemsTitle, count: problems > 0 ? f.num(problems) : null, color: problems == 0 ? null : cs.error),
+            if (problems == 0)
+              LedgerRow(icon: AloIcons.verified_rounded, iconColor: context.semanticColors.success.fg, title: l.syncNoProblems)
+            else ...[
+              LedgerRows(children: [
+                if (stuck.isNotEmpty) MediaQueueCard(key: const ValueKey('stuck-photos'), photos: stuck, hint: l.mediaStuckHint),
+                for (final c in conflicts) _ConflictCard(row: c),
+                for (final m in failed) _FailedCard(row: m),
+              ]),
+              if (failed.any((m) => moneyEntities.contains(m.entity)) || conflicts.isNotEmpty) ...[
+                const LedgerRule(),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(Space.screen, Space.s12, Space.screen, 0),
+                  child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Icon(AloIcons.lock_rounded, size: 18, color: cs.onSurfaceVariant),
+                    const SizedBox(width: Space.s8),
+                    Expanded(child: Text(l.syncProblemMoneyHint, style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant))),
                   ]),
-          ),
-          if (photos.isNotEmpty) ...[const SizedBox(height: Space.cardGap), MediaQueueCard(photos: photos)],
-          SectionHeader(
-            l.syncProblemsTitle,
-            count: failed.length + conflicts.length + stuck.length > 0 ? f.num(failed.length + conflicts.length + stuck.length) : null,
-            color: failed.isEmpty && conflicts.isEmpty && stuck.isEmpty ? null : cs.error,
-          ),
-          if (failed.isEmpty && conflicts.isEmpty && stuck.isEmpty)
-            AppCard(child: Row(children: [Icon(AloIcons.verified_rounded, color: context.semanticColors.success.fg), const SizedBox(width: Space.s12), Text(l.syncNoProblems, style: t.bodyLarge)]))
-          else ...[
-            if (stuck.isNotEmpty) ...[MediaQueueCard(key: const ValueKey('stuck-photos'), photos: stuck, hint: l.mediaStuckHint), const SizedBox(height: Space.cardGap)],
-            for (final c in conflicts) ...[_ConflictCard(row: c), const SizedBox(height: Space.cardGap)],
-            for (final m in failed) ...[_FailedCard(row: m), const SizedBox(height: Space.cardGap)],
-            if (failed.any((m) => moneyEntities.contains(m.entity)) || conflicts.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: Space.s8),
-                child: Row(children: [
-                  Icon(AloIcons.lock_rounded, size: 18, color: cs.onSurfaceVariant),
-                  const SizedBox(width: Space.s8),
-                  Expanded(child: Text(l.syncProblemMoneyHint, style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant))),
-                ]),
-              ),
+                ),
+              ],
+            ],
           ],
-        ],
-      ),
+        ),
       ),
     );
   }
 }
 
+/// A collection the office must look at: a ledger row: the member, the amount in its column, the stamp, then why.
 class _ConflictCard extends ConsumerWidget {
   const _ConflictCard({required this.row});
   final CollectionRow row;
@@ -168,29 +170,33 @@ class _ConflictCard extends ConsumerWidget {
     final cs = Theme.of(context).colorScheme;
     final lang = Localizations.localeOf(context).languageCode;
     final msg = row.conflictMessage == null ? (row.conflictCode ?? '') : I18nText.fromJson(jsonDecode(row.conflictMessage!)).of(lang);
-    return AppCard(
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Icon(AloIcons.payments_rounded, color: cs.error),
-          const SizedBox(width: Space.s12),
-          Expanded(child: Text(row.customerName, style: t.titleMedium, maxLines: 1, overflow: TextOverflow.ellipsis)),
-          StatusBadge(AppStatus.overdue, dense: true, label: l.statusConflict),
-        ]),
-        const SizedBox(height: Space.s8),
-        Row(children: [
-          MoneyText(row.amountPoisha, style: t.titleLarge),
-          const SizedBox(width: Space.s12),
-          Text(row.receiptNo, style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
-        ]),
-        const SizedBox(height: Space.s8),
-        Text(l.syncProblemConflict(msg), style: t.bodyMedium),
-        const SizedBox(height: Space.s4),
-        Text(l.syncProblemManager, style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Space.screen, vertical: Space.s12),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Padding(padding: const EdgeInsets.only(top: Space.s2), child: Icon(AloIcons.payments_rounded, color: cs.error)),
+        const SizedBox(width: Space.s16),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Expanded(child: Text(row.customerName, style: t.bodyLarge!.copyWith(fontWeight: FontWeight.w600), maxLines: 1, overflow: TextOverflow.ellipsis)),
+              const SizedBox(width: Space.s8),
+              MoneyText(row.amountPoisha, style: t.titleMedium),
+            ]),
+            Text(row.receiptNo, style: AppTheme.mono(t.bodySmall!).copyWith(color: cs.onSurfaceVariant), maxLines: 1, overflow: TextOverflow.ellipsis),
+            const SizedBox(height: Space.s4),
+            StatusBadge(AppStatus.overdue, dense: true, label: l.statusConflict),
+            const SizedBox(height: Space.s8),
+            Text(l.syncProblemConflict(msg), style: t.bodyMedium),
+            const SizedBox(height: Space.s2),
+            Text(l.syncProblemManager, style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
+          ]),
+        ),
       ]),
     );
   }
 }
 
+/// Something the server refused: what it was, when, why, and "আবার চেষ্টা করুন".
 class _FailedCard extends ConsumerWidget {
   const _FailedCard({required this.row});
   final OutboxRow row;
@@ -200,14 +206,15 @@ class _FailedCard extends ConsumerWidget {
     final f = ref.watch(fmtProvider);
     final t = Theme.of(context).textTheme;
     final cs = Theme.of(context).colorScheme;
-    return AppCard(
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(Space.screen, Space.s12, Space.s8, Space.s12),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Icon(syncEntityIcon(row.entity), color: cs.error),
-        const SizedBox(width: Space.s12),
+        Padding(padding: const EdgeInsets.only(top: Space.s2), child: Icon(syncEntityIcon(row.entity), color: cs.error)),
+        const SizedBox(width: Space.s16),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(syncEntityLabel(l, row.entity), style: t.titleMedium),
-            Text(f.dateTime(row.createdAt), style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
+            Text(syncEntityLabel(l, row.entity), style: t.bodyLarge!.copyWith(fontWeight: FontWeight.w600)),
+            Text(f.dateTime(row.createdAt), style: AppTheme.tabular(t.bodySmall!).copyWith(color: cs.onSurfaceVariant)),
             const SizedBox(height: Space.s4),
             _FailedReason(row: row),
           ]),
@@ -286,7 +293,7 @@ String mediaFailureText(AppLocalizations l, String? wire) {
 }
 
 /// Every photo not yet on the server: what it is, when it was taken, its state and the last error in words,
-/// with a Retry button each and one for all (FR-M-069). Nothing here deletes a photo.
+/// with a Retry button each and one for all (FR-M-069). Nothing here deletes a photo. Ledger rows on the paper.
 class MediaQueueCard extends ConsumerWidget {
   const MediaQueueCard({super.key, required this.photos, this.hint});
   final List<MediaQueueRow> photos;
@@ -300,18 +307,22 @@ class MediaQueueCard extends ConsumerWidget {
     final f = ref.watch(fmtProvider);
     final t = Theme.of(context).textTheme;
     final cs = Theme.of(context).colorScheme;
-    return AppCard(
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(hint ?? l.mediaQueueHint, style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
-        for (final m in photos) ...[
-          const Divider(height: Space.s24),
-          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Icon(_mediaKindIcon(m.kind), color: m.state == 'failed' ? cs.error : cs.onSurfaceVariant),
-            const SizedBox(width: Space.s12),
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(Space.screen, Space.s12, Space.screen, Space.s4),
+        child: Text(hint ?? l.mediaQueueHint, style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
+      ),
+      for (final (i, m) in photos.indexed) ...[
+        if (i > 0) const LedgerRule(),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(Space.screen, Space.s12, Space.s8, Space.s12),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Padding(padding: const EdgeInsets.only(top: Space.s2), child: Icon(_mediaKindIcon(m.kind), color: m.state == 'failed' ? cs.error : cs.onSurfaceVariant)),
+            const SizedBox(width: Space.s16),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(mediaKindLabel(l, m.kind), style: t.titleMedium),
-                Text(f.dateTime(m.capturedAt), style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
+                Text(mediaKindLabel(l, m.kind), style: t.bodyLarge!.copyWith(fontWeight: FontWeight.w600)),
+                Text(f.dateTime(m.capturedAt), style: AppTheme.tabular(t.bodySmall!).copyWith(color: cs.onSurfaceVariant)),
                 const SizedBox(height: Space.s4),
                 if (m.state == 'failed') ...[
                   Text(l.mediaStateFailed(mediaFailureText(l, m.lastError)), style: t.bodyMedium!.copyWith(color: cs.error)),
@@ -322,15 +333,16 @@ class MediaQueueCard extends ConsumerWidget {
             ),
             TextButton(onPressed: () => ref.read(mediaServiceProvider).retryNow(m.clientId), child: Text(l.actionRetry)),
           ]),
-        ],
-        if (photos.length > 1) ...[
-          const SizedBox(height: Space.s8),
-          SizedBox(
+        ),
+      ],
+      if (photos.length > 1)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(Space.screen, Space.s4, Space.screen, Space.s12),
+          child: SizedBox(
             width: double.infinity,
             child: OutlinedButton.icon(onPressed: () => ref.read(mediaServiceProvider).retryNow(), icon: const Icon(AloIcons.cloud_upload_rounded), label: Text(l.mediaRetryAll)),
           ),
-        ],
-      ]),
-    );
+        ),
+    ]);
   }
 }

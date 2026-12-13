@@ -24,6 +24,15 @@ Color methodColor(PaymentMethod m) => switch (m) {
       PaymentMethod.otherMobile => MethodColors.otherMobile,
     };
 
+/// The method mark's ink on the current surface: [methodColor] on paper; on night the same hue lifted towards the
+/// text colour so the glyph stays readable (cash follows the theme's pine).
+Color methodInk(BuildContext context, PaymentMethod m) {
+  final cs = Theme.of(context).colorScheme;
+  if (m == PaymentMethod.cash) return cs.primary;
+  if (m == PaymentMethod.otherMobile) return cs.onSurfaceVariant;
+  return cs.brightness == Brightness.dark ? Color.lerp(methodColor(m), cs.onSurface, 0.5)! : methodColor(m);
+}
+
 String methodLabel(AppLocalizations l, PaymentMethod m) => switch (m) {
       PaymentMethod.cash => l.collectMethodCash,
       PaymentMethod.bkash => l.collectMethodBkash,

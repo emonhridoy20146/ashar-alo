@@ -1,6 +1,42 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Changed — design v2: member list and member page as a passbook
+- Member list: count as kicker, large title, a "তালিকা | ম্যাপ" switch (the map is no longer a dock tab), search, chips, a ruled head with sort, rows on the paper, row skeletons while loading.
+- Member page: code as kicker, name, father's name, samity, stamps; the outstanding as the display figure with its sync line and the unsynced line in `pending` colour; instalment / arrears on a ruled strip; tag, runaway and promise notes in the margin; sections (month, contact & address, guarantor, loans, returned, timeline) under ledger column heads. Loans are passbook pages (number in mono, receivable / collected / outstanding strip, instalment lines as rows). The action bar floats like the dock; Collect is the marigold pill.
+- Strings: `cust2ViewList`, `cust2Father`, `cust2Contact`. Presentation only.
+
+### Changed — design v2, step 3 "office": office hub and lists, promises, visit, note, map chrome, pin, today's work (ADR-MF-020)
+Presentation only: no provider, route, permission, API call, sync handler or domain rule changed; every key and user-visible string that tests use is kept; no new strings.
+- **New shared pieces (`lib/core/ui/paper_kit.dart`):** `PageHead` (kicker + Anek title on the paper), `paperAppBar` (back arrow and actions only), `LedgerSkeleton` (loading rows), `FigureStrip` (ruled figures, replaces KPI grids), `PaperRoundButton` (round paper button with the `dock` shadow, for maps), `PaperPlate` and `MapFootSheet` (paper over / under a map).
+- **Office hub (`/admin`):** today's collection as the one large figure, outstanding and active loans on a ruled figure strip, broken promises / pins waiting / conflicts as ledger rows with the number in its column, the "as of" line, then the lists as plain rows. No card grid. Offline / not allowed / failed are notices (retry as a pill; none for 403).
+- **Office lists (inbox, on duty, broken promises, pin approvals):** kicker "অ্যাডমিন · N" and title, ledger rows ruled off on the paper with a toned mark, amount right-aligned; pin approvals show reject / approve as two pills.
+- **Promises:** the screen opens with the day and the title on the paper, tabs under it, rows directly on the paper; the promise sheet has the member as kicker, labels above the fields and the save pill at the foot; history is ledger rows (day left, amount right, status stamp); the Home broken list is a ruled group, not a card.
+- **Visit and note:** kicker + member as title, ruled section labels, tonal camera pill, save pill at the foot.
+- **Map:** the controls are one band of paper hanging from the top with the dock shadow; the count is a plain kicker line; the locate button is a round paper button; the picked member is a paper sheet with navigate + the marigold collect pill, clear of the dock; pins keep their status colours with a paper ring and the token shadow (the raw `Color(0x33000000)` is gone). Places sheets and the move screen follow the same sheet pattern; set-pin has a paper foot sheet over the map.
+- **Today's work:** day and title on the paper, a figure strip for the day, one ledger row per thing done (time and mark, who and what, amount), the same row for colleagues' work.
+- Tests: none changed. The set-pin sheet is no longer a lazy list, so its notice exists even when scrolled out of view.
+### Changed — design system v2, step 3: "আরও", settings, sync centre, gates, location set-up, my month, keypads (ADR-MF-020)
+Presentation only: no provider, route, permission, string or data flow changed; the sign-out guard is untouched.
+- **New building blocks (`lib/core/ui/paper.dart`):** `PageHeader` (kicker + large Anek title), `LedgerRow`, `LedgerRule`, `LedgerRows`, `FigureStrip`, `RowSkeletons`.
+- **আরও (`/me`):** kicker (date) + title "আরও"; the officer as a plain header line closed by an ink rule; the entries features publish and Settings as one list of ledger rows under two column heads; sign-out is a quiet outlined pill; room for the dock. The entry widgets of attendance, leave, location, notifications, notices, reports, sync and admin are rows, not cards.
+- **Settings:** six column heads with ledger rows on the paper (no cards, no tonal icon squares).
+- **Sync centre:** state, last sync and "sync now" on the paper; waiting, photos and problems as ledger rows; a conflict shows the amount in its column with a stamp.
+- **Gates:** change password, PIN, consent, permissions and first download open like the login page (`BrandHero`). PIN: larger dots and a ruled 3×4 pad of flat keys. First download: the sunrise dial with the percentage under the arc, the stage under the horizon, the counts as ruled lines (`SyncProgressView`; its compact form keeps the bar). Update-required: headline, horizon, one pill.
+- **Location set-up and battery guide:** kicker + title, three ruled steps with stamps; brands as ledger rows that open their numbered steps.
+- **My month:** one figure for the month's money, the counts on two ruled strips; loading shows row skeletons, an error is a danger notice with retry.
+- **Shared widgets:** `AmountKeypad` is one sheet of flat keys divided by hairlines; `HoldToConfirmButton` is a pill and takes `money: true` for the marigold look (default pine); `ExpandHint` has no pill behind it; the blocking dialog's line is in ink.
+- Goldens regenerated: `08-sync-centre`, `09-me`, `22-performance`, `settings/*`.
+### Changed — design v2: attendance, leave, calendar, notices, notifications, alerts (presentation only)
+- Attendance hub, work-in, work-out, my month, leave list, leave request, work calendar, notices list and detail, notifications and the alerts page are re-drawn in "খাতা ও আলো" (design guide §2.6): a kicker and a large title on the paper under a plain back bar, ledger rows divided by hairlines instead of cards, ruled figure strips for times and money, `StatusPill` stamps for late / leave / notice state, `InfoBanner` for GPS and offline, row skeletons while loading.
+- `DutyCard` on Today is one sheet (no tinted block); the late summary is a ruled block; the admin-override note is a margin note.
+- Leave list: the "ask for leave" action is a pill at the bottom instead of a floating button. No behaviour, route, string or data change.
+
+### Changed — design v2: collect picker, collect flow and receipt
+- Picker: date kicker, large title, search, ledger rows. Flow: three ruled step segments; member and loan as one quiet line; the amount in display type with words; suggestion pills (instalment, promise, and a new **full outstanding** pill, `col2ChipFull`); methods as ledger rows with a radio mark; review as label/value rows; the hold-to-confirm in the marigold lamp colours.
+- Success and receipt: a pine check that arrives once, then the receipt as a paper slip with a zig-zag top edge, the society's legal name, receipt no. in mono, amount with words. The "saved on phone · will sync" / "reached the server" logic and wording are unchanged; the slip is always drawn light so the shared image stays paper.
+- Presentation only: no change to recording, receipt numbers, mutation ids or sync.
+
 ### Changed — launcher icon and first frame (FR-MF-312)
 - Launcher icon: the Alo mark (marigold half-sun over a paper horizon) on pine, as legacy PNGs and an adaptive icon. The window behind the first frame is paper (night in dark mode) instead of white. Placeholder until the owner's logo arrives (OQ-18).
 

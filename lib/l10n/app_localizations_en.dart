@@ -7931,4 +7931,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String khataBucketOver(String n) {
     return 'More than $n days';
   }
+
+  @override
+  String col2ChipFull(String amount) {
+    return 'Full $amount';
+  }
+
+  @override
+  String get cust2ViewList => 'List';
+
+  @override
+  String cust2Father(String name) {
+    return 'Father: $name';
+  }
+
+  @override
+  String get cust2Contact => 'Contact & address';
 }

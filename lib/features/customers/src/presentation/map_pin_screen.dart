@@ -19,6 +19,7 @@ import '../../../../core/theme/status_colors.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../core/ui/busy.dart';
 import '../../../../core/ui/common.dart';
+import '../../../../core/ui/paper_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../customer_providers.dart';
 import '../domain/customer.dart';
@@ -131,7 +132,7 @@ class _MapPinScreenState extends ConsumerState<MapPinScreen> {
     final policy = ref.watch(staffPinApprovalProvider);
     final approver = ref.watch(canApprovePinsProvider);
     final c = ref.watch(customerProvider(widget.customerId)).value;
-    if (c == null) return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    if (c == null) return Scaffold(appBar: paperAppBar(context), body: const LedgerSkeleton());
 
     final old = c.hasPin ? LatLng(c.row.lat!, c.row.lng!) : null;
     final start = _start ??= old ?? (_phone != null ? LatLng(_phone!.lat, _phone!.lng) : null) ?? defaultMapCenter;
@@ -140,9 +141,10 @@ class _MapPinScreenState extends ConsumerState<MapPinScreen> {
     final movedM = old == null ? null : distanceMeters(old.latitude, old.longitude, p.latitude, p.longitude);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(c.hasPin ? l.actionCorrectLocation : l.actionSetLocation),
-        actions: [IconButton(tooltip: l.pinTypeCoords, onPressed: _typeCoords, icon: const Icon(AloIcons.edit_location_alt_rounded))],
+      // The bar only carries the back arrow and "type the coordinates"; the page's name heads the sheet below.
+      appBar: paperAppBar(
+        context,
+        actions: [IconButton(tooltip: l.pinTypeCoords, onPressed: _typeCoords, icon: const Icon(AloIcons.edit_location_alt_rounded)), const SizedBox(width: Space.s8)],
       ),
       body: LayoutBuilder(
         builder: (context, box) => Column(
@@ -188,7 +190,7 @@ class _MapPinScreenState extends ConsumerState<MapPinScreen> {
                           Align(
                             alignment: Alignment.bottomLeft,
                             child: Padding(
-                              padding: const EdgeInsets.all(Space.s4),
+                              padding: const EdgeInsets.fromLTRB(Space.s4, Space.s4, Space.s4, MapFootSheet.overlap + Space.s4),
                               child: Text(tiles.attribution, style: t.labelSmall!.copyWith(color: cs.onSurfaceVariant)),
                             ),
                           ),
@@ -201,30 +203,28 @@ class _MapPinScreenState extends ConsumerState<MapPinScreen> {
                   ),
                   Positioned(
                     right: Space.screen,
-                    bottom: Space.screen,
-                    child: FloatingActionButton.small(
-                      heroTag: 'pin-my-location',
-                      tooltip: l.mapMyLocation,
-                      onPressed: _locating ? null : () => _locate(bringHere: true),
-                      child: _locating ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(AloIcons.my_location_rounded),
-                    ),
+                    bottom: MapFootSheet.overlap + Space.s12,
+                    child: PaperRoundButton(icon: AloIcons.my_location_rounded, tooltip: l.mapMyLocation, busy: _locating, onPressed: _locating ? null : () => _locate(bringHere: true)),
                   ),
                 ],
               ),
             ),
             ConstrainedBox(
               constraints: BoxConstraints(maxHeight: box.maxHeight * 0.45),
-              child: Material(
-                color: cs.surface,
-                elevation: 4,
-                child: ListView(
-                  shrinkWrap: true,
-                  padding: const EdgeInsets.fromLTRB(Space.screen, Space.s12, Space.screen, Space.s8),
-                  children: [
-                    Text(c.nameOf(lang), style: t.titleMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
+              // The sheet: the member as the kicker, the page's name as its title, then what the pin says as rows.
+              child: MapFootSheet(
+                // Not a lazy list: the whole sheet is short, and what is scrolled out of view still exists (TalkBack,
+                // and the notice that says whether a manager must approve).
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s8),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+                    Text(c.nameOf(lang), style: t.labelLarge!.copyWith(color: cs.onSurfaceVariant), maxLines: 1, overflow: TextOverflow.ellipsis),
+                    Semantics(header: true, child: Text(c.hasPin ? l.actionCorrectLocation : l.actionSetLocation, style: t.titleLarge)),
                     const SizedBox(height: Space.s4),
                     Text(l.pinIntro, style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
-                    const SizedBox(height: Space.s8),
+                    const SizedBox(height: Space.s12),
+                    const Divider(height: 1),
+                    const SizedBox(height: Space.s12),
                     Semantics(
                       liveRegion: true,
                       label: '${l.pinAt} ${formatCoords(p.latitude, p.longitude)}',
@@ -233,7 +233,7 @@ class _MapPinScreenState extends ConsumerState<MapPinScreen> {
                         children: [
                           Icon(AloIcons.location_on_rounded, size: 20, color: cs.primary),
                           const SizedBox(width: Space.s8),
-                          Text(formatCoords(p.latitude, p.longitude), style: t.bodyMedium!.copyWith(fontFamily: AppTheme.monoFamily)),
+                          Text(formatCoords(p.latitude, p.longitude), style: AppTheme.mono(t.bodyMedium!)),
                         ],
                       ),
                     ),
@@ -246,7 +246,7 @@ class _MapPinScreenState extends ConsumerState<MapPinScreen> {
                           : (check.farFromPhone ? l.pinPhoneFar(f.distance(check.phoneDistanceM!)) : l.pinPhoneDistance(f.distance(check.phoneDistanceM!))),
                       style: t.bodySmall!.copyWith(color: check.farFromPhone ? context.semanticColors.warning.fg : cs.onSurfaceVariant),
                     ),
-                    const SizedBox(height: Space.s8),
+                    const SizedBox(height: Space.s12),
                     if (check.outside)
                       InfoBanner(icon: AloIcons.wrong_location_rounded, tone: BannerTone.danger, text: l.pinOutside)
                     else if (check.phoneMock)
@@ -268,7 +268,8 @@ class _MapPinScreenState extends ConsumerState<MapPinScreen> {
                           const SizedBox(width: Space.s8),
                         ],
                         Expanded(
-                          child: OutlinedButton.icon(
+                          child: FilledButton.tonalIcon(
+                            style: FilledButton.styleFrom(minimumSize: const Size(0, Sizes.minTarget), padding: const EdgeInsets.symmetric(horizontal: Space.s16)),
                             onPressed: _takePhoto,
                             icon: Icon(_photo == null ? AloIcons.photo_camera_rounded : AloIcons.refresh_rounded),
                             label: Text(_photo == null ? l.pinPhotoOptional : l.visitRetake, maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -283,20 +284,23 @@ class _MapPinScreenState extends ConsumerState<MapPinScreen> {
                       maxLength: 500,
                       decoration: InputDecoration(hintText: l.pinNoteHint, labelText: l.actionNote, counterText: ''),
                     ),
-                  ],
+                  ]),
                 ),
               ),
             ),
           ],
         ),
       ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(Space.screen, Space.s8, Space.screen, Space.s16),
-          child: FilledButton.icon(
-            icon: Icon(check.appliesAtOnce ? AloIcons.add_location_alt_rounded : AloIcons.send_rounded),
-            onPressed: !check.canSend || _busy ? null : () => _send(c, p, check),
-            label: BusyLabel(busy: _busy, label: check.appliesAtOnce ? l.pinSubmitApply : l.pinSubmit),
+      bottomNavigationBar: ColoredBox(
+        color: cs.surface,
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(Space.screen, Space.s8, Space.screen, Space.s16),
+            child: FilledButton.icon(
+              icon: Icon(check.appliesAtOnce ? AloIcons.add_location_alt_rounded : AloIcons.send_rounded),
+              onPressed: !check.canSend || _busy ? null : () => _send(c, p, check),
+              label: BusyLabel(busy: _busy, label: check.appliesAtOnce ? l.pinSubmitApply : l.pinSubmit),
+            ),
           ),
         ),
       ),

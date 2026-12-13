@@ -27,7 +27,7 @@ import '../collection_providers.dart';
 import '../domain/collection_rules.dart';
 import 'method_visuals.dart';
 
-/// Full-screen 3-step collect flow (design guide §5.4, FR-M-006).
+/// Full-screen 3-step collect flow (design guide §4.3, FR-M-006): amount → method → review, on the paper.
 class CollectFlowScreen extends ConsumerStatefulWidget {
   const CollectFlowScreen({super.key, required this.customerId});
   final String customerId;
@@ -139,9 +139,7 @@ class _CollectFlowScreenState extends ConsumerState<CollectFlowScreen> {
         if (!didPop && _step > 0) _go(_step - 1);
       },
       child: Scaffold(
-        backgroundColor: Theme.of(context).colorScheme.surface,
         appBar: AppBar(
-          backgroundColor: Theme.of(context).colorScheme.surface,
           leading: IconButton(
             tooltip: _step == 0 ? l.actionCancel : l.actionBack,
             icon: Icon(_step == 0 ? AloIcons.close_rounded : AloIcons.arrow_back_rounded),
@@ -202,6 +200,7 @@ class _CollectFlowScreenState extends ConsumerState<CollectFlowScreen> {
   }
 }
 
+/// The three steps as ruled segments over their names: the ones reached are in pine, the current one heavier.
 class _StepIndicator extends StatelessWidget {
   const _StepIndicator({required this.steps, required this.current});
   final List<String> steps;
@@ -211,21 +210,29 @@ class _StepIndicator extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final t = Theme.of(context).textTheme;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s12),
+      padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s8),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           for (var i = 0; i < steps.length; i++) ...[
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  AnimatedContainer(
-                    duration: Motion.base,
-                    height: 4,
-                    decoration: BoxDecoration(color: i <= current ? cs.primary : cs.surfaceContainerHighest, borderRadius: Radii.brXs),
+                  SizedBox(
+                    height: 3,
+                    child: Align(
+                      alignment: Alignment.topCenter,
+                      child: AnimatedContainer(duration: Motion.base, curve: Motion.standard, height: i == current ? 3 : 1.5, color: i <= current ? cs.primary : cs.outlineVariant),
+                    ),
                   ),
                   const SizedBox(height: Space.s4),
-                  Text(steps[i], style: t.labelMedium!.copyWith(color: i == current ? cs.primary : cs.onSurfaceVariant)),
+                  Text(
+                    steps[i],
+                    style: t.labelMedium!.copyWith(color: i == current ? cs.primary : cs.onSurfaceVariant),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ],
               ),
             ),
@@ -237,6 +244,8 @@ class _StepIndicator extends StatelessWidget {
   }
 }
 
+/// Who pays and what is still owed, as one line of the ledger: name · code on the left, the outstanding in its
+/// column on the right, a hairline under it.
 class _CustomerStrip extends ConsumerWidget {
   const _CustomerStrip({required this.customer});
   final Customer customer;
@@ -246,23 +255,30 @@ class _CustomerStrip extends ConsumerWidget {
     final cs = Theme.of(context).colorScheme;
     final lang = Localizations.localeOf(context).languageCode;
     final f = ref.watch(fmtProvider);
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: Space.screen),
-      padding: const EdgeInsets.symmetric(horizontal: Space.s12, vertical: Space.s8),
-      decoration: BoxDecoration(color: cs.surfaceContainer, borderRadius: Radii.brLg),
-      child: Row(
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Space.screen),
+      child: Column(
         children: [
-          Icon(AloIcons.person_rounded, color: cs.onSurfaceVariant, size: 20),
-          const SizedBox(width: Space.s8),
-          Expanded(
-            child: Text(
-              '${customer.nameOf(lang)} · ${customer.code}',
-              style: t.bodyMedium!.copyWith(fontWeight: FontWeight.w600),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: Space.s8),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                Expanded(
+                  child: Text(
+                    '${customer.nameOf(lang)} · ${customer.code}',
+                    style: t.bodyMedium!.copyWith(fontWeight: FontWeight.w600),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                const SizedBox(width: Space.s12),
+                Text(f.money(customer.outstanding), style: AppTheme.tabular(t.titleSmall!.copyWith(color: cs.onSurfaceVariant))),
+              ],
             ),
           ),
-          Text(f.money(customer.outstanding), style: AppTheme.tabular(t.bodyMedium!.copyWith(color: cs.onSurfaceVariant))),
+          Container(height: 1, color: cs.outlineVariant),
         ],
       ),
     );
@@ -302,6 +318,8 @@ class _AmountStep extends ConsumerWidget {
       if (customer.installment != null && customer.installment! > 0) (l.collectChipInstallment(f.money(customer.installment!)), customer.installment!),
       if (customer.overdueAmount > 0) (l.collectChipOverdue(f.money(customer.overdueAmount)), customer.overdueAmount),
       if (customer.row.openPromisePoisha != null) (l.collectChipPromise(f.money(customer.row.openPromisePoisha!)), customer.row.openPromisePoisha!),
+      // The whole outstanding, when it is a whole-taka amount (the keypad takes taka only).
+      if (customer.outstanding > 0 && customer.outstanding % 100 == 0) (l.col2ChipFull(f.money(customer.outstanding)), customer.outstanding),
     ];
     return Column(
       children: [
@@ -313,70 +331,104 @@ class _AmountStep extends ConsumerWidget {
               key: const Key('collect-invoice-choice'),
               initialValue: planId,
               isExpanded: true,
-              decoration: InputDecoration(labelText: l.collectWhichInvoice, helperText: l.collectInvoiceCount(f.num('${plans.length}'))),
+              decoration: InputDecoration(labelText: l.collectWhichInvoice, helperText: l.collectInvoiceCount(f.num('${plans.length}')), helperMaxLines: 2),
               items: [for (final p in plans) DropdownMenuItem(value: p.plan.erpPlanId, child: Text(planChoiceLabel(p), overflow: TextOverflow.ellipsis))],
               onChanged: (v) => v == null ? null : onPlan(v),
             ),
           )
         else if (plans.length == 1)
+          // One loan: a second quiet ledger line, not a field.
           Padding(
-            padding: const EdgeInsets.fromLTRB(Space.screen, Space.s12, Space.screen, 0),
-            child: InputDecorator(
-              key: const Key('collect-invoice-single'),
-              decoration: InputDecoration(labelText: l.collectWhichInvoice),
-              child: Text(planChoiceLabel(plans.single), overflow: TextOverflow.ellipsis),
+            key: const Key('collect-invoice-single'),
+            padding: const EdgeInsets.symmetric(horizontal: Space.screen),
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: Space.s8),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Flexible(child: Text(l.collectWhichInvoice, style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant))),
+                      const SizedBox(width: Space.s12),
+                      Expanded(
+                        child: Text(planChoiceLabel(plans.single), style: t.bodySmall!.copyWith(fontWeight: FontWeight.w600), textAlign: TextAlign.end, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      ),
+                    ],
+                  ),
+                ),
+                Container(height: 1, color: cs.outlineVariant),
+              ],
             ),
           ),
         Expanded(
-          child: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Semantics(
-                  liveRegion: true,
-                  label: poisha == 0 ? l.collectEnterAmount : f.words(poisha),
-                  child: ExcludeSemantics(
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        poisha == 0 ? f.money(0) : f.money(poisha),
-                        style: AppTheme.tabular(t.displaySmall!.copyWith(color: poisha == 0 ? cs.outline : cs.onSurface, fontSize: 44)),
-                      ),
+          // The amount is the hero of the page; on a short screen the block scrolls instead of overflowing.
+          child: LayoutBuilder(
+            builder: (context, box) => SingleChildScrollView(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: box.maxHeight),
+                child: Center(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: Space.s8),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: Space.screen),
+                          child: Semantics(
+                            liveRegion: true,
+                            label: poisha == 0 ? l.collectEnterAmount : f.words(poisha),
+                            child: ExcludeSemantics(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  poisha == 0 ? f.money(0) : f.money(poisha),
+                                  maxLines: 1,
+                                  style: AppTheme.tabular(t.displayLarge!.copyWith(color: poisha == 0 ? cs.outline : cs.onSurface)),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: Space.screen),
+                          child: Text(
+                            poisha == 0 ? l.collectEnterAmount : f.words(poisha),
+                            style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant),
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                        if (over)
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(Space.screen, Space.s8, Space.screen, 0),
+                            child: InfoBanner(icon: AloIcons.info_rounded, text: l.collectOverOutstanding, tone: BannerTone.warning),
+                          ),
+                        if (sameDay)
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(Space.screen, Space.s8, Space.screen, 0),
+                            child: InfoBanner(icon: AloIcons.event_repeat_rounded, text: l.collectSameDayWarning, tone: BannerTone.warning),
+                          ),
+                      ],
                     ),
                   ),
                 ),
-                const SizedBox(height: Space.s4),
-                SizedBox(
-                  height: 24,
-                  child: Text(poisha == 0 ? l.collectEnterAmount : f.words(poisha), style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
-                ),
-                if (over)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(Space.s24, Space.s8, Space.s24, 0),
-                    child: InfoBanner(icon: AloIcons.info_rounded, text: l.collectOverOutstanding, tone: BannerTone.warning),
-                  ),
-                if (sameDay)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(Space.s24, Space.s8, Space.s24, 0),
-                    child: InfoBanner(icon: AloIcons.event_repeat_rounded, text: l.collectSameDayWarning, tone: BannerTone.warning),
-                  ),
-              ],
+              ),
             ),
           ),
         ),
         if (chips.isNotEmpty)
-          SizedBox(
-            height: 52,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: Space.screen),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.fromLTRB(Space.screen, Space.s8, Space.screen, 0),
+            child: Row(
               children: [
-                for (final (label, value) in chips)
+                for (final (i, (label, value)) in chips.indexed)
                   Padding(
-                    padding: const EdgeInsets.only(right: Space.s8),
+                    padding: EdgeInsets.only(left: i == 0 ? 0 : Space.s8),
                     child: ActionChip(
-                      avatar: Icon(AloIcons.bolt_rounded, size: 18, color: cs.primary),
                       label: Text(label),
+                      labelStyle: AppTheme.tabular(t.labelLarge!),
+                      backgroundColor: cs.surfaceContainerHigh,
+                      side: BorderSide.none,
                       onPressed: () {
                         HapticFeedback.selectionClick();
                         onAmount('${value ~/ 100}');
@@ -435,66 +487,69 @@ class _MethodStep extends StatelessWidget {
       children: [
         Expanded(
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(Space.screen, Space.s16, Space.screen, Space.s16),
+            padding: const EdgeInsets.only(top: Space.s8, bottom: Space.s16),
             children: [
-              GridView.count(
-                crossAxisCount: 3,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                mainAxisSpacing: Space.s8,
-                crossAxisSpacing: Space.s8,
-                childAspectRatio: 1.05,
-                children: [
-                  for (final m in methods)
-                    _MethodTile(
-                      method: m,
-                      selected: m == method,
-                      onTap: () {
-                        HapticFeedback.selectionClick();
-                        onMethod(m);
-                      },
-                    ),
-                ],
-              ),
-              if (method.needsTxnRef) ...[
-                const SizedBox(height: Space.s20),
-                ListenableBuilder(
-                  listenable: txn,
-                  builder: (context, _) => TextField(
-                    controller: txn,
-                    textCapitalization: TextCapitalization.characters,
-                    inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[A-Za-z0-9]')), _UpperCase()],
-                    style: AppTheme.mono(t.bodyLarge!),
-                    decoration: InputDecoration(
-                      labelText: l.collectTxnId,
-                      prefixIcon: const Icon(AloIcons.tag_rounded),
-                      errorText: txn.text.length >= 8 && !isValidTxnRef(txn.text, method) ? l.collectTxnInvalid : null,
-                    ),
-                  ),
+              // The methods as ledger rows: a radio mark, the name, the method's glyph in the margin.
+              for (final (i, m) in methods.indexed) ...[
+                if (i > 0) const Divider(height: 1, indent: Space.screen, endIndent: Space.screen),
+                _MethodRow(
+                  method: m,
+                  selected: m == method,
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    onMethod(m);
+                  },
                 ),
               ],
-              const SizedBox(height: Space.s16),
-              Theme(
-                data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-                child: ExpansionTile(
-                  tilePadding: EdgeInsets.zero,
-                  title: Text(l.collectNote, style: t.titleSmall!.copyWith(color: cs.onSurfaceVariant)),
+              Padding(padding: const EdgeInsets.symmetric(horizontal: Space.screen), child: Container(height: 1, color: cs.outlineVariant)),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Space.screen),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    TextField(
-                      controller: paper,
-                      decoration: InputDecoration(labelText: l.collectPhysicalReceipt),
-                    ),
-                    const SizedBox(height: Space.s12),
-                    TextField(
-                      controller: payer,
-                      decoration: InputDecoration(labelText: l.collectPayerName),
-                    ),
-                    const SizedBox(height: Space.s12),
-                    TextField(
-                      controller: note,
-                      maxLength: 500,
-                      maxLines: 2,
-                      decoration: InputDecoration(labelText: l.collectNote),
+                    if (method.needsTxnRef) ...[
+                      const SizedBox(height: Space.s20),
+                      ListenableBuilder(
+                        listenable: txn,
+                        builder: (context, _) => TextField(
+                          controller: txn,
+                          textCapitalization: TextCapitalization.characters,
+                          inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[A-Za-z0-9]')), _UpperCase()],
+                          style: AppTheme.mono(t.bodyLarge!),
+                          decoration: InputDecoration(
+                            labelText: l.collectTxnId,
+                            prefixIcon: const Icon(AloIcons.tag_rounded),
+                            errorText: txn.text.length >= 8 && !isValidTxnRef(txn.text, method) ? l.collectTxnInvalid : null,
+                            errorMaxLines: 3,
+                          ),
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: Space.s8),
+                    Theme(
+                      data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+                      child: ExpansionTile(
+                        tilePadding: EdgeInsets.zero,
+                        title: Text(l.collectNote, style: t.labelLarge!.copyWith(color: cs.onSurfaceVariant)),
+                        children: [
+                          TextField(
+                            controller: paper,
+                            decoration: InputDecoration(labelText: l.collectPhysicalReceipt),
+                          ),
+                          const SizedBox(height: Space.s12),
+                          TextField(
+                            controller: payer,
+                            decoration: InputDecoration(labelText: l.collectPayerName),
+                          ),
+                          const SizedBox(height: Space.s12),
+                          TextField(
+                            controller: note,
+                            maxLength: 500,
+                            maxLines: 2,
+                            decoration: InputDecoration(labelText: l.collectNote),
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
@@ -525,8 +580,9 @@ class _UpperCase extends TextInputFormatter {
   TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) => newValue.copyWith(text: newValue.text.toUpperCase());
 }
 
-class _MethodTile extends StatelessWidget {
-  const _MethodTile({required this.method, required this.selected, required this.onTap});
+/// One payment method as a ledger row (≥ 60 dp): radio mark, name, glyph.
+class _MethodRow extends StatelessWidget {
+  const _MethodRow({required this.method, required this.selected, required this.onTap});
   final PaymentMethod method;
   final bool selected;
   final VoidCallback onTap;
@@ -535,43 +591,26 @@ class _MethodTile extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final cs = Theme.of(context).colorScheme;
     final t = Theme.of(context).textTheme;
-    final accent = methodColor(method);
     return Semantics(
       selected: selected,
       button: true,
-      child: Material(
-        color: selected ? accent.withValues(alpha: 0.10) : cs.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: Radii.brXl,
-          side: BorderSide(color: selected ? accent : cs.outlineVariant, width: selected ? 2 : 1),
-        ),
-        child: InkWell(
-          borderRadius: Radii.brXl,
-          onTap: onTap,
-          child: Stack(
-            children: [
-              Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: 44,
-                      height: 44,
-                      decoration: BoxDecoration(color: accent.withValues(alpha: 0.14), shape: BoxShape.circle),
-                      child: Icon(methodIcon(method), color: accent),
-                    ),
-                    const SizedBox(height: Space.s8),
-                    Text(methodLabel(l, method), style: t.labelLarge, textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis),
-                  ],
+      child: InkWell(
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 60),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Space.screen, vertical: Space.s12),
+            child: Row(
+              children: [
+                Icon(selected ? AloIcons.radio_button_checked_rounded : AloIcons.radio_button_unchecked_rounded, color: selected ? cs.primary : cs.outline),
+                const SizedBox(width: Space.s12),
+                Expanded(
+                  child: Text(methodLabel(l, method), style: t.bodyLarge!.copyWith(fontWeight: selected ? FontWeight.w600 : FontWeight.w400)),
                 ),
-              ),
-              if (selected)
-                Positioned(
-                  top: Space.s8,
-                  right: Space.s8,
-                  child: Icon(AloIcons.check_circle_rounded, color: accent, size: 20),
-                ),
-            ],
+                const SizedBox(width: Space.s12),
+                Icon(methodIcon(method), color: methodInk(context, method)),
+              ],
+            ),
           ),
         ),
       ),
@@ -606,8 +645,9 @@ class _ReviewStep extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final f = ref.watch(fmtProvider);
-    final t = Theme.of(context).textTheme;
-    final cs = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final t = theme.textTheme;
+    final cs = theme.colorScheme;
     final lang = Localizations.localeOf(context).languageCode;
     final cash = ref.watch(cashOnHandProvider).value;
     final settings = ref.watch(serverSettingsProvider);
@@ -621,38 +661,33 @@ class _ReviewStep extends ConsumerWidget {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(Space.screen, Space.s16, Space.screen, Space.s16),
             children: [
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(Space.s20),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(l.collectReviewAmount, style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
-                      Text(f.money(poisha), style: AppTheme.tabular(t.displaySmall!)),
-                      Text(
-                        f.words(poisha),
-                        style: t.bodyLarge!.copyWith(color: cs.primary, fontWeight: FontWeight.w600),
-                      ),
-                      const SizedBox(height: Space.s12),
-                      const Divider(height: 1),
-                      const SizedBox(height: Space.s4),
-                      KeyValueRow(label: l.collectReviewCustomer, value: Text('${customer.nameOf(lang)}\n${customer.code}')),
-                      if (plan != null) KeyValueRow(label: l.collectReviewPlan, value: Text(planChoiceLabel(plan!))),
-                      KeyValueRow(
-                        label: l.collectReviewMethod,
-                        value: Row(
-                          children: [
-                            Icon(methodIcon(method), size: 18, color: methodColor(method)),
-                            const SizedBox(width: Space.s8),
-                            Flexible(child: Text(method.needsTxnRef ? '${methodLabel(l, method)} · ${normalizeTxnRef(txn)}' : methodLabel(l, method))),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
+              // Read like the receipt it will become: the amount in figures and words, then label / value rows.
+              Text(l.collectReviewAmount, style: t.labelLarge!.copyWith(color: cs.onSurfaceVariant)),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(f.money(poisha), maxLines: 1, style: AppTheme.tabular(t.displayMedium!)),
+              ),
+              Text(
+                f.words(poisha),
+                style: t.bodyLarge!.copyWith(color: cs.primary, fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: Space.s12),
+              Container(height: 1.5, color: cs.onSurface),
+              _ReviewRow(label: l.collectReviewCustomer, value: Text('${customer.nameOf(lang)}\n${customer.code}')),
+              if (plan != null) _ReviewRow(label: l.collectReviewPlan, value: Text(planChoiceLabel(plan!))),
+              _ReviewRow(
+                label: l.collectReviewMethod,
+                value: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Icon(methodIcon(method), size: 18, color: methodInk(context, method)),
+                    const SizedBox(width: Space.s8),
+                    Flexible(child: Text(method.needsTxnRef ? '${methodLabel(l, method)} · ${normalizeTxnRef(txn)}' : methodLabel(l, method))),
+                  ],
                 ),
               ),
-              const SizedBox(height: Space.cardGap),
+              const SizedBox(height: Space.s16),
               FutureBuilder<GeoFix?>(
                 future: fix,
                 builder: (context, snap) {
@@ -667,19 +702,18 @@ class _ReviewStep extends ConsumerWidget {
                   final g = snap.data;
                   if (g == null) return InfoBanner(icon: AloIcons.location_disabled_rounded, text: l.collectGpsNone, tone: BannerTone.warning);
                   if (g.mock) return InfoBanner(icon: AloIcons.gpp_maybe_rounded, text: l.collectGpsMock, tone: BannerTone.danger);
-                  return Container(
-                    padding: const EdgeInsets.symmetric(horizontal: Space.s16, vertical: Space.s12),
-                    decoration: BoxDecoration(color: sem.success.bg, borderRadius: Radii.brLg),
-                    child: Row(
-                      children: [
-                        Icon(AloIcons.gps_fixed_rounded, color: sem.success.fg),
-                        const SizedBox(width: Space.s12),
-                        Text(
+                  // All is well: a quiet line, not a box.
+                  return Row(
+                    children: [
+                      Icon(AloIcons.gps_fixed_rounded, color: sem.success.fg, size: 20),
+                      const SizedBox(width: Space.s8),
+                      Expanded(
+                        child: Text(
                           l.collectGpsAccurate(f.num(g.accuracyM.round())),
                           style: t.bodyMedium!.copyWith(color: sem.success.fg, fontWeight: FontWeight.w600),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   );
                 },
               ),
@@ -707,10 +741,41 @@ class _ReviewStep extends ConsumerWidget {
                     height: Sizes.primaryButton,
                     child: Center(child: CircularProgressIndicator()),
                   )
-                : HoldToConfirmButton(label: l.collectHoldToConfirm, holdingLabel: l.collectHoldHint, enabled: !blocked, onConfirmed: onConfirm),
+                // The money action: the one marigold button of the flow (design guide §0.3 rule 2).
+                : HoldToConfirmButton(label: l.collectHoldToConfirm, holdingLabel: l.collectHoldHint, enabled: !blocked, onConfirmed: onConfirm, money: true),
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Label left, value right, a hairline under it.
+class _ReviewRow extends StatelessWidget {
+  const _ReviewRow({required this.label, required this.value});
+  final String label;
+  final Widget value;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final cs = Theme.of(context).colorScheme;
+    return DecoratedBox(
+      decoration: BoxDecoration(border: Border(bottom: BorderSide(color: cs.outlineVariant))),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: Space.s12),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.34),
+              child: Text(label, style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
+            ),
+            const SizedBox(width: Space.s12),
+            Expanded(child: DefaultTextStyle(style: t.bodyLarge!.copyWith(fontWeight: FontWeight.w600), textAlign: TextAlign.end, child: value)),
+          ],
+        ),
+      ),
     );
   }
 }

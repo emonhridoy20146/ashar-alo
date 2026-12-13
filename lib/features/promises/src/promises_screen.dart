@@ -6,9 +6,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/settings/ui_prefs.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/tokens.dart';
-import '../../../core/ui/back_button.dart';
 import '../../../core/ui/common.dart';
 import '../../../core/ui/money_text.dart';
+import '../../../core/ui/paper_kit.dart';
 import '../../../core/ui/refreshable.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../customers/customers.dart';
@@ -93,14 +93,18 @@ class PromisesScreen extends ConsumerWidget {
       length: PromiseTab.values.length,
       initialIndex: initialTab.index,
       child: Scaffold(
-        appBar: AppBar(
-          automaticallyImplyLeading: false,
-          leading: Navigator.of(context).canPop() ? const AppBackButton() : null,
-          leadingWidth: Sizes.minTarget + Space.s16 + Space.s8,
-          title: Text(l.promiseScreenTitle),
-          bottom: TabBar(
+        appBar: paperAppBar(context),
+        body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          // The day as the kicker and the book's name on the paper; the tabs carry the counts.
+          PageHead(
+            kicker: f.date(ref.watch(todayProvider), withYear: true),
+            title: l.promiseScreenTitle,
+            padding: const EdgeInsets.fromLTRB(Space.screen, Space.s4, Space.screen, Space.s4),
+          ),
+          TabBar(
             isScrollable: true,
             tabAlignment: TabAlignment.start,
+            padding: const EdgeInsets.symmetric(horizontal: Space.s8),
             tabs: [
               for (final t in PromiseTab.values)
                 Tab(
@@ -114,12 +118,18 @@ class PromisesScreen extends ConsumerWidget {
                 ),
             ],
           ),
-        ),
-        body: lists.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (_, _) => PullToRefresh(child: PullableFill(child: EmptyState(icon: AloIcons.error_outline_rounded, title: l.errorGeneric, body: ''))),
-          data: (p) => TabBarView(children: [for (final t in PromiseTab.values) _TabList(tab: t, customers: p.of(t))]),
-        ),
+          Expanded(
+            child: lists.when(
+              loading: () => const SingleChildScrollView(physics: NeverScrollableScrollPhysics(), child: LedgerSkeleton()),
+              error: (_, _) => PullToRefresh(
+                child: ListView(physics: const AlwaysScrollableScrollPhysics(), padding: const EdgeInsets.all(Space.screen), children: [
+                  InfoBanner(icon: AloIcons.error_outline_rounded, tone: BannerTone.danger, text: l.errorGeneric),
+                ]),
+              ),
+              data: (p) => TabBarView(children: [for (final t in PromiseTab.values) _TabList(tab: t, customers: p.of(t))]),
+            ),
+          ),
+        ]),
       ),
     );
   }
@@ -144,21 +154,15 @@ class _TabList extends StatelessWidget {
         ),
       );
     }
-    final cs = Theme.of(context).colorScheme;
+    // Ledger rows straight on the paper, ruled off; the amounts line up in one column down the page.
     return PullToRefresh(
       child: ListView.separated(
         key: ValueKey('promise-list-${tab.name}'),
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(Space.screen, Space.s12, Space.screen, Space.s48),
+        padding: const EdgeInsets.only(bottom: Space.s48),
         itemCount: customers.length,
-        separatorBuilder: (_, _) => const SizedBox(height: Space.s8),
-        itemBuilder: (context, i) => DecoratedBox(
-          decoration: BoxDecoration(color: cs.surface, borderRadius: Radii.brXl, border: Border.all(color: cs.outlineVariant)),
-          child: ClipRRect(
-            borderRadius: Radii.brXl,
-            child: Material(type: MaterialType.transparency, child: PromiseCustomerRow(key: ValueKey('promise-row-${customers[i].id}'), customer: customers[i])),
-          ),
-        ),
+        separatorBuilder: (_, _) => const Divider(height: 1, indent: Space.screen, endIndent: Space.screen),
+        itemBuilder: (context, i) => PromiseCustomerRow(key: ValueKey('promise-row-${customers[i].id}'), customer: customers[i]),
       ),
     );
   }
@@ -200,12 +204,12 @@ class PromiseCustomerRow extends ConsumerWidget {
       child: InkWell(
         onTap: customer.onlyReturned ? null : () => context.push('/customers/${customer.id}'),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: Sizes.minTarget),
+          constraints: const BoxConstraints(minHeight: Sizes.row2),
           child: Padding(
-            padding: const EdgeInsets.all(Space.s16),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            padding: const EdgeInsets.symmetric(horizontal: Space.screen, vertical: Space.s12),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisAlignment: MainAxisAlignment.center, children: [
               Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
-                Expanded(child: Text(customer.nameOf(lang), style: t.titleMedium, maxLines: 1, overflow: TextOverflow.ellipsis)),
+                Expanded(child: Text(customer.nameOf(lang), style: t.bodyLarge!.copyWith(fontWeight: FontWeight.w600), maxLines: 1, overflow: TextOverflow.ellipsis)),
                 if (amount != null) ...[const SizedBox(width: Space.s8), MoneyText(amount, style: AppTheme.tabular(t.titleMedium!))],
               ]),
               if (markText != null) ...[
@@ -217,7 +221,7 @@ class PromiseCustomerRow extends ConsumerWidget {
               ],
               if (details.isNotEmpty) ...[
                 const SizedBox(height: Space.s4),
-                Text(details, style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant), maxLines: 2, overflow: TextOverflow.ellipsis),
+                Text(details, style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant), maxLines: 2, overflow: TextOverflow.ellipsis),
               ],
             ]),
           ),

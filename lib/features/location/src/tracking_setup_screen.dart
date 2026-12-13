@@ -7,6 +7,8 @@ import '../../../core/location/tracking/native_tracking_service.dart';
 import '../../../core/theme/status_colors.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/ui/common.dart';
+import '../../../core/ui/paper.dart';
+import '../../../core/ui/status_badge.dart';
 import '../../../l10n/app_localizations.dart';
 import 'location_tracker.dart';
 import 'oem_battery_guide_screen.dart';
@@ -36,10 +38,10 @@ class TrackingSetupScreen extends ConsumerWidget {
       await ref.read(trackingProbeStateProvider.future);
     }
 
-    final (batteryLabel, batteryStyle) = switch (probe.batteryOptimised) {
-      false => (l.trackSetupAllowed, sem.success),
-      true => (l.trackSetupNotAllowed, sem.warning),
-      null => (l.trackSetupUnknown, StatusStyle(fg: cs.onSurfaceVariant, bg: cs.surfaceContainerHigh)),
+    final batteryStamp = switch (probe.batteryOptimised) {
+      false => StatusBadge(AppStatus.paid, label: l.trackSetupAllowed),
+      true => StatusPill(icon: AloIcons.warning_amber_rounded, label: l.trackSetupNotAllowed, status: AppStatus.dueToday),
+      null => StatusPill(icon: AloIcons.info_outline_rounded, label: l.trackSetupUnknown, status: AppStatus.pending),
     };
     final (statusLabel, statusStyle, statusIcon) = !onDuty
         ? (l.trackSetupOffDuty, StatusStyle(fg: cs.onSurfaceVariant, bg: cs.surfaceContainerHigh), AloIcons.location_disabled_rounded)
@@ -50,18 +52,21 @@ class TrackingSetupScreen extends ConsumerWidget {
                 : (l.trackSetupNotRunning, sem.danger, AloIcons.location_off_rounded);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.trackSetupTitle)),
+      appBar: AppBar(),
       body: RefreshIndicator(
         onRefresh: recheck,
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(Space.screen, Space.s16, Space.screen, Space.s32),
+          padding: const EdgeInsets.only(bottom: Space.s48),
           children: [
-            InfoBanner(icon: AloIcons.info_outline_rounded, text: l.trackSetupWhy),
-            const SizedBox(height: Space.s16),
-            _StepCard(
+            PageHeader(kicker: l.trackingTitle, title: l.trackSetupTitle),
+            Padding(padding: const EdgeInsets.symmetric(horizontal: Space.screen), child: InfoBanner(icon: AloIcons.info_outline_rounded, text: l.trackSetupWhy)),
+            const SizedBox(height: Space.s20),
+            // Three steps down one page, ruled apart. No cards.
+            Padding(padding: const EdgeInsets.symmetric(horizontal: Space.screen), child: Container(height: 1.5, color: cs.onSurface)),
+            _Step(
               title: l.trackSetupBatteryTitle,
-              status: _StatusPill(label: batteryLabel, style: batteryStyle),
+              status: batteryStamp,
               children: [
                 Text(l.trackSetupBatteryBody, style: t.bodyMedium),
                 if (probe.batteryOptimised != false) ...[
@@ -78,27 +83,13 @@ class TrackingSetupScreen extends ConsumerWidget {
                 ],
               ],
             ),
-            const SizedBox(height: Space.cardGap),
-            _StepCard(
+            const LedgerRule(endIndent: Space.screen),
+            _Step(
               title: l.trackSetupAutostartTitle,
               children: [
                 Text(l.trackSetupAutostartBody(makerName), style: t.bodyMedium),
                 const SizedBox(height: Space.s12),
-                for (final (i, step) in brand.steps.indexed)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: Space.s8),
-                    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Container(
-                        width: Space.s24,
-                        height: Space.s24,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(color: cs.primaryContainer, shape: BoxShape.circle),
-                        child: Text('${i + 1}', style: t.labelSmall!.copyWith(color: cs.onPrimaryContainer)),
-                      ),
-                      const SizedBox(width: Space.s8),
-                      Expanded(child: Text(step, style: t.bodyMedium)),
-                    ]),
-                  ),
+                OemSteps(steps: brand.steps),
                 const SizedBox(height: Space.s4),
                 OutlinedButton.icon(
                   key: const Key('tracking-setup-oem'),
@@ -112,17 +103,18 @@ class TrackingSetupScreen extends ConsumerWidget {
                 TextButton(onPressed: () => context.push('/location/battery-guide'), child: Text(l.trackSetupAllBrands)),
               ],
             ),
-            const SizedBox(height: Space.cardGap),
-            _StepCard(
+            const LedgerRule(endIndent: Space.screen),
+            _Step(
               title: l.trackSetupStatusTitle,
               children: [
-                Row(children: [
-                  Icon(statusIcon, color: statusStyle.fg),
-                  const SizedBox(width: Space.s8),
+                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Padding(padding: const EdgeInsets.only(top: Space.s2), child: Icon(statusIcon, color: statusStyle.fg)),
+                  const SizedBox(width: Space.s12),
                   Expanded(child: Text(statusLabel, style: t.bodyLarge!.copyWith(color: statusStyle.fg, fontWeight: FontWeight.w600))),
                 ]),
               ],
             ),
+            const LedgerRule(endIndent: Space.screen),
           ],
         ),
       ),
@@ -130,8 +122,9 @@ class TrackingSetupScreen extends ConsumerWidget {
   }
 }
 
-class _StepCard extends StatelessWidget {
-  const _StepCard({required this.title, required this.children, this.status});
+/// One step of the set-up: its title with an optional stamp, then what to do. On the paper, between two rules.
+class _Step extends StatelessWidget {
+  const _Step({required this.title, required this.children, this.status});
   final String title;
   final Widget? status;
   final List<Widget> children;
@@ -139,32 +132,16 @@ class _StepCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
-    return AppCard(
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Space.screen, vertical: Space.s16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Wrap(spacing: Space.s8, runSpacing: Space.s4, crossAxisAlignment: WrapCrossAlignment.center, children: [
-          Text(title, style: t.titleMedium),
-          ?status,
-        ]),
+        Semantics(header: true, child: Text(title, style: t.titleMedium)),
+        if (status != null) ...[const SizedBox(height: Space.s4), Align(alignment: AlignmentDirectional.centerStart, child: status!)],
         const SizedBox(height: Space.s8),
         ...children,
       ]),
     );
   }
-}
-
-class _StatusPill extends StatelessWidget {
-  const _StatusPill({required this.label, required this.style});
-  final String label;
-  final StatusStyle style;
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-        decoration: BoxDecoration(color: style.bg, borderRadius: const BorderRadius.all(Radius.circular(Radii.full))),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: Space.s8, vertical: Space.s2),
-          child: Text(label, style: Theme.of(context).textTheme.labelMedium!.copyWith(color: style.fg)),
-        ),
-      );
 }
 
 /// Today card (FR-M-078): shown only on duty when background tracking is not healthy; a tap opens the set-up.

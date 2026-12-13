@@ -8,6 +8,7 @@ import '../../../core/settings/duty_settings.dart';
 import '../../../core/settings/ui_prefs.dart';
 import '../../../core/theme/status_colors.dart';
 import '../../../core/theme/tokens.dart';
+import '../../../core/ui/status_badge.dart';
 import '../../../l10n/app_localizations.dart';
 import 'attendance_data.dart';
 import 'attendance_domain.dart';
@@ -35,14 +36,12 @@ class LateBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     if (kind == LateKind.none) return const SizedBox.shrink();
     final l = AppLocalizations.of(context);
-    final tone = lateTone(context, kind);
-    return Container(
+    return KeyedSubtree(
       key: Key('late-badge-${kind.wire}'),
-      padding: const EdgeInsets.symmetric(horizontal: Space.s8, vertical: Space.s2),
-      decoration: BoxDecoration(color: tone.bg, borderRadius: Radii.brSm, border: Border.all(color: tone.fg)),
-      child: Text(
-        kind == LateKind.big ? l.lateBig : l.lateSmall,
-        style: Theme.of(context).textTheme.labelMedium!.copyWith(color: tone.fg, fontWeight: FontWeight.w700),
+      child: StatusPill(
+        icon: kind == LateKind.big ? AloIcons.timelapse_rounded : AloIcons.schedule_rounded,
+        label: kind == LateKind.big ? l.lateBig : l.lateSmall,
+        status: kind == LateKind.big ? AppStatus.overdue : AppStatus.dueToday,
       ),
     );
   }
@@ -128,25 +127,29 @@ class LateSummaryCard extends ConsumerWidget {
     final deducted = s.lateDeductionDays > 0;
     final tone = deducted ? context.semanticColors.danger : (s.anyLate ? context.semanticColors.warning : context.semanticColors.success);
     final headline = s.anyLate ? lateSummaryLine(l, f, s, view.rules) : l.lateNoneThisMonth;
+    // A ruled block on the paper: an ink rule above, a hairline below, no tinted tile. The tone is carried by
+    // the icon and the words of the headline.
     final card = Container(
       key: const Key('late-summary'),
       width: double.infinity,
-      padding: const EdgeInsets.all(Space.s12),
-      decoration: BoxDecoration(color: tone.bg, borderRadius: Radii.brMd),
+      padding: const EdgeInsets.symmetric(vertical: Space.s12),
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: cs.onSurface, width: 1.5), bottom: BorderSide(color: cs.outlineVariant)),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
             Icon(deducted ? AloIcons.warning_amber_rounded : AloIcons.schedule_rounded, size: 20, color: tone.fg),
             const SizedBox(width: Space.s8),
-            Expanded(child: Text('${l.lateSummaryTitle} · ${f.month(view.month)}', style: t.labelLarge!.copyWith(color: tone.fg))),
-            if (onTap != null) Icon(AloIcons.chevron_right_rounded, color: tone.fg),
+            Expanded(child: Text('${l.lateSummaryTitle} · ${f.month(view.month)}', style: t.labelLarge!.copyWith(color: cs.onSurfaceVariant))),
+            if (onTap != null) Icon(AloIcons.chevron_right_rounded, size: 20, color: cs.onSurfaceVariant),
           ]),
           const SizedBox(height: Space.s4),
-          Text(headline, style: t.titleSmall!.copyWith(color: tone.fg, fontWeight: FontWeight.w700)),
+          Text(headline, style: t.titleMedium!.copyWith(color: tone.fg)),
           if (s.anyLate) ...[
-            const SizedBox(height: Space.s4),
-            Text(l.lateTotals(f.num(s.smallLateCount), f.num(s.bigLateCount)), style: t.bodyMedium!.copyWith(color: tone.fg)),
+            const SizedBox(height: Space.s2),
+            Text(l.lateTotals(f.num(s.smallLateCount), f.num(s.bigLateCount)), style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
           ],
           const SizedBox(height: Space.s8),
           Text(lateRuleLine(l, f, view.rules, graceMin: grace), key: const Key('late-rule'), style: t.bodyMedium!.copyWith(color: cs.onSurface)),
@@ -167,7 +170,6 @@ class LateSummaryCard extends ConsumerWidget {
       child: Material(
         type: MaterialType.transparency,
         child: InkWell(
-          borderRadius: Radii.brMd,
           onTap: onTap,
           child: ConstrainedBox(constraints: const BoxConstraints(minHeight: Sizes.minTarget), child: card),
         ),
