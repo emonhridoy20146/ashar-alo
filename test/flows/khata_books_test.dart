@@ -80,7 +80,10 @@ void main() {
     expect(row, findsOneWidget);
     expect(find.descendant(of: row, matching: find.text('S-01 · উত্তর পাড়া')), findsOneWidget);
     expect(find.descendant(of: row, matching: find.textContaining('1/2')), findsOneWidget);
+    // The demo branch has four more samities now; the members without one come last.
+    await t.scrollUntilVisible(find.byKey(const ValueKey('khata-samity-none')), 200, scrollable: find.byType(Scrollable).first);
     expect(find.byKey(const ValueKey('khata-samity-none')), findsOneWidget);
+    await t.scrollUntilVisible(row, -200, scrollable: find.byType(Scrollable).first);
 
     await t.tap(row);
     await settle(t);

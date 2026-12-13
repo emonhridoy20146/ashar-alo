@@ -33,6 +33,9 @@ void main() {
     await settle(t);
     h.read(routerProvider).go('/customers/c-1010');
     await settle(t);
+    // The member header is taller with the samity and father's name lines: bring the row into view first.
+    await t.ensureVisible(find.text('লোকেশন দিন').first);
+    await settle(t, rounds: 2);
     await t.tap(find.text('লোকেশন দিন').first);
     await settle(t);
 

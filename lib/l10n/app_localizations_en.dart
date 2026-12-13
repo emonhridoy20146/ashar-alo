@@ -705,7 +705,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get detailPlans => 'Plans';
+  String get detailPlans => 'Loans';
 
   @override
   String get detailInstallment => 'Installment';
@@ -875,7 +875,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get collectReviewCustomer => 'Customer';
 
   @override
-  String get collectReviewPlan => 'Plan';
+  String get collectReviewPlan => 'Loan';
 
   @override
   String get collectReviewAmount => 'Amount';

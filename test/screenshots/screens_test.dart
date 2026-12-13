@@ -155,12 +155,12 @@ void main() {
   testWidgets('24 notices', (t) async => _shot(t, await _ready(t), '24-notices', go: '/notices'));
   // Contract 1.13.0, the real ERP shape: risk grade, detailed address, directions, invoice with products and a late fee.
   testWidgets('29 customer ERP details', (t) async => _shot(t, await _ready(t), '29-customer-erp', go: '/customers/c-1021'));
-  testWidgets('30 customer invoice', (t) async {
+  // The loan as a passbook page (was the Howlader invoice with its product items; Ashar Alo loans have none).
+  testWidgets('30 member loan', (t) async {
     final h = await _ready(t);
-    await _shot(t, h, '30-customer-invoice', go: '/customers/c-1021', then: () async {
-      await t.scrollUntilVisible(find.text('পণ্য'), 300, scrollable: find.byType(Scrollable).first);
-      await t.ensureVisible(find.text('পণ্য'));
-      await t.drag(find.byType(Scrollable).first, const Offset(0, 330));
+    await _shot(t, h, '30-member-loan', go: '/customers/c-1021', then: () async {
+      // The loan section sits under the month and guarantor sections.
+      await t.drag(find.byType(Scrollable).first, const Offset(0, -1300));
     });
   });
   testWidgets('31 collect same-day warning', (t) async {

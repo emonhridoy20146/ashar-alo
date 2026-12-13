@@ -1,6 +1,12 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Changed — demo data reads like Ashar Alo (audit round 2)
+- The demo members now have **loans** (সাধারণ ঋণ, ক্ষুদ্র ব্যবসা ঋণ, গাভী পালন ঋণ…) with loan numbers `GLC-26-000NN`, a father's name, and a **samity** (four demo samities; every eighth member has none). Before, the demo looked like an electronics shop (invoices `INV-30101`, "microwave oven", product items), so a walk-through read as the Howlader app.
+- The demo feeds the four samities as `samity` sync rows, so the samity filter, the samity line and the collection sheet have data. The older customer payload the demo uses now also carries `samity` and `fatherName` (read like the MF payload; absent keys keep what the phone has).
+- "প্ল্যান" (plan) headings on the member page and the collect review say "ঋণ" (loan).
+- Tests: two flow tests scroll to rows that the taller member header and the extra samities push down; the "customer invoice" screenshot is now "member loan".
+
 ### Fixed — audit round 1 (walk-through as field officer and as branch manager)
 - **Demo office user had an empty office:** the demo server gave Howlader office keys (`report.view`…) instead of MF keys (`mf.report.view`…), so the office section showed almost nothing. The demo now gives a branch manager's MF keys, and a second demo login **01712345679 / demo1234** opens the app as a manager (…678 stays the field officer). The login hint says so.
 - **English words inside Bangla text:** "promise", "late", "duty", "customer" in 60 Bangla strings are now প্রতিশ্রুতি, দেরি, ডিউটি, গ্রাহক (glossary, design guide §7). Android menu names in the battery guide stay in English on purpose (that is what the phone shows).

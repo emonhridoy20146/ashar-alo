@@ -24,6 +24,9 @@ import 'seed.dart';
 class FakeFieldApi implements HttpClientAdapter {
   FakeFieldApi({required this.clock, this.latency = const Duration(milliseconds: 250)}) {
     final seed = DemoSeed(clock.businessDate());
+    for (final sm in DemoSeed.samities) {
+      _log.add(_Change('samity', sm[0], 'upsert', {'id': sm[0], 'branchId': 'br-01', 'code': sm[1], 'name': {'bn': sm[2], 'en': sm[3]}, 'active': true}));
+    }
     for (final c in seed.customers()) {
       _log.add(_Change('customer', c['id'] as String, 'upsert', c));
     }
