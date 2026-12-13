@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/feature/feature_manifest.dart';
-import '../../core/ui/common.dart';
+import '../../core/ui/paper.dart';
 import '../../l10n/app_localizations.dart';
 import 'src/notifications_screen.dart';
 
@@ -23,16 +23,6 @@ class _NotificationsMeEntry extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    return AppCard(
-      padding: EdgeInsets.zero,
-      onTap: () => context.push('/notifications'),
-      child: ListTile(
-        minTileHeight: 64,
-        leading: const Icon(AloIcons.notifications_rounded),
-        title: Text(l.notifTitle),
-        subtitle: Text(l.notifMeSubtitle),
-        trailing: const Icon(AloIcons.chevron_right_rounded),
-      ),
-    );
+    return LedgerRow(icon: AloIcons.notifications_rounded, title: l.notifTitle, subtitle: l.notifMeSubtitle, onTap: () => context.push('/notifications'));
   }
 }

@@ -7,6 +7,7 @@ import '../../../core/settings/ui_prefs.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/ui/common.dart';
 import '../../../core/ui/money_text.dart';
+import '../../../core/ui/paper.dart';
 import '../../../l10n/app_localizations.dart';
 import 'reports_data.dart';
 
@@ -64,71 +65,60 @@ class _PerformanceScreenState extends ConsumerState<PerformanceScreen> {
     final d = _data;
     final t = Theme.of(context).textTheme;
     final cs = Theme.of(context).colorScheme;
+    const side = EdgeInsets.symmetric(horizontal: Space.screen);
     return Scaffold(
-      appBar: AppBar(title: Text(l.perfTitle)),
+      appBar: AppBar(),
       body: RefreshIndicator(
         onRefresh: _load,
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(Space.screen, Space.s8, Space.screen, Space.s32),
+          padding: const EdgeInsets.only(bottom: Space.s48),
           children: [
-            Row(children: [
-              IconButton(onPressed: _delta > -11 ? () => _shift(-1) : null, tooltip: l.perfPrevMonth, icon: const Icon(AloIcons.chevron_left_rounded)),
-              Expanded(child: Text(f.month(_month), textAlign: TextAlign.center, style: t.titleMedium)),
-              IconButton(onPressed: _delta < 0 ? () => _shift(1) : null, tooltip: l.perfNextMonth, icon: const Icon(AloIcons.chevron_right_rounded)),
-            ]),
-            const SizedBox(height: Space.s8),
-            if (d != null && d.fetchedAt != null && _error != null) ...[
-              InfoBanner(icon: AloIcons.cloud_off_rounded, tone: BannerTone.warning, text: l.perfCachedAt(f.dateTime(d.fetchedAt!))),
-              const SizedBox(height: Space.cardGap),
-            ],
+            PageHeader(kicker: l.khataTitle, title: l.perfTitle, padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s8)),
+            // Which month: the name between two arrows, on a ruled line.
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Space.s8),
+              child: Row(children: [
+                IconButton(onPressed: _delta > -11 ? () => _shift(-1) : null, tooltip: l.perfPrevMonth, icon: const Icon(AloIcons.chevron_left_rounded)),
+                Expanded(child: Text(f.month(_month), textAlign: TextAlign.center, style: t.titleMedium)),
+                IconButton(onPressed: _delta < 0 ? () => _shift(1) : null, tooltip: l.perfNextMonth, icon: const Icon(AloIcons.chevron_right_rounded)),
+              ]),
+            ),
+            const Divider(height: 1, indent: Space.screen, endIndent: Space.screen),
+            const SizedBox(height: Space.s16),
+            if (d != null && d.fetchedAt != null && _error != null)
+              Padding(
+                padding: side.copyWith(bottom: Space.s16),
+                child: InfoBanner(icon: AloIcons.cloud_off_rounded, tone: BannerTone.warning, text: l.perfCachedAt(f.dateTime(d.fetchedAt!))),
+              ),
             if (d == null && _loading)
-              const Padding(padding: EdgeInsets.all(Space.s48), child: Center(child: CircularProgressIndicator()))
+              const RowSkeletons(rows: 4)
             else if (d == null)
-              EmptyState(
-                icon: _error == ReportError.offline ? AloIcons.wifi_off_rounded : AloIcons.error_outline_rounded,
-                title: reportErrorText(l, _error ?? ReportError.failed),
-                body: '',
-                action: OutlinedButton.icon(onPressed: _load, icon: const Icon(AloIcons.refresh_rounded), label: Text(l.actionRetry)),
+              Padding(
+                padding: side,
+                child: InfoBanner(
+                  icon: _error == ReportError.offline ? AloIcons.wifi_off_rounded : AloIcons.error_outline_rounded,
+                  tone: BannerTone.danger,
+                  text: reportErrorText(l, _error ?? ReportError.failed),
+                  trailing: TextButton(onPressed: _load, child: Text(l.actionRetry)),
+                ),
               )
-            else ...[
-              AppCard(
+            else
+              // The month's money as one figure, then the counts on ruled strips. No tiles.
+              Padding(
+                padding: side,
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(l.perfCollected, style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
-                  const SizedBox(height: 2),
-                  MoneyText(d.collectedPoisha, style: t.headlineMedium!.copyWith(fontWeight: FontWeight.w700)),
-                  const SizedBox(height: Space.s4),
-                  Text(l.perfReceipts(f.num(d.receipts)), style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
+                  Text(l.perfCollected, style: t.labelLarge!.copyWith(color: cs.onSurfaceVariant)),
+                  FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: MoneyText(d.collectedPoisha, style: t.displayMedium)),
+                  Text(l.perfReceipts(f.num(d.receipts)), style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
+                  const SizedBox(height: Space.s16),
+                  FigureStrip(figures: [(l.perfVisitsTotal, f.num(d.visits)), (l.perfPromisesMade, f.num(d.promises)), (l.perfPromisesKept, f.num(d.promisesKept))]),
+                  FigureStrip(heavyTop: false, figures: [(l.perfPresentDays, f.num(d.presentDays)), (l.perfLateDays, f.num(d.lateDays))]),
                 ]),
               ),
-              const SizedBox(height: Space.cardGap),
-              AppCard(
-                child: Column(children: [
-                  _Line(label: l.perfVisitsTotal, value: f.num(d.visits)),
-                  _Line(label: l.perfPromisesMade, value: f.num(d.promises)),
-                  _Line(label: l.perfPromisesKept, value: f.num(d.promisesKept)),
-                  _Line(label: l.perfPresentDays, value: f.num(d.presentDays)),
-                  _Line(label: l.perfLateDays, value: f.num(d.lateDays)),
-                ]),
-              ),
-            ],
           ],
         ),
       ),
-    );
-  }
-}
-
-class _Line extends StatelessWidget {
-  const _Line({required this.label, required this.value});
-  final String label;
-  final String value;
-  @override
-  Widget build(BuildContext context) {
-    final t = Theme.of(context).textTheme;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: Space.s8),
-      child: Row(children: [Expanded(child: Text(label, style: t.bodyLarge)), Text(value, style: t.titleMedium)]),
     );
   }
 }

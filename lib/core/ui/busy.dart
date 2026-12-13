@@ -17,7 +17,7 @@ class ButtonSpinner extends StatelessWidget {
   Widget build(BuildContext context) => SizedBox.square(
         key: const Key('button-spinner'),
         dimension: size,
-        child: CircularProgressIndicator(strokeWidth: 2.5, color: IconTheme.of(context).color ?? DefaultTextStyle.of(context).style.color),
+        child: CircularProgressIndicator(strokeWidth: 2.5, strokeCap: StrokeCap.round, color: IconTheme.of(context).color ?? DefaultTextStyle.of(context).style.color),
       );
 }
 
@@ -84,17 +84,19 @@ class _BlockingDialog extends StatelessWidget {
       valueListenable: done,
       builder: (context, ok, _) => AlertDialog(
         key: Key(ok ? 'blocking-done' : 'blocking-busy'),
+        contentPadding: const EdgeInsets.fromLTRB(Space.s24, Space.s24, Space.s24, Space.s24),
         content: Semantics(
           liveRegion: true,
           child: Row(children: [
             SizedBox.square(
-              dimension: 32,
+              dimension: 28,
               child: ok
-                  ? Icon(AloIcons.check_circle_rounded, size: 32, color: context.semanticColors.success.fg)
-                  : const CircularProgressIndicator(strokeWidth: 3),
+                  ? Icon(AloIcons.check_circle_rounded, size: 28, color: context.semanticColors.success.fg)
+                  : const CircularProgressIndicator(strokeWidth: 3, strokeCap: StrokeCap.round),
             ),
             const SizedBox(width: Space.s16),
-            Expanded(child: Text(ok ? doneMessage : message, style: t.bodyLarge)),
+            // Ink, not the dialog's grey: this line is the only thing on the screen.
+            Expanded(child: Text(ok ? doneMessage : message, style: t.titleMedium)),
           ]),
         ),
       ),

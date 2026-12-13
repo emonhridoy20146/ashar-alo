@@ -294,7 +294,8 @@ class _PulseDotState extends State<_PulseDot> with SingleTickerProviderStateMixi
   );
 }
 
-/// Attendance summary card on Me.
+/// Attendance summary on "আরও": a ledger block on the paper (no box of its own): the mark and the duty stamp on one
+/// line, today's facts under it, then the day bar.
 class AttendanceCard extends ConsumerWidget {
   const AttendanceCard({super.key});
 
@@ -308,19 +309,20 @@ class AttendanceCard extends ConsumerWidget {
     final day = ref.watch(todayAttendanceProvider).value;
     if (day == null) return const SizedBox.shrink();
     final now = ref.read(clockProvider).nowUtc();
-    return AppCard(
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Space.screen, vertical: Space.s16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
               Icon(AloIcons.event_available_rounded, color: cs.primary),
-              const SizedBox(width: Space.s8),
-              Expanded(child: Text(l.meAttendance, style: t.titleMedium)),
+              const SizedBox(width: Space.s16),
+              Expanded(child: Text(l.meAttendance, style: t.bodyLarge!.copyWith(fontWeight: FontWeight.w600))),
               DutyChip(state: dutyStateOf(day)),
             ],
           ),
-          const SizedBox(height: Space.s12),
+          const SizedBox(height: Space.s8),
           Wrap(
             spacing: Space.s16,
             runSpacing: Space.s8,

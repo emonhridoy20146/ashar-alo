@@ -7,6 +7,7 @@ import '../../../core/settings/ui_prefs.dart';
 import '../../../core/theme/status_colors.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/ui/common.dart';
+import '../../../core/ui/paper.dart';
 import '../../../core/ui/refreshable.dart';
 import '../../../core/ui/status_badge.dart';
 import '../../../l10n/app_localizations.dart';
@@ -219,20 +220,12 @@ class NoticesMeEntry extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final f = ref.watch(fmtProvider);
     final n = ref.watch(unreadNoticesProvider).length;
-    return AppCard(
-      padding: EdgeInsets.zero,
+    return LedgerRow(
+      icon: AloIcons.campaign_rounded,
+      title: l.noticesTitle,
+      subtitle: n > 0 ? l.noticesUnreadCount(f.num(n)) : l.noticesAllRead,
+      trailing: n > 0 ? Badge(label: Text(f.num(n))) : null,
       onTap: () => context.push('/notices'),
-      child: ListTile(
-        minTileHeight: 64,
-        leading: const Icon(AloIcons.campaign_rounded),
-        title: Text(l.noticesTitle),
-        subtitle: Text(n > 0 ? l.noticesUnreadCount(f.num(n)) : l.noticesAllRead),
-        trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-          if (n > 0) Badge(label: Text(f.num(n))),
-          const SizedBox(width: Space.s8),
-          const Icon(AloIcons.chevron_right_rounded, size: 20),
-        ]),
-      ),
     );
   }
 }

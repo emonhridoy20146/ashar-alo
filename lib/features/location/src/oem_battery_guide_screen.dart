@@ -2,6 +2,8 @@ import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/tokens.dart';
+import '../../../core/ui/common.dart';
+import '../../../core/ui/paper.dart';
 import '../../../l10n/app_localizations.dart';
 
 /// Phase 2 — OEM battery guide (FR-M-011 §4).
@@ -13,37 +15,29 @@ class OemBatteryGuideScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final t = Theme.of(context).textTheme;
-    final cs = Theme.of(context).colorScheme;
 
     final brands = oemBrands(l);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.oemGuideTitle)),
+      appBar: AppBar(),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(Space.screen, Space.s16, Space.screen, Space.s32),
+        padding: const EdgeInsets.only(bottom: Space.s32),
         children: [
-          Container(
-            padding: const EdgeInsets.all(Space.s16),
-            decoration: BoxDecoration(
-              color: cs.primaryContainer,
-              borderRadius: Radii.brMd,
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(AloIcons.battery_saver_rounded, color: cs.onPrimaryContainer, size: 20),
-                const SizedBox(width: Space.s12),
-                Expanded(child: Text(l.oemGuideSubtitle, style: t.bodyMedium!.copyWith(color: cs.onPrimaryContainer))),
-              ],
-            ),
+          PageHeader(kicker: l.trackingTitle, title: l.oemGuideTitle),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Space.screen),
+            child: InfoBanner(icon: AloIcons.battery_saver_rounded, text: l.oemGuideSubtitle),
           ),
           const SizedBox(height: Space.s16),
-          ...brands.map((b) => OemBrandTile(brand: b)),
-          const SizedBox(height: Space.s24),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text(l.oemGuideDone),
+          // One ledger row per phone brand; a tap opens its steps under it.
+          LedgerRows(children: [for (final b in brands) OemBrandTile(brand: b)]),
+          const LedgerRule(),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Space.screen, Space.s24, Space.screen, 0),
+            child: FilledButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(l.oemGuideDone),
+            ),
           ),
         ],
       ),
@@ -100,65 +94,60 @@ class _OemBrandTileState extends State<OemBrandTile> {
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
     final cs = Theme.of(context).colorScheme;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: Space.s8),
-      child: Material(
-        color: cs.surface,
-        borderRadius: Radii.brMd,
-        clipBehavior: Clip.antiAlias,
-        child: Column(
-          children: [
-            InkWell(
-              onTap: () => setState(() => _expanded = !_expanded),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Semantics(
+          button: true,
+          expanded: _expanded,
+          child: InkWell(
+            onTap: () => setState(() => _expanded = !_expanded),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: Sizes.row2 - 4),
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Space.s16, vertical: Space.s12),
+                padding: const EdgeInsets.symmetric(horizontal: Space.screen, vertical: Space.s12),
                 child: Row(
                   children: [
-                    Container(
-                      width: 36,
-                      height: 36,
-                      decoration: BoxDecoration(color: cs.primaryContainer, borderRadius: Radii.brSm),
-                      child: const Icon(AloIcons.smartphone_rounded, size: 20),
-                    ),
-                    const SizedBox(width: Space.s12),
-                    Expanded(child: Text(widget.brand.name, style: t.titleSmall)),
-                    Icon(_expanded ? AloIcons.expand_less_rounded : AloIcons.expand_more_rounded, color: cs.onSurfaceVariant),
+                    Icon(AloIcons.smartphone_rounded, color: cs.primary),
+                    const SizedBox(width: Space.s16),
+                    Expanded(child: Text(widget.brand.name, style: t.bodyLarge!.copyWith(fontWeight: FontWeight.w600))),
+                    Icon(_expanded ? AloIcons.expand_less_rounded : AloIcons.expand_more_rounded, size: 20, color: cs.onSurfaceVariant),
                   ],
                 ),
               ),
             ),
-            if (_expanded)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(Space.s16, 0, Space.s16, Space.s16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Divider(height: 1),
-                    const SizedBox(height: Space.s12),
-                    ...widget.brand.steps.asMap().entries.map(
-                          (e) => Padding(
-                            padding: const EdgeInsets.only(bottom: Space.s8),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Container(
-                                  width: 24,
-                                  height: 24,
-                                  decoration: BoxDecoration(color: cs.secondaryContainer, shape: BoxShape.circle),
-                                  child: Center(child: Text('${e.key + 1}', style: t.labelSmall!.copyWith(color: cs.onSecondaryContainer, fontWeight: FontWeight.bold))),
-                                ),
-                                const SizedBox(width: Space.s8),
-                                Expanded(child: Text(e.value, style: t.bodySmall!.copyWith(color: cs.onSurface))),
-                              ],
-                            ),
-                          ),
-                        ),
-                  ],
-                ),
-              ),
-          ],
+          ),
         ),
-      ),
+        if (_expanded)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Space.screen + Space.s40, 0, Space.screen, Space.s12),
+            child: OemSteps(steps: widget.brand.steps),
+          ),
+      ],
     );
+  }
+}
+
+/// A brand's steps as numbered lines (the number in Anek, like the line number of a ledger).
+class OemSteps extends StatelessWidget {
+  const OemSteps({super.key, required this.steps});
+  final List<String> steps;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final cs = Theme.of(context).colorScheme;
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+      for (final (i, step) in steps.indexed)
+        Padding(
+          padding: const EdgeInsets.only(bottom: Space.s8),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            SizedBox(width: Space.s24, child: Text('${i + 1}.', style: t.titleSmall!.copyWith(color: cs.primary))),
+            const SizedBox(width: Space.s4),
+            Expanded(child: Text(step, style: t.bodyMedium)),
+          ]),
+        ),
+    ]);
   }
 }

@@ -57,8 +57,8 @@ class VisitSuggestionCard extends ConsumerWidget {
   }
 }
 
-/// Me tab: tracking status, so location sharing is always visible to the
-/// user (CLAUDE.md §2.6).
+/// "আরও": tracking status, so location sharing is always visible to the user (CLAUDE.md §2.6). A ledger block on the
+/// paper: the mark, the title with the state under it, an on/off stamp, and the way to the background set-up.
 class TrackingStatusCard extends ConsumerWidget {
   const TrackingStatusCard({super.key});
 
@@ -67,42 +67,46 @@ class TrackingStatusCard extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final f = ref.watch(fmtProvider);
     final t = Theme.of(context).textTheme;
+    final cs = Theme.of(context).colorScheme;
     final sem = context.semanticColors;
     final s = ref.watch(trackingStatusProvider);
     final pending = ref.watch(pendingPointsProvider).value ?? 0;
     final provider = s.providerId == 'paid' ? l.trackingProviderPaid : l.trackingProviderFree;
-    final tone = s.running ? sem.success : sem.info;
-    return AppCard(
+    final meta = t.bodySmall!.copyWith(color: cs.onSurfaceVariant);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(Space.screen, Space.s12, Space.screen, Space.s8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(children: [
-            Icon(s.running ? AloIcons.my_location_rounded : AloIcons.location_disabled_rounded, color: tone.fg),
-            const SizedBox(width: Space.s8),
-            Expanded(child: Text(l.trackingTitle, style: t.titleMedium)),
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Padding(
+              padding: const EdgeInsets.only(top: Space.s2),
+              child: Icon(s.running ? AloIcons.my_location_rounded : AloIcons.location_disabled_rounded, color: s.running ? sem.success.fg : cs.onSurfaceVariant),
+            ),
+            const SizedBox(width: Space.s16),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(l.trackingTitle, style: t.bodyLarge!.copyWith(fontWeight: FontWeight.w600)),
+                Text(s.running ? l.trackingOn(provider) : l.trackingOff, style: meta.copyWith(color: s.running ? sem.success.fg : cs.onSurfaceVariant)),
+                if (s.lastPointAt != null) Text(l.trackingLastPoint(f.time(s.lastPointAt!)), style: meta),
+                if (pending > 0) Text(l.trackingPending(f.num(pending)), style: meta),
+              ]),
+            ),
           ]),
-          const SizedBox(height: Space.s8),
-          Text(s.running ? l.trackingOn(provider) : l.trackingOff, style: t.bodyLarge),
-          if (s.lastPointAt != null) ...[
-            const SizedBox(height: Space.s4),
-            Text(l.trackingLastPoint(f.time(s.lastPointAt!)), style: t.bodyMedium),
-          ],
-          if (pending > 0) ...[
-            const SizedBox(height: Space.s4),
-            Text(l.trackingPending(f.num(pending)), style: t.bodyMedium),
-          ],
           if (s.fellBack) ...[
             const SizedBox(height: Space.s12),
             InfoBanner(icon: AloIcons.info_outline_rounded, tone: BannerTone.warning, text: l.trackingFallback),
           ],
           // FR-M-078: the same health line as on Today, and the way to the background set-up.
           if (ref.watch(trackingIssueProvider) != null) ...[const SizedBox(height: Space.s12), const TrackingHealthBanner()],
-          const SizedBox(height: Space.s12),
-          OutlinedButton.icon(
-            key: const Key('tracking-setup-entry'),
-            onPressed: () => context.push('/location/background-setup'),
-            icon: const Icon(AloIcons.settings_suggest_rounded),
-            label: Text(l.trackSetupEntry),
+          Padding(
+            padding: const EdgeInsets.only(left: Space.s24 + Space.s4),
+            child: TextButton.icon(
+              key: const Key('tracking-setup-entry'),
+              onPressed: () => context.push('/location/background-setup'),
+              icon: const Icon(AloIcons.settings_suggest_rounded, size: 20),
+              label: Text(l.trackSetupEntry),
+            ),
           ),
         ],
       ),

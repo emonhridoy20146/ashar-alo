@@ -1,6 +1,17 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Changed — design system v2, step 3: "আরও", settings, sync centre, gates, location set-up, my month, keypads (ADR-MF-020)
+Presentation only: no provider, route, permission, string or data flow changed; the sign-out guard is untouched.
+- **New building blocks (`lib/core/ui/paper.dart`):** `PageHeader` (kicker + large Anek title), `LedgerRow`, `LedgerRule`, `LedgerRows`, `FigureStrip`, `RowSkeletons`.
+- **আরও (`/me`):** kicker (date) + title "আরও"; the officer as a plain header line closed by an ink rule; the entries features publish and Settings as one list of ledger rows under two column heads; sign-out is a quiet outlined pill; room for the dock. The entry widgets of attendance, leave, location, notifications, notices, reports, sync and admin are rows, not cards.
+- **Settings:** six column heads with ledger rows on the paper (no cards, no tonal icon squares).
+- **Sync centre:** state, last sync and "sync now" on the paper; waiting, photos and problems as ledger rows; a conflict shows the amount in its column with a stamp.
+- **Gates:** change password, PIN, consent, permissions and first download open like the login page (`BrandHero`). PIN: larger dots and a ruled 3×4 pad of flat keys. First download: the sunrise dial with the percentage under the arc, the stage under the horizon, the counts as ruled lines (`SyncProgressView`; its compact form keeps the bar). Update-required: headline, horizon, one pill.
+- **Location set-up and battery guide:** kicker + title, three ruled steps with stamps; brands as ledger rows that open their numbered steps.
+- **My month:** one figure for the month's money, the counts on two ruled strips; loading shows row skeletons, an error is a danger notice with retry.
+- **Shared widgets:** `AmountKeypad` is one sheet of flat keys divided by hairlines; `HoldToConfirmButton` is a pill and takes `money: true` for the marigold look (default pine); `ExpandHint` has no pill behind it; the blocking dialog's line is in ink.
+- Goldens regenerated: `08-sync-centre`, `09-me`, `22-performance`, `settings/*`.
 ### Changed — design v2: attendance, leave, calendar, notices, notifications, alerts (presentation only)
 - Attendance hub, work-in, work-out, my month, leave list, leave request, work calendar, notices list and detail, notifications and the alerts page are re-drawn in "খাতা ও আলো" (design guide §2.6): a kicker and a large title on the paper under a plain back bar, ledger rows divided by hairlines instead of cards, ruled figure strips for times and money, `StatusPill` stamps for late / leave / notice state, `InfoBanner` for GPS and offline, row skeletons while loading.
 - `DutyCard` on Today is one sheet (no tinted block); the late summary is a ruled block; the admin-override note is a margin note.

@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/feature/feature_manifest.dart';
 import '../../core/theme/tag_colors.dart' show ActionTone;
-import '../../core/ui/common.dart';
+import '../../core/ui/paper.dart';
 import '../../l10n/app_localizations.dart';
 import 'src/performance_screen.dart';
 
@@ -30,18 +30,6 @@ class _PerformanceMeEntry extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    return AppCard(
-      padding: EdgeInsets.zero,
-      child: Column(children: [
-        ListTile(
-          minTileHeight: 64,
-          leading: const Icon(AloIcons.insights_rounded),
-          title: Text(l.perfTitle),
-          subtitle: Text(l.perfMeSubtitle),
-          trailing: const Icon(AloIcons.chevron_right_rounded),
-          onTap: () => context.push('/performance'),
-        ),
-      ]),
-    );
+    return LedgerRow(icon: AloIcons.insights_rounded, title: l.perfTitle, subtitle: l.perfMeSubtitle, onTap: () => context.push('/performance'));
   }
 }

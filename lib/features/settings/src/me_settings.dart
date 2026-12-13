@@ -9,15 +9,15 @@ import '../../../core/permissions/permission_service.dart';
 import '../../../core/providers.dart';
 import '../../../core/settings/ui_prefs.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/theme/status_colors.dart';
-import '../../../core/theme/tag_colors.dart';
 import '../../../core/theme/tokens.dart';
+import '../../../core/ui/common.dart';
+import '../../../core/ui/paper.dart';
 import '../../../core/ui/refreshable.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/auth.dart';
 
-/// Me tab: profile, feature entries (attendance, cash, handovers, sync),
-/// settings and sign-out (FR-M-011, FR-M-016).
+/// The "আরও" (More) tab: who is signed in, the entries features publish (attendance, leave, notices, sync…) as one
+/// list of ledger rows, settings and sign-out (FR-M-011, FR-M-016).
 class MeScreen extends ConsumerWidget {
   const MeScreen({super.key});
 
@@ -38,50 +38,85 @@ class MeScreen extends ConsumerWidget {
     final name = user?.name.of(lang) ?? '';
 
     return Scaffold(
-      // Pull down: a sync refreshes what the Me entries show (cash, attendance, tasks, notices…).
+      // Pull down: a sync refreshes what the entries show (attendance, notices…).
       body: PullToRefresh(
         child: CustomScrollView(physics: const AlwaysScrollableScrollPhysics(), slivers: [
-        SliverAppBar(pinned: true, title: Text(l.meTitle)),
-        SliverPadding(
-          padding: const EdgeInsets.fromLTRB(Space.screen, Space.s16, Space.screen, Space.s32),
-          sliver: SliverList.list(children: [
-            Row(children: [
-              CircleAvatar(
-                radius: 32,
-                backgroundColor: cs.primary,
-                foregroundColor: cs.onPrimary,
-                child: Text(name.isEmpty ? '?' : name.characters.first, style: t.headlineSmall!.copyWith(color: cs.onPrimary)),
-              ),
-              const SizedBox(width: Space.s16),
-              Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(name, style: t.titleLarge),
-                  if (user != null && user.employeeCode.isNotEmpty) Text(l.meStaffCode(user.employeeCode), style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
+          SliverToBoxAdapter(
+            child: PageHeader(
+              kicker: ref.watch(fmtProvider).date(ref.watch(clockProvider).businessDate(), withYear: true),
+              title: l.navMore,
+              padding: const EdgeInsets.fromLTRB(Space.screen, Space.s12, Space.screen, Space.s20),
+            ),
+          ),
+          // Who is signed in: a plain line on the paper, closed by an ink rule like the head of a ledger page.
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Space.screen),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Row(children: [
+                  Container(
+                    width: Space.s48,
+                    height: Space.s48,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(color: cs.primary, shape: BoxShape.circle),
+                    child: ExcludeSemantics(
+                      child: Text(name.isEmpty ? '?' : name.characters.first, textScaler: TextScaler.noScaling, style: t.titleLarge!.copyWith(color: cs.onPrimary)),
+                    ),
+                  ),
+                  const SizedBox(width: Space.s16),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(name, style: t.titleLarge, maxLines: 2, overflow: TextOverflow.ellipsis),
+                      if (user != null && user.employeeCode.isNotEmpty) Text(l.meStaffCode(user.employeeCode), style: AppTheme.tabular(t.bodyMedium!).copyWith(color: cs.onSurfaceVariant)),
+                    ]),
+                  ),
                 ]),
-              ),
-            ]),
-            const SizedBox(height: Space.s20),
-            for (final e in entries) ...[e.builder(context), const SizedBox(height: Space.cardGap)],
-            Card(
-              child: ListTile(
-                minTileHeight: 64,
-                leading: const Icon(AloIcons.settings_rounded),
-                title: Text(l.meSettings),
-                subtitle: Text(l.settingsMeHint),
-                trailing: const Icon(AloIcons.chevron_right_rounded),
-                onTap: () => context.push('/settings'),
+                const SizedBox(height: Space.s16),
+                Container(height: 1.5, color: cs.onSurface),
+              ]),
+            ),
+          ),
+          // What the features publish, as one list of ledger rows.
+          if (entries.isNotEmpty) ...[
+            SliverToBoxAdapter(child: SectionHeader(l.settingsSectionWork)),
+            SliverList.separated(
+              itemCount: entries.length,
+              separatorBuilder: (_, _) => const LedgerRule(),
+              itemBuilder: (c, i) => entries[i].builder(c),
+            ),
+          ],
+          SliverToBoxAdapter(child: SectionHeader(l.settingsSectionAccount)),
+          SliverToBoxAdapter(
+            child: LedgerRow(
+              key: const Key('me-settings'),
+              icon: AloIcons.settings_rounded,
+              title: l.meSettings,
+              subtitle: l.settingsMeHint,
+              onTap: () => context.push('/settings'),
+            ),
+          ),
+          const SliverToBoxAdapter(child: LedgerRule()),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(Space.screen, Space.s24, Space.screen, 0),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: cs.error,
+                    minimumSize: const Size(Sizes.minTarget, Sizes.minTarget),
+                    side: BorderSide(color: cs.error.withValues(alpha: 0.5)),
+                  ),
+                  onPressed: () => confirmLogout(context, ref),
+                  icon: const Icon(AloIcons.logout_rounded, size: 20),
+                  label: Text(l.meLogout),
+                ),
               ),
             ),
-            const SizedBox(height: Space.s24),
-            OutlinedButton.icon(
-              style: OutlinedButton.styleFrom(foregroundColor: cs.error, side: BorderSide(color: cs.error.withValues(alpha: 0.5))),
-              onPressed: () => confirmLogout(context, ref),
-              icon: const Icon(AloIcons.logout_rounded),
-              label: Text(l.meLogout),
-            ),
-          ]),
-        ),
-      ]),
+          ),
+          // Room for the floating dock.
+          const SliverToBoxAdapter(child: SizedBox(height: Sizes.dock + Space.s48)),
+        ]),
       ),
     );
   }
@@ -149,7 +184,7 @@ String roleLabel(AppLocalizations l, String role) => switch (role) {
     };
 
 /// Settings (FR-M-084, design guide §5.7, v2 2026-11-26): six sections (Account, Work, Location & battery,
-/// Display & language, Privacy, Help & about) of uniform rows: icon, title, one-line hint, current value.
+/// Display & language, Privacy, Help & about) of uniform ledger rows: mark, title, one-line hint, current value.
 /// A choice opens a sheet of radio rows and applies at once. Features add their rows through the manifest
 /// (`settingsRows`), so a module that is off leaves none. Local only: no pull to refresh.
 class SettingsScreen extends ConsumerWidget {
@@ -177,7 +212,6 @@ class SettingsScreen extends ConsumerWidget {
               _SettingsRow(
                 key: ValueKey('settings-${r.id}'),
                 icon: r.icon,
-                tone: r.tone,
                 title: r.title(l),
                 hint: r.hint?.call(l),
                 value: r.value?.call(ref, l, f),
@@ -218,7 +252,6 @@ class SettingsScreen extends ConsumerWidget {
           _SettingsRow(
             key: const ValueKey('settings-language'),
             icon: AloIcons.translate_rounded,
-            tone: ActionTone.teal,
             title: l.settingsLanguage,
             hint: l.settingsLanguageHint,
             value: languages[p.language] ?? p.language,
@@ -227,7 +260,6 @@ class SettingsScreen extends ConsumerWidget {
           _SettingsRow(
             key: const ValueKey('settings-digits'),
             icon: AloIcons.pin_rounded,
-            tone: ActionTone.violet,
             title: l.settingsDigits,
             hint: l.settingsDigitsHint,
             value: digits[p.digits],
@@ -244,7 +276,6 @@ class SettingsScreen extends ConsumerWidget {
           _SettingsRow(
             key: const ValueKey('settings-contrast'),
             icon: AloIcons.wb_sunny_rounded,
-            tone: ActionTone.amber,
             title: l.settingsHighContrastTitle,
             hint: l.settingsHighContrastHint,
             toggle: p.highContrast,
@@ -259,7 +290,6 @@ class SettingsScreen extends ConsumerWidget {
           _SettingsRow(
             key: const ValueKey('settings-privacy'),
             icon: AloIcons.privacy_tip_rounded,
-            tone: ActionTone.violet,
             title: l.settingsPrivacy,
             hint: l.consentTitle,
             onTap: () => _showPrivacy(context),
@@ -275,7 +305,6 @@ class SettingsScreen extends ConsumerWidget {
           _SettingsRow(
             key: const ValueKey('settings-device'),
             icon: AloIcons.phone_android_rounded,
-            tone: ActionTone.teal,
             title: l.settingsDeviceTitle,
             hint: l.settingsDeviceHint,
             value: device.deviceId.substring(0, device.deviceId.length.clamp(0, 8)),
@@ -284,7 +313,6 @@ class SettingsScreen extends ConsumerWidget {
           _SettingsRow(
             key: const ValueKey('settings-server'),
             icon: AloIcons.dns_rounded,
-            tone: ActionTone.green,
             title: l.settingsServerTitle,
             hint: l.settingsServerHint,
             value: ref.watch(envProvider).isDemo ? l.settingsServerDemo : l.settingsServerLive,
@@ -294,55 +322,27 @@ class SettingsScreen extends ConsumerWidget {
     ];
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.settingsTitle)),
+      appBar: AppBar(),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(Space.screen, Space.s4, Space.screen, Space.s32),
+        padding: const EdgeInsets.only(bottom: Space.s48),
         children: [
+          PageHeader(kicker: l.navMore, title: l.settingsTitle, padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, 0)),
           for (final (title, rows) in sections)
-            if (rows.isNotEmpty) _SettingsGroup(title: title, rows: rows),
+            if (rows.isNotEmpty) ...[
+              SectionHeader(title),
+              LedgerRows(children: rows),
+            ],
         ],
       ),
     );
   }
 }
 
-/// One titled section: its rows in one card, a hairline between them (starting after the icon).
-class _SettingsGroup extends StatelessWidget {
-  const _SettingsGroup({required this.title, required this.rows});
-  final String title;
-  final List<Widget> rows;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = Theme.of(context).textTheme;
-    final cs = Theme.of(context).colorScheme;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: Space.s20),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(Space.s4, Space.s8, Space.s4, Space.s8),
-          child: Semantics(header: true, child: Text(title, style: t.titleSmall!.copyWith(color: cs.onSurfaceVariant))),
-        ),
-        Card(
-          clipBehavior: Clip.antiAlias,
-          child: Column(children: [
-            for (var i = 0; i < rows.length; i++) ...[
-              if (i > 0) const Divider(height: 1, indent: Space.s16 + Space.s40 + Space.s12),
-              rows[i],
-            ],
-          ]),
-        ),
-      ]),
-    );
-  }
-}
-
-/// A settings row: the icon in a tonal square (`action.*`), the title, a one-line hint, the current value and
-/// a chevron when it opens something; or a switch. 64 dp at least. [danger] is the sign-out look.
+/// A settings row: the mark, the title, a one-line hint, the current value and a chevron when it opens something;
+/// or a switch. A ledger row on the paper, 68 dp at least. [danger] is the sign-out look.
 class _SettingsRow extends StatelessWidget {
-  const _SettingsRow({super.key, required this.icon, required this.title, this.tone = ActionTone.brand, this.hint, this.value, this.onTap, this.toggle, this.onToggle, this.danger = false, this.mono = false});
+  const _SettingsRow({super.key, required this.icon, required this.title, this.hint, this.value, this.onTap, this.toggle, this.onToggle, this.danger = false, this.mono = false});
   final IconData icon;
-  final ActionTone tone;
   final String title;
   final String? hint;
   final String? value;
@@ -354,49 +354,15 @@ class _SettingsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = Theme.of(context).textTheme;
-    final cs = Theme.of(context).colorScheme;
-    final tones = danger ? StatusStyle(fg: cs.error, bg: cs.errorContainer) : context.actionColors.of(tone);
-    final row = ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: Space.s64),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Space.s16, vertical: Space.s12),
-        child: Row(children: [
-          Container(
-            width: Space.s40,
-            height: Space.s40,
-            decoration: BoxDecoration(color: tones.bg, borderRadius: Radii.brLg),
-            child: Icon(icon, size: 22, color: tones.fg),
-          ),
-          const SizedBox(width: Space.s12),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-              Text(title, style: t.titleSmall!.copyWith(color: danger ? cs.error : null)),
-              if (hint != null && hint!.isNotEmpty) Text(hint!, style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
-            ]),
-          ),
-          if (value != null) ...[
-            const SizedBox(width: Space.s8),
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: Space.s64 * 2),
-              child: Text(
-                value!,
-                style: (mono ? AppTheme.mono(t.labelLarge!) : AppTheme.tabular(t.labelLarge!)).copyWith(color: cs.onSurfaceVariant),
-                textAlign: TextAlign.end,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-          ],
-          if (toggle != null)
-            Padding(padding: const EdgeInsets.only(left: Space.s8), child: Switch(value: toggle!, onChanged: onToggle))
-          else if (onTap != null)
-            Padding(padding: const EdgeInsets.only(left: Space.s4), child: Icon(AloIcons.chevron_right_rounded, color: cs.onSurfaceVariant)),
-        ]),
-      ),
-    );
-    if (toggle != null) return MergeSemantics(child: InkWell(onTap: () => onToggle?.call(!toggle!), child: row));
-    return onTap == null ? row : InkWell(onTap: onTap, child: row);
+    if (toggle != null) {
+      return MergeSemantics(
+        child: InkWell(
+          onTap: () => onToggle?.call(!toggle!),
+          child: LedgerRow(icon: icon, title: title, subtitle: hint, trailing: Switch(value: toggle!, onChanged: onToggle)),
+        ),
+      );
+    }
+    return LedgerRow(icon: icon, title: title, subtitle: hint, value: value, onTap: onTap, danger: danger, mono: mono);
   }
 }
 

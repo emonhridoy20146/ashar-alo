@@ -742,10 +742,7 @@ class _ReviewStep extends ConsumerWidget {
                     child: Center(child: CircularProgressIndicator()),
                   )
                 // The money action: the one marigold button of the flow (design guide §0.3 rule 2).
-                : Theme(
-                    data: theme.copyWith(colorScheme: cs.copyWith(primary: Lamp.of(theme.brightness), onPrimary: Lamp.ink)),
-                    child: HoldToConfirmButton(label: l.collectHoldToConfirm, holdingLabel: l.collectHoldHint, enabled: !blocked, onConfirmed: onConfirm),
-                  ),
+                : HoldToConfirmButton(label: l.collectHoldToConfirm, holdingLabel: l.collectHoldHint, enabled: !blocked, onConfirmed: onConfirm, money: true),
           ),
         ),
       ],

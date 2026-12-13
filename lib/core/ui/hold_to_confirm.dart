@@ -4,17 +4,20 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/tokens.dart';
 
-/// 56 dp button that fills over [duration] while held; fires once on
-/// completion, cancels on release (ADR-M07). TalkBack: double-tap activates
-/// (semantic onTap) so the flow stays accessible.
+/// 56 dp pill that fills over [duration] while held; fires once on completion, cancels on release (ADR-M07).
+/// TalkBack: double-tap activates (semantic onTap) so the flow stays accessible.
+///
+/// [money]: the confirm of a collection — the one place besides the dock where the marigold is used (design guide
+/// §0.3 rule 2, §4.3): lamp ground, lamp ink text. Everything else is pine.
 class HoldToConfirmButton extends StatefulWidget {
-  const HoldToConfirmButton({super.key, required this.label, required this.holdingLabel, required this.onConfirmed, this.duration = const Duration(milliseconds: 800), this.enabled = true, this.icon = AloIcons.lock_rounded});
+  const HoldToConfirmButton({super.key, required this.label, required this.holdingLabel, required this.onConfirmed, this.duration = const Duration(milliseconds: 800), this.enabled = true, this.icon = AloIcons.lock_rounded, this.money = false});
   final String label;
   final String holdingLabel;
   final VoidCallback onConfirmed;
   final Duration duration;
   final bool enabled;
   final IconData icon;
+  final bool money;
 
   @override
   State<HoldToConfirmButton> createState() => _HoldToConfirmButtonState();
@@ -52,8 +55,11 @@ class _HoldToConfirmButtonState extends State<HoldToConfirmButton> with SingleTi
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final t = Theme.of(context).textTheme.labelLarge!;
-    final bg = widget.enabled ? cs.primary : cs.surfaceContainerHighest;
-    final fg = widget.enabled ? cs.onPrimary : cs.onSurfaceVariant;
+    final lamp = widget.money;
+    final bg = !widget.enabled ? cs.surfaceContainerHighest : (lamp ? Lamp.of(Theme.of(context).brightness) : cs.primary);
+    final fg = !widget.enabled ? cs.onSurfaceVariant : (lamp ? Lamp.ink : cs.onPrimary);
+    // The part already held: the same colour, deeper.
+    final fill = Color.lerp(bg, lamp ? Lamp.ink : cs.shadow, 0.22)!;
     return Semantics(
       button: true,
       enabled: widget.enabled,
@@ -72,7 +78,7 @@ class _HoldToConfirmButtonState extends State<HoldToConfirmButton> with SingleTi
         child: AnimatedBuilder(
           animation: _c,
           builder: (context, _) => ClipRRect(
-            borderRadius: Radii.brLg,
+            borderRadius: const BorderRadius.all(Radius.circular(Radii.full)),
             child: SizedBox(
               height: Sizes.primaryButton,
               width: double.infinity,
@@ -81,17 +87,18 @@ class _HoldToConfirmButtonState extends State<HoldToConfirmButton> with SingleTi
                 children: [
                   ColoredBox(color: bg),
                   FractionallySizedBox(
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     widthFactor: _c.value,
-                    child: ColoredBox(color: Color.lerp(bg, Colors.black, 0.22)!),
+                    child: ColoredBox(color: fill),
                   ),
-                  Center(
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Space.s20),
                     child: Row(
-                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(_c.value > 0 ? AloIcons.touch_app_rounded : widget.icon, color: fg, size: 22),
                         const SizedBox(width: Space.s8),
-                        Text(_c.value > 0 ? widget.holdingLabel : widget.label, style: t.copyWith(color: fg)),
+                        Flexible(child: Text(_c.value > 0 ? widget.holdingLabel : widget.label, style: t.copyWith(color: fg), maxLines: 1, overflow: TextOverflow.ellipsis)),
                       ],
                     ),
                   ),

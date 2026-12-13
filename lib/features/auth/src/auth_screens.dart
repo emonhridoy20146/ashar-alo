@@ -211,31 +211,29 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final t = Theme.of(context).textTheme;
-    final cs = Theme.of(context).colorScheme;
     return Scaffold(
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(Space.s24),
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SizedBox(height: Space.s24),
-            Icon(AloIcons.password_rounded, size: 48, color: cs.primary),
-            const SizedBox(height: Space.s16),
-            Text(l.changePasswordTitle, style: t.headlineSmall),
-            const SizedBox(height: Space.s8),
-            Text(l.changePasswordBody, style: t.bodyLarge!.copyWith(color: cs.onSurfaceVariant)),
-            const SizedBox(height: Space.s24),
-            PasswordField(key: const Key('pw_cur'), controller: _cur, label: l.changePasswordCurrent),
-            const SizedBox(height: Space.s16),
-            PasswordField(key: const Key('pw_new'), controller: _new, label: l.changePasswordNew),
-            const SizedBox(height: Space.s16),
-            PasswordField(key: const Key('pw_confirm'), controller: _confirm, label: l.changePasswordConfirm),
-            if (_error != null) ...[
-              const SizedBox(height: Space.s16),
-              InfoBanner(icon: AloIcons.error_outline_rounded, text: _error!, tone: BannerTone.danger),
-            ],
-            const SizedBox(height: Space.s24),
-            FilledButton(onPressed: _busy ? null : _submit, child: BusyLabel(busy: _busy, label: l.actionContinue)),
+            // Like the login page: the lockup, the headline and one line, straight on the paper.
+            BrandHero(title: l.changePasswordTitle, subtitle: l.changePasswordBody),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Space.s24, Space.s8, Space.s24, Space.s32),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                PasswordField(key: const Key('pw_cur'), controller: _cur, label: l.changePasswordCurrent, prefixIcon: const Icon(AloIcons.key_rounded)),
+                const SizedBox(height: Space.s16),
+                PasswordField(key: const Key('pw_new'), controller: _new, label: l.changePasswordNew, prefixIcon: const Icon(AloIcons.password_rounded)),
+                const SizedBox(height: Space.s16),
+                PasswordField(key: const Key('pw_confirm'), controller: _confirm, label: l.changePasswordConfirm, prefixIcon: const Icon(AloIcons.password_rounded)),
+                if (_error != null) ...[
+                  const SizedBox(height: Space.s16),
+                  InfoBanner(icon: AloIcons.error_outline_rounded, text: _error!, tone: BannerTone.danger),
+                ],
+                const SizedBox(height: Space.s24),
+                FilledButton(onPressed: _busy ? null : _submit, child: BusyLabel(busy: _busy, label: l.actionContinue)),
+              ]),
+            ),
           ],
         ),
       ),
@@ -314,50 +312,57 @@ class _PinScreenState extends ConsumerState<PinScreen> {
     final user = ref.watch(sessionProvider).user;
     final lang = Localizations.localeOf(context).languageCode;
     final title = widget.setup ? (_first == null ? l.pinSetupTitle : l.pinConfirmTitle) : l.pinUnlockTitle;
+    final status = SizedBox(
+      height: 48,
+      child: Center(
+        child: _busy && _error == null
+            ? Row(mainAxisSize: MainAxisSize.min, children: [
+                const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2.5)),
+                const SizedBox(width: Space.s12),
+                Flexible(child: Text(l.pinChecking, style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant))),
+              ])
+            : (_error == null ? null : Text(_error!, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: t.bodyMedium!.copyWith(color: cs.error, fontWeight: FontWeight.w600))),
+      ),
+    );
     return Scaffold(
       body: SafeArea(
-        child: Column(
-          children: [
-            const Spacer(),
-            const BrandMark(size: 56),
-            const SizedBox(height: Space.s20),
-            if (!widget.setup && user != null)
-              Text(l.pinUnlockGreeting(user.name.of(lang)), style: t.bodyLarge!.copyWith(color: cs.onSurfaceVariant)),
-            const SizedBox(height: Space.s4),
-            Text(title, style: t.headlineSmall),
-            if (widget.setup) ...[
-              const SizedBox(height: Space.s8),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Space.s32),
-                child: Text(l.pinSetupBody, textAlign: TextAlign.center, style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
-              ),
-            ],
-            SizedBox(
-              height: 48,
-              child: Center(
-                child: _busy && _error == null
-                    ? Row(mainAxisSize: MainAxisSize.min, children: [
-                        const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2.5)),
-                        const SizedBox(width: Space.s12),
-                        Text(l.pinChecking, style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
-                      ])
-                    : (_error == null ? null : Text(_error!, textAlign: TextAlign.center, style: t.bodyMedium!.copyWith(color: cs.error))),
+        top: false,
+        // The headline at the top like the login page, the pad at the thumb. On a short phone the page scrolls.
+        child: LayoutBuilder(
+          builder: (context, box) => SingleChildScrollView(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: box.maxHeight),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  BrandHero(
+                    title: title,
+                    subtitle: widget.setup ? l.pinSetupBody : (user == null ? null : l.pinUnlockGreeting(user.name.of(lang))),
+                  ),
+                  Column(mainAxisSize: MainAxisSize.min, children: [
+                    Padding(padding: const EdgeInsets.symmetric(horizontal: Space.s24), child: status),
+                    PinPad(
+                      length: _pin.length,
+                      value: _pin,
+                      error: _error != null,
+                      onDigit: _digit,
+                      onBackspace: () => setState(() => _pin = _pin.isEmpty ? '' : _pin.substring(0, _pin.length - 1)),
+                    ),
+                    if (!widget.setup)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: Space.s16),
+                        child: TextButton(
+                          onPressed: () => ref.read(sessionProvider.notifier).usePassword(),
+                          child: Text(l.pinForgot, textAlign: TextAlign.center),
+                        ),
+                      ),
+                    const SizedBox(height: Space.s16),
+                  ]),
+                ],
               ),
             ),
-            PinPad(
-              length: _pin.length,
-              value: _pin,
-              error: _error != null,
-              onDigit: _digit,
-              onBackspace: () => setState(() => _pin = _pin.isEmpty ? '' : _pin.substring(0, _pin.length - 1)),
-            ),
-            if (!widget.setup)
-              TextButton(
-                onPressed: () => ref.read(sessionProvider.notifier).usePassword(),
-                child: Text(l.pinForgot),
-              ),
-            const Spacer(),
-          ],
+          ),
         ),
       ),
     );

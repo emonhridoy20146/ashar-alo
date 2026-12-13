@@ -13,6 +13,7 @@ import '../../../core/ui/busy.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/ui/common.dart';
 import '../../../core/ui/status_badge.dart';
+import '../../../core/ui/paper.dart' show LedgerRow, LedgerRows;
 import '../../../l10n/app_localizations.dart';
 import '../../auth/auth.dart';
 import 'att_ui.dart';
@@ -569,29 +570,9 @@ class LeaveMeEntry extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final canLeave = ref.watch(accessProvider).can(Perm.leaveRequest);
-    return AppCard(
-      padding: EdgeInsets.zero,
-      child: Column(children: [
-        if (canLeave) ...[
-          ListTile(
-            minTileHeight: 64,
-            leading: const Icon(AloIcons.beach_access_rounded),
-            title: Text(l.leaveTitle),
-            subtitle: Text(l.leaveMeSubtitle),
-            trailing: const Icon(AloIcons.chevron_right_rounded),
-            onTap: () => context.push('/attendance/leave'),
-          ),
-          const Divider(height: 1, indent: Space.screen),
-        ],
-        ListTile(
-          minTileHeight: 64,
-          leading: const Icon(AloIcons.calendar_month_rounded),
-          title: Text(l.calendarTitle),
-          subtitle: Text(l.calendarMeSubtitle),
-          trailing: const Icon(AloIcons.chevron_right_rounded),
-          onTap: () => context.push('/attendance/calendar'),
-        ),
-      ]),
-    );
+    return LedgerRows(children: [
+      if (canLeave) LedgerRow(icon: AloIcons.beach_access_rounded, title: l.leaveTitle, subtitle: l.leaveMeSubtitle, onTap: () => context.push('/attendance/leave')),
+      LedgerRow(icon: AloIcons.calendar_month_rounded, title: l.calendarTitle, subtitle: l.calendarMeSubtitle, onTap: () => context.push('/attendance/calendar')),
+    ]);
   }
 }
