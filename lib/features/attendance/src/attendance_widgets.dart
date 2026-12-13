@@ -498,7 +498,7 @@ class _WorkInScreenState extends ConsumerState<WorkInScreen> {
     final settings = ref.watch(serverSettingsProvider);
     final today = ref.read(clockProvider).businessDate();
     return Scaffold(
-      appBar: AppBar(),
+      appBar: paperAppBar(context),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(0, 0, 0, Space.s20),
@@ -583,7 +583,7 @@ class _WorkOutScreenState extends ConsumerState<WorkOutScreen> {
     final failed = ref.watch(failedCountProvider).value ?? 0;
     const side = EdgeInsets.symmetric(horizontal: Space.screen);
     return Scaffold(
-      appBar: AppBar(),
+      appBar: paperAppBar(context),
       body: ListView(
         padding: const EdgeInsets.only(bottom: Space.s32),
         children: [

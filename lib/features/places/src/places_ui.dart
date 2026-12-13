@@ -439,7 +439,7 @@ class _PlaceMoveScreenState extends ConsumerState<PlaceMoveScreen> {
     final sem = context.semanticColors;
     final p = ref.watch(placeProvider(widget.localId)).value;
     final tilesOn = ref.watch(mapTilesEnabledProvider);
-    if (p == null) return Scaffold(appBar: AppBar(), body: Center(child: Text(l.placeGone)));
+    if (p == null) return Scaffold(appBar: paperAppBar(context), body: Center(child: Text(l.placeGone)));
     final here = LatLng(p.row.lat, p.row.lng);
     final to = _point ?? here;
     final metres = const Distance().as(LengthUnit.Meter, here, to).round();

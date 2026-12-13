@@ -67,7 +67,7 @@ class _PerformanceScreenState extends ConsumerState<PerformanceScreen> {
     final cs = Theme.of(context).colorScheme;
     const side = EdgeInsets.symmetric(horizontal: Space.screen);
     return Scaffold(
-      appBar: AppBar(),
+      appBar: paperAppBar(context),
       body: RefreshIndicator(
         onRefresh: _load,
         child: ListView(

@@ -69,7 +69,7 @@ class CustomerDetailScreen extends ConsumerWidget {
     return c.when(
       loading: () => const Scaffold(body: Center(child: CircularProgressIndicator())),
       error: (_, _) => Scaffold(body: Center(child: Text(l.errorGeneric))),
-      data: (customer) => customer == null ? Scaffold(appBar: AppBar(), body: EmptyState(icon: AloIcons.person_search_rounded, title: l.customersEmpty, body: '')) : _Detail(customer: customer, initialAction: initialAction),
+      data: (customer) => customer == null ? Scaffold(appBar: paperAppBar(context), body: EmptyState(icon: AloIcons.person_search_rounded, title: l.customersEmpty, body: '')) : _Detail(customer: customer, initialAction: initialAction),
     );
   }
 }

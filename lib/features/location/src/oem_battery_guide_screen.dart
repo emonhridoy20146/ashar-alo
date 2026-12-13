@@ -19,7 +19,7 @@ class OemBatteryGuideScreen extends StatelessWidget {
     final brands = oemBrands(l);
 
     return Scaffold(
-      appBar: AppBar(),
+      appBar: paperAppBar(context),
       body: ListView(
         padding: const EdgeInsets.only(bottom: Space.s32),
         children: [

@@ -1,6 +1,9 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Fixed — a page opened from a notification has a way home
+- Pages opened with nothing under them (a notification, a link) showed an empty top bar. Every page now uses the shared `paperAppBar`: the back button when there is a page to go back to, otherwise a Today button. Test: `paper_app_bar_test`.
+
 ### Added — map provider layer, OSM fallback and offline tiles (FR-MF-325); pin screen GPS fixes
 - One tile layer (`core/map/map_tiles.dart`, `AloTileLayer`) for the members map, the set-pin map and the place map. It reads the office's provider from app-config `mapProvider` (new, field-api is adding it; the app accepts osm / barikoi / google / custom with an https `{z}/{x}/{y}` template), falls back to the older `tileProvider` and then to OSM, and fetches a failed tile from the fallback (OSM unless the server names one). The provider is stored on the phone, so an offline start still uses it.
 - Tiles stay on the phone for 30 days (300 MB cap, flutter_map's built-in cache), so villages visited recently show their roads without network.

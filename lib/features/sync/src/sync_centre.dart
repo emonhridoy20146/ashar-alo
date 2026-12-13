@@ -93,7 +93,7 @@ class SyncCentreScreen extends ConsumerWidget {
     const side = EdgeInsets.symmetric(horizontal: Space.screen);
 
     return Scaffold(
-      appBar: AppBar(),
+      appBar: paperAppBar(context),
       // Pull down = "Sync now" (blocked like the button while an update is required).
       body: PullToRefresh(
         onRefresh: upgrade ? () async {} : null,

@@ -17,6 +17,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../collections/collections.dart';
 import '../../customers/customers.dart';
 import 'domain/khata_rules.dart';
+import '../../../core/ui/paper.dart';
 
 /// The members the books cover: the branch in view, without colleagues' members (the same scope as Home).
 final _bookCustomersProvider = Provider<AsyncValue<List<Customer>>>((ref) {
@@ -128,7 +129,7 @@ class CollectionSheetScreen extends ConsumerWidget {
     final collected = list.fold<int>(0, (s, x) => s + x.collectedTodayPoisha);
 
     return Scaffold(
-      appBar: AppBar(),
+      appBar: paperAppBar(context),
       body: sheets.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => EmptyState(icon: AloIcons.error_outline_rounded, title: l.errorGeneric, body: ''),
@@ -217,7 +218,7 @@ class SamitySheetScreen extends ConsumerWidget {
     final sheet = (ref.watch(collectionSheetsProvider(lang)).value ?? const <SamitySheet>[]).where((s) => s.samityId == id).firstOrNull;
 
     return Scaffold(
-      appBar: AppBar(),
+      appBar: paperAppBar(context),
       body: sheet == null
           ? EmptyState(icon: AloIcons.groups_rounded, title: l.khataSheetEmpty, body: l.khataSheetEmptyBody)
           : ListView(padding: const EdgeInsets.only(bottom: Space.s48), children: [
@@ -327,7 +328,7 @@ class ArrearsScreen extends ConsumerWidget {
     final red = context.statusColors.of(AppStatus.overdue).fg;
 
     return Scaffold(
-      appBar: AppBar(),
+      appBar: paperAppBar(context),
       body: all.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => EmptyState(icon: AloIcons.error_outline_rounded, title: l.errorGeneric, body: ''),
@@ -409,7 +410,7 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
     Widget label(String s) => Padding(padding: const EdgeInsets.only(bottom: Space.s4 + 2), child: Text(s, style: t.labelLarge));
 
     return Scaffold(
-      appBar: AppBar(),
+      appBar: paperAppBar(context),
       body: ListView(padding: const EdgeInsets.only(bottom: Space.s48), children: [
         _BookHeader(title: l.khataPlanner),
         Padding(

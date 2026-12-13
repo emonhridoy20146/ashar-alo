@@ -37,7 +37,7 @@ class AlertsScreen extends ConsumerWidget {
     final names = {for (final c in ref.watch(allCustomersProvider).value ?? const <Customer>[]) c.id: c.nameOf(lang)};
     final head = PageHead(kicker: f.date(today, withYear: true), title: l.alertsTitle);
     return Scaffold(
-      appBar: AppBar(),
+      appBar: paperAppBar(context),
       body: PullToRefresh(
         child: alerts.isEmpty && team.isEmpty
             ? PullableFill(
