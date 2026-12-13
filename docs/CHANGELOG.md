@@ -1,6 +1,16 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Changed — design v2: attendance, leave, calendar, notices, notifications, alerts (presentation only)
+- Attendance hub, work-in, work-out, my month, leave list, leave request, work calendar, notices list and detail, notifications and the alerts page are re-drawn in "খাতা ও আলো" (design guide §2.6): a kicker and a large title on the paper under a plain back bar, ledger rows divided by hairlines instead of cards, ruled figure strips for times and money, `StatusPill` stamps for late / leave / notice state, `InfoBanner` for GPS and offline, row skeletons while loading.
+- `DutyCard` on Today is one sheet (no tinted block); the late summary is a ruled block; the admin-override note is a margin note.
+- Leave list: the "ask for leave" action is a pill at the bottom instead of a floating button. No behaviour, route, string or data change.
+
+### Changed — design v2: collect picker, collect flow and receipt
+- Picker: date kicker, large title, search, ledger rows. Flow: three ruled step segments; member and loan as one quiet line; the amount in display type with words; suggestion pills (instalment, promise, and a new **full outstanding** pill, `col2ChipFull`); methods as ledger rows with a radio mark; review as label/value rows; the hold-to-confirm in the marigold lamp colours.
+- Success and receipt: a pine check that arrives once, then the receipt as a paper slip with a zig-zag top edge, the society's legal name, receipt no. in mono, amount with words. The "saved on phone · will sync" / "reached the server" logic and wording are unchanged; the slip is always drawn light so the shared image stays paper.
+- Presentation only: no change to recording, receipt numbers, mutation ids or sync.
+
 ### Changed — launcher icon and first frame (FR-MF-312)
 - Launcher icon: the Alo mark (marigold half-sun over a paper horizon) on pine, as legacy PNGs and an adaptive icon. The window behind the first frame is paper (night in dark mode) instead of white. Placeholder until the owner's logo arrives (OQ-18).
 
@@ -81,11 +91,6 @@ The owner asked that the app must not look like the Howlader staff-app anywhere.
 - The notices feature now reads the `notice` sync entity and sends the `notice_ack` mutation (`{noticeId, at}`) instead of the Howlader `broadcast` / `broadcast_ack`. The screens, offline behaviour and "পড়েছি" are unchanged. Needs field-api A9h. Not verified on a device.
 ### Changed — location upload follows the MF contract (M6, FR-MF-170)
 - `POST /location/state` sends `states` (was `events`); the native service does the same. A batch refused with 422 `OFF_DUTY` is dropped on the phone (the server stores nothing off duty) instead of being re-queued for ever. Not verified on a device.
-
-## Design v2 round 3: attendance, leave, calendar, notices, notifications, alerts (presentation only)
-- Attendance hub, work-in, work-out, my month, leave list, leave request, work calendar, notices list and detail, notifications and the alerts page are re-drawn in "খাতা ও আলো" (design guide §2.6): a kicker and a large title on the paper under a plain back bar, ledger rows divided by hairlines instead of cards, ruled figure strips for times and money, `StatusPill` stamps for late / leave / notice state, `InfoBanner` for GPS and offline, row skeletons while loading.
-- `DutyCard` on Today is one sheet (no tinted block); the late summary is a ruled block; the admin-override note is a margin note.
-- Leave list: the "ask for leave" action is a pill at the bottom instead of a floating button. No behaviour, route, string or data change.
 
 ## [Unreleased]
 ### Changed — M6a attendance events on the MF contract
