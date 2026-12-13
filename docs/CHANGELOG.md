@@ -1,6 +1,11 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
+### Changed — design v2: member list and member page as a passbook
+- Member list: count as kicker, large title, a "তালিকা | ম্যাপ" switch (the map is no longer a dock tab), search, chips, a ruled head with sort, rows on the paper, row skeletons while loading.
+- Member page: code as kicker, name, father's name, samity, stamps; the outstanding as the display figure with its sync line and the unsynced line in `pending` colour; instalment / arrears on a ruled strip; tag, runaway and promise notes in the margin; sections (month, contact & address, guarantor, loans, returned, timeline) under ledger column heads. Loans are passbook pages (number in mono, receivable / collected / outstanding strip, instalment lines as rows). The action bar floats like the dock; Collect is the marigold pill.
+- Strings: `cust2ViewList`, `cust2Father`, `cust2Contact`. Presentation only.
+
 ### Changed — design v2, step 3 "office": office hub and lists, promises, visit, note, map chrome, pin, today's work (ADR-MF-020)
 Presentation only: no provider, route, permission, API call, sync handler or domain rule changed; every key and user-visible string that tests use is kept; no new strings.
 - **New shared pieces (`lib/core/ui/paper_kit.dart`):** `PageHead` (kicker + Anek title on the paper), `paperAppBar` (back arrow and actions only), `LedgerSkeleton` (loading rows), `FigureStrip` (ruled figures, replaces KPI grids), `PaperRoundButton` (round paper button with the `dock` shadow, for maps), `PaperPlate` and `MapFootSheet` (paper over / under a map).
