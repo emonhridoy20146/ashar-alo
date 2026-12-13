@@ -3775,5 +3775,6 @@
   "cust2ViewList": "List",
   "cust2Father": "Father: {name}",
   "@cust2Father": {"placeholders": {"name": {"type": "String"}}},
-  "cust2Contact": "Contact & address"
+  "cust2Contact": "Contact & address",
+  "pinNoFix": "Your position was not found. Check that GPS is on, step into the open and tap again."
 }

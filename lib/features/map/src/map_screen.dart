@@ -20,6 +20,7 @@ import '../../../core/ui/paper.dart';
 import '../../../core/ui/status_badge.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../customers/customers.dart';
+import '../../../core/map/map_tiles.dart';
 
 /// Map of my customers, pins tinted by status (FR-M-006). Tiles need the
 /// network; pins and the preview card work offline.
@@ -103,7 +104,6 @@ class _CustomerMapScreenState extends ConsumerState<CustomerMapScreen> {
     final canPropose = access.can(Perm.customerLocationPropose);
     // The reading taken here wins: the shared one may be the phone's old last known position (owner 2026-12-03).
     final fix = _fresh ?? ref.watch(currentFixProvider).value;
-    final tiles = ref.watch(tileConfigProvider);
     final tilesOn = ref.watch(mapTilesEnabledProvider);
     final selected = pinned.where((c) => c.id == _selected && !c.onlyReturned).firstOrNull;
     // Layers of other features (map places, FR-PLC-001), each behind its flag and permission.
@@ -172,9 +172,9 @@ class _CustomerMapScreenState extends ConsumerState<CustomerMapScreen> {
             mapController: _map,
             options: MapOptions(initialCenter: center, initialZoom: zoom, onMapReady: () => _ready = true, onPositionChanged: (_, gesture) {
               if (gesture) _touched = true;
-            }, maxZoom: tiles.maxZoom.toDouble(), backgroundColor: cs.surfaceContainer, onTap: (_, _) => setState(() => _selected = null), onLongPress: longPress == null ? null : (_, p) => longPress.onLongPress!(context, ref, p.latitude, p.longitude)),
+            }, maxZoom: ref.watch(mapProviderConfigProvider).maxZoom.toDouble(), backgroundColor: cs.surfaceContainer, onTap: (_, _) => setState(() => _selected = null), onLongPress: longPress == null ? null : (_, p) => longPress.onLongPress!(context, ref, p.latitude, p.longitude)),
             children: [
-              if (tilesOn) TileLayer(urlTemplate: tiles.urlTemplate, subdomains: tiles.subdomains, userAgentPackageName: 'bd.asharalo.field'),
+              if (tilesOn) AloTileLayer(config: ref.watch(mapProviderConfigProvider)),
               for (final x in layers) x.layer(context, ref, MapLayerMode.interactive),
               MarkerLayer(
                 markers: [
@@ -201,7 +201,7 @@ class _CustomerMapScreenState extends ConsumerState<CustomerMapScreen> {
                   alignment: Alignment.bottomLeft,
                   child: Padding(
                     padding: EdgeInsets.fromLTRB(Space.s4, Space.s4, Space.s4, MediaQuery.paddingOf(context).bottom + Space.s4),
-                    child: Text(tiles.attribution, style: t.labelSmall!.copyWith(color: cs.onSurfaceVariant)),
+                    child: Text(ref.watch(mapProviderConfigProvider).attributionLine, style: t.labelSmall!.copyWith(color: cs.onSurfaceVariant)),
                   ),
                 ),
             ],

@@ -25,6 +25,7 @@ import '../customer_providers.dart';
 import '../domain/customer.dart';
 import '../domain/map_pin.dart';
 import '../pin_correction.dart';
+import '../../../../core/map/map_tiles.dart';
 
 /// Set or move a customer's pin (FR-CUS-008, FR-CUS-011), ride-app style:
 /// the pin stays in the middle and the map moves under it. Starts at the
@@ -74,6 +75,8 @@ class _MapPinScreenState extends ConsumerState<MapPinScreen> {
       _phone = fix ?? _phone;
       _locating = false;
     });
+    // Asked for, but no position: say so instead of doing nothing (GPS off, no permission, no sky).
+    if (bringHere && fix == null) showAppSnack(context, AppLocalizations.of(context).pinNoFix, icon: AloIcons.gps_off_rounded);
     _jumpToPhone(always: bringHere);
   }
 
@@ -127,7 +130,6 @@ class _MapPinScreenState extends ConsumerState<MapPinScreen> {
     final cs = Theme.of(context).colorScheme;
     final f = ref.watch(fmtProvider);
     final lang = Localizations.localeOf(context).languageCode;
-    final tiles = ref.watch(tileConfigProvider);
     final tilesOn = ref.watch(mapTilesEnabledProvider);
     final policy = ref.watch(staffPinApprovalProvider);
     final approver = ref.watch(canApprovePinsProvider);
@@ -159,7 +161,7 @@ class _MapPinScreenState extends ConsumerState<MapPinScreen> {
                       options: MapOptions(
                         initialCenter: start,
                         initialZoom: old != null || _phone != null ? 18 : defaultMapZoom,
-                        maxZoom: tiles.maxZoom.toDouble(),
+                        maxZoom: ref.watch(mapProviderConfigProvider).maxZoom.toDouble(),
                         backgroundColor: cs.surfaceContainer,
                         interactionOptions: const InteractionOptions(flags: InteractiveFlag.all & ~InteractiveFlag.rotate),
                         onMapReady: () {
@@ -177,9 +179,21 @@ class _MapPinScreenState extends ConsumerState<MapPinScreen> {
                         },
                       ),
                       children: [
-                        if (tilesOn) TileLayer(urlTemplate: tiles.urlTemplate, subdomains: tiles.subdomains, userAgentPackageName: 'bd.asharalo.field'),
+                        if (tilesOn) AloTileLayer(config: ref.watch(mapProviderConfigProvider)),
                         // Landmarks of other features (map places) help find the spot; reference only, so a tap still moves the pin.
                         for (final x in ref.watch(mapLayersProvider)) x.layer(context, ref, MapLayerMode.reference),
+                        // How far the phone's own position may be off: a pin placed from GPS is only as good as this.
+                        if (_phone != null && _phone!.accuracyM > 0)
+                          CircleLayer(circles: [
+                            CircleMarker(
+                              point: LatLng(_phone!.lat, _phone!.lng),
+                              radius: _phone!.accuracyM,
+                              useRadiusInMeter: true,
+                              color: cs.primary.withValues(alpha: 0.10),
+                              borderColor: cs.primary.withValues(alpha: 0.45),
+                              borderStrokeWidth: 1,
+                            ),
+                          ]),
                         MarkerLayer(
                           markers: [
                             if (old != null) Marker(point: old, width: 24, height: 24, child: const _OldPin()),
@@ -191,7 +205,7 @@ class _MapPinScreenState extends ConsumerState<MapPinScreen> {
                             alignment: Alignment.bottomLeft,
                             child: Padding(
                               padding: const EdgeInsets.fromLTRB(Space.s4, Space.s4, Space.s4, MapFootSheet.overlap + Space.s4),
-                              child: Text(tiles.attribution, style: t.labelSmall!.copyWith(color: cs.onSurfaceVariant)),
+                              child: Text(ref.watch(mapProviderConfigProvider).attributionLine, style: t.labelSmall!.copyWith(color: cs.onSurfaceVariant)),
                             ),
                           ),
                       ],

@@ -21,6 +21,7 @@ import 'sync/outbox.dart';
 import 'sync/sync_engine.dart';
 import 'sync/sync_handlers.dart';
 import 'time/clock.dart';
+import 'map/map_tiles.dart';
 
 /// Core service providers. Overridden in `app/bootstrap.dart` (real
 /// services) and in tests (fakes). Features read these; they never build
@@ -278,6 +279,9 @@ final pendingMediaCountProvider = StreamProvider<int>((ref) {
 
 /// Map tile provider from `/meta/app-config` (ADR-014); dev default is OSM.
 final tileConfigProvider = StateProvider<TileProviderConfig>((ref) => TileProviderConfig.osmDev);
+
+/// The map provider every map draws with (FR-MF-325): set from app-config at start; OSM until then.
+final mapProviderConfigProvider = StateProvider<MapProviderConfig>((ref) => MapProviderConfig.osm);
 
 /// Tiles are disabled in widget tests / screenshots (no network there).
 final mapTilesEnabledProvider = Provider<bool>((ref) => true);

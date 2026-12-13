@@ -7949,4 +7949,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cust2Contact => 'Contact & address';
+
+  @override
+  String get pinNoFix =>
+      'Your position was not found. Check that GPS is on, step into the open and tap again.';
 }

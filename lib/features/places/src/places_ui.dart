@@ -18,6 +18,7 @@ import '../../../core/ui/paper.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/auth.dart';
 import 'places_data.dart';
+import '../../../core/map/map_tiles.dart';
 
 /// The symbol of each place kind (the label next to it says the same in words).
 IconData placeIconData(String icon) => switch (icon) {
@@ -437,7 +438,6 @@ class _PlaceMoveScreenState extends ConsumerState<PlaceMoveScreen> {
     final cs = Theme.of(context).colorScheme;
     final sem = context.semanticColors;
     final p = ref.watch(placeProvider(widget.localId)).value;
-    final tiles = ref.watch(tileConfigProvider);
     final tilesOn = ref.watch(mapTilesEnabledProvider);
     if (p == null) return Scaffold(appBar: AppBar(), body: Center(child: Text(l.placeGone)));
     final here = LatLng(p.row.lat, p.row.lng);
@@ -456,12 +456,13 @@ class _PlaceMoveScreenState extends ConsumerState<PlaceMoveScreen> {
               options: MapOptions(
                 initialCenter: here,
                 initialZoom: 18,
-                maxZoom: tiles.maxZoom.toDouble(),
+                maxZoom: ref.watch(mapProviderConfigProvider).maxZoom.toDouble(),
                 backgroundColor: cs.surfaceContainer,
                 onPositionChanged: (cam, _) => setState(() => _point = cam.center),
               ),
               children: [
-                if (tilesOn) TileLayer(urlTemplate: tiles.urlTemplate, subdomains: tiles.subdomains, userAgentPackageName: 'bd.asharalo.field'),
+                if (tilesOn) AloTileLayer(config: ref.watch(mapProviderConfigProvider)),
+                if (tilesOn) AloAttribution(config: ref.watch(mapProviderConfigProvider)),
                 PlacesLayer(mode: MapLayerMode.reference, exceptId: p.id),
                 MarkerLayer(markers: [
                   Marker(

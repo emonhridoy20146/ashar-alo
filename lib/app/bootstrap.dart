@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -11,6 +12,7 @@ import '../core/db/db_connection.dart';
 import '../core/device/device_identity.dart';
 import '../core/feature/feature_manifest.dart';
 import '../core/location/location_engine.dart';
+import '../core/map/map_tiles.dart';
 import '../core/location/tracking/tracking_provider.dart';
 import '../core/media/media.dart';
 import '../core/providers.dart';
@@ -61,6 +63,9 @@ Future<ProviderContainer> bootstrap(Env env, {List<Override> extra = const []}) 
     ],
     ...extra,
   ]);
+  // FR-MF-325: the map provider the office chose last time, so an offline start draws with it (OSM otherwise).
+  final storedMap = MapProviderConfig.fromStored(await db.kvGet(MapProviderConfig.storeKey));
+  if (storedMap != null) container.read(mapProviderConfigProvider.notifier).state = storedMap;
   return container;
 }
 
@@ -70,6 +75,12 @@ Future<void> loadAppConfig(ProviderContainer c) async {
   try {
     final cfg = await c.read(fieldApiProvider).appConfig();
     if (cfg.tileProvider != null) c.read(tileConfigProvider.notifier).state = cfg.tileProvider!;
+    // FR-MF-325: the office's map provider (falls back to the older tileProvider, then OSM); kept for offline starts.
+    if (cfg.mapProvider != null || cfg.tileProvider != null) {
+      final map = MapProviderConfig.fromAppConfig(cfg.mapProvider, cfg.tileProvider);
+      c.read(mapProviderConfigProvider.notifier).state = map;
+      await c.read(databaseProvider).kvSet(MapProviderConfig.storeKey, jsonEncode(map.toJson()));
+    }
     if (cfg.serverTime != null) c.read(clockProvider).syncWithServer(cfg.serverTime!);
     if (_versionLess(c.read(deviceIdentityProvider).appVersion, cfg.minAppVersion)) {
       c.read(upgradeRequiredProvider.notifier).state = true;

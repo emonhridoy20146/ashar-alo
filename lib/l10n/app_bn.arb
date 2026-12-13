@@ -2464,5 +2464,6 @@
   "@col2ChipFull": {"placeholders": {"amount": {"type": "String"}}},
   "cust2ViewList": "তালিকা",
   "cust2Father": "পিতা: {name}",
-  "cust2Contact": "যোগাযোগ ও ঠিকানা"
+  "cust2Contact": "যোগাযোগ ও ঠিকানা",
+  "pinNoFix": "আপনার অবস্থান পাওয়া যায়নি। GPS চালু আছে কি না দেখুন, খোলা জায়গায় গিয়ে আবার চাপুন।"
 }
