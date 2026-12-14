@@ -1,6 +1,11 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (1.104.0).
+### Changed — wording: "promise" and "হাজিরা" (owner 2026-12-14)
+- **Promise:** "প্রতিশ্রুতি" is now "promise" in Latin letters, the staff-app form. It is "Promise" at the start of a text or sentence, and takes a hyphen before a suffix ("promise-এর"). 56 Bangla strings changed.
+- **Attendance:** "উপস্থিতি" is now "হাজিরা" (4 strings).
+- The demo data, the tests that look for these words and 49 goldens are updated. The glossary in design guide §7 is updated.
+
 ### Fixed — manager audit round 2: every manager page tested (2026-12-14)
 - **`test/flows/manager_routes_test.dart`:** signed in as the demo branch manager, it opens all 8 office pages and 19 field pages. That is the hub, inbox, staff on duty, the on-duty map, broken promises, pin approvals, conflicts and today's collections, plus Today, customers, member pages, khata books, statement, route, map, promises, attendance, notices, performance, settings and sync. It runs on a 360 dp phone in bn at font scale 1.0 and 1.3, and in en at 1.3. It fails on a crash, an error box, an overflow, "page not found", or "not allowed" on an office list the manager holds.
 - **The one bug it found:** on the member page the risk badge ("ঝুঁকি গ্রেড … · বেশি ঝুঁকি") overflowed a 360 dp phone by 38 dp at font scale 1.0 and by up to 153 dp at 1.3, for a member with a high risk grade. Its text now wraps.
