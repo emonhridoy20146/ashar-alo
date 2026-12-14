@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/legacy.dart';
 
 import '../../../core/db/app_database.dart';
 import '../../../core/location/location_engine.dart';
+import '../../../core/location/tracking/break_policy.dart';
 import '../../../core/permissions/permission_service.dart';
 import '../../../core/providers.dart';
 import '../../attendance/attendance.dart';
@@ -19,16 +20,14 @@ import 'domain/work_marks.dart';
 
 final customerRepositoryProvider = Provider<CustomerRepository>((ref) => CustomerRepository(ref.watch(databaseProvider)));
 
-/// Where the phone is, for distances (sorting, Today, map). The phone's last known position first; while the
-/// user is on duty (CLAUDE.md §2.6) a fresh foreground fix, then again every [fixRefresh]. Only shown on this
-/// phone, never stored or sent. Before 0.12.4 it was read once from the last known position, which Android
-/// often does not have, so Today showed no distance (FR-M-005).
+/// Where the phone is, for distances (sorting, Today, map). Only while location may be read (CLAUDE.md §2.7,
+/// [mayReadPositionProvider]): the phone's last known position first, then a fresh foreground fix and again
+/// every [fixRefresh]. Off duty (or on a break that pauses location) nothing is read at all and this is null, so
+/// lists and the member page show without a distance; nothing else is hidden or blocked (coordinator
+/// 2026-12-14, FR-MF-177). Only shown on this phone, never stored or sent.
 final currentFixProvider = StreamProvider<GeoFix?>((ref) {
   final engine = ref.watch(locationEngineProvider);
-  final onDuty = ref.watch(todayAttendanceProvider.select((a) {
-    final s = a.value?.status;
-    return s == DayStatus.onDuty || s == DayStatus.onBreak;
-  }));
+  if (!ref.watch(mayReadPositionProvider)) return Stream.value(null);
   final out = StreamController<GeoFix?>();
   Timer? timer;
   var alive = true;
@@ -45,11 +44,19 @@ final currentFixProvider = StreamProvider<GeoFix?>((ref) {
   engine.lastKnown().then((f) {
     if (!alive) return;
     out.add(f);
-    if (!onDuty) return;
     fresh();
     timer = Timer.periodic(fixRefresh, (_) => fresh());
   });
   return out.stream;
+});
+
+/// Whether the shared providers may read the phone's position now: on duty, or on a break while the office
+/// keeps tracking during breaks (`location.trackDuringBreak`, FR-MF-170). Off duty: never (CLAUDE.md §2.7).
+final mayReadPositionProvider = Provider<bool>((ref) {
+  final s = ref.watch(todayAttendanceProvider.select((a) => a.value?.status));
+  if (s == DayStatus.onDuty) return true;
+  if (s != DayStatus.onBreak) return false;
+  return !breakPausesTracking(onBreak: true, settings: ref.watch(serverSettingsProvider));
 });
 
 /// Owner 2026-11-23: a new fix re-sorts the near-me lists, which looked like the page reloading; at most every
