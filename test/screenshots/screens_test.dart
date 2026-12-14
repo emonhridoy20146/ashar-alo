@@ -151,7 +151,8 @@ void main() {
     await _shot(t, h, '19-cowork-invite', go: '/today');
   });
   testWidgets('22 my performance', (t) async => _shot(t, await _ready(t), '22-performance', go: '/performance'));
-  testWidgets('23 leaderboard', (t) async => _shot(t, await _ready(t), '23-leaderboard', go: '/leaderboard'));
+  // There is no leaderboard in v1 (no targets); shot 23 shows my performance in English, dark (coordinator 2026-12-14).
+  testWidgets('23 my performance en dark', (t) async => _shot(t, await _ready(t, lang: 'en', dark: true), '23-performance-en-dark', go: '/performance'));
   testWidgets('14 set location', (t) async => _shot(t, await _ready(t), '14-set-location', go: '/customers/c-1010/pin'));
   // FR-MF-176: a poor fix (> 100 m) on the set-pin screen: the mark, the warning, retry and place on the map.
   testWidgets('14b set location, poor GPS fix', (t) async {

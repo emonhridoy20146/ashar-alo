@@ -17,6 +17,7 @@ import '../../../core/ui/status_badge.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../collections/collections.dart';
 import '../../customers/customers.dart' show todayProvider;
+import '../../../core/ui/path_text.dart';
 
 /// Statuses in which field-api has answered for a collection (CLAUDE.md §2.5). Anything else is still only on
 /// the phone.
@@ -206,7 +207,7 @@ class _OwnBook extends StatelessWidget {
       minTileHeight: Sizes.row2,
       leading: Icon(icon, color: cs.primary),
       title: Text(title),
-      subtitle: Text(hint),
+      subtitle: PathText(hint),
       trailing: Icon(AloIcons.chevron_right_rounded, color: cs.onSurfaceVariant, size: 20),
       onTap: () => context.push(route),
     );

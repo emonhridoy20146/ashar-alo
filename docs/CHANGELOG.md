@@ -1,6 +1,10 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (1.104.0).
+### Fixed — settings-path arrows; screenshot 23 (2026-12-14)
+- **"→" in settings paths** (location gate steps, phone-brand battery guide, the planner's hint): the app's fonts (Anek Bangla, Hind Siliguri) have no "→" glyph, so it depended on a system fallback font and showed as a box where there is none. New `PathText` (`lib/core/ui/path_text.dart`) draws each "→" as the AloIcons arrow, sized and coloured with the text; TalkBack reads the steps as words. Test: `test/core/path_text_test.dart`.
+- **Screenshot 23** pointed at `/leaderboard`, a route v1 does not have (it showed the not-found page). It now shows my performance in English, dark (`23-performance-en-dark`); the test is kept, not removed. Goldens updated: `33-location-gate-precise`, `khata/khata-en-dark`.
+
 ### Changed — the map follows the office's choice from field-api (FR-MF-325, FR-MF-328, contract 1.104.0, 2026-12-14)
 - **Contract re-pinned to field-api 1.104.0** (`contract/openapi.yaml`, from 1.71.0) and `packages/mf_api_client` regenerated with `tool/gen_api.sh`. `tool/filter_mf_openapi.py` now lifts an inline enum inside an array property (`weeklyOffDays`) into one named schema (`MfEnumWeeklyOffDays`), because openapi-generator 7.10 named it after the wrong class and json_serializable failed; the JSON on the wire is unchanged.
 - **`GET /mf/maps/config?client=app`** (`FieldApi.mapConfig`, `refreshMapConfig`): asked after the first sync of a run, then at most every 6 hours; the answer is drawn and stored for offline starts (`client` marks it as the server's). A 404 from an older field-api, no network or any error keeps what the phone had, without a message. The older app-config `tileProvider` is used only until the server has answered once and never replaces that answer.

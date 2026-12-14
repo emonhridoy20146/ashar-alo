@@ -5,6 +5,7 @@ import '../../../core/theme/tokens.dart';
 import '../../../core/ui/common.dart';
 import '../../../core/ui/paper.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../core/ui/path_text.dart';
 
 /// Phase 2 — OEM battery guide (FR-M-011 §4).
 /// Shown from the tracking status card when GPS is unreliable on this device.
@@ -145,7 +146,7 @@ class OemSteps extends StatelessWidget {
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             SizedBox(width: Space.s24, child: Text('${i + 1}.', style: t.titleSmall!.copyWith(color: cs.primary))),
             const SizedBox(width: Space.s4),
-            Expanded(child: Text(step, style: t.bodyMedium)),
+            Expanded(child: PathText(step, style: t.bodyMedium)),
           ]),
         ),
     ]);
