@@ -4202,6 +4202,126 @@ abstract class AppLocalizations {
   /// **'Held for the office'**
   String get officeConflictOther;
 
+  /// No description provided for @officeOnDutyMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on map'**
+  String get officeOnDutyMap;
+
+  /// No description provided for @officeOnDutyMapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff on duty · map'**
+  String get officeOnDutyMapTitle;
+
+  /// No description provided for @officeMapNoFix.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} without a location yet'**
+  String officeMapNoFix(String count);
+
+  /// No description provided for @officeFixAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Last location {time} · {minutes} min ago'**
+  String officeFixAt(String time, String minutes);
+
+  /// No description provided for @officeOnBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'On a break'**
+  String get officeOnBreak;
+
+  /// No description provided for @officeFresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date'**
+  String get officeFresh;
+
+  /// No description provided for @officeStale.
+  ///
+  /// In en, this message translates to:
+  /// **'Old location'**
+  String get officeStale;
+
+  /// No description provided for @officeLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Location lost'**
+  String get officeLost;
+
+  /// No description provided for @officeMock.
+  ///
+  /// In en, this message translates to:
+  /// **'A fake-location app was on'**
+  String get officeMock;
+
+  /// No description provided for @officeMapStaffA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {state}'**
+  String officeMapStaffA11y(String name, String state);
+
+  /// No description provided for @officeCollectionsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s collections'**
+  String get officeCollectionsToday;
+
+  /// No description provided for @officeCollectionsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No collection has reached the office today'**
+  String get officeCollectionsEmpty;
+
+  /// No description provided for @officeCollectionsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only collections that have reached the office. Collections still on phones come here after they sync. Each group has its own total; there is no single total.'**
+  String get officeCollectionsNote;
+
+  /// No description provided for @officeColPosted.
+  ///
+  /// In en, this message translates to:
+  /// **'Posted'**
+  String get officeColPosted;
+
+  /// No description provided for @officeColWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for check'**
+  String get officeColWaiting;
+
+  /// No description provided for @officeColProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem'**
+  String get officeColProblem;
+
+  /// No description provided for @officeColVoided.
+  ///
+  /// In en, this message translates to:
+  /// **'Voided or refunded · not counted'**
+  String get officeColVoided;
+
+  /// No description provided for @officeColSum.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} · {count}'**
+  String officeColSum(String amount, String count);
+
+  /// No description provided for @officeColMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} · {who} · receipt {receipt}'**
+  String officeColMeta(String time, String who, String receipt);
+
+  /// No description provided for @officeColVoidReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Void reason: {reason}'**
+  String officeColVoidReason(String reason);
+
   /// No description provided for @pageNotFoundTitle.
   ///
   /// In en, this message translates to:

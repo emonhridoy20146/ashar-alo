@@ -31,16 +31,18 @@ void main() {
   });
 
   test('each office list has its own key and flag: reports off hides only the numbers', () {
-    const manager = {'mf.report.view', 'mf.inbox.view', 'mf.location.view', 'mf.promise.view', 'mf.pin.approve', 'mf.collection.resolve'};
+    const manager = {'mf.report.view', 'mf.inbox.view', 'mf.location.view', 'mf.promise.view', 'mf.pin.approve', 'mf.collection.resolve', 'mf.collection.view'};
     final noReports = snap(manager, off: ['module.reports']);
     expect(OfficeList.reports.allows(noReports), isFalse);
-    expect([for (final x in OfficeList.values) if (x.allows(noReports)) x], [OfficeList.inbox, OfficeList.onDuty, OfficeList.brokenPromises, OfficeList.pins, OfficeList.conflicts]);
+    expect([for (final x in OfficeList.values) if (x.allows(noReports)) x], [OfficeList.inbox, OfficeList.onDuty, OfficeList.brokenPromises, OfficeList.pins, OfficeList.conflicts, OfficeList.collections]);
     expect(hasOfficeKey(noReports), isTrue);
     // Each module turns off its own list only.
-    for (final (list, flag) in [(OfficeList.inbox, 'module.inbox'), (OfficeList.onDuty, 'module.location'), (OfficeList.brokenPromises, 'module.promises'), (OfficeList.pins, 'module.customers'), (OfficeList.conflicts, 'module.collections')]) {
+    for (final (lists, flag) in [([OfficeList.inbox], 'module.inbox'), ([OfficeList.onDuty], 'module.location'), ([OfficeList.brokenPromises], 'module.promises'), ([OfficeList.pins], 'module.customers'), ([OfficeList.conflicts, OfficeList.collections], 'module.collections')]) {
       final a = snap(manager, off: [flag]);
-      expect([for (final x in OfficeList.values) if (!x.allows(a)) x], [list], reason: flag);
+      expect([for (final x in OfficeList.values) if (!x.allows(a)) x], lists, reason: flag);
     }
+    // FR-MF-329: today's collections alone (every officer holds mf.collection.view) do not open the office.
+    expect(hasOfficeKey(snap({'mf.collection.view'})), isFalse);
     // All office modules off: nothing opens the office, even for a manager.
     expect(hasOfficeKey(snap(manager, off: allOn.keys.toList())), isFalse);
     // Only the flag left on for a list the user cannot see: still nothing.
@@ -54,7 +56,8 @@ void main() {
     expect((o['collections'] as Map)['todayPoisha'], 1250000);
     expect(o['pinsWaiting'], 1);
     expect((await s.inbox()).data!.map((i) => i['id']), ['ib-1', 'ib-2']);
-    expect((await s.onDuty()).data!.length, 2);
+    // Three staff on duty in the demo (FR-MF-330): one fresh, one on a break with a poor fix, one without a point.
+    expect((await s.onDuty()).data!.length, 3);
     expect((await s.brokenPromises()).data!.single['id'], 'pr-9');
     expect((await s.pendingPins()).data!.single['id'], 'pp-1');
     expect((await s.conflicts()).data!.map((c) => c['id']), ['mc-1', 'mc-2']);

@@ -14,6 +14,8 @@ import 'shot_helpers.dart';
 /// Regenerate: `flutter test --tags screenshots --update-goldens`.
 Future<void> asOffice(Harness h) async {
   h.api.extraPermissions.addAll(['mf.report.view', 'mf.location.view', 'mf.inbox.view', 'mf.pin.approve', 'mf.collection.resolve']);
+  // The demo branch manager's office answers (as the demo login 01712345679 gets them), e.g. GET /mf/collections.
+  h.api.admin.enabled = true;
   await h.read(syncEngineProvider).syncNow();
 }
 
@@ -25,7 +27,7 @@ void main() {
     await takeShot(t, h, name, go: route);
   }
 
-  for (final (name, route) in [('hub', '/admin'), ('inbox', '/admin/inbox'), ('on-duty', '/admin/on-duty'), ('broken', '/admin/broken-promises'), ('pins', '/admin/pins'), ('conflicts', '/admin/conflicts')]) {
+  for (final (name, route) in [('hub', '/admin'), ('inbox', '/admin/inbox'), ('on-duty', '/admin/on-duty'), ('broken', '/admin/broken-promises'), ('pins', '/admin/pins'), ('conflicts', '/admin/conflicts'), ('on-duty-map', '/admin/on-duty/map'), ('collections', '/admin/collections')]) {
     testWidgets('office $name bn light', (t) => shot(t, 'admin/$name-bn-light', route));
     testWidgets('office $name en dark', (t) => shot(t, 'admin/$name-en-dark', route, lang: 'en', dark: true));
     testWidgets('office $name bn 360 text 1.3', (t) => shot(t, 'admin/$name-bn-360-scale130', route, textScale: 1.3, width: 360, height: 1200));

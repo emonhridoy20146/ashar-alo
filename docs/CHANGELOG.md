@@ -1,6 +1,14 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (1.104.0).
+### Added — office: staff on a map, today's collections (FR-MF-329, FR-MF-330, M7, 2026-12-14)
+- **ডিউটিতে কর্মী · ম্যাপ** (`/admin/on-duty/map`, "ম্যাপে দেখুন" on the on-duty list): the staff `GET /mf/location/latest` answers (on duty only) as marks at their last point. A tap shows the fix's clock time and age, its grade (±m, FR-MF-176), break / old / lost and a fake-location warning. The on-duty list shows the grade and the state words too. Gated by `mf.location.view` + `module.location`; online, nothing stored.
+- **আজকের আদায়** (`/admin/collections`, hub link): today's collections that reached the office (`GET /mf/collections`, today's business date, all pages), read only. They are grouped **জমা হয়েছে** (verified / applied), **যাচাইয়ের অপেক্ষায়** (received), **সমস্যা** (conflict, reason in words) and **বাতিল বা ফেরত** (struck through, not counted). Each group has its own labelled sum; there is no single total, and a note says collections still on phones come after they sync. Gated by `mf.collection.view` + `module.collections` (`OfficeList.collections`, which alone does not open the office).
+- No new endpoint: both use existing contract routes (1.104.0).
+- Demo: office collections in the MF shape (statuses verified / received / resolved_applied / conflict / voided). The on-duty answer has accuracy, fix time, freshness and break, with a third officer on a break with a poor fix. The inbox summary no longer says "ERP".
+- Office screenshots now use the demo branch manager's answers. New goldens: `admin/on-duty-map-*`, `admin/collections-*`; updated `admin/hub-*`, `admin/on-duty-*`.
+- Tests: `test/flows/office_m7_test.dart` (grade and state on the list; one mark per placed staff member; the sheet; gating without a server call; four labelled groups with their sums, no total, yesterday excluded; row opens the member; collections gating).
+
 ### Fixed — officer audit round 3 (2026-12-14)
 - **Every officer page is now tested:** `test/flows/officer_routes_test.dart` opens all 33 pages a field officer can reach (Today, customers, member page, pin, collect, khata books, statement, route, map, promises, visit, attendance pages, leave, notices, notifications, performance, settings, sync, battery guide, password) on the demo data, on duty, on a 360 dp phone in bn at font scale 1.0 and 1.3 and in en at 1.3. It fails on any crash, error box, layout overflow or "page not found".
 - **Layout fixes it found:**
