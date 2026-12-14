@@ -2301,13 +2301,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String get officePinRejectReason => 'Rejected from the app';
 
   @override
+  String get officeNotAllowed => 'You are not allowed to see or do this.';
+
+  @override
+  String get officeGone =>
+      'This is no longer there. It may already be settled, or it is outside your branch.';
+
+  @override
+  String get officeResolved => 'Resolved';
+
+  @override
+  String get officePinApproved => 'Pin approved';
+
+  @override
+  String get officePinRejected => 'Pin rejected';
+
+  @override
+  String officeBattery(String percent) {
+    return 'Battery $percent';
+  }
+
+  @override
+  String get officeNothingYet => 'Nothing here for your permissions.';
+
+  @override
+  String get pageNotFoundTitle => 'Page not found';
+
+  @override
+  String get pageNotFoundBody => 'This link does not open any page in the app.';
+
+  @override
+  String get pageNotFoundHome => 'Back to Today';
+
+  @override
   String get navOffice => 'Admin';
 
   @override
   String get perfTitle => 'My performance';
 
   @override
-  String get perfMeSubtitle => 'This month\'s collections, visits, target';
+  String get perfMeSubtitle => 'This month\'s collections, visits, promises';
 
   @override
   String get perfPrevMonth => 'Previous month';

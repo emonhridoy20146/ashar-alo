@@ -26,6 +26,14 @@ class AdminLinkTile extends StatelessWidget {
   }
 }
 
+/// The words for why an office read or decision did not go through, in the user's language.
+String adminErrorText(AppLocalizations l, AdminError e) => switch (e) {
+      AdminError.offline => l.reportOffline,
+      AdminError.forbidden => l.officeNotAllowed,
+      AdminError.notFound => l.officeGone,
+      AdminError.failed => l.errorGeneric,
+    };
+
 /// Why an online read gave nothing, with a retry: a notice in the tone of the cause (no internet: warning; not
 /// allowed: info, no retry, asking again would not help; failed: danger) and the retry as a pill under it.
 class AdminErrorView extends StatelessWidget {
@@ -35,11 +43,13 @@ class AdminErrorView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final (icon, title, tone) = switch (error) {
-      AdminError.offline => (AloIcons.wifi_off_rounded, l.reportOffline, BannerTone.warning),
-      AdminError.forbidden => (AloIcons.lock_outline_rounded, l.reportNotAllowed, BannerTone.info),
-      AdminError.failed => (AloIcons.error_outline_rounded, l.errorGeneric, BannerTone.danger),
+    final (icon, tone) = switch (error) {
+      AdminError.offline => (AloIcons.wifi_off_rounded, BannerTone.warning),
+      AdminError.forbidden => (AloIcons.lock_outline_rounded, BannerTone.info),
+      AdminError.notFound => (AloIcons.info_outline_rounded, BannerTone.info),
+      AdminError.failed => (AloIcons.error_outline_rounded, BannerTone.danger),
     };
+    final title = adminErrorText(l, error);
     return Padding(
       padding: const EdgeInsets.fromLTRB(Space.screen, Space.s8, Space.screen, Space.s16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [

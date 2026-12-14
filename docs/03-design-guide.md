@@ -114,7 +114,7 @@ Body ≥ 16 sp for content; 14 sp only for meta lines. Bangla needs taller lines
 | Page kit (`paper.dart`) | `paperAppBar` (back arrow only), `PageHead` (kicker + title), `LedgerRow`/`LedgerRule`, `LedgerSkeleton`, `FigureStrip`, `MarginNote`, `PaperRoundButton`, `MapFootSheet` — every page is built from these |
 | Buttons | filled pine pill (primary), marigold pill (collect only), tonal sand pill (secondary), text |
 
-**States (every screen):** *loading* — ledger-row skeletons on the sheet (no spinner in the middle of a blank page); *empty* — `EmptyState`; *error* — `Notice` danger with "আবার চেষ্টা করুন"; *offline* — the status pill turns sand with a cloud-slash icon and online-only actions show "ইন্টারনেট প্রয়োজন" in place; *unsynced money* — `pending` stamp "ফোনে আছে · সিঙ্ক হয়নি".
+**States (every screen):** *loading* — ledger-row skeletons on the sheet (no spinner in the middle of a blank page); *empty* — `EmptyState`; *error* — `Notice` danger with "আবার চেষ্টা করুন"; *offline* — the status pill turns sand with a cloud-slash icon and online-only actions show "ইন্টারনেট প্রয়োজন" in place; *unsynced money* — `pending` stamp "ফোনে আছে · সিঙ্ক হয়নি". *not allowed* (403) — `Notice` info with a lock, "এটি দেখার বা করার অনুমতি আপনার নেই।", no retry; *gone* (404) — `Notice` info, the list is read again; *no such page* (a link the app cannot open) — `PageHead` "পাতাটি পাওয়া যায়নি", `EmptyState` with "আজ-এ ফিরুন" (never the router's English error).
 
 ## 3. App information architecture
 

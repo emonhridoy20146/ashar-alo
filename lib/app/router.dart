@@ -4,6 +4,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/feature/feature_manifest.dart';
 import '../core/providers.dart';
+import '../core/theme/alo_icons.dart';
+import '../core/ui/common.dart';
+import '../core/ui/paper.dart';
+import '../l10n/app_localizations.dart';
 import '../features/admin/admin.dart';
 import '../features/auth/auth.dart';
 import '../features/customers/customers.dart';
@@ -52,6 +56,9 @@ final routerProvider = Provider<GoRouter>((ref) {
     navigatorKey: rootNavigatorKey,
     initialLocation: '/splash',
     refreshListenable: refresh,
+    // A link the app has no page for (an old notification, an inbox link of a newer server): a Bangla page with a
+    // way home, never go_router's English "Page Not Found".
+    errorBuilder: (_, _) => const NotFoundScreen(),
     redirect: (context, state) => redirectFor(
       stage: ref.read(sessionProvider).stage,
       upgradeRequired: ref.read(upgradeRequiredProvider),
@@ -89,3 +96,26 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.onDispose(router.dispose);
   return router;
 });
+
+/// The page for a link that opens nothing in the app: the paper head, the empty-state horizon and the way back to
+/// Today (the app bar's home button does the same).
+class NotFoundScreen extends StatelessWidget {
+  const NotFoundScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: paperAppBar(context),
+      body: ListView(children: [
+        PageHead(title: l.pageNotFoundTitle),
+        EmptyState(
+          icon: AloIcons.signpost_rounded,
+          title: l.pageNotFoundBody,
+          body: '',
+          action: FilledButton(key: const Key('not-found-home'), onPressed: () => GoRouter.of(context).go('/today'), child: Text(l.pageNotFoundHome)),
+        ),
+      ]),
+    );
+  }
+}

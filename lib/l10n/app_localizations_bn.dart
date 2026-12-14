@@ -2229,7 +2229,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get officeOutstanding => 'বকেয়া';
 
   @override
-  String get officeBrokenPromises => 'ভাঙা ওয়াদা';
+  String get officeBrokenPromises => 'কথা রাখেননি';
 
   @override
   String get officePinsWaiting => 'অপেক্ষমাণ পিন';
@@ -2269,7 +2269,8 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get officeBrokenEmpty => 'ফলো-আপের অপেক্ষায় কোনো ভাঙা ওয়াদা নেই';
+  String get officeBrokenEmpty =>
+      'ফলো-আপের অপেক্ষায় কথা না রাখা কোনো প্রতিশ্রুতি নেই';
 
   @override
   String get officePins => 'পিন অনুমোদন';
@@ -2295,13 +2296,47 @@ class AppLocalizationsBn extends AppLocalizations {
   String get officePinRejectReason => 'অ্যাপ থেকে নাকচ করা হয়েছে';
 
   @override
+  String get officeNotAllowed => 'এটি দেখার বা করার অনুমতি আপনার নেই।';
+
+  @override
+  String get officeGone =>
+      'এটি আর পাওয়া যাচ্ছে না। হয়তো আগেই নিষ্পত্তি হয়েছে, অথবা আপনার শাখার বাইরে।';
+
+  @override
+  String get officeResolved => 'নিষ্পত্তি হয়েছে';
+
+  @override
+  String get officePinApproved => 'পিন অনুমোদন হয়েছে';
+
+  @override
+  String get officePinRejected => 'পিন নাকচ হয়েছে';
+
+  @override
+  String officeBattery(String percent) {
+    return 'ব্যাটারি $percent';
+  }
+
+  @override
+  String get officeNothingYet =>
+      'আপনার অনুমতিতে এখানে দেখার মতো কোনো তালিকা নেই।';
+
+  @override
+  String get pageNotFoundTitle => 'পাতাটি পাওয়া যায়নি';
+
+  @override
+  String get pageNotFoundBody => 'এই লিংকের কোনো পাতা অ্যাপে নেই।';
+
+  @override
+  String get pageNotFoundHome => 'আজ-এ ফিরুন';
+
+  @override
   String get navOffice => 'অ্যাডমিন';
 
   @override
   String get perfTitle => 'আমার পারফরম্যান্স';
 
   @override
-  String get perfMeSubtitle => 'এই মাসের আদায়, ভিজিট, টার্গেট';
+  String get perfMeSubtitle => 'এই মাসের আদায়, ভিজিট, প্রতিশ্রুতি';
 
   @override
   String get perfPrevMonth => 'আগের মাস';
@@ -2349,7 +2384,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get perfVisitsTotal => 'ভিজিট';
 
   @override
-  String get perfPromisesMade => 'ওয়াদা নেওয়া হয়েছে';
+  String get perfPromisesMade => 'প্রতিশ্রুতি নেওয়া হয়েছে';
 
   @override
   String get reportNotAllowed => 'এই রিপোর্ট দেখার অনুমতি আপনার নেই।';

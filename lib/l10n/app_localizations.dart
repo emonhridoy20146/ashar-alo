@@ -4124,6 +4124,66 @@ abstract class AppLocalizations {
   /// **'Rejected from the app'**
   String get officePinRejectReason;
 
+  /// No description provided for @officeNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not allowed to see or do this.'**
+  String get officeNotAllowed;
+
+  /// No description provided for @officeGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This is no longer there. It may already be settled, or it is outside your branch.'**
+  String get officeGone;
+
+  /// No description provided for @officeResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolved'**
+  String get officeResolved;
+
+  /// No description provided for @officePinApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin approved'**
+  String get officePinApproved;
+
+  /// No description provided for @officePinRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin rejected'**
+  String get officePinRejected;
+
+  /// No description provided for @officeBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery {percent}'**
+  String officeBattery(String percent);
+
+  /// No description provided for @officeNothingYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here for your permissions.'**
+  String get officeNothingYet;
+
+  /// No description provided for @pageNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Page not found'**
+  String get pageNotFoundTitle;
+
+  /// No description provided for @pageNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This link does not open any page in the app.'**
+  String get pageNotFoundBody;
+
+  /// No description provided for @pageNotFoundHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Today'**
+  String get pageNotFoundHome;
+
   /// No description provided for @navOffice.
   ///
   /// In en, this message translates to:
@@ -4139,7 +4199,7 @@ abstract class AppLocalizations {
   /// No description provided for @perfMeSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'This month\'s collections, visits, target'**
+  /// **'This month\'s collections, visits, promises'**
   String get perfMeSubtitle;
 
   /// No description provided for @perfPrevMonth.
