@@ -1,18 +1,13 @@
 {
   "@@locale": "en",
   "appName": "Ashar Alo",
-  "appTagline": "Field collection & visits",
   "navToday": "Today",
   "navCustomers": "Customers",
-  "navMap": "Map",
-  "navMe": "Me",
   "actionCollect": "Collect",
   "actionVisit": "Visit",
   "actionPromise": "Promise",
   "actionNote": "Note",
-  "actionCall": "Call",
   "actionNavigate": "Navigate",
-  "actionDetails": "Details",
   "actionSave": "Save",
   "actionCancel": "Cancel",
   "actionContinue": "Continue",
@@ -20,15 +15,9 @@
   "actionDone": "Done",
   "actionRetry": "Try again",
   "actionSyncNow": "Sync now",
-  "actionAccept": "Accept",
-  "actionReject": "Reject",
-  "actionUndo": "Undo",
-  "actionChange": "Change",
-  "actionSeeAll": "See all",
   "actionReceiptPdf": "Receipt as PDF (print or save)",
   "actionShareReceipt": "Share receipt",
   "actionNewPromise": "New promise",
-  "loginTitle": "Sign in",
   "loginSubtitle": "Use the phone number and password from your branch manager",
   "loginPhone": "Phone number",
   "loginPassword": "Password",
@@ -129,7 +118,6 @@
     }
   },
   "primerTitle": "Allow these on your phone",
-  "primerBody": "The app needs a few permissions to work in the field.",
   "primerLocation": "Location",
   "primerLocationBody": "To attach your position to collections and visits, and to share it while you are on duty. \"While using the app\" is enough: a visible notification keeps tracking on with the screen off.",
   "primerCamera": "Camera",
@@ -140,10 +128,8 @@
   "primerBatteryBody": "Some phones stop apps in the background. We will show you how to keep this app running during duty.",
   "primerAllow": "Allow",
   "primerAllowed": "Allowed",
-  "primerLater": "Later",
   "bootstrapTitle": "Getting your customers",
   "bootstrapBody": "Downloading your assigned customers so you can work offline.",
-  "bootstrapFailed": "Could not download. Check internet and try again.",
   "greetingMorning": "Good morning, {name}",
   "@greetingMorning": {
     "placeholders": {
@@ -259,14 +245,6 @@
       }
     }
   },
-  "todayHandoverBanner": "{name} is handing customers to you",
-  "@todayHandoverBanner": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "todayPromisedSection": "Promised today",
   "todayDueSection": "Due today",
   "todayOverdueSection": "Overdue · nearest first",
@@ -302,7 +280,6 @@
   "filterNoPin": "No pin",
   "filterPaidThisMonth": "Paid this month",
   "filterNotPaidThisMonth": "Not paid this month",
-  "sortBy": "Sort",
   "sortDistance": "Nearest",
   "sortDaysOverdue": "Most overdue",
   "sortAmount": "Highest balance",
@@ -361,8 +338,6 @@
   "statusPosted": "Recorded",
   "statusConflict": "Manager is reviewing",
   "statusRejected": "Not accepted",
-  "statusDeleted": "Deleted by office",
-  "statusResolved": "Resolved",
   "statusVoided": "Voided",
   "statusVoidedByOffice": "Voided by office",
   "statusDeletedByYou": "Deleted by you",
@@ -408,13 +383,8 @@
       }
     }
   },
-  "detailSchedule": "Schedule",
   "detailTimeline": "Timeline",
-  "detailNotes": "Notes",
-  "detailVisits": "Visits",
-  "detailPromises": "Promises",
   "detailGuarantor": "Guarantor",
-  "detailNoPin": "No map pin for this customer",
   "detailBadSuggestion": "Possibly bad customer",
   "detailBadSuggestionBody": "Final due date passed on {date} with {amount} outstanding. This is only a suggestion.",
   "@detailBadSuggestionBody": {
@@ -556,7 +526,6 @@
   "collectHoldHint": "Keep holding…",
   "collectSuccessTitle": "Collection saved",
   "collectCashLimitBlocked": "Cash on hand is over your limit. Deposit cash before collecting more.",
-  "collectNoReceipts": "No receipt numbers left. Connect to the internet once.",
   "collectOfflineReceipt": "Offline receipt number used. It will be reviewed.",
   "receiptTitle": "Field receipt",
   "receiptPendingErp": "On this phone · not synced yet",
@@ -576,7 +545,6 @@
   "visitOutcomeOther": "Other",
   "visitTakePhoto": "Take photo",
   "visitRetake": "Retake",
-  "visitPhotoAdded": "Photo added",
   "visitCameraOnly": "Camera only. The gallery cannot be used.",
   "visitSaved": "Visit saved",
   "visitFar": "You are {distance} from the customer pin",
@@ -599,25 +567,13 @@
   "promiseSaved": "Promise saved",
   "noteTitle": "Add note",
   "noteHint": "Write what happened…",
-  "noteCategory": "Type",
   "noteCatGeneral": "General",
   "noteCatAddress": "Address",
   "noteCatFamily": "Family",
   "noteCatPayment": "Payment",
   "noteSaved": "Note saved",
-  "tagTitle": "Tag as bad customer",
-  "untagTitle": "Remove tag",
   "tagReason": "Reason",
-  "tagReasonLongOverdue": "Long overdue",
-  "tagReasonAbsconded": "Absconded",
-  "tagReasonRefuses": "Refuses to pay",
-  "tagReasonOther": "Other",
-  "tagReasonHint": "Explain (at least 10 characters)",
-  "tagSaved": "Tag saved · manager will review",
-  "meTitle": "Me",
   "meAttendance": "Attendance",
-  "meCash": "Cash",
-  "meHandovers": "Handovers",
   "meSyncCentre": "Sync centre",
   "meSettings": "Settings",
   "meLogout": "Sign out",
@@ -637,32 +593,7 @@
       }
     }
   },
-  "meLate": "Late {minutes}",
-  "@meLate": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
   "cashOnHand": "On hand",
-  "cashLimit": "Limit {amount}",
-  "@cashLimit": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "cashDeposit": "Deposit everything",
-  "cashDepositTitle": "Deposit everything in hand",
-  "cashDepositTo": "Deposited to",
-  "cashDestCashier": "Branch cashier",
-  "cashDestBank": "Bank",
-  "cashDestManager": "Manager",
-  "cashReference": "Reference / slip no.",
-  "cashDeposits": "Deposits",
-  "cashNoDeposits": "No deposits yet",
   "cashTodayCash": "Cash today",
   "cashTodayMobile": "Mobile today",
   "syncCentreTitle": "Sync centre",
@@ -705,7 +636,6 @@
   "syncEntityShifts": "Shifts",
   "syncEntityHolidays": "Holidays",
   "syncEntityOther": "Other",
-  "syncDetails": "Details",
   "settingsTitle": "Settings",
   "settingsLanguage": "Language",
   "settingsDigits": "Numbers",
@@ -727,33 +657,7 @@
     }
   },
   "logoutConfirm": "All data on this phone will be removed.",
-  "handoverTitle": "Handover",
-  "handoverFrom": "From {name}",
-  "@handoverFrom": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "handoverCustomers": "Customers",
-  "handoverOutstanding": "Outstanding",
-  "handoverOverdue": "Overdue",
-  "handoverOpenPromises": "Open promises",
-  "handoverExpires": "Respond by {time}",
-  "@handoverExpires": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "handoverNeedsInternet": "Internet is needed to accept or reject",
-  "handoverAccepted": "Handover accepted",
-  "handoverRejected": "Handover rejected",
-  "handoverNone": "No handovers",
   "workInTitle": "Start your day",
-  "workInBody": "Your location is recorded from now until you end work.",
   "workOutTitle": "End of day",
   "workOutUnsynced": "{count} items not uploaded yet. They are safe on your phone and will upload when online.",
   "@workOutUnsynced": {
@@ -766,15 +670,9 @@
   "workOutCollections": "Collections",
   "workOutCash": "Cash",
   "workOutMobile": "Mobile",
-  "workOutVisits": "Visits",
-  "workOutPromises": "Promises made",
   "attHubTitle": "Attendance",
   "attHubHistory": "Attendance history",
   "attHubWorkTime": "Work time",
-  "attHubLateWarning": "Late by {minutes}",
-  "@attHubLateWarning": {
-    "placeholders": { "minutes": { "type": "String" } }
-  },
   "attHubOverBreak": "Break over by {minutes}",
   "@attHubOverBreak": {
     "placeholders": { "minutes": { "type": "String" } }
@@ -803,25 +701,11 @@
   "updateBody": "A newer version is needed. Your saved work stays on the phone and will upload after the update.",
   "updateButton": "Update",
   "errorGeneric": "Something went wrong",
-  "errorNeedsInternet": "Internet required",
-  "offlineSaved": "No internet — saved on phone",
   "demoBanner": "Demo mode · sample data",
   "required": "Required",
-  "actionTag": "Tag",
-  "actionUntag": "Remove tag",
   "tagSeverity": "Level",
-  "tagSeverityWatch": "Watch",
   "tagSeverityBad": "Bad",
   "tagSeverityLegal": "Legal action",
-  "tagReasonBrokenPromise": "Broke promises again and again",
-  "tagReasonFraud": "Fraud suspected",
-  "tagReasonCleared": "Has paid up",
-  "tagReasonMistake": "Tagged by mistake",
-  "tagReasonTooShort": "Write at least 10 characters",
-  "untagSaved": "Tag removal sent · manager will review",
-  "tagPendingReview": "Waiting for manager review",
-  "promiseCancel": "Cancel promise",
-  "promiseCancelled": "Promise cancelled",
   "promiseNote": "Note (optional)",
   "promiseNoActiveLoan": "This member has no active loan, so a promise cannot be taken.",
   "promiseReplaces": "This replaces the current promise of {amount} on {date}.",
@@ -857,20 +741,6 @@
       }
     }
   },
-  "handoverReasonHint": "Why are you rejecting? (at least 10 characters)",
-  "handoverReason": "Reason: {reason}",
-  "@handoverReason": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
-  "handoverStatusPending": "Waiting for you",
-  "handoverStatusAccepted": "Accepted",
-  "handoverStatusRejected": "Rejected",
-  "handoverStatusOther": "Closed",
-  "handoverOpenConflicts": "Open problems",
   "syncProblemRejected": "Not accepted: {reason}",
   "@syncProblemRejected": {
     "placeholders": {
@@ -887,17 +757,6 @@
       }
     }
   },
-  "syncWaitingSince": "{count} items · since {time}",
-  "@syncWaitingSince": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      },
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "syncMediaTitle": "Photos waiting",
   "syncMediaCount": "{count} photos",
   "@syncMediaCount": {
@@ -907,7 +766,6 @@
       }
     }
   },
-  "syncRetryAll": "Retry problems",
   "syncBlockedUpgrade": "Update the app to continue syncing",
   "settingsLanguageBn": "বাংলা",
   "settingsLanguageEn": "English",
@@ -919,17 +777,8 @@
       }
     }
   },
-  "meBranch": "{branch} branch",
-  "@meBranch": {
-    "placeholders": {
-      "branch": {
-        "type": "String"
-      }
-    }
-  },
   "logoutButton": "Sign out and remove data",
   "mapNoPins": "No customers with a map pin",
-  "mapTilesOffline": "Map needs internet · pins still shown",
   "mapMyLocation": "My location",
   "mapPinsCount": "{count} on map",
   "@mapPinsCount": {
@@ -939,9 +788,6 @@
       }
     }
   },
-  "mapAttribution": "Map data © OpenStreetMap contributors",
-  "todayNotifications": "Notifications",
-  "todayProgressTitle": "Today's progress",
   "todayNoTarget": "No target set",
   "todayMore": "{count} more",
   "@todayMore": {
@@ -1150,107 +996,8 @@
   "mapFilterClear": "Clear",
   "mapListEmpty": "No customers match these filters",
   "mapListNoFix": "No GPS yet · distances appear when the phone finds you",
-  "coworkTitle": "Co-work",
   "coworkInviteFrom": "{name} wants to work with you today",
   "@coworkInviteFrom": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "coworkWith": "With: {names}",
-  "@coworkWith": {
-    "placeholders": {
-      "names": {
-        "type": "String"
-      }
-    }
-  },
-  "coworkActiveTitle": "Working together today",
-  "coworkYou": "{name} (you)",
-  "@coworkYou": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "coworkWaiting": "Waiting",
-  "coworkNoPartnerYet": "Visits count as co-work once someone accepts",
-  "coworkVisitsToday": "{n} co-work visits",
-  "@coworkVisitsToday": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "coworkAdd": "Ask more",
-  "coworkLeave": "Leave group",
-  "coworkLeaveConfirm": "After you leave, your next visits count as single visits. Earlier co-work visits stay as they are.",
-  "coworkLeaveEndsConfirm": "Only two of you are in the group, so it ends when you leave. Earlier co-work visits stay as they are.",
-  "coworkCancelRequest": "Cancel request",
-  "coworkCancelConfirm": "Nobody has accepted yet. The request is withdrawn for everyone you asked.",
-  "coworkCancelled": "Request cancelled",
-  "coworkStartTitle": "Work with a colleague",
-  "coworkStartBody": "Visits made together count for everyone",
-  "coworkNeedsInternet": "Sending and answering need internet",
-  "coworkInviteSection": "Whom to ask?",
-  "coworkSeatsLeft": "You can ask {n} more",
-  "@coworkSeatsLeft": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "coworkFull": "The group is full",
-  "coworkOnDuty": "On duty",
-  "coworkOffDuty": "Not on duty",
-  "coworkInOtherGroup": "In another group",
-  "coworkInThisGroup": "In this group",
-  "coworkNoteHint": "e.g. which area you will cover",
-  "coworkSend": "Send request ({n})",
-  "@coworkSend": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "coworkSent": "Request sent",
-  "coworkJoined": "You joined the group",
-  "coworkDeclined": "You declined",
-  "coworkLeft": "You left the group",
-  "coworkOffline": "No internet. Try again when connected.",
-  "coworkErrAlreadyIn": "You are already in another group today. Leave it first.",
-  "coworkErrEnded": "This group has ended",
-  "coworkErrNotInvited": "This invitation is no longer open",
-  "coworkErrTooMany": "The group has reached its member limit",
-  "coworkErrInvitee": "This colleague can't be asked",
-  "coworkNoColleagues": "No colleagues in your branch to ask",
-  "coworkVisitToggle": "Co-work visit",
-  "coworkVisitWith": "With {names} · counts for everyone",
-  "@coworkVisitWith": {
-    "placeholders": {
-      "names": {
-        "type": "String"
-      }
-    }
-  },
-  "coworkVisitSingle": "Off: a single visit, yours only",
-  "coworkBadge": "Co-work",
-  "timelineCoworkWith": "with {names}",
-  "@timelineCoworkWith": {
-    "placeholders": {
-      "names": {
-        "type": "String"
-      }
-    }
-  },
-  "timelineRecordedBy": "recorded by {name}",
-  "@timelineRecordedBy": {
     "placeholders": {
       "name": {
         "type": "String"
@@ -1265,7 +1012,6 @@
       }
     }
   },
-  "coworkAsked": "Asked",
   "todayTargetMet": "Target met",
   "todayTargetPersonal": "My target",
   "todayOffDay": "Day off, no target today",
@@ -1370,76 +1116,16 @@
     }
   },
   "perfCollected": "Collected this month",
-  "perfTargetToDate": "Target to date {toDate} · whole month {month}",
-  "@perfTargetToDate": {
-    "placeholders": {
-      "toDate": {
-        "type": "String"
-      },
-      "month": {
-        "type": "String"
-      }
-    }
-  },
   "perfPendingErp": "Pending at the office",
-  "perfVisitCredit": "Visit credit (against target to date)",
-  "perfSoloVisits": "Single visits",
-  "perfCoWorkVisits": "Co-work visits",
   "perfPromisesKept": "Promises kept",
   "perfReceipts": "{count} receipts",
   "@perfReceipts": { "placeholders": { "count": { "type": "String" } } },
   "perfVisitsTotal": "Visits",
   "perfPromisesMade": "Promises made",
   "reportNotAllowed": "You are not allowed to see this report.",
-  "perfOf": "{a}/{b}",
-  "@perfOf": {
-    "placeholders": {
-      "a": {
-        "type": "String"
-      },
-      "b": {
-        "type": "String"
-      }
-    }
-  },
   "perfPresentDays": "Days present",
   "perfLateDays": "Late days",
-  "perfRank": "Your place in the branch: {rank} of {of}",
-  "@perfRank": {
-    "placeholders": {
-      "rank": {
-        "type": "String"
-      },
-      "of": {
-        "type": "String"
-      }
-    }
-  },
-  "perfRankBy": "By collections · see leaderboard",
-  "perfDaily": "Collections by day",
-  "perfLegendCollected": "Collected",
-  "perfLegendMet": "Target met",
-  "perfLegendTarget": "Target",
-  "perfDailySemantics": "Daily collections chart for this month, total {total}",
-  "@perfDailySemantics": {
-    "placeholders": {
-      "total": {
-        "type": "String"
-      }
-    }
-  },
   "reportOffline": "Needs internet. Try again when connected.",
-  "leaderboardTitle": "Leaderboard",
-  "leaderboardHidden": "The leaderboard is off",
-  "leaderboardHiddenBody": "It shows here when the office turns it on",
-  "leaderToday": "Today",
-  "leaderMonth": "This month",
-  "leaderMetricCollected": "Collected",
-  "leaderMetricVisits": "Visit credit",
-  "leaderMetricPromises": "Promises kept",
-  "leaderMetricTarget": "Target achieved",
-  "leaderNotRanked": "Not ranked (too few days present)",
-  "leaderNotRankedMe": "You have too few days present in this period to be ranked",
   "noticesTitle": "Notices",
   "noticeTitle": "Notice",
   "noticesEmpty": "No notices",
@@ -1766,77 +1452,11 @@
   "receiptView": "Receipt",
   "receiptOpenCustomer": "Open customer",
   "receiptNotOnPhone": "This receipt is not on this phone",
-  "cashInHandOpen": "Which collections is this cash from?",
-  "cashInHandTitle": "Cash on hand, by collection",
-  "cashInHandPartOf": "left of {amount}",
-  "@cashInHandPartOf": {
-    "placeholders": {
-      "amount": { "type": "String" }
-    }
-  },
-  "cashInHandPendingDeposits": "{amount} handed in by earlier deposits",
-  "@cashInHandPendingDeposits": {
-    "placeholders": {
-      "amount": { "type": "String" }
-    }
-  },
-  "cashInHandUnsent": "Some collections on this phone have not reached the server yet; they are counted in your cash on hand and will go when there is a network.",
-  "cashInHandEmpty": "No cash on hand.",
-  "cashInHandMore": "{n} older collections are not listed; the total above includes them.",
-  "@cashInHandMore": {
-    "placeholders": {
-      "n": { "type": "String" }
-    }
-  },
-  "cashActionEdit": "Change",
-  "cashActionDelete": "Delete",
-  "cashEditTitle": "Change this collection",
-  "cashEditAmount": "Amount (৳)",
-  "cashEditNote": "Note",
-  "cashEditPayer": "Paid by",
-  "cashEditSave": "Save",
-  "cashDeleteTitle": "Delete this collection?",
-  "cashDeleteBody": "{amount} from {customer} will be removed from your cash in hand. The receipt number stays used and the line stays in the history as deleted.",
-  "@cashDeleteBody": {
-    "placeholders": { "amount": { "type": "String" }, "customer": { "type": "String" } }
-  },
-  "cashDeleteReason": "Reason (optional)",
-  "cashDeleteConfirm": "Delete",
-  "cashActionDone": "Done",
-  "cashActionOffline": "This needs internet. Try again when you are online.",
-  "cashActionCovered": "This collection is already deposited, so it cannot be changed or deleted.",
-  "cashActionNotAllowed": "You cannot change this collection.",
-  "cashActionFailed": "Could not do it. Try again.",
   "collectionEditedWas": "edited · was {amount}",
   "@collectionEditedWas": {
     "placeholders": { "amount": { "type": "String" } }
   },
   "collectionDeletedTag": "deleted",
-  "cashInHandOffline": "No internet — showing what this phone holds. A deposit needs the internet.",
-  "cashInHandServerFailed": "Could not get the server's list — showing what this phone holds.",
-  "boardTabCollection": "Collection board",
-  "boardTabBranch": "Branch ranking",
-  "boardAllTime": "All time",
-  "boardMyRank": "You are {rank} of {of} · verified {amount}",
-  "@boardMyRank": {
-    "placeholders": {
-      "rank": { "type": "String" },
-      "of": { "type": "String" },
-      "amount": { "type": "String" }
-    }
-  },
-  "boardNotRankedMe": "Nothing of yours is verified in this period yet.",
-  "boardCount": "{n} collections",
-  "@boardCount": {
-    "placeholders": {
-      "n": { "type": "String" }
-    }
-  },
-  "boardRoleManager": "Manager",
-  "boardRoleAdmin": "Admin",
-  "boardRoleOffice": "Office",
-  "boardEmpty": "Nobody has a verified collection in this period yet.",
-  "boardCrown": "First place",
   "alertsTitle": "Notifications",
   "alertsEmptyTitle": "Nothing is waiting for you",
   "alertsEmptyBody": "Promises due today, new tasks, co-work requests and notices from the office show here.",
@@ -1846,21 +1466,8 @@
       "amount": { "type": "String" }
     }
   },
-  "alertNewTask": "New task: {title}",
-  "@alertNewTask": {
-    "placeholders": {
-      "title": { "type": "String" }
-    }
-  },
-  "alertCoworkInvite": "{name} asks you to work together",
-  "@alertCoworkInvite": {
-    "placeholders": {
-      "name": { "type": "String" }
-    }
-  },
   "alertNoticeUnread": "Notice from the office, not read yet",
   "alertNoticeMustRead": "Notice from the office: please confirm you read it",
-  "alertHandoverWaiting": "Handover waiting for your answer",
   "filterAllBranches": "All branches",
   "farTitle": "Far from the customer's pin",
   "farBody": "You are {distance} from the customer's pin. You can still record it; the office will see the distance.",
@@ -1872,7 +1479,6 @@
   "farConfirm": "Record anyway",
   "attTilePending": "Not given yet",
   "attTileDone": "Given",
-  "perfWorkHistory": "Work of each day",
   "workPosted": "Posted by the office",
   "workPromises": "Promises",
   "workEmptyTitle": "No work recorded on this day",
@@ -1886,12 +1492,6 @@
   "workPrevDay": "Previous day",
   "workNextDay": "Next day",
   "workPin": "Map pin sent",
-  "workTaskDone": "Reported done: {title}",
-  "@workTaskDone": {
-    "placeholders": {
-      "title": { "type": "String" }
-    }
-  },
   "marksVisitToday": "Visited today",
   "marksVisitMonth": "Visited this month",
   "marksVisitNone": "Not visited this month",
@@ -1993,121 +1593,6 @@
       }
     }
   },
-  "tasksTitle": "My tasks",
-  "taskTitle": "Task",
-  "tasksEmpty": "No tasks",
-  "tasksEmptyBody": "Tasks the office gives you show here",
-  "tasksSectionActive": "To do",
-  "tasksSectionWaiting": "Waiting for the office",
-  "tasksSectionClosed": "Finished",
-  "taskStatusOpen": "To do",
-  "taskStatusQueued": "Will be sent",
-  "taskStatusWaiting": "Office is checking",
-  "taskStatusResolved": "Done",
-  "taskStatusCancelled": "Cancelled",
-  "taskStatusOverdue": "Overdue",
-  "taskNew": "New",
-  "taskDue": "Due {date}",
-  "@taskDue": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "taskNoDue": "No due date",
-  "taskFrom": "From {name}",
-  "@taskFrom": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "taskNoteNone": "No note",
-  "taskMarkDone": "The work is done",
-  "taskDoneTitle": "Tell the office it is done",
-  "taskDoneBody": "The office checks it and then marks it resolved.",
-  "taskDoneNoteHint": "What did you do? (optional)",
-  "taskDoneSend": "Send to the office",
-  "taskDoneSent": "Saved. The office will check it",
-  "taskQueuedBanner": "Saved on this phone at {time}. It goes to the office when there is a network.",
-  "@taskQueuedBanner": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "taskWaitingBanner": "Sent at {time}. The office will check it.",
-  "@taskWaitingBanner": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "taskResolvedBanner": "The office marked it done at {time}",
-  "@taskResolvedBanner": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "taskCancelledBanner": "The office cancelled this task",
-  "taskRejectedBanner": "The office sent it back: {reason}",
-  "@taskRejectedBanner": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
-  "taskFailedBanner": "Your last request was not accepted. You can send it again.",
-  "taskMyNote": "Your note",
-  "taskOfficeNote": "Office note",
-  "taskDetails": "Details",
-  "taskHistory": "History",
-  "taskEventCreated": "Task given",
-  "taskEventEdited": "Changed",
-  "taskEventResolveRequested": "Marked as done",
-  "taskEventVerified": "Office verified",
-  "taskEventRejected": "Sent back",
-  "taskEventCancelled": "Cancelled",
-  "todayTasksOverdue": "Overdue tasks: {n}",
-  "@todayTasksOverdue": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "todayTasksNew": "New tasks from the office: {n}",
-  "@todayTasksNew": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "todayTasksOpen": "Tasks to do: {n}",
-  "@todayTasksOpen": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "tasksOpenCount": "{n} to do",
-  "@tasksOpenCount": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "tasksNothingOpen": "Nothing to do",
   "exitAppTitle": "Close the app?",
   "exitAppBody": "Work that is not sent yet stays safe on this phone.",
   "exitAppStay": "Stay",
@@ -2121,71 +1606,14 @@
   "primerDeniedBattery": "Battery optimisation must be turned off so tracking keeps running. Tap to allow.",
   "primerOpenSettings": "Open settings",
   "primerDeniedForever": "You blocked this permission. Open phone settings to allow it.",
-  "locationGateTitle": "Turn on location",
-  "locationGateBody": "Location must be on to use this app. Your manager needs to see where you are during work hours.",
   "locationGatePermission": "Allow location permission",
-  "locationGateService": "Turn on GPS / location",
-  "locationGateOpenSettings": "Open location settings",
   "locationGateRetry": "Check again",
   "attendanceNeedsLocation": "Location is required to record attendance. Turn on GPS and try again.",
-  "locationGateBackground": "Allow \"All the time\" location so tracking works even when the screen is off.",
-  "locationGateBackgroundSettings": "Open permission settings",
   "gpsStatusOn": "GPS is on",
   "gpsStatusOff": "GPS is off",
-  "gpsStatusMock": "Fake GPS detected!",
   "gpsTurnOn": "Turn on GPS",
   "gpsMockWarning": "Fake/mock location is not allowed. Disable mock locations to continue.",
-  "gpsRequiredForAttendance": "GPS must be turned on to record attendance.",
-  "gpsRequiredForBreak": "GPS must be turned on to start or end break.",
-  "gpsRequiredForWorkOut": "GPS must be turned on to end work.",
   "statusDeposited": "Deposited",
-  "statusDepositFailed": "Not deposited",
-  "cashDepositCash": "Cash (all you hold)",
-  "cashDepositNonCash": "Mobile / bank",
-  "cashDepositNonCashCount": "{count} collections",
-  "@cashDepositNonCashCount": {
-    "placeholders": {
-      "count": { "type": "String" }
-    }
-  },
-  "cashDepositTotalCount": "{count} collections in all",
-  "@cashDepositTotalCount": {
-    "placeholders": {
-      "count": { "type": "String" }
-    }
-  },
-  "cashDepositNothing": "Nothing in hand to deposit.",
-  "cashDepositSubmit": "Deposit",
-  "cashDepositConfirmTitle": "Confirm the deposit",
-  "cashDepositChanged": "The money in hand just changed. Check it and deposit again.",
-  "cashDepositLine": "{count} collections · mobile/bank {amount}",
-  "@cashDepositLine": {
-    "placeholders": {
-      "count": { "type": "String" },
-      "amount": { "type": "String" }
-    }
-  },
-  "cashDepositWaitingLock": "A deposit is still waiting to be sent, so nothing in hand can be changed or deleted now.",
-  "cashSlipTitle": "Bank deposit slip",
-  "cashSlipNeeded": "A bank deposit needs a photo of the deposit slip. Camera only.",
-  "cashSlipTake": "Take a photo of the slip",
-  "cashSlipRetake": "Retake",
-  "cashSlipUploading": "The deposit is sent once its slip photo is uploaded.",
-  "cashInHandNonCashTitle": "Mobile / bank collections (go with the deposit)",
-  "cashInHandNotSent": "Not sent yet; it can be changed once it is sent",
-  "depositFailedMustBeAll": "Not deposited: the server says you hold more cash than this deposit (something changed meanwhile). A deposit must take all of it.",
-  "depositFailedExceeds": "Not deposited: the server says you hold less cash than this deposit (a collection was left out or changed).",
-  "depositFailedNothing": "Not deposited: there was nothing in hand to deposit.",
-  "depositFailedSlip": "Not deposited: the server got no slip photo for this bank deposit. Deposit again and take a photo of the slip, or deposit to the branch cashier or the manager.",
-  "depositFailedChanged": "Not deposited: a collection was changed or cancelled while it was being deposited.",
-  "depositFailedOther": "Not deposited ({code}).",
-  "@depositFailedOther": {
-    "placeholders": {
-      "code": { "type": "String" }
-    }
-  },
-  "depositFailedBack": "The collections are back in your hand and can be changed. Deposit again.",
-  "depositAgain": "Deposit again",
   "collectWhichInvoice": "Which loan",
   "collectInvoiceCount": "{count} active loans for this member — pick the right one",
   "@collectInvoiceCount": {"placeholders": {"count": {"type": "String"}}},
@@ -2275,7 +1703,6 @@
     }
   },
   "placeMoveReason": "Why? (optional)",
-  "placeMoveSent": "Sent to the office. The marker moves when they approve.",
   "placeMoveDragFirst": "Move the map first",
   "placeMoveSend": "Send to the office",
   "placeMoveNow": "Move",
@@ -2283,11 +1710,6 @@
   "placeMoveNowSave": "Move here",
   "placeMovedNow": "Moved. It is sent to the server when there is internet.",
   "syncEntityPlace": "Map place",
-  "placeProblem": "{name}: {reason}",
-  "@placeProblem": {
-    "placeholders": { "name": { "type": "String" }, "reason": { "type": "String" } }
-  },
-  "placeProblemMoveBack": "The move was refused, so the marker is back where the server has it.",
   "placeErrMoveNeedsManage": "Only the office can move a place directly.",
   "filterInstallment": "Installment",
   "filterCredit": "Credit sale",
@@ -2375,7 +1797,6 @@
     "placeholders": { "reason": { "type": "String" } }
   },
   "attNotRequired": "Your account does not give attendance. There is nothing to do here.",
-  "leaderboardMeSubtitle": "Who collected the most this month",
   "promiseFollowUpAction": "New promise (follow-up)",
   "promiseFollowUpOf": "Follow-up of the broken promise of {amount} for {date}",
   "@promiseFollowUpOf": {
@@ -2390,178 +1811,6 @@
   "@todayBrokenRow": {
     "placeholders": { "amount": { "type": "String" }, "date": { "type": "String" } }
   },
-  "prospectsTitle": "Possible customers",
-  "prospectsMeSubtitle": "People who may buy: note them, the office follows up",
-  "prospectAdd": "Add",
-  "prospectsEmpty": "No possible customers yet",
-  "prospectsEmptyBody": "Met someone who may buy? Add them here, even without internet.",
-  "prospectStatusNew": "New",
-  "prospectStatusContacted": "Contacted",
-  "prospectStatusConverted": "Became a customer",
-  "prospectStatusClosed": "Dropped",
-  "prospectByMe": "you",
-  "prospectAddedBy": "Added by {name} · {time}",
-  "@prospectAddedBy": {
-    "placeholders": { "name": { "type": "String" }, "time": { "type": "String" } }
-  },
-  "prospectHasLocation": "Location saved",
-  "prospectWaiting": "Waiting to be sent",
-  "prospectRefused": "Not accepted by the server: {code}",
-  "@prospectRefused": {
-    "placeholders": { "code": { "type": "String" } }
-  },
-  "prospectEdit": "Change",
-  "prospectNewTitle": "New possible customer",
-  "prospectEditTitle": "Change possible customer",
-  "prospectName": "Name",
-  "prospectPhone": "Mobile number",
-  "prospectPhoneMore": "Another mobile number (optional)",
-  "prospectAddPhone": "Add a number",
-  "prospectAddress": "Address (optional)",
-  "prospectNote": "Note (optional)",
-  "prospectLocation": "Save where I am now",
-  "prospectLocationHint": "Only if you are with the person now",
-  "prospectLocationOffDuty": "Location is used only while you are on duty",
-  "prospectSaved": "Saved. It goes to the office when there is internet.",
-  "prospectOfflineHint": "Works without internet. You can change it until it is sent.",
-  "prospectErrName": "Write a name",
-  "prospectErrNameLong": "The name is too long (at most 120 letters)",
-  "prospectErrPhone": "Write at least one mobile number",
-  "prospectErrPhoneInvalid": "A mobile number is not valid (01XXXXXXXXX)",
-  "prospectErrPhoneRepeated": "The same number is written twice",
-  "prospectErrAddressLong": "The address is too long (at most 500 letters)",
-  "prospectErrNoteLong": "The note is too long (at most 1000 letters)",
-  "prospectErrNotEditable": "It has been sent; only the office can change it now",
-  "prospectRefusedInvalid": "The server did not accept the name or a number",
-  "prospectRefusedNotAllowed": "Your account may not add possible customers",
-  "requestsTitle": "My requests",
-  "requestsMeSubtitle": "Report, inform or ask the office",
-  "requestNew": "New request",
-  "requestNewTitle": "New request or report",
-  "requestDetailTitle": "Request",
-  "requestTypeLabel": "What kind",
-  "requestTypeRequest": "Request",
-  "requestTypeReport": "Report",
-  "requestTypeInform": "Information",
-  "requestTypeComplaint": "Complaint",
-  "requestSendTo": "Send to",
-  "requestToAreaManager": "To the area manager",
-  "requestToAreaManagerHint": "Regular matters",
-  "requestToSuperAdmin": "To the super admin — very important",
-  "requestToSuperAdminHint": "Only for very important matters",
-  "requestPriorityNormalShort": "Area manager",
-  "requestPriorityImportantShort": "Super admin · very important",
-  "requestTitleField": "Subject",
-  "requestDetailsField": "Details",
-  "requestCustomer": "Customer",
-  "requestCustomerRemove": "Remove the customer",
-  "requestCustomerAction": "Tell the office",
-  "requestPhotos": "Photos (optional, at most {max})",
-  "@requestPhotos": {
-    "placeholders": { "max": { "type": "String" } }
-  },
-  "requestPhotosShort": "Photos",
-  "requestAddPhoto": "Take a photo",
-  "requestRemovePhoto": "Remove photo",
-  "requestSend": "Send",
-  "requestSaved": "Saved. It goes to the office when online.",
-  "requestOfflineHint": "Works without internet: it is kept on the phone and goes by itself when online.",
-  "requestErrTitle": "Write a subject",
-  "requestErrTitleLong": "The subject is too long (at most 160 letters)",
-  "requestErrDetails": "Write the details",
-  "requestErrDetailsLong": "The details are too long (at most 4000 letters)",
-  "requestErrPhotos": "At most 5 photos",
-  "requestErrComment": "Write a comment",
-  "requestErrCommentLong": "The comment is too long (at most 2000 letters)",
-  "requestErrNotOpen": "This request takes no more comments",
-  "requestRefused": "The server did not accept it: {code}",
-  "@requestRefused": {
-    "placeholders": { "code": { "type": "String" } }
-  },
-  "requestRefusedInvalid": "The server did not accept the subject or details",
-  "requestRefusedNotAllowed": "Your account may not send requests",
-  "requestFilterOpen": "Open",
-  "requestFilterResolved": "Resolved",
-  "requestsAssignedToMe": "Assigned to me",
-  "requestsMine": "Sent by me",
-  "requestsEmpty": "No requests",
-  "requestsEmptyBody": "Tap \"New request\" to tell or ask the office something",
-  "requestStatusOpen": "Open",
-  "requestStatusForwarded": "Forwarded",
-  "requestStatusAssigned": "Assigned",
-  "requestStatusInProgress": "In progress",
-  "requestStatusResolved": "Resolved",
-  "requestStatusClosed": "Closed",
-  "requestStatusReopened": "Reopened",
-  "requestStatusQueued": "Waiting to send",
-  "requestStatusRefused": "Not accepted",
-  "requestFrom": "From {name}",
-  "@requestFrom": {
-    "placeholders": { "name": { "type": "String" } }
-  },
-  "requestNewsMark": "New update",
-  "requestHolder": "Now with",
-  "requestSentBy": "Sent by",
-  "requestCreatedAt": "Sent at",
-  "requestPhotosWaiting": "Waiting for the photos to upload; then it is sent",
-  "requestTimeline": "History",
-  "requestByMe": "Me",
-  "requestEventCreated": "Sent",
-  "requestEventForwarded": "Forwarded to {name}",
-  "@requestEventForwarded": {
-    "placeholders": { "name": { "type": "String" } }
-  },
-  "requestEventForwardedNoName": "Forwarded",
-  "requestEventAssigned": "Assigned to {name}",
-  "@requestEventAssigned": {
-    "placeholders": { "name": { "type": "String" } }
-  },
-  "requestEventAssignedNoName": "Assigned",
-  "requestEventComment": "Comment",
-  "requestEventResolved": "Resolved",
-  "requestEventReopened": "Reopened",
-  "requestCommentHint": "Write a comment",
-  "requestCommentSend": "Send comment",
-  "requestCommentSaved": "Comment saved. It goes when online.",
-  "requestCommentPending": "Waiting to send",
-  "requestCommentFailed": "The server did not accept this comment",
-  "requestClosedNoComment": "This is closed. Reopen it to comment.",
-  "alertRequestChanged": "Update on your request: {title}",
-  "@alertRequestChanged": {
-    "placeholders": { "title": { "type": "String" } }
-  },
-  "alertRequestAssigned": "Assigned to you: {title}",
-  "@alertRequestAssigned": {
-    "placeholders": { "title": { "type": "String" } }
-  },
-  "alertRequestResolved": "Resolved: {title}",
-  "@alertRequestResolved": {
-    "placeholders": { "title": { "type": "String" } }
-  },
-  "alertRequestComment": "New comment: {title}",
-  "@alertRequestComment": {
-    "placeholders": { "title": { "type": "String" } }
-  },
-  "requestQueueAreaManager": "Area manager",
-  "requestQueueSuperAdmin": "Super admin",
-  "requestEventStatusChanged": "Status changed: {status}",
-  "@requestEventStatusChanged": {
-    "placeholders": { "status": { "type": "String" } }
-  },
-  "requestEventClosed": "Closed",
-  "requestResolution": "Resolution",
-  "requestReopen": "Reopen",
-  "requestReopenTitle": "Reopen this request?",
-  "requestReopenBody": "Say why you reopen it. This needs the internet.",
-  "requestReopenNoteHint": "Reason",
-  "requestReopenDone": "Reopened",
-  "requestReopenOffline": "No internet. Try again when online.",
-  "requestReopenFailed": "Could not reopen: {code}",
-  "@requestReopenFailed": {
-    "placeholders": { "code": { "type": "String" } }
-  },
-  "requestErrNote": "Write the reason",
-  "requestErrNoteLong": "The reason is too long (at most 1000 letters)",
   "tagKindAbsconded": "Runaway",
   "tagKindLegal": "Legal action",
   "tagKindRefused": "Refuses to pay",
@@ -2573,8 +1822,6 @@
   "@tagA11y": {"placeholders": {"kind": {"type": "String"}}},
   "tagVisitA11y": "Last visit: {kind}",
   "@tagVisitA11y": {"placeholders": {"kind": {"type": "String"}}},
-  "tagRowPreview": "How the customer's row will look",
-  "tagWatchPreview": "Watch only: the list shows \"Tagged\", without a coloured frame.",
   "detailRunawayVisit": "The last visit says runaway · {when}",
   "@detailRunawayVisit": {"placeholders": {"when": {"type": "String"}}},
   "homeFilterBroken": "Broken promise",
@@ -2582,7 +1829,6 @@
   "homeFilterEmptyBody": "Pick another list above.",
   "homeFilterShowAll": "Show all",
   "homeFiltersA11y": "Work list filters",
-  "quickCash": "Cash in hand",
   "quickActionsA11y": "Shortcuts",
   "quickBadgeA11y": "{label}: {count} waiting",
   "@quickBadgeA11y": {"placeholders": {"label": {"type": "String"}, "count": {"type": "String"}}},
@@ -2634,7 +1880,6 @@
   },
   "lateSmall": "Small late",
   "lateBig": "Big late",
-  "lateHalfDay": "Half duty",
   "lateToday": "{time} late today",
   "@lateToday": {"placeholders": {"time": {"type": "String"}}},
   "lateTodayHalf": "{time} late today · half duty",
@@ -2669,7 +1914,6 @@
   "@lateRuleBig": {"placeholders": {"big": {"type": "String"}}},
   "lateRuleReset": "Counting starts again every month",
   "attMonthTitle": "My month",
-  "monthOpen": "My month",
   "monthPrev": "Previous month",
   "monthNext": "Next month",
   "monthNoDays": "No days of this month on this phone",
@@ -2806,7 +2050,6 @@
   "actionLocationOff": "GPS is off. Turn it on, then save again.",
   "actionLocationPermission": "The app may not use your location. Allow it, then save again.",
   "actionLocationNoFix": "Your location is not found yet. Stand in the open for a moment and save again.",
-  "prospectLocationRequired": "Your location is saved with it (office rule).",
   "trackingAlertGpsOffTitle": "GPS is off — turn it on now",
   "trackingAlertGpsOffBody": "You are on duty: location is needed. Tap to turn it on.",
   "trackingAlertLostTitle": "Your location is not arriving — open the app",
@@ -2816,7 +2059,6 @@
   "pushChannelGeneral": "Messages and notices",
 
   "hrErpDown": "The ERP is not answering right now.",
-  "attOverrideBadge": "Changed by admin",
   "attOverrideStatus": "Changed by admin: {status}",
   "@attOverrideStatus": {"placeholders": {"status": {"type": "String"}}},
   "attOverrideReason": "Reason: {reason}",
@@ -2852,371 +2094,11 @@
   "mapNoPinShort": "No location {count}",
   "@mapNoPinShort": {"placeholders": {"count": {"type": "String"}}},
   "loginHeroTitle": "Sign in",
-  "navAdmin": "Admin",
-  "adminTitle": "Admin",
-  "adminOfflineNoData": "No internet. Connect and pull down to load.",
-  "adminOfflineShowingLast": "No internet — showing what was loaded at {time}.",
-  "@adminOfflineShowingLast": {"placeholders": {"time": {"type": "String"}}},
-  "adminOfflineAction": "No internet. Nothing was saved — try again when online.",
   "adminForbidden": "You do not have permission for this.",
-  "adminNotFound": "Not found in your area.",
-  "adminFailed": "Could not load. Try again.",
-  "adminAsOf": "As of {time}",
-  "@adminAsOf": {"placeholders": {"time": {"type": "String"}}},
-  "adminDashboardTitle": "Dashboard",
-  "adminDashboardHint": "Today's collection, attendance, visits and cash",
-  "adminLiveTitle": "Live staff",
-  "adminLiveHint": "Last locations and GPS status",
-  "adminBoardTitle": "Attendance today",
-  "adminBoardHint": "On duty, late, absent, on leave — and change a day",
-  "adminCollectedToday": "Collected today",
-  "adminReceipts": "{count} receipts",
-  "@adminReceipts": {"placeholders": {"count": {"type": "String"}}},
-  "adminTargetOf": "Target {value}",
-  "@adminTargetOf": {"placeholders": {"value": {"type": "String"}}},
-  "adminThisMonth": "This month",
-  "adminWorkToday": "Work today",
-  "adminVisitsToday": "Visits today",
-  "adminPromisesDue": "Promises due today",
-  "adminOverdue": "Overdue customers",
-  "adminPinApprovals": "Pins to approve",
-  "adminCashTitle": "Cash",
-  "adminCashInHand": "Cash with staff",
-  "adminStaffCount": "{count} staff",
-  "@adminStaffCount": {"placeholders": {"count": {"type": "String"}}},
-  "adminPendingDeposits": "Deposits to verify",
-  "adminOverLimit": "Over cash limit",
-  "adminPresent": "Present",
-  "adminLate": "Late",
-  "adminAbsent": "Absent",
-  "adminOnLeave": "On leave",
-  "adminOnDutyNow": "On duty now",
-  "adminHalfDayCount": "{count} half day",
-  "@adminHalfDayCount": {"placeholders": {"count": {"type": "String"}}},
-  "adminAbsentLate": "{absent} absent · {late} late",
-  "@adminAbsentLate": {"placeholders": {"absent": {"type": "String"}, "late": {"type": "String"}}},
-  "adminTrackingTitle": "Tracking (on duty now)",
-  "adminTrackingAllOk": "Everyone on duty is sending location.",
-  "adminNoOneOnDuty": "No one is on duty now.",
-  "adminTrackOk": "Sending location",
-  "adminTrackGpsOff": "GPS off",
-  "adminTrackPermission": "Location permission denied",
-  "adminTrackLost": "No signal",
-  "adminTrackBattery": "Battery saving blocks tracking",
-  "adminTrackOldApp": "Old app version",
-  "adminSince": "since {time}",
-  "@adminSince": {"placeholders": {"time": {"type": "String"}}},
-  "adminLastSignal": "last signal {time}",
-  "@adminLastSignal": {"placeholders": {"time": {"type": "String"}}},
-  "adminLocationsTitle": "Last locations",
-  "adminLiveMapEmpty": "No positions yet today.",
-  "adminMapLabel": "Map of {count} staff positions",
-  "@adminMapLabel": {"placeholders": {"count": {"type": "String"}}},
-  "adminFresh": "Live",
-  "adminStale": "Old",
-  "adminLost": "Lost",
-  "adminBattery": "battery {pct}",
-  "@adminBattery": {"placeholders": {"pct": {"type": "String"}}},
-  "adminMock": "Fake GPS",
-  "adminApprox": "approximate",
-  "adminFromAttendance": "from attendance",
-  "adminTodayWork": "{visits} visits · {amount}",
-  "@adminTodayWork": {"placeholders": {"visits": {"type": "String"}, "amount": {"type": "String"}}},
-  "adminPrevDay": "Previous day",
-  "adminNextDay": "Next day",
-  "adminTodayDate": "Today, {date}",
-  "@adminTodayDate": {"placeholders": {"date": {"type": "String"}}},
-  "adminBoardEmpty": "No attendance on this date.",
-  "adminGroupNotStarted": "Not started",
-  "adminGroupOff": "Weekly off / holiday",
-  "adminGroupDone": "Day finished",
-  "adminFirstIn": "in {time}",
-  "@adminFirstIn": {"placeholders": {"time": {"type": "String"}}},
-  "adminLastOut": "out {time}",
-  "@adminLastOut": {"placeholders": {"time": {"type": "String"}}},
-  "adminLateBy": "late {duration}",
-  "@adminLateBy": {"placeholders": {"duration": {"type": "String"}}},
-  "adminDayStatus": "Status",
-  "adminFirstInLabel": "Work in",
-  "adminLastOutLabel": "Work out",
-  "adminDutyTime": "On duty",
-  "adminBreakTime": "Break",
-  "adminOvertime": "Overtime",
-  "adminOverrideTitle": "Change this day",
-  "adminOverrideHint": "Choose the day's status and write why. The punches and photos stay as they are; the staff member is told.",
-  "adminOverrideReason": "Reason (at least 5 letters)",
-  "adminOverrideReasonError": "Write a reason of at least 5 letters.",
-  "adminOverrideRemove": "Remove the change",
-  "adminOverrideSave": "Save change",
-  "adminOverrideConfirmTitle": "Change {name}'s day, {date}?",
-  "@adminOverrideConfirmTitle": {"placeholders": {"name": {"type": "String"}, "date": {"type": "String"}}},
-  "adminOverrideConfirmBody": "New status: {status}\nReason: {reason}\nIt is saved on the server at once and the staff member is told.",
-  "@adminOverrideConfirmBody": {"placeholders": {"status": {"type": "String"}, "reason": {"type": "String"}}},
-  "adminOverrideSaved": "Day changed.",
-  "adminOverrideRemoved": "Change removed. The day follows its punches again.",
-  "adminOverrideHistory": "Changes",
-  "adminRuleFutureDate": "A day after today cannot be changed.",
-  "adminRuleOwnDay": "You cannot change your own attendance.",
-  "adminInboxTitle": "Needs attention",
-  "adminInboxHint": "Conflicts, tracking and other problems",
-  "adminInboxEmpty": "Nothing needs attention.",
   "adminInboxResolve": "Mark handled",
-  "adminInboxResolved": "Marked handled.",
-  "adminCollectionsTitle": "Collections",
-  "adminCashHint": "Cash with each staff member and deposits",
-  "adminPromisesTitle": "Promises",
-  "adminPromisesHint": "Due today and broken without follow-up",
-  "adminLookupTitle": "Find",
-  "adminLookupHint": "Customer, staff, phone or code",
-  "adminLookupHelp": "Type at least 2 letters and search.",
-  "adminApprovalsTitle": "Approvals",
-  "adminApprovalsHint": "Leave, pins, tags and new phones",
-  "adminStaffTitle": "Staff",
-  "adminStaffHint": "Everyone in your area, with their phone",
-  "adminTargetsTitle": "Targets",
-  "adminTargetsHint": "Today's daily target of each staff member",
-  "adminFilterToday": "Today",
-  "adminNothingHere": "Nothing to show.",
-  "adminNothingWaiting": "Nothing waiting.",
-  "adminRowsTotal": "{count} · {amount}",
-  "@adminRowsTotal": {"placeholders": {"count": {"type": "String"}, "amount": {"type": "String"}}},
-  "adminStatusConflict": "Conflict",
-  "adminStatusVoided": "Voided",
-  "adminStatusRefunded": "Refunded",
-  "adminMethodCash": "Cash",
-  "adminMethodBank": "Bank",
-  "adminReceiptNo": "Receipt",
-  "adminCollector": "Collected by",
-  "adminMethod": "Method",
-  "adminRecordedAt": "Recorded",
-  "adminVoidTitle": "Void this collection",
-  "adminVoidConfirm": "Void",
-  "adminVoidDone": "Collection voided.",
-  "adminMoneyLine": "{amount} from {customer}",
-  "@adminMoneyLine": {"placeholders": {"amount": {"type": "String"}, "customer": {"type": "String"}}},
-  "adminReceiptLine": "Receipt {receipt} · {collector}",
-  "@adminReceiptLine": {"placeholders": {"receipt": {"type": "String"}, "collector": {"type": "String"}}},
-  "adminResolveAdvance": "Post as advance",
-  "adminResolveRefund": "Refund to the customer",
-  "adminResolveDone": "Decision saved.",
-  "adminCashLimit": "limit {amount}",
-  "@adminCashLimit": {"placeholders": {"amount": {"type": "String"}}},
-  "adminDepositsTitle": "Latest deposits",
-  "adminNonCash": "non-cash {amount}",
-  "@adminNonCash": {"placeholders": {"amount": {"type": "String"}}},
-  "adminBrokenNoFollowUp": "Broken, not followed up",
-  "adminPaidTowards": "paid {amount}",
-  "@adminPaidTowards": {"placeholders": {"amount": {"type": "String"}}},
-  "adminAttempt": "attempt {n}",
-  "@adminAttempt": {"placeholders": {"n": {"type": "String"}}},
-  "adminApprove": "Approve",
-  "adminApproved": "Approved.",
-  "adminRejected": "Rejected.",
-  "adminLeaveTitle": "Leave requests",
-  "adminLeaveDates": "{from} – {to} ({days} days)",
-  "@adminLeaveDates": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}, "days": {"type": "String"}}},
-  "adminLeaveCasual": "Casual",
-  "adminLeaveSick": "Sick",
-  "adminLeaveOther": "Other",
-  "adminPinDistance": "picked {distance} away",
-  "@adminPinDistance": {"placeholders": {"distance": {"type": "String"}}},
-  "adminPinFirst": "first pin",
-  "adminTagsTitle": "Customer tags",
-  "adminTagCleared": "Balance cleared — remove the tag?",
-  "adminTagAsked": "tagged by {name}",
-  "@adminTagAsked": {"placeholders": {"name": {"type": "String"}}},
-  "adminOutstanding": "owes {amount}",
-  "@adminOutstanding": {"placeholders": {"amount": {"type": "String"}}},
-  "adminDevicesTitle": "Phones",
-  "adminDeviceReinstall": "likely a reinstall",
-  "adminDeviceUnsafe": "rooted or emulator",
-  "adminDeviceApproveNote": "An older phone of this person may be signed out.",
-  "adminDevicePending": "Waiting for approval",
-  "adminDeviceUnbound": "Unbound",
-  "adminStaffFilterHint": "Filter by name, phone or code",
-  "adminInactive": "inactive",
-  "adminActive": "Active",
-  "adminRole": "Role",
-  "adminRoleSuperAdmin": "Super admin",
-  "adminRoleAreaManager": "Area manager",
-  "adminRoleBranchManager": "Branch manager",
-  "adminRoleFieldStaff": "Field staff",
-  "adminRoleViewer": "Viewer",
-  "adminEmployeeCode": "Employee code",
-  "adminPhone": "Phone",
-  "adminCashLimitLabel": "Cash limit",
-  "adminLastLogin": "Last login",
-  "adminPhoneHealth": "Their phone",
-  "adminAppVersion": "App version",
-  "adminLastSync": "Last sync",
-  "adminWaitingOnPhone": "Waiting on the phone",
-  "adminWaitingCounts": "{items} items · {photos} photos",
-  "@adminWaitingCounts": {"placeholders": {"items": {"type": "String"}, "photos": {"type": "String"}}},
-  "adminPhotosFailed": "Photos failed",
-  "adminOn": "On",
-  "adminLocationPermission": "Location permission",
-  "adminTargetsNote": "The app's daily targets for today; working days only.",
-  "adminDayOff": "Day off",
-  "adminVisitsTarget": "{visits} visits",
-  "@adminVisitsTarget": {"placeholders": {"visits": {"type": "String"}}},
-  "adminTargetPersonal": "personal",
-  "adminTargetBranch": "branch default",
-  "adminRuleAlreadyDecided": "Someone already decided this.",
-  "adminRuleOwnLeave": "You cannot decide your own leave.",
-  "adminRuleRefused": "The server refused: {reason}",
-  "@adminRuleRefused": {"placeholders": {"reason": {"type": "String"}}},
-  "adminSectionOffice": "Office",
-  "adminPrevMonth": "Previous month",
-  "adminNextMonth": "Next month",
-  "adminNoticesTitle": "Notices",
-  "adminNoticesHint": "Send a notice and see who read it",
-  "adminNoticeNew": "New notice",
-  "adminNoticeRead": "{read} of {total} read",
-  "@adminNoticeRead": {"placeholders": {"read": {"type": "String"}, "total": {"type": "String"}}},
-  "adminNoticeReadAt": "read {time}",
-  "@adminNoticeReadAt": {"placeholders": {"time": {"type": "String"}}},
-  "adminNoticeNotRead": "not read yet",
-  "adminNoticeTitleBn": "Title (Bangla)",
-  "adminNoticeBodyBn": "Message (Bangla)",
-  "adminNoticeTitleEn": "Title (English, optional)",
-  "adminNoticeBodyEn": "Message (English, optional)",
-  "adminNoticeRequired": "Required",
-  "adminNoticeAck": "Ask everyone to confirm they read it",
-  "adminNoticeEveryone": "It goes to everyone in your area.",
-  "adminNoticeSend": "Send",
-  "adminNoticeSendTitle": "Send this notice?",
-  "adminNoticeSent": "Notice sent.",
-  "adminAuditTitle": "Audit log",
-  "adminAuditHint": "Who changed what, day by day",
-  "adminSaved": "Saved.",
-  "adminSettingsTitle": "Settings",
-  "adminSettingsHint": "Duty hours, rules and limits (view)",
-  "adminSettingsReadOnly": "Read only here. Change settings in admin-web, where each has its own form.",
-  "adminPhonesSync": "Phones",
-  "adminPendingItems": "{count} waiting",
-  "@adminPendingItems": {"placeholders": {"count": {"type": "String"}}},
-  "adminAccountTitle": "Account",
-  "adminResetPassword": "Reset password",
-  "adminResetNote": "A temporary password is made; they must change it at the next login.",
-  "adminTempPassword": "Temporary password",
-  "adminCopy": "Copy",
-  "adminDeactivate": "Deactivate",
-  "adminDeactivateNote": "They are signed out and cannot log in. Their saved work stays.",
-  "adminActivate": "Activate",
-  "adminUnbind": "Unbind phone",
-  "adminUnbindNote": "The phone is signed out; it needs approval to be used again.",
-  "adminSectionToday": "Today",
-  "adminSectionMoney": "Money",
-  "adminSectionTechnical": "Office · technical",
-  "adminNoInternet": "No internet",
-  "adminNoInternetBanner": "No internet. Admin screens show the last loaded data until the phone is online again.",
-  "adminServerTitle": "Server problem",
-  "adminAsOfUpdating": "As of {time} · updating…",
-  "@adminAsOfUpdating": {"placeholders": {"time": {"type": "String"}}},
-  "adminAsOfUpdatingProgress": "As of {time} · updating {done}/{total} · {pct}",
-  "@adminAsOfUpdatingProgress": {"placeholders": {"time": {"type": "String"}, "done": {"type": "String"}, "total": {"type": "String"}, "pct": {"type": "String"}}},
-  "adminLoadingProgress": "Loading {done}/{total} · {pct}",
-  "@adminLoadingProgress": {"placeholders": {"done": {"type": "String"}, "total": {"type": "String"}, "pct": {"type": "String"}}},
-  "adminPinReviewTitle": "Pin correction",
-  "adminPinCurrent": "Current pin",
-  "adminPinProposed": "Proposed",
-  "adminPinMove": "Moves {distance}",
-  "@adminPinMove": {"placeholders": {"distance": {"type": "String"}}},
-  "adminPinMoveLabel": "Pin moves",
-  "adminPinAccuracy": "accuracy ±{distance}",
-  "@adminPinAccuracy": {"placeholders": {"distance": {"type": "String"}}},
-  "adminPinAccuracyLabel": "GPS accuracy",
-  "adminPinPhoneAway": "Phone was away",
-  "adminPinMethodGps": "GPS at the door",
-  "adminPinMethodMap": "Picked on the map",
-  "adminPinHasPhoto": "photo",
-  "adminPinPhoto": "Photo",
-  "adminPinPhotoFailed": "The photo could not be loaded.",
-  "adminPinMockWarn": "The phone reported a fake location when this pin was picked. Check before approving.",
-  "adminPinAutoApplied": "Already applied: the customer had no pin.",
-  "adminPinOpenCustomer": "Open customer",
-  "adminPinNoPoint": "No position was sent with this correction.",
-  "adminPinBy": "Proposed by",
-  "adminPinDecided": "This correction has been decided.",
-  "adminLiveAutoRefresh": "Updates every minute while this screen is open.",
-  "adminLiveShowAll": "Show everyone",
-  "adminLiveCluster": "{count} staff here — tap to zoom in",
-  "@adminLiveCluster": {"placeholders": {"count": {"type": "String"}}},
-  "adminLastSeen": "seen {time}",
-  "@adminLastSeen": {"placeholders": {"time": {"type": "String"}}},
-  "adminBatteryLabel": "Battery",
-  "adminLiveMockWarn": "This phone reports a fake location.",
-  "adminCall": "Call",
-  "adminRouteToday": "Today's route",
-  "adminRouteEmpty": "No route on this day.",
-  "adminRouteStops": "Stops",
-  "adminRouteStopUnknown": "No customer nearby",
-  "adminRouteFromPin": "{distance} from the pin",
-  "@adminRouteFromPin": {"placeholders": {"distance": {"type": "String"}}},
-  "adminRouteVisited": "visit recorded",
-  "adminMonthTitle": "Attendance by month",
-  "adminWdSat": "Sat",
-  "adminWdSun": "Sun",
-  "adminWdMon": "Mon",
-  "adminWdTue": "Tue",
-  "adminWdWed": "Wed",
-  "adminWdThu": "Thu",
-  "adminWdFri": "Fri",
-  "adminCalPresent": "Present",
-  "adminCalLate": "Late",
-  "adminCalHalfDay": "Half day",
-  "adminCalAbsent": "Absent",
-  "adminCalLeave": "Leave",
-  "adminCalOff": "Off / holiday",
-  "adminCalOpen": "Today, still open",
-  "adminCalNoRecord": "No record",
-  "adminCalOverridden": "Changed by admin",
-  "adminCalDay": "{date}: {status}",
-  "@adminCalDay": {"placeholders": {"date": {"type": "String"}, "status": {"type": "String"}}},
-  "adminCalTapHint": "Tap a day to see it or change it.",
-  "adminMonthLog": "Admin changes this month",
-  "adminMonthLogEmpty": "No admin changes this month.",
-  "adminMonthLogLine": "{date}: {from} → {to}",
-  "@adminMonthLogLine": {"placeholders": {"date": {"type": "String"}, "from": {"type": "String"}, "to": {"type": "String"}}},
-  "adminOverrideMissing": "You can see this day, but changing it needs the \"attendance.override\" permission. Ask the owner to add it to your role on admin-web.",
-  "adminOverrideAnyDay": "Any earlier day can be changed with the arrows above; a later day cannot.",
   "attOverrideSentence": "Your attendance on {date} was marked \"{status}\" by {admin}: {reason}",
   "@attOverrideSentence": {"placeholders": {"date": {"type": "String"}, "status": {"type": "String"}, "admin": {"type": "String"}, "reason": {"type": "String"}}},
   "attOverrideAnAdmin": "an admin",
-  "adminOverrideAsRecorded": "As recorded",
-  "actionClear": "Clear",
-  "adminYes": "Yes",
-  "adminNo": "No",
-  "adminReasonLabel": "Reason",
-  "adminSettingsSearch": "Search settings",
-  "adminSettingsChangedOnly": "Changed from default only",
-  "adminSettingDefault": "Default",
-  "adminSettingGlobal": "All branches",
-  "adminSettingBranch": "This branch",
-  "adminSettingDeprecated": "Not used any more",
-  "adminSettingDeprecatedNote": "The server no longer reads this setting; it is kept for older apps.",
-  "adminSettingBetween": "{min} to {max}",
-  "@adminSettingBetween": {"placeholders": {"min": {"type": "String"}, "max": {"type": "String"}}},
-  "adminSettingAtLeast": "At least {min}",
-  "@adminSettingAtLeast": {"placeholders": {"min": {"type": "String"}}},
-  "adminSettingAtMost": "At most {max}",
-  "@adminSettingAtMost": {"placeholders": {"max": {"type": "String"}}},
-  "adminSettingNow": "Now",
-  "adminSettingFrom": "Set for",
-  "adminSettingDefaultValue": "Default value",
-  "adminSettingAllowed": "Allowed",
-  "adminSettingOptions": "Options",
-  "adminSettingPerBranch": "Can differ by branch",
-  "adminSettingUpdated": "Last changed",
-  "adminAuditAll": "All",
-  "adminAuditWhoTarget": "{actor} → {target}",
-  "@adminAuditWhoTarget": {"placeholders": {"actor": {"type": "String"}, "target": {"type": "String"}}},
-  "adminAuditBy": "By",
-  "adminAuditAbout": "About",
-  "adminAuditWhen": "When",
-  "adminAuditChanges": "What changed",
-  "adminAuditDiffLine": "{field}: {before} to {after}",
-  "@adminAuditDiffLine": {"placeholders": {"field": {"type": "String"}, "before": {"type": "String"}, "after": {"type": "String"}}},
   "bootstrapFailedOffline": "No internet connection. Connect and try again; it continues from what is already downloaded.",
   "bootstrapFailedSlow": "The server is answering slowly. Try again; it continues from where it stopped.",
   "bootstrapFailedServer": "The server had a problem. Try again in a moment.",
@@ -3228,46 +2110,6 @@
   "@snapshotRunning": {"placeholders": {"count": {"type": "String"}}},
   "snapshotStopped": "Download paused · {count} so far",
   "@snapshotStopped": {"placeholders": {"count": {"type": "String"}}},
-  "adminInboxOpen": "Open",
-  "adminInboxSnoozed": "Snoozed",
-  "adminInboxNoneSnoozed": "Nothing is snoozed.",
-  "adminInboxDue": "{amount} due {date}",
-  "@adminInboxDue": {"placeholders": {"amount": {"type": "String"}, "date": {"type": "String"}}},
-  "adminBrokeTimes": "broke {n} times",
-  "@adminBrokeTimes": {"placeholders": {"n": {"type": "String"}}},
-  "adminSeverity": "Priority",
-  "adminSeverityCritical": "Critical",
-  "adminSeverityHigh": "High",
-  "adminSeverityMedium": "Medium",
-  "adminSeverityLow": "Low",
-  "adminCustomer": "Customer",
-  "adminPromisedAmount": "Promised",
-  "adminPromisedDate": "Promised for",
-  "adminBreakCount": "Broken promises",
-  "adminRaisedAt": "Raised",
-  "adminOpenCustomer": "Open customer",
-  "adminOpenStaff": "Open staff",
-  "adminOpenItem": "Open",
-  "adminSnooze": "Snooze",
-  "adminSnoozeHour": "1 hour",
-  "adminSnoozeTomorrow": "Tomorrow 9 AM",
-  "adminSnoozeThreeDays": "3 days",
-  "adminInboxSnoozedUntil": "Snoozed until {time}.",
-  "@adminInboxSnoozedUntil": {"placeholders": {"time": {"type": "String"}}},
-  "adminPromisesToday": "Today",
-  "adminPromisesByCustomer": "By customer",
-  "adminBrokenPeriod": "Broken promises, {from} – {to}",
-  "@adminBrokenPeriod": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
-  "adminBrokenTotals": "{customers} customers · {broken} broken · {partial} partly kept",
-  "@adminBrokenTotals": {"placeholders": {"customers": {"type": "String"}, "broken": {"type": "String"}, "partial": {"type": "String"}}},
-  "adminBrokenNotBalance": "Amounts are what the promises said, not a balance.",
-  "adminBrokenCounts": "{broken} broken, {partial} partly",
-  "@adminBrokenCounts": {"placeholders": {"broken": {"type": "String"}, "partial": {"type": "String"}}},
-  "adminBrokenAllTime": "{n} in all",
-  "@adminBrokenAllTime": {"placeholders": {"n": {"type": "String"}}},
-  "adminLastPromise": "last {date}",
-  "@adminLastPromise": {"placeholders": {"date": {"type": "String"}}},
-  "adminBrokenTruncated": "Only the 500 largest are shown.",
   "promiseByMe": "Me",
   "detailInvoiceNo": "Loan {no}",
   "@detailInvoiceNo": {"placeholders": {"no": {"type": "String"}}},
@@ -3283,73 +2125,8 @@
   "promiseRegisteredBy": "recorded by {name}",
   "@promiseRegisteredBy": {"placeholders": {"name": {"type": "String"}}},
   "promisePendingInErp": "waiting to be posted",
-  "adminTargetsDaily": "Daily (field)",
-  "adminPaceAhead": "Ahead",
-  "adminPaceOn": "On pace",
-  "adminPaceBehind": "Behind",
-  "adminPaceNoTarget": "No target",
-  "adminTargetProgress": "{done} of {target} · {pct}",
-  "@adminTargetProgress": {"placeholders": {"done": {"type": "String"}, "target": {"type": "String"}, "pct": {"type": "String"}}},
-  "adminTargetNone": "{done}, no target set",
-  "@adminTargetNone": {"placeholders": {"done": {"type": "String"}}},
-  "adminTargetsExpected": "By today about {pct}% of the month is gone (the line on each bar).",
-  "@adminTargetsExpected": {"placeholders": {"pct": {"type": "String"}}},
-  "adminTargetEdit": "Set target",
-  "adminTargetNotes": "Note (optional)",
-  "adminTargetAmountError": "Enter at least one amount in taka.",
-  "adminTargetSetTitle": "Set this target?",
-  "adminTargetRemoveTitle": "Remove this target?",
-  "adminTargetRemove": "Remove target",
-  "adminTargetRemoved": "Target removed.",
-  "adminFieldMonthToDate": "Field, month to date",
   "attOverrideStatusErp": "Corrected by the office: {status}",
   "@attOverrideStatusErp": {"placeholders": {"status": {"type": "String"}}},
-  "adminStatsTitle": "Work and ranking",
-  "adminStatsDay": "Day",
-  "adminStatsMonth": "Month",
-  "adminStatsNone": "No work recorded for this person in this period.",
-  "adminStatsPlace": "{what}: {place} of {count}",
-  "@adminStatsPlace": {"placeholders": {"what": {"type": "String"}, "place": {"type": "String"}, "count": {"type": "String"}}},
-  "adminStatsVisits": "Visits",
-  "adminStatsVisitsCount": "Visits",
-  "adminStatsUnique": "Customers visited",
-  "adminStatsCowork": "Joint visits",
-  "adminStatsDistance": "Distance",
-  "adminStatsKm": "{km} km",
-  "@adminStatsKm": {"placeholders": {"km": {"type": "String"}}},
-  "adminStatsCollections": "Collections",
-  "adminStatsCollected": "Collected ({count})",
-  "@adminStatsCollected": {"placeholders": {"count": {"type": "String"}}},
-  "adminStatsPromises": "Promises",
-  "adminStatsMade": "Made",
-  "adminStatsKept": "Kept",
-  "adminStatsBroken": "Broken",
-  "adminStatsPartial": "Partly kept",
-  "adminStatsRepeat": "Promised again and again: {count} customers",
-  "@adminStatsRepeat": {"placeholders": {"count": {"type": "String"}}},
-  "adminStatsRepeatLine": "{count} promises · {broken} broken",
-  "@adminStatsRepeatLine": {"placeholders": {"count": {"type": "String"}, "broken": {"type": "String"}}},
-  "adminStatsRepeatTitle": "Promised again and again",
-  "adminStatsSeeAll": "See all",
-  "adminStatsFieldWork": "Field work",
-  "adminStatsPins": "Pins",
-  "adminStatsPinsLine": "{approved} approved · {rejected} rejected · {pending} waiting · {set} set directly",
-  "@adminStatsPinsLine": {"placeholders": {"approved": {"type": "String"}, "rejected": {"type": "String"}, "pending": {"type": "String"}, "set": {"type": "String"}}},
-  "adminStatsPlaces": "Places created",
-  "adminStatsPhones": "Phone numbers",
-  "adminStatsPhonesLine": "{added} added · {removed} removed",
-  "@adminStatsPhonesLine": {"placeholders": {"added": {"type": "String"}, "removed": {"type": "String"}}},
-  "adminStatsTags": "Tag requests",
-  "adminStatsNotes": "Notes",
-  "adminStatsAttendance": "Attendance",
-  "adminStatsPresent": "Present days",
-  "adminStatsLate": "Late days",
-  "adminStatsRanking": "Ranking",
-  "adminStatsPinPending": "Waiting",
-  "adminStatsPinApproved": "Approved",
-  "adminStatsPinRejected": "Rejected",
-  "adminStatsPinAuto": "Applied automatically",
-  "adminStatsPinSet": "Set directly",
   "addrErpLabel": "Main",
   "addrErpLabelLong": "Main address",
   "addrSecondaryLabel": "Second address",
@@ -3368,10 +2145,6 @@
   "@addrReasonIs": {"placeholders": {"reason": {"type": "String"}}},
   "addrOfflineConflict": "Someone else added an address first, so yours was sent for approval. Nothing to retry.",
   "addrOfflineConflictShort": "Added offline while another address existed",
-  "addrAdd": "Add address",
-  "addrRequestEdit": "Ask to change",
-  "addrRequestRemove": "Ask to remove",
-  "addrEditDirect": "Edit",
   "addrRemoveDirect": "Remove",
   "addrHistory": "Address history",
   "addrReasonLabel": "Reason",
@@ -3413,11 +2186,7 @@
   "@addrDecidedBy": {"placeholders": {"who": {"type": "String"}}},
   "addrPrevious": "Before: {text}",
   "@addrPrevious": {"placeholders": {"text": {"type": "String"}}},
-  "adminAddressTitle": "Address requests",
-  "adminAddressNow": "Now: {text}",
-  "@adminAddressNow": {"placeholders": {"text": {"type": "String"}}},
   "syncEntityAddress": "Second address",
-  "addrDecidedNotice": "Your address request was decided",
   "payStateMaturedUnpaid": "Matured unpaid",
   "loansTitle": "Loans",
   "loanOutstanding": "Outstanding (as per server)",
@@ -3503,7 +2272,6 @@
   "khataArrearsHint": "How long each member is late, oldest first",
   "khataArrearsKicker": "{n} members · {amount} in total",
   "@khataArrearsKicker": {"placeholders": {"n": {"type": "String"}, "amount": {"type": "String"}}},
-  "khataBucketMatured": "Matured unpaid",
   "khataArrearsNone": "Nobody is in arrears",
   "khataArrearsNoneBody": "Everyone is paying on time.",
   "khataPlanner": "Instalment planner",

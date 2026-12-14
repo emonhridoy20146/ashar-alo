@@ -13,19 +13,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get appName => 'আশার আলো';
 
   @override
-  String get appTagline => 'মাঠের আদায় ও ভিজিট';
-
-  @override
   String get navToday => 'আজ';
 
   @override
   String get navCustomers => 'গ্রাহক';
-
-  @override
-  String get navMap => 'ম্যাপ';
-
-  @override
-  String get navMe => 'আমি';
 
   @override
   String get actionCollect => 'আদায়';
@@ -40,13 +31,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get actionNote => 'নোট';
 
   @override
-  String get actionCall => 'কল';
-
-  @override
   String get actionNavigate => 'পথ দেখুন';
-
-  @override
-  String get actionDetails => 'বিস্তারিত';
 
   @override
   String get actionSave => 'সংরক্ষণ';
@@ -70,21 +55,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get actionSyncNow => 'এখনই সিঙ্ক করুন';
 
   @override
-  String get actionAccept => 'গ্রহণ';
-
-  @override
-  String get actionReject => 'প্রত্যাখ্যান';
-
-  @override
-  String get actionUndo => 'পূর্বাবস্থা';
-
-  @override
-  String get actionChange => 'পরিবর্তন';
-
-  @override
-  String get actionSeeAll => 'সব দেখুন';
-
-  @override
   String get actionReceiptPdf => 'রসিদ পিডিএফ (প্রিন্ট বা সেভ)';
 
   @override
@@ -92,9 +62,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get actionNewPromise => 'নতুন প্রতিশ্রুতি';
-
-  @override
-  String get loginTitle => 'লগইন';
 
   @override
   String get loginSubtitle =>
@@ -279,9 +246,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get primerTitle => 'ফোনে এগুলোর অনুমতি দিন';
 
   @override
-  String get primerBody => 'মাঠে কাজ করতে অ্যাপের কয়েকটি অনুমতি লাগবে।';
-
-  @override
   String get primerLocation => 'লোকেশন';
 
   @override
@@ -316,18 +280,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get primerAllowed => 'দেওয়া হয়েছে';
 
   @override
-  String get primerLater => 'পরে';
-
-  @override
   String get bootstrapTitle => 'আপনার গ্রাহকদের তথ্য আনা হচ্ছে';
 
   @override
   String get bootstrapBody =>
       'অফলাইনে কাজ করার জন্য আপনার গ্রাহকদের তথ্য ডাউনলোড হচ্ছে।';
-
-  @override
-  String get bootstrapFailed =>
-      'ডাউনলোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।';
 
   @override
   String greetingMorning(String name) {
@@ -479,11 +436,6 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String todayHandoverBanner(String name) {
-    return '$name আপনাকে গ্রাহক হস্তান্তর করছেন';
-  }
-
-  @override
   String get todayPromisedSection => 'আজ প্রতিশ্রুতি';
 
   @override
@@ -566,9 +518,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get filterNotPaidThisMonth => 'এ মাসে দেয়নি';
-
-  @override
-  String get sortBy => 'সাজান';
 
   @override
   String get sortDistance => 'কাছের আগে';
@@ -671,12 +620,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get statusRejected => 'গৃহীত হয়নি';
 
   @override
-  String get statusDeleted => 'অফিস মুছে দিয়েছে';
-
-  @override
-  String get statusResolved => 'সমাধান হয়েছে';
-
-  @override
   String get statusVoided => 'বাতিল';
 
   @override
@@ -720,25 +663,10 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get detailSchedule => 'কিস্তির তালিকা';
-
-  @override
   String get detailTimeline => 'টাইমলাইন';
 
   @override
-  String get detailNotes => 'নোট';
-
-  @override
-  String get detailVisits => 'ভিজিট';
-
-  @override
-  String get detailPromises => 'প্রতিশ্রুতি';
-
-  @override
   String get detailGuarantor => 'জামিনদার';
-
-  @override
-  String get detailNoPin => 'এই গ্রাহকের ম্যাপ পিন নেই';
 
   @override
   String get detailBadSuggestion => 'সম্ভাব্য খারাপ গ্রাহক';
@@ -914,9 +842,6 @@ class AppLocalizationsBn extends AppLocalizations {
       'হাতে নগদ সীমার বেশি। আরও আদায়ের আগে নগদ জমা দিন।';
 
   @override
-  String get collectNoReceipts => 'রসিদ নম্বর শেষ। একবার ইন্টারনেটে যুক্ত হোন।';
-
-  @override
   String get collectOfflineReceipt =>
       'অফলাইন রসিদ নম্বর ব্যবহার হয়েছে। এটি যাচাই হবে।';
 
@@ -975,9 +900,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get visitRetake => 'আবার তুলুন';
 
   @override
-  String get visitPhotoAdded => 'ছবি যুক্ত হয়েছে';
-
-  @override
   String get visitCameraOnly => 'শুধু ক্যামেরা। গ্যালারি ব্যবহার করা যাবে না।';
 
   @override
@@ -1025,9 +947,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get noteHint => 'কী হলো লিখুন…';
 
   @override
-  String get noteCategory => 'ধরন';
-
-  @override
   String get noteCatGeneral => 'সাধারণ';
 
   @override
@@ -1043,43 +962,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get noteSaved => 'নোট সংরক্ষিত';
 
   @override
-  String get tagTitle => 'খারাপ গ্রাহক হিসেবে চিহ্নিত করুন';
-
-  @override
-  String get untagTitle => 'চিহ্ন সরান';
-
-  @override
   String get tagReason => 'কারণ';
 
   @override
-  String get tagReasonLongOverdue => 'দীর্ঘদিন বকেয়া';
-
-  @override
-  String get tagReasonAbsconded => 'পলাতক';
-
-  @override
-  String get tagReasonRefuses => 'দিতে অস্বীকার';
-
-  @override
-  String get tagReasonOther => 'অন্যান্য';
-
-  @override
-  String get tagReasonHint => 'ব্যাখ্যা লিখুন (কমপক্ষে ১০ অক্ষর)';
-
-  @override
-  String get tagSaved => 'চিহ্ন সংরক্ষিত · ম্যানেজার দেখবেন';
-
-  @override
-  String get meTitle => 'আমি';
-
-  @override
   String get meAttendance => 'হাজিরা';
-
-  @override
-  String get meCash => 'নগদ';
-
-  @override
-  String get meHandovers => 'হস্তান্তর';
 
   @override
   String get meSyncCentre => 'সিঙ্ক সেন্টার';
@@ -1101,44 +987,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String meLate(String minutes) {
-    return '$minutes দেরি';
-  }
-
-  @override
   String get cashOnHand => 'হাতে আছে';
-
-  @override
-  String cashLimit(String amount) {
-    return 'সীমা $amount';
-  }
-
-  @override
-  String get cashDeposit => 'সব জমা দিন';
-
-  @override
-  String get cashDepositTitle => 'হাতের সব জমা দিন';
-
-  @override
-  String get cashDepositTo => 'কোথায় জমা';
-
-  @override
-  String get cashDestCashier => 'ব্রাঞ্চ ক্যাশিয়ার';
-
-  @override
-  String get cashDestBank => 'ব্যাংক';
-
-  @override
-  String get cashDestManager => 'ম্যানেজার';
-
-  @override
-  String get cashReference => 'রেফারেন্স / স্লিপ নং';
-
-  @override
-  String get cashDeposits => 'জমা';
-
-  @override
-  String get cashNoDeposits => 'এখনো কোনো জমা নেই';
 
   @override
   String get cashTodayCash => 'আজ নগদ';
@@ -1230,9 +1079,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get syncEntityOther => 'অন্যান্য';
 
   @override
-  String get syncDetails => 'বিস্তারিত';
-
-  @override
   String get settingsTitle => 'সেটিংস';
 
   @override
@@ -1277,47 +1123,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get logoutConfirm => 'এই ফোনের সব তথ্য মুছে যাবে।';
 
   @override
-  String get handoverTitle => 'হস্তান্তর';
-
-  @override
-  String handoverFrom(String name) {
-    return '$name-এর কাছ থেকে';
-  }
-
-  @override
-  String get handoverCustomers => 'গ্রাহক';
-
-  @override
-  String get handoverOutstanding => 'বকেয়া';
-
-  @override
-  String get handoverOverdue => 'বকেয়াদার';
-
-  @override
-  String get handoverOpenPromises => 'চলমান প্রতিশ্রুতি';
-
-  @override
-  String handoverExpires(String time) {
-    return '$time-এর মধ্যে জানান';
-  }
-
-  @override
-  String get handoverNeedsInternet => 'গ্রহণ বা প্রত্যাখ্যানে ইন্টারনেট লাগবে';
-
-  @override
-  String get handoverAccepted => 'হস্তান্তর গ্রহণ করা হয়েছে';
-
-  @override
-  String get handoverRejected => 'হস্তান্তর প্রত্যাখ্যান করা হয়েছে';
-
-  @override
-  String get handoverNone => 'কোনো হস্তান্তর নেই';
-
-  @override
   String get workInTitle => 'দিন শুরু করুন';
-
-  @override
-  String get workInBody => 'এখন থেকে কাজ শেষ পর্যন্ত আপনার লোকেশন রেকর্ড হবে।';
 
   @override
   String get workOutTitle => 'দিনের শেষ';
@@ -1337,12 +1143,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get workOutMobile => 'মোবাইল';
 
   @override
-  String get workOutVisits => 'ভিজিট';
-
-  @override
-  String get workOutPromises => 'নতুন প্রতিশ্রুতি';
-
-  @override
   String get attHubTitle => 'উপস্থিতি';
 
   @override
@@ -1350,11 +1150,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get attHubWorkTime => 'কাজের সময়';
-
-  @override
-  String attHubLateWarning(String minutes) {
-    return '$minutes দেরি';
-  }
 
   @override
   String attHubOverBreak(String minutes) {
@@ -1414,62 +1209,19 @@ class AppLocalizationsBn extends AppLocalizations {
   String get errorGeneric => 'কিছু একটা ভুল হয়েছে';
 
   @override
-  String get errorNeedsInternet => 'ইন্টারনেট প্রয়োজন';
-
-  @override
-  String get offlineSaved => 'ইন্টারনেট নেই — ফোনে সংরক্ষিত';
-
-  @override
   String get demoBanner => 'ডেমো মোড · নমুনা তথ্য';
 
   @override
   String get required => 'আবশ্যক';
 
   @override
-  String get actionTag => 'ট্যাগ';
-
-  @override
-  String get actionUntag => 'ট্যাগ সরান';
-
-  @override
   String get tagSeverity => 'মাত্রা';
-
-  @override
-  String get tagSeverityWatch => 'নজরে রাখুন';
 
   @override
   String get tagSeverityBad => 'খারাপ';
 
   @override
   String get tagSeverityLegal => 'আইনি ব্যবস্থা';
-
-  @override
-  String get tagReasonBrokenPromise => 'বারবার কথা রাখেননি';
-
-  @override
-  String get tagReasonFraud => 'প্রতারণার সন্দেহ';
-
-  @override
-  String get tagReasonCleared => 'টাকা পরিশোধ করেছেন';
-
-  @override
-  String get tagReasonMistake => 'ভুল করে ট্যাগ হয়েছিল';
-
-  @override
-  String get tagReasonTooShort => 'কমপক্ষে ১০ অক্ষর লিখুন';
-
-  @override
-  String get untagSaved =>
-      'ট্যাগ সরানোর অনুরোধ পাঠানো হয়েছে · ম্যানেজার দেখবেন';
-
-  @override
-  String get tagPendingReview => 'ম্যানেজারের অনুমোদনের অপেক্ষায়';
-
-  @override
-  String get promiseCancel => 'প্রতিশ্রুতি বাতিল';
-
-  @override
-  String get promiseCancelled => 'প্রতিশ্রুতি বাতিল হয়েছে';
 
   @override
   String get promiseNote => 'নোট (ঐচ্ছিক)';
@@ -1512,29 +1264,6 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get handoverReasonHint => 'কেন ফেরত দিচ্ছেন? (কমপক্ষে ১০ অক্ষর)';
-
-  @override
-  String handoverReason(String reason) {
-    return 'কারণ: $reason';
-  }
-
-  @override
-  String get handoverStatusPending => 'আপনার উত্তরের অপেক্ষায়';
-
-  @override
-  String get handoverStatusAccepted => 'গ্রহণ করেছেন';
-
-  @override
-  String get handoverStatusRejected => 'ফেরত দিয়েছেন';
-
-  @override
-  String get handoverStatusOther => 'বন্ধ';
-
-  @override
-  String get handoverOpenConflicts => 'অমীমাংসিত সমস্যা';
-
-  @override
   String syncProblemRejected(String reason) {
     return 'গ্রহণ করা হয়নি: $reason';
   }
@@ -1545,20 +1274,12 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String syncWaitingSince(String count, String time) {
-    return '$countটি · $time থেকে';
-  }
-
-  @override
   String get syncMediaTitle => 'ছবি বাকি';
 
   @override
   String syncMediaCount(String count) {
     return '$countটি ছবি';
   }
-
-  @override
-  String get syncRetryAll => 'সমস্যাগুলো আবার চেষ্টা করুন';
 
   @override
   String get syncBlockedUpgrade => 'সিঙ্ক চালু রাখতে অ্যাপ আপডেট করুন';
@@ -1575,19 +1296,10 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String meBranch(String branch) {
-    return '$branch শাখা';
-  }
-
-  @override
   String get logoutButton => 'সাইন আউট ও তথ্য মুছুন';
 
   @override
   String get mapNoPins => 'ম্যাপে কোনো গ্রাহকের পিন নেই';
-
-  @override
-  String get mapTilesOffline =>
-      'ম্যাপের জন্য ইন্টারনেট দরকার · পিন দেখা যাচ্ছে';
 
   @override
   String get mapMyLocation => 'আমার অবস্থান';
@@ -1596,15 +1308,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String mapPinsCount(String count) {
     return 'ম্যাপে $count জন';
   }
-
-  @override
-  String get mapAttribution => 'ম্যাপ তথ্য © OpenStreetMap';
-
-  @override
-  String get todayNotifications => 'নোটিফিকেশন';
-
-  @override
-  String get todayProgressTitle => 'আজকের অগ্রগতি';
 
   @override
   String get todayNoTarget => 'লক্ষ্য ঠিক করা নেই';
@@ -2022,167 +1725,14 @@ class AppLocalizationsBn extends AppLocalizations {
   String get mapListNoFix => 'এখনো GPS পাওয়া যায়নি · পেলে দূরত্ব দেখাবে';
 
   @override
-  String get coworkTitle => 'কো-ওয়ার্ক';
-
-  @override
   String coworkInviteFrom(String name) {
     return '$name আজ আপনার সাথে একসাথে কাজ করতে চান';
-  }
-
-  @override
-  String coworkWith(String names) {
-    return 'সাথে: $names';
-  }
-
-  @override
-  String get coworkActiveTitle => 'আজ একসাথে কাজ';
-
-  @override
-  String coworkYou(String name) {
-    return '$name (আপনি)';
-  }
-
-  @override
-  String get coworkWaiting => 'উত্তরের অপেক্ষায়';
-
-  @override
-  String get coworkNoPartnerYet =>
-      'কেউ রাজি হলে তবেই ভিজিট কো-ওয়ার্ক হিসেবে গণ্য হবে';
-
-  @override
-  String coworkVisitsToday(String n) {
-    return 'কো-ওয়ার্ক ভিজিট $n';
-  }
-
-  @override
-  String get coworkAdd => 'আরও ডাকুন';
-
-  @override
-  String get coworkLeave => 'গ্রুপ ছাড়ুন';
-
-  @override
-  String get coworkLeaveConfirm =>
-      'গ্রুপ ছাড়লে এরপরের ভিজিট আপনার একক ভিজিট হিসেবে গণ্য হবে। আগের কো-ওয়ার্ক ভিজিট আগের মতোই থাকবে।';
-
-  @override
-  String get coworkLeaveEndsConfirm =>
-      'গ্রুপে আপনারা মাত্র দুজন, তাই আপনি ছাড়লে গ্রুপ শেষ হয়ে যাবে। আগের কো-ওয়ার্ক ভিজিট আগের মতোই থাকবে।';
-
-  @override
-  String get coworkCancelRequest => 'অনুরোধ বাতিল';
-
-  @override
-  String get coworkCancelConfirm =>
-      'এখনো কেউ রাজি হয়নি। যাদের অনুরোধ করেছিলেন, সবার জন্য অনুরোধটি তুলে নেওয়া হবে।';
-
-  @override
-  String get coworkCancelled => 'অনুরোধ বাতিল হয়েছে';
-
-  @override
-  String get coworkStartTitle => 'সহকর্মীর সাথে কাজ করুন';
-
-  @override
-  String get coworkStartBody => 'একসাথে দেওয়া ভিজিট সবার হিসাবে যোগ হয়';
-
-  @override
-  String get coworkNeedsInternet => 'পাঠাতে ও উত্তর দিতে ইন্টারনেট লাগবে';
-
-  @override
-  String get coworkInviteSection => 'কাকে ডাকবেন?';
-
-  @override
-  String coworkSeatsLeft(String n) {
-    return 'আরও $n জনকে ডাকা যাবে';
-  }
-
-  @override
-  String get coworkFull => 'গ্রুপ পূর্ণ, আর কাউকে ডাকা যাবে না';
-
-  @override
-  String get coworkOnDuty => 'ডিউটিতে আছেন';
-
-  @override
-  String get coworkOffDuty => 'ডিউটিতে নেই';
-
-  @override
-  String get coworkInOtherGroup => 'অন্য গ্রুপে আছেন';
-
-  @override
-  String get coworkInThisGroup => 'এই গ্রুপে আছেন';
-
-  @override
-  String get coworkNoteHint => 'যেমন: কোন এলাকায় যাবেন';
-
-  @override
-  String coworkSend(String n) {
-    return 'অনুরোধ পাঠান ($n)';
-  }
-
-  @override
-  String get coworkSent => 'অনুরোধ পাঠানো হয়েছে';
-
-  @override
-  String get coworkJoined => 'গ্রুপে যোগ দিয়েছেন';
-
-  @override
-  String get coworkDeclined => 'অনুরোধ ফিরিয়ে দিয়েছেন';
-
-  @override
-  String get coworkLeft => 'গ্রুপ ছেড়েছেন';
-
-  @override
-  String get coworkOffline => 'ইন্টারনেট নেই। সংযোগ পেলে আবার চেষ্টা করুন।';
-
-  @override
-  String get coworkErrAlreadyIn =>
-      'আপনি আজ অন্য একটি গ্রুপে আছেন। আগে সেটি ছাড়ুন।';
-
-  @override
-  String get coworkErrEnded => 'এই গ্রুপ আর চালু নেই';
-
-  @override
-  String get coworkErrNotInvited => 'এই অনুরোধ আর চালু নেই';
-
-  @override
-  String get coworkErrTooMany => 'গ্রুপে সর্বোচ্চ সদস্য হয়ে গেছে';
-
-  @override
-  String get coworkErrInvitee => 'এই সহকর্মীকে ডাকা যাবে না';
-
-  @override
-  String get coworkNoColleagues => 'আপনার শাখায় ডাকার মতো কেউ নেই';
-
-  @override
-  String get coworkVisitToggle => 'কো-ওয়ার্ক ভিজিট';
-
-  @override
-  String coworkVisitWith(String names) {
-    return '$names-এর সাথে · সবার হিসাবে যোগ হবে';
-  }
-
-  @override
-  String get coworkVisitSingle => 'বন্ধ: শুধু আপনার একক ভিজিট';
-
-  @override
-  String get coworkBadge => 'কো-ওয়ার্ক';
-
-  @override
-  String timelineCoworkWith(String names) {
-    return 'সাথে $names';
-  }
-
-  @override
-  String timelineRecordedBy(String name) {
-    return 'লিখেছেন $name';
   }
 
   @override
   String todayVisitsJoint(String n) {
     return 'কো-ওয়ার্ক $n';
   }
-
-  @override
-  String get coworkAsked => 'ডাকা হয়েছে';
 
   @override
   String get todayTargetMet => 'লক্ষ্য পূরণ';
@@ -2445,21 +1995,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get perfCollected => 'এই মাসে আদায়';
 
   @override
-  String perfTargetToDate(String toDate, String month) {
-    return 'আজ পর্যন্ত লক্ষ্য $toDate · পুরো মাসে $month';
-  }
-
-  @override
   String get perfPendingErp => 'অফিসে অপেক্ষমাণ';
-
-  @override
-  String get perfVisitCredit => 'ভিজিট ক্রেডিট (আজ পর্যন্ত লক্ষ্যের তুলনায়)';
-
-  @override
-  String get perfSoloVisits => 'একক ভিজিট';
-
-  @override
-  String get perfCoWorkVisits => 'কো-ওয়ার্ক ভিজিট';
 
   @override
   String get perfPromisesKept => 'প্রতিশ্রুতি রক্ষা';
@@ -2479,77 +2015,13 @@ class AppLocalizationsBn extends AppLocalizations {
   String get reportNotAllowed => 'এই রিপোর্ট দেখার অনুমতি আপনার নেই।';
 
   @override
-  String perfOf(String a, String b) {
-    return '$a/$b';
-  }
-
-  @override
   String get perfPresentDays => 'উপস্থিত দিন';
 
   @override
   String get perfLateDays => 'দেরিতে আসা';
 
   @override
-  String perfRank(String rank, String of) {
-    return 'শাখায় আপনার অবস্থান $rank / $of';
-  }
-
-  @override
-  String get perfRankBy => 'আদায়ের হিসাবে · লিডারবোর্ড দেখুন';
-
-  @override
-  String get perfDaily => 'দিনভিত্তিক আদায়';
-
-  @override
-  String get perfLegendCollected => 'আদায়';
-
-  @override
-  String get perfLegendMet => 'লক্ষ্য পূরণ';
-
-  @override
-  String get perfLegendTarget => 'লক্ষ্য';
-
-  @override
-  String perfDailySemantics(String total) {
-    return 'এই মাসে দিনভিত্তিক আদায়ের চার্ট, মোট $total';
-  }
-
-  @override
   String get reportOffline => 'ইন্টারনেট লাগবে। সংযোগ পেলে আবার চেষ্টা করুন।';
-
-  @override
-  String get leaderboardTitle => 'লিডারবোর্ড';
-
-  @override
-  String get leaderboardHidden => 'লিডারবোর্ড এখন বন্ধ';
-
-  @override
-  String get leaderboardHiddenBody => 'অফিস চালু করলে এখানে দেখা যাবে';
-
-  @override
-  String get leaderToday => 'আজ';
-
-  @override
-  String get leaderMonth => 'এই মাস';
-
-  @override
-  String get leaderMetricCollected => 'আদায়';
-
-  @override
-  String get leaderMetricVisits => 'ভিজিট ক্রেডিট';
-
-  @override
-  String get leaderMetricPromises => 'প্রতিশ্রুতি রক্ষা';
-
-  @override
-  String get leaderMetricTarget => 'টার্গেট অর্জন';
-
-  @override
-  String get leaderNotRanked => 'র‍্যাঙ্কে নেই (উপস্থিতি কম)';
-
-  @override
-  String get leaderNotRankedMe =>
-      'এই সময়ে আপনার উপস্থিতি কম, তাই র‍্যাঙ্ক নেই';
 
   @override
   String get noticesTitle => 'নোটিশ';
@@ -3006,137 +2478,12 @@ class AppLocalizationsBn extends AppLocalizations {
   String get receiptNotOnPhone => 'এই রসিদ এই ফোনে নেই';
 
   @override
-  String get cashInHandOpen => 'কোন আদায়ের টাকা হাতে আছে';
-
-  @override
-  String get cashInHandTitle => 'হাতে থাকা নগদের হিসাব';
-
-  @override
-  String cashInHandPartOf(String amount) {
-    return 'মোট $amount-এর বাকি';
-  }
-
-  @override
-  String cashInHandPendingDeposits(String amount) {
-    return '$amount আগের জমায় দেওয়া হয়েছে';
-  }
-
-  @override
-  String get cashInHandUnsent =>
-      'এই ফোনের কিছু আদায় এখনো সার্ভারে যায়নি; সেগুলো হাতে নগদে ধরা আছে, নেটওয়ার্ক পেলে যাবে।';
-
-  @override
-  String get cashInHandEmpty => 'হাতে কোনো নগদ নেই।';
-
-  @override
-  String cashInHandMore(String n) {
-    return 'আরও $nটি পুরনো আদায় তালিকায় নেই; ওপরের মোটে ধরা আছে।';
-  }
-
-  @override
-  String get cashActionEdit => 'পরিবর্তন';
-
-  @override
-  String get cashActionDelete => 'মুছুন';
-
-  @override
-  String get cashEditTitle => 'এই আদায় পরিবর্তন করুন';
-
-  @override
-  String get cashEditAmount => 'টাকার পরিমাণ (৳)';
-
-  @override
-  String get cashEditNote => 'নোট';
-
-  @override
-  String get cashEditPayer => 'যিনি দিয়েছেন';
-
-  @override
-  String get cashEditSave => 'সংরক্ষণ';
-
-  @override
-  String get cashDeleteTitle => 'এই আদায় মুছবেন?';
-
-  @override
-  String cashDeleteBody(String amount, String customer) {
-    return '$customer-এর $amount আপনার হাতের নগদ থেকে বাদ যাবে। রসিদ নম্বর ব্যবহৃত থাকবে এবং লাইনটি ইতিহাসে মুছে ফেলা হিসেবে থাকবে।';
-  }
-
-  @override
-  String get cashDeleteReason => 'কারণ (ঐচ্ছিক)';
-
-  @override
-  String get cashDeleteConfirm => 'মুছুন';
-
-  @override
-  String get cashActionDone => 'হয়েছে';
-
-  @override
-  String get cashActionOffline =>
-      'ইন্টারনেট লাগবে। অনলাইনে এসে আবার চেষ্টা করুন।';
-
-  @override
-  String get cashActionCovered =>
-      'এই আদায় জমা হয়ে গেছে, তাই আর বদলানো বা মোছা যাবে না।';
-
-  @override
-  String get cashActionNotAllowed => 'আপনি এই আদায় পরিবর্তন করতে পারবেন না।';
-
-  @override
-  String get cashActionFailed => 'করা যায়নি। আবার চেষ্টা করুন।';
-
-  @override
   String collectionEditedWas(String amount) {
     return 'সম্পাদিত · আগে $amount';
   }
 
   @override
   String get collectionDeletedTag => 'মুছে ফেলা';
-
-  @override
-  String get cashInHandOffline =>
-      'ইন্টারনেট নেই — এই ফোনে রাখা হিসাব দেখানো হচ্ছে। জমা দিতে ইন্টারনেট লাগবে।';
-
-  @override
-  String get cashInHandServerFailed =>
-      'সার্ভারের তালিকা আনা যায়নি — এই ফোনে রাখা হিসাব দেখানো হচ্ছে।';
-
-  @override
-  String get boardTabCollection => 'আদায় বোর্ড';
-
-  @override
-  String get boardTabBranch => 'শাখার র‍্যাঙ্ক';
-
-  @override
-  String get boardAllTime => 'সর্বকালের';
-
-  @override
-  String boardMyRank(String rank, String of, String amount) {
-    return 'আপনি $rank / $of · যাচাই হওয়া আদায় $amount';
-  }
-
-  @override
-  String get boardNotRankedMe => 'এই সময়ে আপনার কোনো আদায় এখনো যাচাই হয়নি।';
-
-  @override
-  String boardCount(String n) {
-    return '$nটি আদায়';
-  }
-
-  @override
-  String get boardRoleManager => 'ম্যানেজার';
-
-  @override
-  String get boardRoleAdmin => 'অ্যাডমিন';
-
-  @override
-  String get boardRoleOffice => 'অফিস';
-
-  @override
-  String get boardEmpty => 'এই সময়ে কারও যাচাই হওয়া আদায় নেই।';
-
-  @override
-  String get boardCrown => 'প্রথম স্থান';
 
   @override
   String get alertsTitle => 'নোটিফিকেশন';
@@ -3154,23 +2501,10 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String alertNewTask(String title) {
-    return 'নতুন কাজ: $title';
-  }
-
-  @override
-  String alertCoworkInvite(String name) {
-    return '$name যৌথ কাজের অনুরোধ করেছেন';
-  }
-
-  @override
   String get alertNoticeUnread => 'অফিসের নোটিশ, এখনো পড়া হয়নি';
 
   @override
   String get alertNoticeMustRead => 'অফিসের নোটিশ: পড়ে নিশ্চিত করুন';
-
-  @override
-  String get alertHandoverWaiting => 'হ্যান্ডওভার আপনার উত্তরের অপেক্ষায়';
 
   @override
   String get filterAllBranches => 'সব শাখা';
@@ -3191,9 +2525,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get attTileDone => 'হাজিরা হয়েছে';
-
-  @override
-  String get perfWorkHistory => 'দিন অনুযায়ী কাজের ইতিহাস';
 
   @override
   String get workPosted => 'অফিসে জমা';
@@ -3235,11 +2566,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get workPin => 'ম্যাপ পিন পাঠানো হয়েছে';
-
-  @override
-  String workTaskDone(String title) {
-    return 'কাজ শেষ জানানো হয়েছে: $title';
-  }
 
   @override
   String get marksVisitToday => 'আজ ভিজিট হয়েছে';
@@ -3376,162 +2702,6 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get tasksTitle => 'আমার কাজ';
-
-  @override
-  String get taskTitle => 'কাজ';
-
-  @override
-  String get tasksEmpty => 'কোনো কাজ নেই';
-
-  @override
-  String get tasksEmptyBody => 'অফিস আপনাকে কাজ দিলে এখানে দেখা যাবে';
-
-  @override
-  String get tasksSectionActive => 'করতে হবে';
-
-  @override
-  String get tasksSectionWaiting => 'অফিসের যাচাইয়ের অপেক্ষায়';
-
-  @override
-  String get tasksSectionClosed => 'শেষ হয়েছে';
-
-  @override
-  String get taskStatusOpen => 'করতে হবে';
-
-  @override
-  String get taskStatusQueued => 'পাঠানো বাকি';
-
-  @override
-  String get taskStatusWaiting => 'অফিস দেখছে';
-
-  @override
-  String get taskStatusResolved => 'সম্পন্ন';
-
-  @override
-  String get taskStatusCancelled => 'বাতিল';
-
-  @override
-  String get taskStatusOverdue => 'সময় পেরিয়েছে';
-
-  @override
-  String get taskNew => 'নতুন';
-
-  @override
-  String taskDue(String date) {
-    return 'শেষ তারিখ $date';
-  }
-
-  @override
-  String get taskNoDue => 'শেষ তারিখ নেই';
-
-  @override
-  String taskFrom(String name) {
-    return 'পাঠিয়েছেন $name';
-  }
-
-  @override
-  String get taskNoteNone => 'কোনো নোট নেই';
-
-  @override
-  String get taskMarkDone => 'কাজ হয়েছে';
-
-  @override
-  String get taskDoneTitle => 'অফিসকে জানান কাজ হয়েছে';
-
-  @override
-  String get taskDoneBody => 'অফিস যাচাই করে তারপর কাজটি সম্পন্ন করবে।';
-
-  @override
-  String get taskDoneNoteHint => 'কী করেছেন? (ঐচ্ছিক)';
-
-  @override
-  String get taskDoneSend => 'অফিসকে পাঠান';
-
-  @override
-  String get taskDoneSent => 'সেভ হয়েছে, অফিস যাচাই করবে';
-
-  @override
-  String taskQueuedBanner(String time) {
-    return '$time এ ফোনে সেভ হয়েছে। নেটওয়ার্ক পেলে অফিসে যাবে।';
-  }
-
-  @override
-  String taskWaitingBanner(String time) {
-    return '$time এ পাঠানো হয়েছে। অফিস যাচাই করবে।';
-  }
-
-  @override
-  String taskResolvedBanner(String time) {
-    return 'অফিস $time এ সম্পন্ন করেছে';
-  }
-
-  @override
-  String get taskCancelledBanner => 'অফিস কাজটি বাতিল করেছে';
-
-  @override
-  String taskRejectedBanner(String reason) {
-    return 'অফিস ফেরত দিয়েছে: $reason';
-  }
-
-  @override
-  String get taskFailedBanner =>
-      'আপনার আগের অনুরোধ নেওয়া হয়নি। আবার পাঠাতে পারেন।';
-
-  @override
-  String get taskMyNote => 'আপনার নোট';
-
-  @override
-  String get taskOfficeNote => 'অফিসের নোট';
-
-  @override
-  String get taskDetails => 'বিবরণ';
-
-  @override
-  String get taskHistory => 'ইতিহাস';
-
-  @override
-  String get taskEventCreated => 'কাজ দেওয়া হয়েছে';
-
-  @override
-  String get taskEventEdited => 'পরিবর্তন করা হয়েছে';
-
-  @override
-  String get taskEventResolveRequested => 'কাজ হয়েছে জানানো হয়েছে';
-
-  @override
-  String get taskEventVerified => 'অফিস যাচাই করেছে';
-
-  @override
-  String get taskEventRejected => 'ফেরত দেওয়া হয়েছে';
-
-  @override
-  String get taskEventCancelled => 'বাতিল করা হয়েছে';
-
-  @override
-  String todayTasksOverdue(String n) {
-    return 'সময় পেরিয়ে যাওয়া কাজ: $nটি';
-  }
-
-  @override
-  String todayTasksNew(String n) {
-    return 'অফিস থেকে নতুন কাজ: $nটি';
-  }
-
-  @override
-  String todayTasksOpen(String n) {
-    return 'করতে হবে এমন কাজ: $nটি';
-  }
-
-  @override
-  String tasksOpenCount(String n) {
-    return '$nটি বাকি';
-  }
-
-  @override
-  String get tasksNothingOpen => 'কোনো কাজ বাকি নেই';
-
-  @override
   String get exitAppTitle => 'অ্যাপ বন্ধ করবেন?';
 
   @override
@@ -3576,20 +2746,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'আপনি এই অনুমতি ব্লক করেছেন। ফোনের সেটিংস থেকে অনুমতি দিন।';
 
   @override
-  String get locationGateTitle => 'লোকেশন চালু করুন';
-
-  @override
-  String get locationGateBody =>
-      'এই অ্যাপ ব্যবহার করতে লোকেশন চালু থাকতে হবে। কাজের সময় আপনার ম্যানেজারের দেখা দরকার আপনি কোথায়।';
-
-  @override
   String get locationGatePermission => 'লোকেশন অনুমতি দিন';
-
-  @override
-  String get locationGateService => 'GPS / লোকেশন চালু করুন';
-
-  @override
-  String get locationGateOpenSettings => 'লোকেশন সেটিংস খুলুন';
 
   @override
   String get locationGateRetry => 'আবার দেখুন';
@@ -3599,20 +2756,10 @@ class AppLocalizationsBn extends AppLocalizations {
       'হাজিরার জন্য লোকেশন আবশ্যক। GPS চালু করে আবার চেষ্টা করুন।';
 
   @override
-  String get locationGateBackground =>
-      'ট্র্যাকিং স্ক্রিন বন্ধ থাকলেও চলতে \"সবসময়\" লোকেশন অনুমতি দিন।';
-
-  @override
-  String get locationGateBackgroundSettings => 'অনুমতি সেটিংস খুলুন';
-
-  @override
   String get gpsStatusOn => 'GPS চালু আছে';
 
   @override
   String get gpsStatusOff => 'GPS বন্ধ আছে';
-
-  @override
-  String get gpsStatusMock => 'ভুয়া GPS শনাক্ত হয়েছে!';
 
   @override
   String get gpsTurnOn => 'GPS চালু করুন';
@@ -3622,112 +2769,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'ভুয়া/মক লোকেশন অনুমোদিত নয়। মক লোকেশন বন্ধ করে আবার চেষ্টা করুন।';
 
   @override
-  String get gpsRequiredForAttendance => 'হাজিরা দিতে GPS চালু থাকতে হবে।';
-
-  @override
-  String get gpsRequiredForBreak =>
-      'বিরতি শুরু বা শেষ করতে GPS চালু থাকতে হবে।';
-
-  @override
-  String get gpsRequiredForWorkOut => 'কাজ শেষ করতে GPS চালু থাকতে হবে।';
-
-  @override
   String get statusDeposited => 'জমা হয়েছে';
-
-  @override
-  String get statusDepositFailed => 'জমা হয়নি';
-
-  @override
-  String get cashDepositCash => 'নগদ (হাতে থাকা সব)';
-
-  @override
-  String get cashDepositNonCash => 'মোবাইল / ব্যাংক';
-
-  @override
-  String cashDepositNonCashCount(String count) {
-    return '$countটি আদায়';
-  }
-
-  @override
-  String cashDepositTotalCount(String count) {
-    return 'মোট $countটি আদায়';
-  }
-
-  @override
-  String get cashDepositNothing => 'জমা দেওয়ার মতো কিছু হাতে নেই।';
-
-  @override
-  String get cashDepositSubmit => 'জমা দিন';
-
-  @override
-  String get cashDepositConfirmTitle => 'জমা নিশ্চিত করুন';
-
-  @override
-  String get cashDepositChanged =>
-      'হাতে থাকা টাকা এইমাত্র বদলেছে। আবার দেখে জমা দিন।';
-
-  @override
-  String cashDepositLine(String count, String amount) {
-    return '$countটি আদায় · মোবাইল/ব্যাংক $amount';
-  }
-
-  @override
-  String get cashDepositWaitingLock =>
-      'একটি জমা এখনো পাঠানো বাকি, তাই এখন হাতের কোনো আদায় বদলানো বা মোছা যাবে না।';
-
-  @override
-  String get cashSlipTitle => 'ব্যাংক জমা স্লিপ';
-
-  @override
-  String get cashSlipNeeded =>
-      'ব্যাংকে জমার জন্য জমা স্লিপের ছবি লাগবে। শুধু ক্যামেরা দিয়ে।';
-
-  @override
-  String get cashSlipTake => 'স্লিপের ছবি তুলুন';
-
-  @override
-  String get cashSlipRetake => 'আবার তুলুন';
-
-  @override
-  String get cashSlipUploading => 'স্লিপের ছবি আপলোড হলেই জমা পাঠানো হবে।';
-
-  @override
-  String get cashInHandNonCashTitle => 'মোবাইল / ব্যাংক আদায় (জমার সাথে যাবে)';
-
-  @override
-  String get cashInHandNotSent => 'এখনো পাঠানো হয়নি; পাঠানোর পর বদলানো যাবে';
-
-  @override
-  String get depositFailedMustBeAll =>
-      'জমা হয়নি: সার্ভারে আপনার হাতে এই জমার চেয়ে বেশি নগদ আছে (মাঝে কিছু বদলেছে)। জমায় হাতের সব নগদ দিতে হয়।';
-
-  @override
-  String get depositFailedExceeds =>
-      'জমা হয়নি: সার্ভারে আপনার হাতে এই জমার চেয়ে কম নগদ আছে (কোনো আদায় বাদ গেছে বা বদলেছে)।';
-
-  @override
-  String get depositFailedNothing =>
-      'জমা হয়নি: জমা দেওয়ার মতো কিছু হাতে ছিল না।';
-
-  @override
-  String get depositFailedSlip =>
-      'জমা হয়নি: এই ব্যাংক জমার স্লিপের ছবি সার্ভারে পৌঁছায়নি। আবার জমা দিন ও স্লিপের ছবি তুলুন, অথবা শাখার ক্যাশিয়ার বা ম্যানেজারের কাছে জমা দিন।';
-
-  @override
-  String get depositFailedChanged =>
-      'জমা হয়নি: জমার সময় একটি আদায় বদলে গেছে বা বাতিল হয়েছে।';
-
-  @override
-  String depositFailedOther(String code) {
-    return 'জমা হয়নি ($code)।';
-  }
-
-  @override
-  String get depositFailedBack =>
-      'আদায়গুলো আবার আপনার হাতে আছে, বদলানোও যাবে। আবার জমা দিন।';
-
-  @override
-  String get depositAgain => 'আবার জমা দিন';
 
   @override
   String get collectWhichInvoice => 'কোন ঋণের টাকা';
@@ -3910,9 +2952,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get placeMoveReason => 'কেন? (ইচ্ছা হলে)';
 
   @override
-  String get placeMoveSent => 'অফিসে পাঠানো হয়েছে। অনুমোদন দিলে মার্কার সরবে।';
-
-  @override
   String get placeMoveDragFirst => 'আগে ম্যাপ সরান';
 
   @override
@@ -3934,15 +2973,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get syncEntityPlace => 'ম্যাপের জায়গা';
-
-  @override
-  String placeProblem(String name, String reason) {
-    return '$name: $reason';
-  }
-
-  @override
-  String get placeProblemMoveBack =>
-      'সরানো গ্রহণ করা হয়নি, তাই মার্কার সার্ভারের জায়গায় ফিরে গেছে।';
 
   @override
   String get placeErrMoveNeedsManage => 'সরাসরি জায়গা সরাতে পারে শুধু অফিস।';
@@ -4104,9 +3134,6 @@ class AppLocalizationsBn extends AppLocalizations {
       'আপনার অ্যাকাউন্টে হাজিরা দিতে হয় না। এখানে কিছু করার নেই।';
 
   @override
-  String get leaderboardMeSubtitle => 'এই মাসে কে সবচেয়ে বেশি আদায় করেছেন';
-
-  @override
   String get promiseFollowUpAction => 'নতুন প্রতিশ্রুতি (ফলো-আপ)';
 
   @override
@@ -4126,445 +3153,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String todayBrokenRow(String amount, String date) {
     return '$amount · $date তারিখে দেওয়ার কথা ছিল';
   }
-
-  @override
-  String get prospectsTitle => 'সম্ভাব্য গ্রাহক';
-
-  @override
-  String get prospectsMeSubtitle =>
-      'যারা কিনতে পারেন: লিখে রাখুন, অফিস যোগাযোগ করবে';
-
-  @override
-  String get prospectAdd => 'যোগ করুন';
-
-  @override
-  String get prospectsEmpty => 'এখনো কোনো সম্ভাব্য গ্রাহক নেই';
-
-  @override
-  String get prospectsEmptyBody =>
-      'কেউ কিনতে পারেন মনে হলে এখানে যোগ করুন, ইন্টারনেট ছাড়াও।';
-
-  @override
-  String get prospectStatusNew => 'নতুন';
-
-  @override
-  String get prospectStatusContacted => 'যোগাযোগ হয়েছে';
-
-  @override
-  String get prospectStatusConverted => 'গ্রাহক হয়েছেন';
-
-  @override
-  String get prospectStatusClosed => 'বাদ দেওয়া হয়েছে';
-
-  @override
-  String get prospectByMe => 'আপনি';
-
-  @override
-  String prospectAddedBy(String name, String time) {
-    return 'যোগ করেছেন $name · $time';
-  }
-
-  @override
-  String get prospectHasLocation => 'জায়গা সংরক্ষিত';
-
-  @override
-  String get prospectWaiting => 'পাঠানোর অপেক্ষায়';
-
-  @override
-  String prospectRefused(String code) {
-    return 'সার্ভার গ্রহণ করেনি: $code';
-  }
-
-  @override
-  String get prospectEdit => 'পরিবর্তন';
-
-  @override
-  String get prospectNewTitle => 'নতুন সম্ভাব্য গ্রাহক';
-
-  @override
-  String get prospectEditTitle => 'সম্ভাব্য গ্রাহক পরিবর্তন';
-
-  @override
-  String get prospectName => 'নাম';
-
-  @override
-  String get prospectPhone => 'মোবাইল নম্বর';
-
-  @override
-  String get prospectPhoneMore => 'আরেকটি মোবাইল নম্বর (ঐচ্ছিক)';
-
-  @override
-  String get prospectAddPhone => 'নম্বর যোগ করুন';
-
-  @override
-  String get prospectAddress => 'ঠিকানা (ঐচ্ছিক)';
-
-  @override
-  String get prospectNote => 'নোট (ঐচ্ছিক)';
-
-  @override
-  String get prospectLocation => 'এখন যেখানে আছি তা সংরক্ষণ';
-
-  @override
-  String get prospectLocationHint => 'শুধু যদি এখন তাঁর কাছে থাকেন';
-
-  @override
-  String get prospectLocationOffDuty => 'ডিউটিতে থাকলেই শুধু জায়গা নেওয়া হয়';
-
-  @override
-  String get prospectSaved => 'সংরক্ষিত। ইন্টারনেট পেলে অফিসে যাবে।';
-
-  @override
-  String get prospectOfflineHint =>
-      'ইন্টারনেট ছাড়াও চলে। পাঠানোর আগ পর্যন্ত পরিবর্তন করা যায়।';
-
-  @override
-  String get prospectErrName => 'একটি নাম লিখুন';
-
-  @override
-  String get prospectErrNameLong => 'নাম খুব বড় (সর্বোচ্চ ১২০ অক্ষর)';
-
-  @override
-  String get prospectErrPhone => 'অন্তত একটি মোবাইল নম্বর লিখুন';
-
-  @override
-  String get prospectErrPhoneInvalid =>
-      'একটি মোবাইল নম্বর সঠিক নয় (01XXXXXXXXX)';
-
-  @override
-  String get prospectErrPhoneRepeated => 'একই নম্বর দুবার লেখা হয়েছে';
-
-  @override
-  String get prospectErrAddressLong => 'ঠিকানা খুব বড় (সর্বোচ্চ ৫০০ অক্ষর)';
-
-  @override
-  String get prospectErrNoteLong => 'নোট খুব বড় (সর্বোচ্চ ১০০০ অক্ষর)';
-
-  @override
-  String get prospectErrNotEditable =>
-      'এটি পাঠানো হয়ে গেছে; এখন শুধু অফিস পরিবর্তন করতে পারে';
-
-  @override
-  String get prospectRefusedInvalid => 'সার্ভার নাম বা কোনো নম্বর গ্রহণ করেনি';
-
-  @override
-  String get prospectRefusedNotAllowed =>
-      'আপনার অ্যাকাউন্টে সম্ভাব্য গ্রাহক যোগ করার অনুমতি নেই';
-
-  @override
-  String get requestsTitle => 'আমার অনুরোধ';
-
-  @override
-  String get requestsMeSubtitle => 'অফিসকে জানান, রিপোর্ট বা অনুরোধ করুন';
-
-  @override
-  String get requestNew => 'নতুন অনুরোধ';
-
-  @override
-  String get requestNewTitle => 'নতুন অনুরোধ / রিপোর্ট';
-
-  @override
-  String get requestDetailTitle => 'অনুরোধ';
-
-  @override
-  String get requestTypeLabel => 'কী ধরনের';
-
-  @override
-  String get requestTypeRequest => 'অনুরোধ';
-
-  @override
-  String get requestTypeReport => 'রিপোর্ট';
-
-  @override
-  String get requestTypeInform => 'জানানো';
-
-  @override
-  String get requestTypeComplaint => 'অভিযোগ';
-
-  @override
-  String get requestSendTo => 'কাকে পাঠাবেন';
-
-  @override
-  String get requestToAreaManager => 'এরিয়া ম্যানেজারকে';
-
-  @override
-  String get requestToAreaManagerHint => 'সাধারণ বিষয়';
-
-  @override
-  String get requestToSuperAdmin => 'সুপার অ্যাডমিনকে — খুব জরুরি';
-
-  @override
-  String get requestToSuperAdminHint => 'শুধু খুব জরুরি বিষয়ে';
-
-  @override
-  String get requestPriorityNormalShort => 'এরিয়া ম্যানেজার';
-
-  @override
-  String get requestPriorityImportantShort => 'সুপার অ্যাডমিন · খুব জরুরি';
-
-  @override
-  String get requestTitleField => 'বিষয়';
-
-  @override
-  String get requestDetailsField => 'বিস্তারিত';
-
-  @override
-  String get requestCustomer => 'গ্রাহক';
-
-  @override
-  String get requestCustomerRemove => 'গ্রাহক বাদ দিন';
-
-  @override
-  String get requestCustomerAction => 'অফিসকে জানান';
-
-  @override
-  String requestPhotos(String max) {
-    return 'ছবি (ঐচ্ছিক, সর্বোচ্চ $maxটি)';
-  }
-
-  @override
-  String get requestPhotosShort => 'ছবি';
-
-  @override
-  String get requestAddPhoto => 'ক্যামেরায় ছবি তুলুন';
-
-  @override
-  String get requestRemovePhoto => 'ছবি বাদ দিন';
-
-  @override
-  String get requestSend => 'পাঠান';
-
-  @override
-  String get requestSaved => 'সংরক্ষিত। নেট পেলে অফিসে যাবে।';
-
-  @override
-  String get requestOfflineHint =>
-      'ইন্টারনেট ছাড়াও পাঠানো যায়: ফোনে রাখা হয়, নেট পেলে নিজে থেকেই যায়।';
-
-  @override
-  String get requestErrTitle => 'বিষয় লিখুন';
-
-  @override
-  String get requestErrTitleLong => 'বিষয় অনেক লম্বা (সর্বোচ্চ ১৬০ অক্ষর)';
-
-  @override
-  String get requestErrDetails => 'বিস্তারিত লিখুন';
-
-  @override
-  String get requestErrDetailsLong =>
-      'বিস্তারিত অনেক লম্বা (সর্বোচ্চ ৪০০০ অক্ষর)';
-
-  @override
-  String get requestErrPhotos => 'সর্বোচ্চ ৫টি ছবি দেওয়া যায়';
-
-  @override
-  String get requestErrComment => 'মন্তব্য লিখুন';
-
-  @override
-  String get requestErrCommentLong =>
-      'মন্তব্য অনেক লম্বা (সর্বোচ্চ ২০০০ অক্ষর)';
-
-  @override
-  String get requestErrNotOpen => 'এই অনুরোধে আর মন্তব্য করা যায় না';
-
-  @override
-  String requestRefused(String code) {
-    return 'সার্ভার গ্রহণ করেনি: $code';
-  }
-
-  @override
-  String get requestRefusedInvalid => 'সার্ভার বিষয় বা বিস্তারিত গ্রহণ করেনি';
-
-  @override
-  String get requestRefusedNotAllowed =>
-      'আপনার অ্যাকাউন্ট থেকে অনুরোধ পাঠানো যায় না';
-
-  @override
-  String get requestFilterOpen => 'খোলা';
-
-  @override
-  String get requestFilterResolved => 'সমাধান হয়েছে';
-
-  @override
-  String get requestsAssignedToMe => 'আমাকে দেওয়া হয়েছে';
-
-  @override
-  String get requestsMine => 'আমার পাঠানো';
-
-  @override
-  String get requestsEmpty => 'কোনো অনুরোধ নেই';
-
-  @override
-  String get requestsEmptyBody =>
-      'অফিসকে কিছু জানাতে বা চাইতে \"নতুন অনুরোধ\" চাপুন';
-
-  @override
-  String get requestStatusOpen => 'খোলা';
-
-  @override
-  String get requestStatusForwarded => 'পাঠানো হয়েছে';
-
-  @override
-  String get requestStatusAssigned => 'দায়িত্ব দেওয়া হয়েছে';
-
-  @override
-  String get requestStatusInProgress => 'কাজ চলছে';
-
-  @override
-  String get requestStatusResolved => 'সমাধান হয়েছে';
-
-  @override
-  String get requestStatusClosed => 'বন্ধ';
-
-  @override
-  String get requestStatusReopened => 'আবার খোলা';
-
-  @override
-  String get requestStatusQueued => 'পাঠানোর অপেক্ষায়';
-
-  @override
-  String get requestStatusRefused => 'গ্রহণ হয়নি';
-
-  @override
-  String requestFrom(String name) {
-    return 'পাঠিয়েছেন $name';
-  }
-
-  @override
-  String get requestNewsMark => 'নতুন আপডেট';
-
-  @override
-  String get requestHolder => 'এখন যার কাছে';
-
-  @override
-  String get requestSentBy => 'পাঠিয়েছেন';
-
-  @override
-  String get requestCreatedAt => 'পাঠানোর সময়';
-
-  @override
-  String get requestPhotosWaiting => 'ছবি আপলোডের অপেক্ষায়; তারপর অনুরোধ যাবে';
-
-  @override
-  String get requestTimeline => 'ইতিহাস';
-
-  @override
-  String get requestByMe => 'আমি';
-
-  @override
-  String get requestEventCreated => 'পাঠানো হয়েছে';
-
-  @override
-  String requestEventForwarded(String name) {
-    return '$name-এর কাছে পাঠানো হয়েছে';
-  }
-
-  @override
-  String get requestEventForwardedNoName => 'অন্য কারো কাছে পাঠানো হয়েছে';
-
-  @override
-  String requestEventAssigned(String name) {
-    return 'দায়িত্ব দেওয়া হয়েছে: $name';
-  }
-
-  @override
-  String get requestEventAssignedNoName => 'দায়িত্ব দেওয়া হয়েছে';
-
-  @override
-  String get requestEventComment => 'মন্তব্য';
-
-  @override
-  String get requestEventResolved => 'সমাধান হয়েছে';
-
-  @override
-  String get requestEventReopened => 'আবার খোলা হয়েছে';
-
-  @override
-  String get requestCommentHint => 'মন্তব্য লিখুন';
-
-  @override
-  String get requestCommentSend => 'মন্তব্য পাঠান';
-
-  @override
-  String get requestCommentSaved => 'মন্তব্য সংরক্ষিত। নেট পেলে যাবে।';
-
-  @override
-  String get requestCommentPending => 'পাঠানোর অপেক্ষায়';
-
-  @override
-  String get requestCommentFailed => 'সার্ভার মন্তব্যটি গ্রহণ করেনি';
-
-  @override
-  String get requestClosedNoComment =>
-      'এটি বন্ধ করা হয়েছে। মন্তব্য করতে আগে আবার খুলুন।';
-
-  @override
-  String alertRequestChanged(String title) {
-    return 'আপনার অনুরোধে আপডেট: $title';
-  }
-
-  @override
-  String alertRequestAssigned(String title) {
-    return 'আপনাকে দেওয়া হয়েছে: $title';
-  }
-
-  @override
-  String alertRequestResolved(String title) {
-    return 'সমাধান হয়েছে: $title';
-  }
-
-  @override
-  String alertRequestComment(String title) {
-    return 'নতুন মন্তব্য: $title';
-  }
-
-  @override
-  String get requestQueueAreaManager => 'এরিয়া ম্যানেজার';
-
-  @override
-  String get requestQueueSuperAdmin => 'সুপার অ্যাডমিন';
-
-  @override
-  String requestEventStatusChanged(String status) {
-    return 'অবস্থা বদলেছে: $status';
-  }
-
-  @override
-  String get requestEventClosed => 'বন্ধ করা হয়েছে';
-
-  @override
-  String get requestResolution => 'সমাধানের কথা';
-
-  @override
-  String get requestReopen => 'আবার খুলুন';
-
-  @override
-  String get requestReopenTitle => 'অনুরোধ আবার খুলবেন?';
-
-  @override
-  String get requestReopenBody =>
-      'কেন আবার খুলছেন লিখুন। এর জন্য ইন্টারনেট লাগবে।';
-
-  @override
-  String get requestReopenNoteHint => 'কারণ';
-
-  @override
-  String get requestReopenDone => 'আবার খোলা হয়েছে';
-
-  @override
-  String get requestReopenOffline =>
-      'ইন্টারনেট নেই। নেট পেলে আবার চেষ্টা করুন।';
-
-  @override
-  String requestReopenFailed(String code) {
-    return 'আবার খোলা যায়নি: $code';
-  }
-
-  @override
-  String get requestErrNote => 'কারণ লিখুন';
-
-  @override
-  String get requestErrNoteLong => 'কারণ অনেক লম্বা (সর্বোচ্চ ১০০০ অক্ষর)';
 
   @override
   String get tagKindAbsconded => 'পলাতক';
@@ -4598,13 +3186,6 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get tagRowPreview => 'গ্রাহকের সারিতে এভাবে দেখাবে';
-
-  @override
-  String get tagWatchPreview =>
-      'নজরে রাখার চিহ্ন: তালিকায় শুধু \"চিহ্নিত\" দেখাবে, রঙিন ফ্রেম নয়।';
-
-  @override
   String detailRunawayVisit(String when) {
     return 'শেষ ভিজিটে পলাতক লেখা হয়েছে · $when';
   }
@@ -4623,9 +3204,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get homeFiltersA11y => 'কাজের তালিকার ফিল্টার';
-
-  @override
-  String get quickCash => 'হাতে নগদ';
 
   @override
   String get quickActionsA11y => 'শর্টকাট';
@@ -4763,9 +3341,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get lateBig => 'বড় দেরি';
 
   @override
-  String get lateHalfDay => 'অর্ধেক ডিউটি';
-
-  @override
   String lateToday(String time) {
     return 'আজ $time দেরি';
   }
@@ -4852,9 +3427,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get attMonthTitle => 'মাসের হাজিরা';
-
-  @override
-  String get monthOpen => 'মাসের হিসাব';
 
   @override
   String get monthPrev => 'আগের মাস';
@@ -5160,10 +3732,6 @@ class AppLocalizationsBn extends AppLocalizations {
       'আপনার লোকেশন এখনও পাওয়া যায়নি। খোলা জায়গায় একটু দাঁড়িয়ে আবার সেভ করুন।';
 
   @override
-  String get prospectLocationRequired =>
-      'এর সাথে আপনার লোকেশন সেভ হবে (অফিসের নিয়ম)।';
-
-  @override
   String get trackingAlertGpsOffTitle => 'GPS বন্ধ — এখনই চালু করুন';
 
   @override
@@ -5187,9 +3755,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get hrErpDown => 'ERP এখন সাড়া দিচ্ছে না।';
-
-  @override
-  String get attOverrideBadge => 'অ্যাডমিন পরিবর্তন করেছেন';
 
   @override
   String attOverrideStatus(String status) {
@@ -5291,964 +3856,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get loginHeroTitle => 'লগইন করুন';
 
   @override
-  String get navAdmin => 'অ্যাডমিন';
-
-  @override
-  String get adminTitle => 'অ্যাডমিন';
-
-  @override
-  String get adminOfflineNoData =>
-      'ইন্টারনেট নেই। নেট চালু করে নিচে টেনে লোড করুন।';
-
-  @override
-  String adminOfflineShowingLast(String time) {
-    return 'ইন্টারনেট নেই — $time এ লোড করা তথ্য দেখানো হচ্ছে।';
-  }
-
-  @override
-  String get adminOfflineAction =>
-      'ইন্টারনেট নেই। কিছুই সেভ হয়নি — নেট এলে আবার চেষ্টা করুন।';
-
-  @override
   String get adminForbidden => 'এটি দেখার বা করার অনুমতি আপনার নেই।';
 
   @override
-  String get adminNotFound => 'আপনার এলাকায় পাওয়া যায়নি।';
-
-  @override
-  String get adminFailed => 'লোড করা যায়নি। আবার চেষ্টা করুন।';
-
-  @override
-  String adminAsOf(String time) {
-    return '$time পর্যন্ত';
-  }
-
-  @override
-  String get adminDashboardTitle => 'ড্যাশবোর্ড';
-
-  @override
-  String get adminDashboardHint => 'আজকের কালেকশন, হাজিরা, ভিজিট ও ক্যাশ';
-
-  @override
-  String get adminLiveTitle => 'লাইভ স্টাফ';
-
-  @override
-  String get adminLiveHint => 'শেষ লোকেশন ও GPS অবস্থা';
-
-  @override
-  String get adminBoardTitle => 'আজকের হাজিরা';
-
-  @override
-  String get adminBoardHint => 'ডিউটিতে, দেরি, অনুপস্থিত, ছুটি — দিন পরিবর্তন';
-
-  @override
-  String get adminCollectedToday => 'আজ কালেকশন';
-
-  @override
-  String adminReceipts(String count) {
-    return '$countটি রসিদ';
-  }
-
-  @override
-  String adminTargetOf(String value) {
-    return 'টার্গেট $value';
-  }
-
-  @override
-  String get adminThisMonth => 'এই মাসে';
-
-  @override
-  String get adminWorkToday => 'আজকের কাজ';
-
-  @override
-  String get adminVisitsToday => 'আজ ভিজিট';
-
-  @override
-  String get adminPromisesDue => 'আজ প্রতিশ্রুতি';
-
-  @override
-  String get adminOverdue => 'বকেয়া গ্রাহক';
-
-  @override
-  String get adminPinApprovals => 'অনুমোদনের অপেক্ষায় লোকেশন';
-
-  @override
-  String get adminCashTitle => 'ক্যাশ';
-
-  @override
-  String get adminCashInHand => 'স্টাফের হাতে ক্যাশ';
-
-  @override
-  String adminStaffCount(String count) {
-    return '$count জন';
-  }
-
-  @override
-  String get adminPendingDeposits => 'যাচাইয়ের অপেক্ষায় জমা';
-
-  @override
-  String get adminOverLimit => 'ক্যাশ সীমার বেশি';
-
-  @override
-  String get adminPresent => 'উপস্থিত';
-
-  @override
-  String get adminLate => 'দেরি';
-
-  @override
-  String get adminAbsent => 'অনুপস্থিত';
-
-  @override
-  String get adminOnLeave => 'ছুটিতে';
-
-  @override
-  String get adminOnDutyNow => 'এখন ডিউটিতে';
-
-  @override
-  String adminHalfDayCount(String count) {
-    return '$count জন হাফ ডে';
-  }
-
-  @override
-  String adminAbsentLate(String absent, String late) {
-    return '$absent অনুপস্থিত · $late দেরি';
-  }
-
-  @override
-  String get adminTrackingTitle => 'ট্র্যাকিং (এখন ডিউটিতে)';
-
-  @override
-  String get adminTrackingAllOk => 'ডিউটিতে থাকা সবাই লোকেশন পাঠাচ্ছেন।';
-
-  @override
-  String get adminNoOneOnDuty => 'এখন কেউ ডিউটিতে নেই।';
-
-  @override
-  String get adminTrackOk => 'লোকেশন যাচ্ছে';
-
-  @override
-  String get adminTrackGpsOff => 'GPS বন্ধ';
-
-  @override
-  String get adminTrackPermission => 'লোকেশনের অনুমতি নেই';
-
-  @override
-  String get adminTrackLost => 'সিগন্যাল নেই';
-
-  @override
-  String get adminTrackBattery => 'ব্যাটারি সেভিং ট্র্যাকিং আটকাচ্ছে';
-
-  @override
-  String get adminTrackOldApp => 'পুরনো অ্যাপ ভার্সন';
-
-  @override
-  String adminSince(String time) {
-    return '$time থেকে';
-  }
-
-  @override
-  String adminLastSignal(String time) {
-    return 'শেষ সিগন্যাল $time';
-  }
-
-  @override
-  String get adminLocationsTitle => 'শেষ লোকেশন';
-
-  @override
-  String get adminLiveMapEmpty => 'আজ এখনো কোনো লোকেশন নেই।';
-
-  @override
-  String adminMapLabel(String count) {
-    return '$count জন স্টাফের লোকেশনের ম্যাপ';
-  }
-
-  @override
-  String get adminFresh => 'লাইভ';
-
-  @override
-  String get adminStale => 'পুরনো';
-
-  @override
-  String get adminLost => 'হারানো';
-
-  @override
-  String adminBattery(String pct) {
-    return 'ব্যাটারি $pct';
-  }
-
-  @override
-  String get adminMock => 'ভুয়া GPS';
-
-  @override
-  String get adminApprox => 'আনুমানিক';
-
-  @override
-  String get adminFromAttendance => 'হাজিরা থেকে';
-
-  @override
-  String adminTodayWork(String visits, String amount) {
-    return '$visits ভিজিট · $amount';
-  }
-
-  @override
-  String get adminPrevDay => 'আগের দিন';
-
-  @override
-  String get adminNextDay => 'পরের দিন';
-
-  @override
-  String adminTodayDate(String date) {
-    return 'আজ, $date';
-  }
-
-  @override
-  String get adminBoardEmpty => 'এই তারিখে কোনো হাজিরা নেই।';
-
-  @override
-  String get adminGroupNotStarted => 'শুরু করেননি';
-
-  @override
-  String get adminGroupOff => 'সাপ্তাহিক ছুটি / ছুটির দিন';
-
-  @override
-  String get adminGroupDone => 'দিন শেষ';
-
-  @override
-  String adminFirstIn(String time) {
-    return 'শুরু $time';
-  }
-
-  @override
-  String adminLastOut(String time) {
-    return 'শেষ $time';
-  }
-
-  @override
-  String adminLateBy(String duration) {
-    return 'দেরি $duration';
-  }
-
-  @override
-  String get adminDayStatus => 'অবস্থা';
-
-  @override
-  String get adminFirstInLabel => 'কাজ শুরু';
-
-  @override
-  String get adminLastOutLabel => 'কাজ শেষ';
-
-  @override
-  String get adminDutyTime => 'ডিউটি সময়';
-
-  @override
-  String get adminBreakTime => 'বিরতি';
-
-  @override
-  String get adminOvertime => 'ওভারটাইম';
-
-  @override
-  String get adminOverrideTitle => 'এই দিন পরিবর্তন';
-
-  @override
-  String get adminOverrideHint =>
-      'দিনের অবস্থা বাছুন ও কারণ লিখুন। পাঞ্চ ও ছবি যেমন আছে থাকবে; স্টাফকে জানানো হবে।';
-
-  @override
-  String get adminOverrideReason => 'কারণ (কমপক্ষে ৫ অক্ষর)';
-
-  @override
-  String get adminOverrideReasonError => 'কমপক্ষে ৫ অক্ষরের কারণ লিখুন।';
-
-  @override
-  String get adminOverrideRemove => 'পরিবর্তন বাতিল';
-
-  @override
-  String get adminOverrideSave => 'পরিবর্তন সেভ করুন';
-
-  @override
-  String adminOverrideConfirmTitle(String name, String date) {
-    return '$name এর $date এর দিন পরিবর্তন করবেন?';
-  }
-
-  @override
-  String adminOverrideConfirmBody(String status, String reason) {
-    return 'নতুন অবস্থা: $status\nকারণ: $reason\nএখনই সার্ভারে সেভ হবে এবং স্টাফকে জানানো হবে।';
-  }
-
-  @override
-  String get adminOverrideSaved => 'দিন পরিবর্তন হয়েছে।';
-
-  @override
-  String get adminOverrideRemoved =>
-      'পরিবর্তন বাতিল হয়েছে। দিন আবার পাঞ্চ অনুযায়ী।';
-
-  @override
-  String get adminOverrideHistory => 'পরিবর্তনের ইতিহাস';
-
-  @override
-  String get adminRuleFutureDate => 'আজকের পরের দিন পরিবর্তন করা যায় না।';
-
-  @override
-  String get adminRuleOwnDay => 'নিজের হাজিরা নিজে পরিবর্তন করা যায় না।';
-
-  @override
-  String get adminInboxTitle => 'মনোযোগ দরকার';
-
-  @override
-  String get adminInboxHint => 'কনফ্লিক্ট, ট্র্যাকিং ও অন্যান্য সমস্যা';
-
-  @override
-  String get adminInboxEmpty => 'এখন কিছুতে মনোযোগ দরকার নেই।';
-
-  @override
   String get adminInboxResolve => 'সমাধান হয়েছে';
-
-  @override
-  String get adminInboxResolved => 'সমাধান হিসেবে চিহ্নিত।';
-
-  @override
-  String get adminCollectionsTitle => 'কালেকশন';
-
-  @override
-  String get adminCashHint => 'প্রত্যেক স্টাফের হাতে ক্যাশ ও জমা';
-
-  @override
-  String get adminPromisesTitle => 'প্রতিশ্রুতি';
-
-  @override
-  String get adminPromisesHint =>
-      'আজ কথা রাখেননি, আর ফলো-আপ হয়নি এমন প্রতিশ্রুতি';
-
-  @override
-  String get adminLookupTitle => 'খুঁজুন';
-
-  @override
-  String get adminLookupHint => 'গ্রাহক, স্টাফ, ফোন বা কোড';
-
-  @override
-  String get adminLookupHelp => 'কমপক্ষে ২ অক্ষর লিখে খুঁজুন।';
-
-  @override
-  String get adminApprovalsTitle => 'অনুমোদন';
-
-  @override
-  String get adminApprovalsHint => 'ছুটি, লোকেশন, ট্যাগ ও নতুন ফোন';
-
-  @override
-  String get adminStaffTitle => 'স্টাফ';
-
-  @override
-  String get adminStaffHint => 'আপনার এলাকার সবাই, তাদের ফোনসহ';
-
-  @override
-  String get adminTargetsTitle => 'টার্গেট';
-
-  @override
-  String get adminTargetsHint => 'প্রত্যেক স্টাফের আজকের টার্গেট';
-
-  @override
-  String get adminFilterToday => 'আজ';
-
-  @override
-  String get adminNothingHere => 'দেখানোর মতো কিছু নেই।';
-
-  @override
-  String get adminNothingWaiting => 'কিছু অপেক্ষায় নেই।';
-
-  @override
-  String adminRowsTotal(String count, String amount) {
-    return '$countটি · $amount';
-  }
-
-  @override
-  String get adminStatusConflict => 'কনফ্লিক্ট';
-
-  @override
-  String get adminStatusVoided => 'বাতিল';
-
-  @override
-  String get adminStatusRefunded => 'ফেরত দেওয়া';
-
-  @override
-  String get adminMethodCash => 'নগদ';
-
-  @override
-  String get adminMethodBank => 'ব্যাংক';
-
-  @override
-  String get adminReceiptNo => 'রসিদ';
-
-  @override
-  String get adminCollector => 'কালেক্টর';
-
-  @override
-  String get adminMethod => 'মাধ্যম';
-
-  @override
-  String get adminRecordedAt => 'রেকর্ড';
-
-  @override
-  String get adminVoidTitle => 'এই কালেকশন বাতিল';
-
-  @override
-  String get adminVoidConfirm => 'বাতিল করুন';
-
-  @override
-  String get adminVoidDone => 'কালেকশন বাতিল হয়েছে।';
-
-  @override
-  String adminMoneyLine(String amount, String customer) {
-    return '$customer এর $amount';
-  }
-
-  @override
-  String adminReceiptLine(String receipt, String collector) {
-    return 'রসিদ $receipt · $collector';
-  }
-
-  @override
-  String get adminResolveAdvance => 'অগ্রিম হিসেবে জমা';
-
-  @override
-  String get adminResolveRefund => 'গ্রাহককে ফেরত';
-
-  @override
-  String get adminResolveDone => 'সিদ্ধান্ত সেভ হয়েছে।';
-
-  @override
-  String adminCashLimit(String amount) {
-    return 'সীমা $amount';
-  }
-
-  @override
-  String get adminDepositsTitle => 'সাম্প্রতিক জমা';
-
-  @override
-  String adminNonCash(String amount) {
-    return 'নগদ ছাড়া $amount';
-  }
-
-  @override
-  String get adminBrokenNoFollowUp => 'ভাঙা, ফলো-আপ হয়নি';
-
-  @override
-  String adminPaidTowards(String amount) {
-    return 'দিয়েছে $amount';
-  }
-
-  @override
-  String adminAttempt(String n) {
-    return '$n নম্বর চেষ্টা';
-  }
-
-  @override
-  String get adminApprove => 'অনুমোদন';
-
-  @override
-  String get adminApproved => 'অনুমোদিত।';
-
-  @override
-  String get adminRejected => 'বাতিল করা হয়েছে।';
-
-  @override
-  String get adminLeaveTitle => 'ছুটির আবেদন';
-
-  @override
-  String adminLeaveDates(String from, String to, String days) {
-    return '$from – $to ($days দিন)';
-  }
-
-  @override
-  String get adminLeaveCasual => 'সাধারণ';
-
-  @override
-  String get adminLeaveSick => 'অসুস্থতা';
-
-  @override
-  String get adminLeaveOther => 'অন্যান্য';
-
-  @override
-  String adminPinDistance(String distance) {
-    return '$distance দূর থেকে বাছা';
-  }
-
-  @override
-  String get adminPinFirst => 'প্রথম লোকেশন';
-
-  @override
-  String get adminTagsTitle => 'গ্রাহক ট্যাগ';
-
-  @override
-  String get adminTagCleared => 'বকেয়া শোধ — ট্যাগ তুলবেন?';
-
-  @override
-  String adminTagAsked(String name) {
-    return '$name ট্যাগ দিয়েছেন';
-  }
-
-  @override
-  String adminOutstanding(String amount) {
-    return 'বকেয়া $amount';
-  }
-
-  @override
-  String get adminDevicesTitle => 'ফোন';
-
-  @override
-  String get adminDeviceReinstall => 'সম্ভবত আবার ইনস্টল';
-
-  @override
-  String get adminDeviceUnsafe => 'রুটেড বা ইমুলেটর';
-
-  @override
-  String get adminDeviceApproveNote =>
-      'এই ব্যক্তির পুরনো ফোন সাইন আউট হতে পারে।';
-
-  @override
-  String get adminDevicePending => 'অনুমোদনের অপেক্ষায়';
-
-  @override
-  String get adminDeviceUnbound => 'সংযোগ বিচ্ছিন্ন';
-
-  @override
-  String get adminStaffFilterHint => 'নাম, ফোন বা কোড দিয়ে খুঁজুন';
-
-  @override
-  String get adminInactive => 'নিষ্ক্রিয়';
-
-  @override
-  String get adminActive => 'সক্রিয়';
-
-  @override
-  String get adminRole => 'ভূমিকা';
-
-  @override
-  String get adminRoleSuperAdmin => 'সুপার অ্যাডমিন';
-
-  @override
-  String get adminRoleAreaManager => 'এরিয়া ম্যানেজার';
-
-  @override
-  String get adminRoleBranchManager => 'ব্রাঞ্চ ম্যানেজার';
-
-  @override
-  String get adminRoleFieldStaff => 'মাঠকর্মী';
-
-  @override
-  String get adminRoleViewer => 'দর্শক';
-
-  @override
-  String get adminEmployeeCode => 'কর্মী কোড';
-
-  @override
-  String get adminPhone => 'ফোন';
-
-  @override
-  String get adminCashLimitLabel => 'ক্যাশ সীমা';
-
-  @override
-  String get adminLastLogin => 'শেষ লগইন';
-
-  @override
-  String get adminPhoneHealth => 'তাদের ফোন';
-
-  @override
-  String get adminAppVersion => 'অ্যাপ ভার্সন';
-
-  @override
-  String get adminLastSync => 'শেষ সিঙ্ক';
-
-  @override
-  String get adminWaitingOnPhone => 'ফোনে অপেক্ষায়';
-
-  @override
-  String adminWaitingCounts(String items, String photos) {
-    return '$itemsটি কাজ · $photosটি ছবি';
-  }
-
-  @override
-  String get adminPhotosFailed => 'ছবি পাঠানো ব্যর্থ';
-
-  @override
-  String get adminOn => 'চালু';
-
-  @override
-  String get adminLocationPermission => 'লোকেশন অনুমতি';
-
-  @override
-  String get adminTargetsNote => 'আজকের দৈনিক টার্গেট; শুধু কাজের দিনে।';
-
-  @override
-  String get adminDayOff => 'ছুটির দিন';
-
-  @override
-  String adminVisitsTarget(String visits) {
-    return '$visits ভিজিট';
-  }
-
-  @override
-  String get adminTargetPersonal => 'ব্যক্তিগত';
-
-  @override
-  String get adminTargetBranch => 'ব্রাঞ্চের ডিফল্ট';
-
-  @override
-  String get adminRuleAlreadyDecided => 'অন্য কেউ এটি আগেই সিদ্ধান্ত দিয়েছেন।';
-
-  @override
-  String get adminRuleOwnLeave => 'নিজের ছুটি নিজে অনুমোদন করা যায় না।';
-
-  @override
-  String adminRuleRefused(String reason) {
-    return 'সার্ভার গ্রহণ করেনি: $reason';
-  }
-
-  @override
-  String get adminSectionOffice => 'অফিস';
-
-  @override
-  String get adminPrevMonth => 'আগের মাস';
-
-  @override
-  String get adminNextMonth => 'পরের মাস';
-
-  @override
-  String get adminNoticesTitle => 'নোটিশ';
-
-  @override
-  String get adminNoticesHint => 'নোটিশ পাঠান ও কে পড়েছে দেখুন';
-
-  @override
-  String get adminNoticeNew => 'নতুন নোটিশ';
-
-  @override
-  String adminNoticeRead(String read, String total) {
-    return '$total জনের $read জন পড়েছেন';
-  }
-
-  @override
-  String adminNoticeReadAt(String time) {
-    return 'পড়েছেন $time';
-  }
-
-  @override
-  String get adminNoticeNotRead => 'এখনো পড়েননি';
-
-  @override
-  String get adminNoticeTitleBn => 'শিরোনাম (বাংলা)';
-
-  @override
-  String get adminNoticeBodyBn => 'বার্তা (বাংলা)';
-
-  @override
-  String get adminNoticeTitleEn => 'শিরোনাম (ইংরেজি, ঐচ্ছিক)';
-
-  @override
-  String get adminNoticeBodyEn => 'বার্তা (ইংরেজি, ঐচ্ছিক)';
-
-  @override
-  String get adminNoticeRequired => 'লিখতে হবে';
-
-  @override
-  String get adminNoticeAck => 'সবাইকে পড়েছি নিশ্চিত করতে বলুন';
-
-  @override
-  String get adminNoticeEveryone => 'আপনার এলাকার সবার কাছে যাবে।';
-
-  @override
-  String get adminNoticeSend => 'পাঠান';
-
-  @override
-  String get adminNoticeSendTitle => 'এই নোটিশ পাঠাবেন?';
-
-  @override
-  String get adminNoticeSent => 'নোটিশ পাঠানো হয়েছে।';
-
-  @override
-  String get adminAuditTitle => 'অডিট লগ';
-
-  @override
-  String get adminAuditHint => 'কে কী বদলেছেন, দিন অনুযায়ী';
-
-  @override
-  String get adminSaved => 'সেভ হয়েছে।';
-
-  @override
-  String get adminSettingsTitle => 'সেটিংস';
-
-  @override
-  String get adminSettingsHint => 'ডিউটি সময়, নিয়ম ও সীমা (দেখুন)';
-
-  @override
-  String get adminSettingsReadOnly =>
-      'এখানে শুধু দেখা যায়। সেটিংস admin-web এ বদলান।';
-
-  @override
-  String get adminPhonesSync => 'ফোন';
-
-  @override
-  String adminPendingItems(String count) {
-    return '$countটি অপেক্ষায়';
-  }
-
-  @override
-  String get adminAccountTitle => 'অ্যাকাউন্ট';
-
-  @override
-  String get adminResetPassword => 'পাসওয়ার্ড রিসেট';
-
-  @override
-  String get adminResetNote =>
-      'একটি অস্থায়ী পাসওয়ার্ড তৈরি হবে; পরের লগইনে বদলাতে হবে।';
-
-  @override
-  String get adminTempPassword => 'অস্থায়ী পাসওয়ার্ড';
-
-  @override
-  String get adminCopy => 'কপি';
-
-  @override
-  String get adminDeactivate => 'নিষ্ক্রিয় করুন';
-
-  @override
-  String get adminDeactivateNote =>
-      'তাঁরা সাইন আউট হবেন ও লগইন করতে পারবেন না। জমা কাজ থাকবে।';
-
-  @override
-  String get adminActivate => 'সক্রিয় করুন';
-
-  @override
-  String get adminUnbind => 'ফোন বিচ্ছিন্ন';
-
-  @override
-  String get adminUnbindNote =>
-      'ফোনটি সাইন আউট হবে; আবার ব্যবহারে অনুমোদন লাগবে।';
-
-  @override
-  String get adminSectionToday => 'আজ';
-
-  @override
-  String get adminSectionMoney => 'টাকা';
-
-  @override
-  String get adminSectionTechnical => 'অফিস · টেকনিক্যাল';
-
-  @override
-  String get adminNoInternet => 'ইন্টারনেট নেই';
-
-  @override
-  String get adminNoInternetBanner =>
-      'ইন্টারনেট নেই। ফোন আবার অনলাইনে না আসা পর্যন্ত শেষ লোড করা তথ্য দেখানো হবে।';
-
-  @override
-  String get adminServerTitle => 'সার্ভারে সমস্যা';
-
-  @override
-  String adminAsOfUpdating(String time) {
-    return '$time পর্যন্ত · আপডেট হচ্ছে…';
-  }
-
-  @override
-  String adminAsOfUpdatingProgress(
-    String time,
-    String done,
-    String total,
-    String pct,
-  ) {
-    return '$time পর্যন্ত · আপডেট হচ্ছে $done/$total · $pct';
-  }
-
-  @override
-  String adminLoadingProgress(String done, String total, String pct) {
-    return 'লোড হচ্ছে $done/$total · $pct';
-  }
-
-  @override
-  String get adminPinReviewTitle => 'লোকেশন সংশোধন';
-
-  @override
-  String get adminPinCurrent => 'বর্তমান পিন';
-
-  @override
-  String get adminPinProposed => 'প্রস্তাবিত';
-
-  @override
-  String adminPinMove(String distance) {
-    return '$distance সরবে';
-  }
-
-  @override
-  String get adminPinMoveLabel => 'পিন সরবে';
-
-  @override
-  String adminPinAccuracy(String distance) {
-    return 'সঠিকতা ±$distance';
-  }
-
-  @override
-  String get adminPinAccuracyLabel => 'GPS সঠিকতা';
-
-  @override
-  String get adminPinPhoneAway => 'ফোন দূরে ছিল';
-
-  @override
-  String get adminPinMethodGps => 'দরজায় দাঁড়িয়ে GPS';
-
-  @override
-  String get adminPinMethodMap => 'ম্যাপে বাছা';
-
-  @override
-  String get adminPinHasPhoto => 'ছবি আছে';
-
-  @override
-  String get adminPinPhoto => 'ছবি';
-
-  @override
-  String get adminPinPhotoFailed => 'ছবি লোড করা যায়নি।';
-
-  @override
-  String get adminPinMockWarn =>
-      'এই পিন বাছার সময় ফোন ভুয়া লোকেশন জানিয়েছে। অনুমোদনের আগে যাচাই করুন।';
-
-  @override
-  String get adminPinAutoApplied =>
-      'আগেই বসানো হয়েছে: গ্রাহকের কোনো পিন ছিল না।';
-
-  @override
-  String get adminPinOpenCustomer => 'গ্রাহক দেখুন';
-
-  @override
-  String get adminPinNoPoint => 'এই সংশোধনের সাথে কোনো লোকেশন আসেনি।';
-
-  @override
-  String get adminPinBy => 'প্রস্তাব করেছেন';
-
-  @override
-  String get adminPinDecided => 'এই সংশোধনের সিদ্ধান্ত হয়ে গেছে।';
-
-  @override
-  String get adminLiveAutoRefresh =>
-      'এই স্ক্রিন খোলা থাকলে প্রতি মিনিটে আপডেট হয়।';
-
-  @override
-  String get adminLiveShowAll => 'সবাইকে দেখান';
-
-  @override
-  String adminLiveCluster(String count) {
-    return 'এখানে $count জন — বড় করে দেখতে চাপুন';
-  }
-
-  @override
-  String adminLastSeen(String time) {
-    return 'শেষ দেখা $time';
-  }
-
-  @override
-  String get adminBatteryLabel => 'ব্যাটারি';
-
-  @override
-  String get adminLiveMockWarn => 'এই ফোন ভুয়া লোকেশন জানাচ্ছে।';
-
-  @override
-  String get adminCall => 'কল করুন';
-
-  @override
-  String get adminRouteToday => 'আজকের রুট';
-
-  @override
-  String get adminRouteEmpty => 'এই দিনে কোনো রুট নেই।';
-
-  @override
-  String get adminRouteStops => 'থামা জায়গা';
-
-  @override
-  String get adminRouteStopUnknown => 'কাছে কোনো গ্রাহক নেই';
-
-  @override
-  String adminRouteFromPin(String distance) {
-    return 'পিন থেকে $distance';
-  }
-
-  @override
-  String get adminRouteVisited => 'ভিজিট হয়েছে';
-
-  @override
-  String get adminMonthTitle => 'মাসের হাজিরা';
-
-  @override
-  String get adminWdSat => 'শনি';
-
-  @override
-  String get adminWdSun => 'রবি';
-
-  @override
-  String get adminWdMon => 'সোম';
-
-  @override
-  String get adminWdTue => 'মঙ্গল';
-
-  @override
-  String get adminWdWed => 'বুধ';
-
-  @override
-  String get adminWdThu => 'বৃহ';
-
-  @override
-  String get adminWdFri => 'শুক্র';
-
-  @override
-  String get adminCalPresent => 'উপস্থিত';
-
-  @override
-  String get adminCalLate => 'লেট';
-
-  @override
-  String get adminCalHalfDay => 'অর্ধেক দিন';
-
-  @override
-  String get adminCalAbsent => 'অনুপস্থিত';
-
-  @override
-  String get adminCalLeave => 'ছুটি';
-
-  @override
-  String get adminCalOff => 'বন্ধ / সরকারি ছুটি';
-
-  @override
-  String get adminCalOpen => 'আজ, চলছে';
-
-  @override
-  String get adminCalNoRecord => 'রেকর্ড নেই';
-
-  @override
-  String get adminCalOverridden => 'অ্যাডমিন বদলেছেন';
-
-  @override
-  String adminCalDay(String date, String status) {
-    return '$date: $status';
-  }
-
-  @override
-  String get adminCalTapHint => 'কোনো দিন দেখতে বা বদলাতে সেই দিনে চাপুন।';
-
-  @override
-  String get adminMonthLog => 'এই মাসে অ্যাডমিনের পরিবর্তন';
-
-  @override
-  String get adminMonthLogEmpty => 'এই মাসে অ্যাডমিন কিছু বদলাননি।';
-
-  @override
-  String adminMonthLogLine(String date, String from, String to) {
-    return '$date: $from → $to';
-  }
-
-  @override
-  String get adminOverrideMissing =>
-      'আপনি দিনটি দেখতে পারছেন, কিন্তু বদলাতে \"attendance.override\" অনুমতি লাগবে। admin-web এ আপনার রোলে এটি যোগ করতে মালিককে বলুন।';
-
-  @override
-  String get adminOverrideAnyDay =>
-      'উপরের তীর দিয়ে আগের যেকোনো দিন বদলানো যায়; সামনের দিন নয়।';
 
   @override
   String attOverrideSentence(
@@ -6262,104 +3873,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get attOverrideAnAdmin => 'অ্যাডমিন';
-
-  @override
-  String get adminOverrideAsRecorded => 'রেকর্ড অনুযায়ী';
-
-  @override
-  String get actionClear => 'মুছুন';
-
-  @override
-  String get adminYes => 'হ্যাঁ';
-
-  @override
-  String get adminNo => 'না';
-
-  @override
-  String get adminReasonLabel => 'কারণ';
-
-  @override
-  String get adminSettingsSearch => 'সেটিং খুঁজুন';
-
-  @override
-  String get adminSettingsChangedOnly => 'শুধু বদলানোগুলো';
-
-  @override
-  String get adminSettingDefault => 'ডিফল্ট';
-
-  @override
-  String get adminSettingGlobal => 'সব ব্রাঞ্চে';
-
-  @override
-  String get adminSettingBranch => 'এই ব্রাঞ্চে';
-
-  @override
-  String get adminSettingDeprecated => 'আর ব্যবহার হয় না';
-
-  @override
-  String get adminSettingDeprecatedNote =>
-      'সার্ভার এই সেটিং আর পড়ে না; পুরনো অ্যাপের জন্য রাখা আছে।';
-
-  @override
-  String adminSettingBetween(String min, String max) {
-    return '$min থেকে $max';
-  }
-
-  @override
-  String adminSettingAtLeast(String min) {
-    return 'কমপক্ষে $min';
-  }
-
-  @override
-  String adminSettingAtMost(String max) {
-    return 'সর্বোচ্চ $max';
-  }
-
-  @override
-  String get adminSettingNow => 'এখন';
-
-  @override
-  String get adminSettingFrom => 'কোথায় ঠিক করা';
-
-  @override
-  String get adminSettingDefaultValue => 'ডিফল্ট মান';
-
-  @override
-  String get adminSettingAllowed => 'অনুমোদিত সীমা';
-
-  @override
-  String get adminSettingOptions => 'অপশন';
-
-  @override
-  String get adminSettingPerBranch => 'ব্রাঞ্চভেদে আলাদা হতে পারে';
-
-  @override
-  String get adminSettingUpdated => 'শেষ পরিবর্তন';
-
-  @override
-  String get adminAuditAll => 'সব';
-
-  @override
-  String adminAuditWhoTarget(String actor, String target) {
-    return '$actor → $target';
-  }
-
-  @override
-  String get adminAuditBy => 'যিনি করেছেন';
-
-  @override
-  String get adminAuditAbout => 'যার বিষয়ে';
-
-  @override
-  String get adminAuditWhen => 'কখন';
-
-  @override
-  String get adminAuditChanges => 'কী বদলেছে';
-
-  @override
-  String adminAuditDiffLine(String field, String before, String after) {
-    return '$field: $before থেকে $after';
-  }
 
   @override
   String get bootstrapFailedOffline =>
@@ -6392,119 +3905,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String snapshotStopped(String count) {
     return 'ডাউনলোড থেমে আছে · এ পর্যন্ত $count';
   }
-
-  @override
-  String get adminInboxOpen => 'খোলা';
-
-  @override
-  String get adminInboxSnoozed => 'পরে দেখব';
-
-  @override
-  String get adminInboxNoneSnoozed => 'পরে দেখার জন্য কিছু রাখা নেই।';
-
-  @override
-  String adminInboxDue(String amount, String date) {
-    return '$amount, $date এ দেওয়ার কথা';
-  }
-
-  @override
-  String adminBrokeTimes(String n) {
-    return '$n বার কথা রাখেননি';
-  }
-
-  @override
-  String get adminSeverity => 'গুরুত্ব';
-
-  @override
-  String get adminSeverityCritical => 'জরুরি';
-
-  @override
-  String get adminSeverityHigh => 'বেশি';
-
-  @override
-  String get adminSeverityMedium => 'মাঝারি';
-
-  @override
-  String get adminSeverityLow => 'কম';
-
-  @override
-  String get adminCustomer => 'গ্রাহক';
-
-  @override
-  String get adminPromisedAmount => 'দেওয়ার কথা';
-
-  @override
-  String get adminPromisedDate => 'যেদিন দেওয়ার কথা';
-
-  @override
-  String get adminBreakCount => 'কথা না রাখা';
-
-  @override
-  String get adminRaisedAt => 'কখন উঠেছে';
-
-  @override
-  String get adminOpenCustomer => 'গ্রাহক খুলুন';
-
-  @override
-  String get adminOpenStaff => 'স্টাফ খুলুন';
-
-  @override
-  String get adminOpenItem => 'খুলুন';
-
-  @override
-  String get adminSnooze => 'পরে দেখব';
-
-  @override
-  String get adminSnoozeHour => '1 ঘণ্টা পরে';
-
-  @override
-  String get adminSnoozeTomorrow => 'কাল সকাল 9টায়';
-
-  @override
-  String get adminSnoozeThreeDays => '3 দিন পরে';
-
-  @override
-  String adminInboxSnoozedUntil(String time) {
-    return '$time পর্যন্ত সরিয়ে রাখা হলো।';
-  }
-
-  @override
-  String get adminPromisesToday => 'আজ';
-
-  @override
-  String get adminPromisesByCustomer => 'গ্রাহক অনুযায়ী';
-
-  @override
-  String adminBrokenPeriod(String from, String to) {
-    return 'কথা না রাখা, $from – $to';
-  }
-
-  @override
-  String adminBrokenTotals(String customers, String broken, String partial) {
-    return '$customers জন গ্রাহক · $brokenটি ভাঙা · $partialটি আংশিক';
-  }
-
-  @override
-  String get adminBrokenNotBalance =>
-      'টাকার অঙ্ক প্রতিশ্রুতির, বকেয়া হিসাব নয়।';
-
-  @override
-  String adminBrokenCounts(String broken, String partial) {
-    return '$brokenটি ভাঙা, $partialটি আংশিক';
-  }
-
-  @override
-  String adminBrokenAllTime(String n) {
-    return 'মোট $nটি';
-  }
-
-  @override
-  String adminLastPromise(String date) {
-    return 'শেষ $date';
-  }
-
-  @override
-  String get adminBrokenTruncated => 'শুধু বড় 500টি দেখানো হচ্ছে।';
 
   @override
   String get promiseByMe => 'আমি';
@@ -6546,199 +3946,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get promisePendingInErp => 'জমার অপেক্ষায়';
 
   @override
-  String get adminTargetsDaily => 'দৈনিক (মাঠ)';
-
-  @override
-  String get adminPaceAhead => 'এগিয়ে';
-
-  @override
-  String get adminPaceOn => 'ঠিক পথে';
-
-  @override
-  String get adminPaceBehind => 'পিছিয়ে';
-
-  @override
-  String get adminPaceNoTarget => 'টার্গেট নেই';
-
-  @override
-  String adminTargetProgress(String done, String target, String pct) {
-    return '$target এর মধ্যে $done · $pct';
-  }
-
-  @override
-  String adminTargetNone(String done) {
-    return '$done, টার্গেট দেওয়া নেই';
-  }
-
-  @override
-  String adminTargetsExpected(String pct) {
-    return 'আজ পর্যন্ত মাসের প্রায় $pct% পার হয়েছে (প্রতিটি বারের দাগ)।';
-  }
-
-  @override
-  String get adminTargetEdit => 'টার্গেট দিন';
-
-  @override
-  String get adminTargetNotes => 'নোট (ইচ্ছা হলে)';
-
-  @override
-  String get adminTargetAmountError => 'অন্তত একটি টাকার অঙ্ক লিখুন।';
-
-  @override
-  String get adminTargetSetTitle => 'এই টার্গেট দেবেন?';
-
-  @override
-  String get adminTargetRemoveTitle => 'এই টার্গেট মুছবেন?';
-
-  @override
-  String get adminTargetRemove => 'টার্গেট মুছুন';
-
-  @override
-  String get adminTargetRemoved => 'টার্গেট মুছে ফেলা হয়েছে।';
-
-  @override
-  String get adminFieldMonthToDate => 'মাঠ, মাসের এ পর্যন্ত';
-
-  @override
   String attOverrideStatusErp(String status) {
     return 'অফিস সংশোধন করেছে: $status';
   }
-
-  @override
-  String get adminStatsTitle => 'কাজের হিসাব ও অবস্থান';
-
-  @override
-  String get adminStatsDay => 'দিন';
-
-  @override
-  String get adminStatsMonth => 'মাস';
-
-  @override
-  String get adminStatsNone => 'এই সময়ে এই স্টাফের কোনো কাজ নেই।';
-
-  @override
-  String adminStatsPlace(String what, String place, String count) {
-    return '$what: $count জনের মধ্যে $place';
-  }
-
-  @override
-  String get adminStatsVisits => 'ভিজিট';
-
-  @override
-  String get adminStatsVisitsCount => 'ভিজিট';
-
-  @override
-  String get adminStatsUnique => 'যত গ্রাহক';
-
-  @override
-  String get adminStatsCowork => 'একসাথে ভিজিট';
-
-  @override
-  String get adminStatsDistance => 'দূরত্ব';
-
-  @override
-  String adminStatsKm(String km) {
-    return '$km কিমি';
-  }
-
-  @override
-  String get adminStatsCollections => 'কালেকশন';
-
-  @override
-  String adminStatsCollected(String count) {
-    return 'আদায় ($countটি)';
-  }
-
-  @override
-  String get adminStatsPromises => 'প্রতিশ্রুতি';
-
-  @override
-  String get adminStatsMade => 'নেওয়া';
-
-  @override
-  String get adminStatsKept => 'রেখেছেন';
-
-  @override
-  String get adminStatsBroken => 'ভাঙা';
-
-  @override
-  String get adminStatsPartial => 'আংশিক';
-
-  @override
-  String adminStatsRepeat(String count) {
-    return 'বারবার প্রতিশ্রুতি: $count জন গ্রাহক';
-  }
-
-  @override
-  String adminStatsRepeatLine(String count, String broken) {
-    return '$countটি প্রতিশ্রুতি · $brokenটি ভাঙা';
-  }
-
-  @override
-  String get adminStatsRepeatTitle => 'বারবার প্রতিশ্রুতি';
-
-  @override
-  String get adminStatsSeeAll => 'সব দেখুন';
-
-  @override
-  String get adminStatsFieldWork => 'মাঠের কাজ';
-
-  @override
-  String get adminStatsPins => 'পিন';
-
-  @override
-  String adminStatsPinsLine(
-    String approved,
-    String rejected,
-    String pending,
-    String set,
-  ) {
-    return '$approved অনুমোদিত · $rejected বাতিল · $pending অপেক্ষায় · $set সরাসরি';
-  }
-
-  @override
-  String get adminStatsPlaces => 'নতুন জায়গা';
-
-  @override
-  String get adminStatsPhones => 'ফোন নম্বর';
-
-  @override
-  String adminStatsPhonesLine(String added, String removed) {
-    return '$added যোগ · $removed বাদ';
-  }
-
-  @override
-  String get adminStatsTags => 'ট্যাগের অনুরোধ';
-
-  @override
-  String get adminStatsNotes => 'নোট';
-
-  @override
-  String get adminStatsAttendance => 'হাজিরা';
-
-  @override
-  String get adminStatsPresent => 'উপস্থিত দিন';
-
-  @override
-  String get adminStatsLate => 'লেট দিন';
-
-  @override
-  String get adminStatsRanking => 'অবস্থান';
-
-  @override
-  String get adminStatsPinPending => 'অপেক্ষায়';
-
-  @override
-  String get adminStatsPinApproved => 'অনুমোদিত';
-
-  @override
-  String get adminStatsPinRejected => 'বাতিল';
-
-  @override
-  String get adminStatsPinAuto => 'নিজে থেকে বসেছে';
-
-  @override
-  String get adminStatsPinSet => 'সরাসরি বসানো';
 
   @override
   String get addrErpLabel => 'মূল';
@@ -6790,18 +4000,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get addrOfflineConflictShort => 'অফলাইনে যোগ করা, তখন অন্য ঠিকানা ছিল';
-
-  @override
-  String get addrAdd => 'ঠিকানা যোগ করুন';
-
-  @override
-  String get addrRequestEdit => 'পরিবর্তনের অনুরোধ';
-
-  @override
-  String get addrRequestRemove => 'মুছে ফেলার অনুরোধ';
-
-  @override
-  String get addrEditDirect => 'সম্পাদনা';
 
   @override
   String get addrRemoveDirect => 'মুছুন';
@@ -6926,18 +4124,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get adminAddressTitle => 'ঠিকানার অনুরোধ';
-
-  @override
-  String adminAddressNow(String text) {
-    return 'এখন: $text';
-  }
-
-  @override
   String get syncEntityAddress => 'দ্বিতীয় ঠিকানা';
-
-  @override
-  String get addrDecidedNotice => 'আপনার ঠিকানার অনুরোধের সিদ্ধান্ত হয়েছে';
 
   @override
   String get payStateMaturedUnpaid => 'মেয়াদোত্তীর্ণ বকেয়া';
@@ -7150,9 +4337,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String khataArrearsKicker(String n, String amount) {
     return '$n জন · মোট $amount';
   }
-
-  @override
-  String get khataBucketMatured => 'মেয়াদোত্তীর্ণ বকেয়া';
 
   @override
   String get khataArrearsNone => 'কারও কিস্তি বকেয়া নেই';
