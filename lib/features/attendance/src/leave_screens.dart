@@ -495,8 +495,9 @@ class _WorkCalendarScreenState extends ConsumerState<WorkCalendarScreen> {
             SectionHeader(
               l.calendarHolidays,
               count: data == null ? null : f.num(data.holidays.value.length),
+              // Space.s4 on the right (not s12): on a 360 dp phone the year switch plus the title were 1.7 dp too wide.
               trailing: Padding(
-                padding: const EdgeInsets.only(right: Space.s12),
+                padding: const EdgeInsets.only(right: Space.s4),
                 child: SegmentedButton<int>(
                   showSelectedIcon: false,
                   segments: [for (final y in [thisYear, thisYear + 1]) ButtonSegment(value: y, label: Text(f.num(y)))],

@@ -274,7 +274,8 @@ class _MapPinScreenState extends ConsumerState<MapPinScreen> {
                         children: [
                           Icon(AloIcons.location_on_rounded, size: 20, color: cs.primary),
                           const SizedBox(width: Space.s8),
-                          Text(formatCoords(p.latitude, p.longitude), style: AppTheme.mono(t.bodyMedium!)),
+                          // Flexible: at font scale 1.3 the mono coordinates are wider than a 360 dp sheet.
+                          Flexible(child: Text(formatCoords(p.latitude, p.longitude), style: AppTheme.mono(t.bodyMedium!))),
                         ],
                       ),
                     ),
