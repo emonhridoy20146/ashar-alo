@@ -113,29 +113,34 @@ Flutter stable / Dart 3 · Riverpod 3 · go_router · drift + SQLite3MultipleCip
 ### 4.2 Layering (unchanged)
 presentation → application (use cases) → domain (pure rules: payState, outstandingEstimate, receiptNo, promiseCycle, dutyGuard) → data (drift DAOs, repositories, sync handlers). UI never calls the network; online-only exceptions listed in ADR-MF-011.
 
-### 4.3 Features (`lib/features/<name>/`, list in `lib/app/features.dart`)
-| Feature | Flag | Permissions | Local tables | Push mutation types |
-|---|---|---|---|---|
-| `auth` | — | — | secure storage | — |
-| `onboarding` | — | — | `consents` | — |
-| `home` (Today) | — | — | — | — |
-| `customers` | `mf.module.customers` | `mf.customer.view`, `mf.customer.create`, `mf.customer.phone.manage` | `customers`, `customer_phones` | `customer_phone` |
-| `loans` | `mf.module.customers` | `mf.loan.view` | `loans`, `instalment_lines` | — |
-| `pins` | `mf.module.customers` | `mf.pin.propose`, `mf.pin.approve` | `pin_proposals` | `pin_proposal` |
-| `collections` | `mf.module.collections` | `mf.collection.record`, `mf.collection.view` | `collections`, `receipt_blocks` | `collection` |
-| `visits` | `mf.module.visits` | `mf.visit.record`, `mf.visit.view`, `mf.note.create` | `visits`, `notes`, `contact_attempts` | `visit`, `visit_checkout`, `note`, `contact_attempt` |
-| `promises` | `mf.module.promises` | `mf.promise.create`, `mf.promise.view` | `promises` | `promise`, `promise_cancel` |
-| `attendance` | `mf.module.attendance` | `mf.attendance.record`, `mf.leave.request` | `attendance_events`, `attendance_days` | `attendance_event` |
-| `location` | `mf.module.location` | — (on duty) | `location_queue`, `location_state_queue` | (batch HTTP) |
-| `map` | `mf.module.customers` | `mf.customer.view` | tile cache | — |
-| `notifications` | `mf.module.notifications` | — | `notifications`, `notices` | `notice_ack` |
-| `media` | — | — | `media_queue` | (HTTP upload) |
-| `reports` | `mf.module.reports` | — | `kv` cache | — |
-| `admin` | — (each list its own: `mf.module.reports`, `.inbox`, `.location`, `.promises`, `.customers`, `.collections`; ADR-MF-023) | office keys (FR-MF-307) | none (online) | — |
-| `sync` | — | — | `outbox`, `sync_state`, `id_map` | — |
-| `settings` | — | — | `kv_settings` | — |
+### 4.3 Features (`lib/features/<name>/`, list in `lib/app/features.dart`; as built, 2026-12-14)
+Each feature declares its flag, permissions, routes, extension points (customer actions, Today cards, quick actions, "আরও" rows) and its sync handlers (`pullHandlers`, `pushHandlers`) in its `manifest.dart`; §5 lists the pull entities and mutation types.
 
-Removed from the staff-app copy: `cash` (until OQ-10), `tags`, `handovers`, `cowork`, `hr`, `places`, `prospects`, `requests`, `tasks`, ERP-specific parts of `customers` (plans/invoices/returned plans/ERP payments/fresh ERP pull), `performance` ERP figures.
+| Feature | Flag (`mf.` prefix off) | Permissions | What it is |
+|---|---|---|---|
+| `auth` | — | — | Login (MF token), forced password change, PIN / biometric, device approval states |
+| `onboarding` | — | — | Consent (MF privacy text), primer |
+| `today` | — | — | Today page: sunrise dial vs the day's লক্ষ্য, work list, কথা রাখেননি follow-ups, duty card, notices, shortcuts |
+| `customers` | `module.customers` | `mf.customer.view`, `mf.customer.edit`, `mf.pin.propose`, `mf.customer.phone.manage` | Members list and search, member page (loans, instalments, guarantor, contact attempts, risk grade), pins with GPS fix grade, phones, addresses |
+| `collections` | `module.collections` | `mf.collection.record`, `mf.collection.view` | Collect flow (hold-to-confirm), receipt numbers, receipt share |
+| `khata` | — | `mf.customer.view` | Ledger tab: today's receipts, collection sheet by samity, arrears list, instalment planner (no interest), member statement |
+| `route` | `module.customers` | `mf.customer.view` | আজকের রুট: today's due members nearest first, on duty only (FR-MF-327) |
+| `visits` | `module.visits` | `mf.visit.record`, `mf.visit.view` | Visits with camera photos and outcomes |
+| `notes` | `module.visits` | `mf.note.create`, `mf.note.view` | Notes on a member |
+| `promises` | `module.promises` | `mf.promise.create`, `mf.promise.view` | প্রতিশ্রুতি with follow-up cycles and history |
+| `attendance` | `module.attendance` | `mf.attendance.record`, `mf.leave.request` | Work-in / out with selfie and GPS, breaks, leave, calendar, my month |
+| `location` | `module.location` | — (on duty) | Native tracking service, duty chip and notification, location gate (precise step), battery guide; breaks pause sampling |
+| `map` | `module.customers` | — | Members map, office map provider (`GET /mf/maps/config`, OSM fallback), offline area download (FR-MF-325, 328) |
+| `places` | — (no server flag) | `mf.place.view`, `mf.place.create`, `mf.place.manage` | Places on the map and their moves |
+| `samity` | — (no server flag) | `mf.samity.view` | Samity labels, filters and sheets (managed in admin-web, ADR-MF-017) |
+| `notifications` | `module.notifications` | — | Notification centre, FCM transport |
+| `notices` | `module.notifications` | — | Office notices with acknowledgement |
+| `reports` | `module.reports` | — | My performance (online, last month cached); no leaderboard in v1 |
+| `admin` | — (each list its own: `module.reports`, `.inbox`, `.location`, `.promises`, `.customers`, `.collections`; ADR-MF-023) | office keys (FR-MF-307) | Office section, online only: numbers, inbox, staff on duty (list and map), broken promises, pin approvals, conflicts, today's collections |
+| `sync` | — | — | Sync centre, problems, outbox |
+| `settings` | — | — | Language, theme, work settings (offline map area), about |
+
+Removed from the staff-app copy: `cash` (until OQ-10), `tags`, `handovers`, `cowork`, `hr`, `prospects`, `requests`, `tasks`, ERP parts of `customers` (invoices, ERP payments, fresh ERP pull) and `performance` ERP figures; their unused strings went in #48 and #54. `places` is back as an MF feature (`mf.place.*`). The returned-invoices / products view is still in `customers` while the owner decides (coordinator 2026-12-14: stay, reword for MF, or retire).
 
 ### 4.4 Folder tree
 ```
@@ -166,6 +171,12 @@ RecordCollection(input):
          update loans.local_unsynced_paid_poisha += amount
   syncEngine.kick(reason: 'money')
 ```
+
+### 4.6 Maps (FR-MF-325, FR-MF-328, ADR-MF-022)
+- One tile layer for every map (`core/map/map_tiles.dart`): raster tiles from the provider the office chose, with the server's OSM fallback for tiles that fail, flutter_map's built-in cache (30 days fresh, 300 MB cap) and the attribution on every map.
+- The provider comes from field-api's `GET /mf/maps/config?client=app` (`MapConfig`, contract 1.104.0). The app asks for it after the first sync of a run, then at most every 6 hours, and stores it for offline starts. A 404 (an older field-api), no network or any error keeps what the phone had, silently. Before the first answer the app uses app-config `tileProvider`, else OSM; that older path never replaces the server's answer.
+- **Offline areas** follow the server's save rules: `offline.allowed` and a `downloadUrl` equal to the drawn template, `maxAreaKm2`, `maxZoom`, `maxTiles` (never above 3,000) and `maxRequestsPerSecond` (default 2, never above 16). The tiles go into the same cache the maps read.
+- Position is read only on duty, or on a break that keeps tracking (FR-MF-177); actions the user starts on purpose (set pin, collection, visit, the map's locate button) take their own fix at any time (field-api ADR-087).
 
 ## 5. Sync protocol (MF)
 
@@ -209,6 +220,9 @@ Same as staff-app §5 (outbox FIFO with `dependsOn`, backoff with jitter, media 
 - CI (`.github/workflows/ci.yml`, copied from staff-app and adapted): job `check` (pub get, build_runner, gen-l10n, check_l10n, check_permissions, analyze, test) on every PR; job `apk` on main, on "Run workflow", and on PRs touching build files: decode `AA_KEYSTORE_B64`, write `GOOGLE_SERVICES_JSON` (must contain package `bd.asharalo.field`), `flutter build apk --release --dart-define-from-file=config/live.env --build-number=$run_number`, Kotlin unit tests of the tracking rules, upload artifact `ashar-alo-live-apk`, and on main publish a GitHub Release `v<version>+<run>` with `ashar-alo-<version>-<run>.apk` so the owner downloads it without logging in to Actions.
 - Secrets: `AA_KEYSTORE_B64`, `AA_KEYSTORE_PASSWORD`, `AA_KEY_ALIAS`, `AA_KEY_PASSWORD`, `GOOGLE_SERVICES_JSON`. Main refuses to publish without the release key (lesson ADR-M26).
 - Flavors: `live` (default CI), `demo` (in-memory fake API with sample Ashar Alo data for screenshots and offline demos), `dev`.
+- Releases: every merge to `main` publishes `v<version>-build.<run>` on GitHub Releases (e.g. `v0.13.0-build.113`).
+- Contract: `contract/openapi.yaml` pins field-api's contract (**1.104.0**); `tool/gen_api.sh` regenerates `packages/mf_api_client` from its MF tags (`tool/filter_mf_openapi.py` also lifts inline array enums into named schemas, because openapi-generator 7.10 misnames them). The package is never edited by hand.
+- Tests: unit, flow, golden screenshots (`--tags screenshots`), and two all-pages tests that open every officer page (`officer_routes_test`) and every manager page (`manager_routes_test`) at 360 dp in bn / en at font scale 1.0 and 1.3.
 
 ## 9. Upstream (staff-app) tracking (ADR-MF-010)
 - The app is created by copying `staff-app` at a pinned commit (recorded in `docs/CHANGELOG.md` and Settings → About), renaming packages (`staff_app` → `ashar_alo`), deleting excluded features, and replacing the API layer with `mf_api_client`.

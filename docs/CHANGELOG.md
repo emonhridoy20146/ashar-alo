@@ -1,6 +1,18 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (1.104.0).
+### Docs — README and docs 01 / 03 / 04 / 07 / 09 match the app as built (2026-12-14)
+- **README:** rewritten. It used to say "docs only — no code yet". It now covers what the app does (officer areas and the office section), the design, contract 1.104.0, build commands, demo logins and releases.
+- **01:** the scope table has the ledgers, route and maps rows, and the office section as built.
+- **03:** office map and today's collections patterns (§4.9); `PathText` for settings paths (§4.10); every page at 360 dp and font scale 1.3 (§4.11).
+- **04:**
+  - The feature table is rebuilt from the 21 manifests, adding `khata`, `route`, `samity`, `notes`, `notices` and `places`; `home`, `loans`, `pins` and `media` were never features.
+  - The "removed" line is corrected: `places` is back, and the returned-invoices view stays pending the owner.
+  - New §4.6 Maps.
+  - Releases, contract pinning and the all-pages tests are added to §8.
+- **07:** new §6, what the app's office section does and what stays in admin-web.
+- **09:** a "where the app stands" summary. Status fixes: P0 ☑, M1–M3 ☑, M5 and M6 built ☑ (device passes open), M4 ◐ with the FLAG_SECURE audit open.
+
 ### Removed — 830 unused strings (2026-12-14)
 - 830 keys with zero references in `lib/`, `test/` and `tool/` were removed from `app_bn.arb` and `app_en.arb` (1,331 keys each after this and #53). Same proof as #48: whole-identifier search of every `.dart` file outside the generated localizations; no dynamic lookups; the open PR #53 uses none. Mostly Howlader staff-app leftovers (co-work, tasks, prospects, requests, tags, leaderboard, ERP cash / handover). The full list: `docs/removed-strings-2026-12-14.md`. No screen or feature changed.
 

@@ -18,7 +18,7 @@
 
 | Actor | Role key | Tool | Needs |
 |---|---|---|---|
-| Owner / head office | `mf_super_admin` | admin-web (Microfinance menu), app Admin tab | Everything: branches, users, settings, all reports, audit. Usually also the Howlader super admin (linked account, ADR-MF-003). |
+| Owner / head office | `mf_super_admin` | admin-web (Microfinance menu), app office section | Everything: branches, users, settings, all reports, audit. Usually also the Howlader super admin (linked account, ADR-MF-003). |
 | Area manager / secretary | `mf_area_manager` | admin-web, app | All MF branches; resolves pins, voids, sees reports; cannot manage users, roles, flags, settings, branches. |
 | Branch manager | `mf_branch_manager` | admin-web, app | Assigned branches only: customers, loans, collections, pins, attendance, reports. |
 | Field staff (field officer, মাঠকর্মী) | `mf_field_staff` | ashar-alo app | Assigned branches' customers: duty, visits, collections, promises, pins, search. |
@@ -44,10 +44,12 @@ A user may be assigned **several MF branches** (`branchIds[]`); they work only w
 | Duty & attendance | Work-in/out, breaks, selfie, shifts, late, auto-close, corrections, leave | attendance |
 | Location | On-duty tracking only, live map, route history, tracking health | location, stops, tracking |
 | Today / Home | Priority list (promised today → due today → overdue → matured unpaid), quick actions, progress | today |
+| Ledgers (খাতা) | Phone-only: today's receipts, collection sheet by samity, arrears list, instalment planner (no interest), member statement as a shareable image (FR-MF-320..326) | new |
+| Route and maps | আজকের রুট (due members nearest first, on duty only), members map with the office's map provider and offline areas (FR-MF-325, 327, 328) | map (extended) |
 | Search | Offline search by name, father's name, mobile, NID (last digits), member/loan no. | customers search |
 | Notifications | FCM + in-app centre, promise reminders, notices from office | notifications, notices |
 | Sync | Offline-first outbox, pull/push, sync centre, problems | sync |
-| Admin tab in app | Office users: dashboard, pin approvals, staff on duty, broken promises (online) | admin (FR-M-098..100) |
+| Office section in app | Office users, online only: today's numbers, inbox, staff on duty (list and map with fix time and grade), broken promises, pin approvals, collection conflicts, today's collections in labelled groups (FR-MF-307, 329, 330) | admin (FR-M-098..100) |
 | Admin web | One "Microfinance" sidebar menu with all MF pages (`07-admin-web-scope.md`) | — |
 | Reports & dashboard | Collections, outstanding, overdue/matured, promise fulfilment, staff performance, attendance | reports, dashboard |
 | Audit | Append-only MF audit log | audit |
