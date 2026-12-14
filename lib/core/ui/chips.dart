@@ -137,11 +137,15 @@ class OnlineDot extends ConsumerWidget {
 
 enum DutyState { off, on, onBreak }
 
-/// Duty chip: off duty (neutral) · on duty (success dot) · on break (warning).
+/// Duty chip: off duty (neutral) · on duty (success dot) · on break (warning; "বিরতি — লোকেশন বন্ধ" while the break
+/// pauses location, FR-MF-170).
 class DutyChip extends StatelessWidget {
-  const DutyChip({super.key, required this.state, this.onTap, this.trackingOn = false});
+  const DutyChip({super.key, required this.state, this.onTap, this.trackingOn = false, this.locationOffOnBreak = false});
   final DutyState state;
   final bool trackingOn;
+
+  /// On a break, location sampling is paused (no `location.trackDuringBreak`).
+  final bool locationOffOnBreak;
   final VoidCallback? onTap;
 
   @override
@@ -159,7 +163,7 @@ class DutyChip extends StatelessWidget {
           dot: sem.success.fg,
           onTap: onTap,
         ),
-      DutyState.onBreak => _Pill(icon: AloIcons.coffee_rounded, label: l.dutyOnBreak, fg: sem.warning.fg, bg: sem.warning.bg, onTap: onTap),
+      DutyState.onBreak => _Pill(icon: AloIcons.coffee_rounded, label: locationOffOnBreak ? l.dutyBreakLocationOff : l.dutyOnBreak, fg: sem.warning.fg, bg: sem.warning.bg, onTap: onTap),
     };
   }
 }

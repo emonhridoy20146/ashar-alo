@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ashar_alo/app/app.dart';
 import 'package:ashar_alo/app/router.dart';
+import 'package:ashar_alo/core/location/location_engine.dart';
 import 'package:ashar_alo/core/providers.dart';
 import 'package:ashar_alo/features/customers/customers.dart';
 
@@ -126,4 +127,85 @@ void main() {
     expect(find.text('পাঠানো হয়েছে। ম্যানেজার অনুমোদন দিলে পিন বদলাবে।'), findsOneWidget);
     await close(t, h);
   });
+
+  // FR-MF-176 (owner 2026-12-13): a poor fix is explained, never refused silently, and never blocks the pin.
+  testWidgets('poor GPS fix: graded ±m, warning with retry and place-on-map, and the pin can still be sent', (t) async {
+    final h = Harness();
+    final engine = h.read(locationEngineProvider) as FakeLocationEngine
+      ..fix = GeoFix(lat: 22.7105, lng: 90.3495, accuracyM: 250, fixAt: testNow);
+    await t.runAsync(h.signIn);
+    t.view.physicalSize = const Size(412, 892) * 2;
+    t.view.devicePixelRatio = 2;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(UncontrolledProviderScope(container: h.container, child: const FieldApp(watchConnectivity: false)));
+    await settle(t);
+    h.read(routerProvider).go('/customers/c-1010/pin');
+    await settle(t);
+    expect(find.byType(FlutterMap), findsOneWidget);
+
+    // The mark: icon + word + ± metres, never colour alone.
+    expect(find.byKey(const Key('fix-grade-poor')), findsOneWidget);
+    expect(find.text('দুর্বল · ±250 মি'), findsOneWidget);
+    expect(find.byKey(const Key('pin-poor-fix')), findsOneWidget);
+    expect(find.textContaining('ফোনের অবস্থান দুর্বল (±250 মি)'), findsOneWidget);
+
+    // Retry asks the GPS again (the new figure shows it); still poor → the warning stays.
+    engine.fix = GeoFix(lat: 22.7106, lng: 90.3496, accuracyM: 180, fixAt: testNow);
+    await t.ensureVisible(find.byKey(const Key('pin-poor-fix-retry')));
+    await settle(t, rounds: 2);
+    await t.tap(find.byKey(const Key('pin-poor-fix-retry')));
+    await settle(t);
+    expect(find.text('দুর্বল · ±180 মি'), findsOneWidget);
+    expect(find.byKey(const Key('pin-poor-fix')), findsOneWidget);
+
+    // Place on the map: the warning steps aside for the drag hint; the map still moves under the pin.
+    await t.ensureVisible(find.byKey(const Key('pin-poor-fix-map')));
+    await settle(t, rounds: 2);
+    await t.tap(find.byKey(const Key('pin-poor-fix-map')));
+    await settle(t, rounds: 3);
+    expect(find.byKey(const Key('pin-poor-fix')), findsNothing);
+    expect(find.byKey(const Key('pin-place-on-map-hint')), findsOneWidget);
+    final start = shown(t);
+    await t.drag(find.byType(FlutterMap), const Offset(-60, 40));
+    await settle(t, rounds: 4);
+    expect(shown(t), isNot(start));
+
+    // Nothing blocked: the pin is saved as before.
+    final send = find.widgetWithText(FilledButton, 'পিন বসান');
+    expect(t.widget<FilledButton>(send).onPressed, isNotNull);
+    await t.tap(send);
+    await settle(t);
+    final rows = await t.runAsync(() {
+      final db = h.read(databaseProvider);
+      return db.select(db.locationProposals).get();
+    });
+    expect(rows!.single.customerId, 'c-1010');
+    expect(rows.single.method, 'map');
+    await close(t, h);
+  });
+
+  testWidgets('a retry that brings a good fix clears the warning; a good fix shows its mark only', (t) async {
+    final h = Harness();
+    final engine = h.read(locationEngineProvider) as FakeLocationEngine
+      ..fix = GeoFix(lat: 22.7105, lng: 90.3495, accuracyM: 140, fixAt: testNow);
+    await t.runAsync(h.signIn);
+    t.view.physicalSize = const Size(412, 892) * 2;
+    t.view.devicePixelRatio = 2;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(UncontrolledProviderScope(container: h.container, child: const FieldApp(watchConnectivity: false)));
+    await settle(t);
+    h.read(routerProvider).go('/customers/c-1010/pin');
+    await settle(t);
+    expect(find.byKey(const Key('pin-poor-fix')), findsOneWidget);
+    engine.fix = GeoFix(lat: 22.7105, lng: 90.3495, accuracyM: 8, fixAt: testNow);
+    await t.ensureVisible(find.byKey(const Key('pin-poor-fix-retry')));
+    await settle(t, rounds: 2);
+    await t.tap(find.byKey(const Key('pin-poor-fix-retry')));
+    await settle(t);
+    expect(find.byKey(const Key('pin-poor-fix')), findsNothing);
+    expect(find.byKey(const Key('fix-grade-good')), findsOneWidget);
+    expect(find.text('ভালো · ±8 মি'), findsOneWidget);
+    await close(t, h);
+  });
 }
+

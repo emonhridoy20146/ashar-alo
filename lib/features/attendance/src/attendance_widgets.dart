@@ -7,6 +7,8 @@ import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/location/fix_grade.dart';
+import '../../../core/location/tracking/break_policy.dart';
 import '../../../core/media/media.dart';
 import '../../../core/providers.dart';
 import '../../../core/settings/ui_prefs.dart';
@@ -319,7 +321,7 @@ class AttendanceCard extends ConsumerWidget {
               Icon(AloIcons.event_available_rounded, color: cs.primary),
               const SizedBox(width: Space.s16),
               Expanded(child: Text(l.meAttendance, style: t.bodyLarge!.copyWith(fontWeight: FontWeight.w600))),
-              DutyChip(state: dutyStateOf(day)),
+              DutyChip(state: dutyStateOf(day), locationOffOnBreak: breakPausesTracking(onBreak: true, settings: ref.watch(serverSettingsProvider))),
             ],
           ),
           const SizedBox(height: Space.s8),
@@ -417,6 +419,9 @@ class _GpsStatusBannerState extends State<_GpsStatusBanner> with WidgetsBindingO
   bool _gpsOn = true;
   bool _mockDetected = false;
 
+  /// Accuracy of the fix this banner already reads (for the mark, FR-MF-176); null when there is none.
+  double? _accuracyM;
+
   @override
   void initState() {
     super.initState();
@@ -438,16 +443,19 @@ class _GpsStatusBannerState extends State<_GpsStatusBanner> with WidgetsBindingO
   Future<void> _check() async {
     final on = await Geolocator.isLocationServiceEnabled();
     bool mock = false;
+    double? acc;
     if (on) {
       try {
         final pos = await Geolocator.getCurrentPosition(locationSettings: const LocationSettings(timeLimit: Duration(seconds: 5)));
         mock = pos.isMocked;
+        acc = pos.accuracy;
       } catch (_) {}
     }
     if (!mounted) return;
     setState(() {
       _gpsOn = on;
       _mockDetected = mock;
+      _accuracyM = acc;
     });
     widget.onStatusChanged(on && !mock);
   }
@@ -474,7 +482,14 @@ class _GpsStatusBannerState extends State<_GpsStatusBanner> with WidgetsBindingO
       );
     }
 
-    return InfoBanner(icon: AloIcons.location_on_rounded, tone: BannerTone.success, text: l.gpsStatusOn);
+    // The grade is only a mark: a poor fix never blocks the work-in or work-out (FR-MF-176).
+    final acc = _accuracyM;
+    return InfoBanner(
+      icon: AloIcons.location_on_rounded,
+      tone: BannerTone.success,
+      text: l.gpsStatusOn,
+      trailing: acc == null ? null : Flexible(child: Padding(padding: const EdgeInsetsDirectional.only(start: Space.s8), child: FixGradeBadge(accuracyM: acc))),
+    );
   }
 }
 

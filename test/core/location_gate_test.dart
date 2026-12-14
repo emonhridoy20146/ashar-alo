@@ -10,20 +10,64 @@ import 'package:ashar_alo/l10n/app_localizations.dart';
 void main() {
   group('missingGateSteps', () {
     test('everything set: nothing missing', () {
-      expect(missingGateSteps((permission: LocationPermission.always, gpsOn: true)), isEmpty);
+      expect(missingGateSteps((permission: LocationPermission.always, gpsOn: true, accuracy: null)), isEmpty);
     });
     test('"while using the app" is not enough: allow all the time', () {
-      expect(missingGateSteps((permission: LocationPermission.whileInUse, gpsOn: true)), [LocationGateStep.always]);
+      expect(missingGateSteps((permission: LocationPermission.whileInUse, gpsOn: true, accuracy: null)), [LocationGateStep.always]);
     });
     test('no permission: allow, then all the time; GPS off as well', () {
-      expect(missingGateSteps((permission: LocationPermission.denied, gpsOn: false)), [LocationGateStep.permission, LocationGateStep.always, LocationGateStep.gps]);
-      expect(missingGateSteps((permission: LocationPermission.deniedForever, gpsOn: true)), [LocationGateStep.permission, LocationGateStep.always]);
+      expect(missingGateSteps((permission: LocationPermission.denied, gpsOn: false, accuracy: null)), [LocationGateStep.permission, LocationGateStep.always, LocationGateStep.gps]);
+      expect(missingGateSteps((permission: LocationPermission.deniedForever, gpsOn: true, accuracy: null)), [LocationGateStep.permission, LocationGateStep.always]);
     });
     test('GPS off only', () {
-      expect(missingGateSteps((permission: LocationPermission.always, gpsOn: false)), [LocationGateStep.gps]);
+      expect(missingGateSteps((permission: LocationPermission.always, gpsOn: false, accuracy: null)), [LocationGateStep.gps]);
     });
     test('unknown (no platform channel) never blocks', () {
-      expect(missingGateSteps((permission: null, gpsOn: null)), isEmpty);
+      expect(missingGateSteps((permission: null, gpsOn: null, accuracy: null)), isEmpty);
+    });
+  });
+
+  // FR-MF-175 (owner 2026-12-13): Android "approximate" location is a missing step; unknown never blocks.
+  group('missingGateSteps: precise location', () {
+    const perms = [null, ...LocationPermission.values];
+    const gpsStates = [null, true, false];
+    const accuracies = [null, LocationAccuracyStatus.precise, LocationAccuracyStatus.reduced, LocationAccuracyStatus.unknown];
+
+    test('reduced (approximate) asks for precise; precise, unknown and no answer never do', () {
+      expect(missingGateSteps((permission: LocationPermission.always, gpsOn: true, accuracy: LocationAccuracyStatus.reduced)), [LocationGateStep.precise]);
+      expect(missingGateSteps((permission: LocationPermission.always, gpsOn: true, accuracy: LocationAccuracyStatus.precise)), isEmpty);
+      expect(missingGateSteps((permission: LocationPermission.always, gpsOn: true, accuracy: LocationAccuracyStatus.unknown)), isEmpty);
+      expect(missingGateSteps((permission: LocationPermission.always, gpsOn: true, accuracy: null)), isEmpty);
+    });
+
+    test('order is permission → always → precise → gps', () {
+      expect(
+        missingGateSteps((permission: LocationPermission.denied, gpsOn: false, accuracy: LocationAccuracyStatus.reduced)),
+        [LocationGateStep.permission, LocationGateStep.always, LocationGateStep.precise, LocationGateStep.gps],
+      );
+      expect(
+        missingGateSteps((permission: LocationPermission.whileInUse, gpsOn: false, accuracy: LocationAccuracyStatus.reduced)),
+        [LocationGateStep.always, LocationGateStep.precise, LocationGateStep.gps],
+      );
+      expect(missingGateSteps((permission: LocationPermission.always, gpsOn: false, accuracy: LocationAccuracyStatus.reduced)), [LocationGateStep.precise, LocationGateStep.gps]);
+    });
+
+    test('every combination: precise is missing exactly when Android says reduced; the other steps do not depend on it', () {
+      for (final perm in perms) {
+        for (final gps in gpsStates) {
+          final base = missingGateSteps((permission: perm, gpsOn: gps, accuracy: null));
+          expect(base, isNot(contains(LocationGateStep.precise)));
+          for (final acc in accuracies) {
+            final steps = missingGateSteps((permission: perm, gpsOn: gps, accuracy: acc));
+            final reason = 'permission $perm, gps $gps, accuracy $acc';
+            expect(steps.contains(LocationGateStep.precise), acc == LocationAccuracyStatus.reduced, reason: reason);
+            expect(steps.where((s) => s != LocationGateStep.precise).toList(), base, reason: reason);
+            // Always in the fixed order.
+            final idx = [for (final s in steps) LocationGateStep.values.indexOf(s)];
+            expect(idx, [...idx]..sort(), reason: reason);
+          }
+        }
+      }
     });
   });
 
@@ -48,7 +92,7 @@ void main() {
     }
 
     testWidgets('off duty: never blocks, even with no permission and GPS off (owner 2026-11-30)', (t) async {
-      await pump(t, () => (permission: LocationPermission.denied, gpsOn: false), onDuty: false);
+      await pump(t, () => (permission: LocationPermission.denied, gpsOn: false, accuracy: null), onDuty: false);
       expect(find.text('app'), findsOneWidget);
       expect(find.byKey(const Key('location-gate')), findsNothing);
     });
@@ -58,7 +102,7 @@ void main() {
       addTearDown(duty.dispose);
       await t.pumpWidget(ProviderScope(
         overrides: [
-          locationGateProbeProvider.overrideWithValue(() async => (permission: LocationPermission.whileInUse, gpsOn: true)),
+          locationGateProbeProvider.overrideWithValue(() async => (permission: LocationPermission.whileInUse, gpsOn: true, accuracy: null)),
           gpsStatusStreamProvider.overrideWithValue(const Stream<bool>.empty()),
         ],
         child: MaterialApp(
@@ -78,13 +122,13 @@ void main() {
     });
 
     testWidgets('all set: the app shows', (t) async {
-      await pump(t, () => (permission: LocationPermission.always, gpsOn: true));
+      await pump(t, () => (permission: LocationPermission.always, gpsOn: true, accuracy: null));
       expect(find.text('app'), findsOneWidget);
       expect(find.byKey(const Key('location-gate')), findsNothing);
     });
 
     testWidgets('"while using the app": blocked at step 2 with its button; step 1 done', (t) async {
-      await pump(t, () => (permission: LocationPermission.whileInUse, gpsOn: true));
+      await pump(t, () => (permission: LocationPermission.whileInUse, gpsOn: true, accuracy: null));
       expect(find.text('app'), findsNothing);
       expect(find.byKey(const Key('location-gate')), findsOneWidget);
       expect(find.text('Allow all the time'), findsOneWidget);
@@ -93,19 +137,55 @@ void main() {
     });
 
     testWidgets('fixed outside the app: the gate opens on resume', (t) async {
-      var p = (permission: LocationPermission.always, gpsOn: false);
+      LocationGateProbe p = (permission: LocationPermission.always, gpsOn: false, accuracy: null);
       await pump(t, () => p);
       expect(find.text('Turn on GPS'), findsOneWidget);
-      p = (permission: LocationPermission.always, gpsOn: true);
+      p = (permission: LocationPermission.always, gpsOn: true, accuracy: null);
       t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await t.pumpAndSettle();
       expect(find.text('app'), findsOneWidget);
     });
 
+    testWidgets('approximate location on duty: blocked at the precise step with its guide and button; off duty never', (t) async {
+      await pump(t, () => (permission: LocationPermission.always, gpsOn: true, accuracy: LocationAccuracyStatus.reduced));
+      expect(find.text('app'), findsNothing);
+      expect(find.byKey(const Key('gate-step-precise')), findsOneWidget);
+      expect(find.text('3. Turn on "Precise location"'), findsOneWidget);
+      expect(find.textContaining('Use precise location'), findsOneWidget);
+      expect(find.text('Open app settings'), findsOneWidget);
+      expect(find.text('Allow all the time'), findsNothing, reason: 'step 2 is done');
+      await pump(t, () => (permission: LocationPermission.always, gpsOn: true, accuracy: LocationAccuracyStatus.reduced), onDuty: false);
+      expect(find.text('app'), findsOneWidget);
+    });
+
+    testWidgets('precise switched on in Settings: the gate opens on resume', (t) async {
+      LocationGateProbe p = (permission: LocationPermission.always, gpsOn: true, accuracy: LocationAccuracyStatus.reduced);
+      await pump(t, () => p);
+      expect(find.byKey(const Key('location-gate')), findsOneWidget);
+      p = (permission: LocationPermission.always, gpsOn: true, accuracy: LocationAccuracyStatus.precise);
+      t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await t.pumpAndSettle();
+      expect(find.text('app'), findsOneWidget);
+    });
+
+    testWidgets('precise step, Bangla, 360 dp at font 1.3: guide readable, button 48 dp, no overflow', (t) async {
+      t.view.physicalSize = const Size(360, 780);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      t.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+      await pump(t, () => (permission: LocationPermission.always, gpsOn: true, accuracy: LocationAccuracyStatus.reduced), lang: 'bn');
+      await t.scrollUntilVisible(find.text('অ্যাপের সেটিংস খুলুন'), 200);
+      expect(find.text('৩. "সঠিক অবস্থান" চালু করুন'), findsOneWidget);
+      expect(find.textContaining('Use precise location'), findsOneWidget);
+      expect(t.getSize(find.widgetWithText(FilledButton, 'অ্যাপের সেটিংস খুলুন')).height, greaterThanOrEqualTo(48));
+      expect(t.takeException(), isNull);
+    });
+
     testWidgets('Bangla, dark, font 1.3: every step readable, buttons at least 48 dp', (t) async {
       t.platformDispatcher.textScaleFactorTestValue = 1.3;
       addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
-      await pump(t, () => (permission: LocationPermission.denied, gpsOn: false), lang: 'bn', mode: ThemeMode.dark);
+      await pump(t, () => (permission: LocationPermission.denied, gpsOn: false, accuracy: null), lang: 'bn', mode: ThemeMode.dark);
       expect(find.text('ডিউটির জন্য লোকেশন দরকার'), findsOneWidget);
       expect(find.text('লোকেশন অনুমতি দিন'), findsOneWidget);
       await t.scrollUntilVisible(find.text('GPS চালু করুন'), 200);

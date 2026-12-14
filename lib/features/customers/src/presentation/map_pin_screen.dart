@@ -9,6 +9,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/feature/feature_manifest.dart';
+import '../../../../core/location/fix_grade.dart';
 import '../../../../core/location/location_engine.dart';
 import '../../../../core/map/map_defaults.dart';
 import '../../../../core/media/media.dart';
@@ -52,6 +53,12 @@ class _MapPinScreenState extends ConsumerState<MapPinScreen> {
   Uint8List? _photo;
   bool _busy = false;
 
+  /// The staff chose to place the pin by moving the map after a poor fix (FR-MF-176): the GPS warning steps aside
+  /// for the "drag the map" hint.
+  bool _placeOnMap = false;
+  final _poorFixKey = GlobalKey();
+  final _placeHintKey = GlobalKey();
+
   @override
   void initState() {
     super.initState();
@@ -74,10 +81,30 @@ class _MapPinScreenState extends ConsumerState<MapPinScreen> {
     setState(() {
       _phone = fix ?? _phone;
       _locating = false;
+      // Asking for the phone's position again means the staff wants the GPS way again.
+      if (bringHere && fix != null) _placeOnMap = false;
     });
     // Asked for, but no position: say so instead of doing nothing (GPS off, no permission, no sky).
     if (bringHere && fix == null) showAppSnack(context, AppLocalizations.of(context).pinNoFix, icon: AloIcons.gps_off_rounded);
     _jumpToPhone(always: bringHere);
+    // A poor fix is never refused silently: bring its explanation (retry / place on the map) into view.
+    if (fix != null && gradeFix(fix.accuracyM) == FixGrade.poor) _showInSheet(_poorFixKey);
+  }
+
+  void _showInSheet(GlobalKey key) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final c = key.currentContext;
+      if (c != null && c.mounted) Scrollable.ensureVisible(c, duration: Motion.fast);
+    });
+  }
+
+  /// "ম্যাপে বসান": the GPS is not used to place the pin; the map stays where the staff puts it.
+  void _choosePlaceOnMap() {
+    setState(() {
+      _placeOnMap = true;
+      _touched = true;
+    });
+    _showInSheet(_placeHintKey);
   }
 
   void _jumpToPhone({bool always = false}) {
@@ -260,7 +287,29 @@ class _MapPinScreenState extends ConsumerState<MapPinScreen> {
                           : (check.farFromPhone ? l.pinPhoneFar(f.distance(check.phoneDistanceM!)) : l.pinPhoneDistance(f.distance(check.phoneDistanceM!))),
                       style: t.bodySmall!.copyWith(color: check.farFromPhone ? context.semanticColors.warning.fg : cs.onSurfaceVariant),
                     ),
+                    // FR-MF-176: how good the phone's fix is, with ± metres. Only a mark: it never blocks the pin.
+                    if (_phone != null) ...[
+                      const SizedBox(height: Space.s4),
+                      Align(alignment: AlignmentDirectional.centerStart, child: FixGradeBadge(accuracyM: _phone!.accuracyM)),
+                    ],
                     const SizedBox(height: Space.s12),
+                    if (_phone != null && gradeFix(_phone!.accuracyM) == FixGrade.poor) ...[
+                      if (_placeOnMap)
+                        KeyedSubtree(
+                          key: _placeHintKey,
+                          child: InfoBanner(key: const Key('pin-place-on-map-hint'), icon: AloIcons.touch_app_rounded, text: l.pinPlaceOnMapHint),
+                        )
+                      else
+                        _PoorFixNotice(
+                          key: _poorFixKey,
+                          text: l.pinPoorFix(f.num(_phone!.accuracyM.round())),
+                          retryLabel: l.pinRetryFix,
+                          placeLabel: l.pinPlaceOnMap,
+                          onRetry: _locating ? null : () => _locate(bringHere: true),
+                          onPlaceOnMap: _choosePlaceOnMap,
+                        ),
+                      const SizedBox(height: Space.s8),
+                    ],
                     if (check.outside)
                       InfoBanner(icon: AloIcons.wrong_location_rounded, tone: BannerTone.danger, text: l.pinOutside)
                     else if (check.phoneMock)
@@ -319,6 +368,53 @@ class _MapPinScreenState extends ConsumerState<MapPinScreen> {
         ),
       ),
     );
+  }
+}
+
+/// A poor GPS fix (FR-MF-176): what it means and the two ways on — try the fix again, or place the pin by moving
+/// the map. Nothing is blocked: the pin can be sent either way (the existing rules decide whether it applies).
+class _PoorFixNotice extends StatelessWidget {
+  const _PoorFixNotice({super.key, required this.text, required this.retryLabel, required this.placeLabel, required this.onRetry, required this.onPlaceOnMap});
+  final String text;
+  final String retryLabel;
+  final String placeLabel;
+  final VoidCallback? onRetry;
+  final VoidCallback onPlaceOnMap;
+
+  @override
+  Widget build(BuildContext context) {
+    final warn = context.semanticColors.warning.fg;
+    final style = OutlinedButton.styleFrom(
+      foregroundColor: warn,
+      side: BorderSide(color: warn),
+      minimumSize: const Size(0, Sizes.minTarget),
+      padding: const EdgeInsets.symmetric(horizontal: Space.s12),
+    );
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+      InfoBanner(key: const Key('pin-poor-fix'), icon: AloIcons.warning_amber_rounded, tone: BannerTone.warning, text: text),
+      const SizedBox(height: Space.s8),
+      Row(children: [
+        Expanded(
+          child: OutlinedButton.icon(
+            key: const Key('pin-poor-fix-retry'),
+            style: style,
+            onPressed: onRetry,
+            icon: const Icon(AloIcons.refresh_rounded, size: 20),
+            label: Text(retryLabel, maxLines: 2, textAlign: TextAlign.center),
+          ),
+        ),
+        const SizedBox(width: Space.s8),
+        Expanded(
+          child: OutlinedButton.icon(
+            key: const Key('pin-poor-fix-map'),
+            style: style,
+            onPressed: onPlaceOnMap,
+            icon: const Icon(AloIcons.touch_app_rounded, size: 20),
+            label: Text(placeLabel, maxLines: 2, textAlign: TextAlign.center),
+          ),
+        ),
+      ]),
+    ]);
   }
 }
 

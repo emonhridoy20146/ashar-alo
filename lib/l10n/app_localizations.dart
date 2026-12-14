@@ -8819,7 +8819,7 @@ abstract class AppLocalizations {
   /// No description provided for @locationGateStepGps.
   ///
   /// In en, this message translates to:
-  /// **'3. Turn on GPS'**
+  /// **'4. Turn on GPS'**
   String get locationGateStepGps;
 
   /// No description provided for @locationGateStepGpsHint.
@@ -13864,6 +13864,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Made: {time}'**
   String stmtPrinted(String time);
+
+  /// No description provided for @dutyBreakLocationOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Break — location off'**
+  String get dutyBreakLocationOff;
+
+  /// No description provided for @fixGradeGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get fixGradeGood;
+
+  /// No description provided for @fixGradeFair.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get fixGradeFair;
+
+  /// No description provided for @fixGradePoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get fixGradePoor;
+
+  /// No description provided for @fixAccuracyMetres.
+  ///
+  /// In en, this message translates to:
+  /// **'±{m} m'**
+  String fixAccuracyMetres(String m);
+
+  /// No description provided for @fixGradeSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Location quality: {label}'**
+  String fixGradeSemantics(String label);
+
+  /// No description provided for @locationGateStepPrecise.
+  ///
+  /// In en, this message translates to:
+  /// **'3. Turn on \"Precise location\"'**
+  String get locationGateStepPrecise;
+
+  /// No description provided for @locationGateStepPreciseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone now gives only an \"approximate location\", which can be 1–3 km off. Press the button, then: Settings → Apps → Ashar Alo → Permissions → Location → turn on \"Use precise location\". Then come back to the app.'**
+  String get locationGateStepPreciseHint;
+
+  /// No description provided for @locationGatePreciseOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open app settings'**
+  String get locationGatePreciseOpen;
+
+  /// No description provided for @pinPoorFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone\'s position is poor (±{m} m). A pin placed from it may land in the wrong spot. Step into the open and try again, or move the map and place the pin yourself.'**
+  String pinPoorFix(String m);
+
+  /// No description provided for @pinRetryFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get pinRetryFix;
+
+  /// No description provided for @pinPlaceOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Place on map'**
+  String get pinPlaceOnMap;
+
+  /// No description provided for @pinPlaceOnMapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the map until the pin sits on the customer\'s door, or tap that spot on the map. Then press the button below.'**
+  String get pinPlaceOnMapHint;
 }
 
 class _AppLocalizationsDelegate

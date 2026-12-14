@@ -12,38 +12,47 @@ import 'action_location.dart';
 import 'gps_status.dart';
 
 /// What must still be done before the app (and duty) can be used (FR-M-090). Duty needs location permission
-/// "Allow all the time" (so the native service keeps sending while the screen is off or the app is closed) and
-/// the location switch on.
-enum LocationGateStep { permission, always, gps }
+/// "Allow all the time" (so the native service keeps sending while the screen is off or the app is closed),
+/// precise location (FR-MF-175: Android's "approximate" location can be kilometres off) and the location switch on.
+enum LocationGateStep { permission, always, precise, gps }
 
-/// The phone's location state as the gate sees it; null = unknown (no platform channel, e.g. tests): unknown
-/// never blocks.
-typedef LocationGateProbe = ({LocationPermission? permission, bool? gpsOn});
+/// The phone's location state as the gate sees it; null = unknown (no platform channel, e.g. tests, or a platform
+/// that does not say): unknown never blocks.
+typedef LocationGateProbe = ({LocationPermission? permission, bool? gpsOn, LocationAccuracyStatus? accuracy});
 
-/// Pure rule (unit-tested): the steps still missing, in the order the staff member does them.
+/// Pure rule (unit-tested): the steps still missing, in the order the staff member does them
+/// (permission → always → precise → gps).
 List<LocationGateStep> missingGateSteps(LocationGateProbe p) => [
       if (p.permission == LocationPermission.denied ||
           p.permission == LocationPermission.deniedForever ||
           p.permission == LocationPermission.unableToDetermine)
         LocationGateStep.permission,
       if (p.permission != null && p.permission != LocationPermission.always) LocationGateStep.always,
+      // Android 12+: the user chose "Approximate" in the permission dialog or turned off "Use precise location".
+      if (p.accuracy == LocationAccuracyStatus.reduced) LocationGateStep.precise,
       if (p.gpsOn == false) LocationGateStep.gps,
     ];
 
-/// Reads permission and the location switch; tests override it.
+/// Reads permission, precise / approximate and the location switch; tests override it.
 final locationGateProbeProvider = Provider<Future<LocationGateProbe> Function()>((ref) => () async {
       LocationPermission? perm;
       bool? gps;
+      LocationAccuracyStatus? accuracy;
       try {
         perm = await Geolocator.checkPermission();
       } catch (_) {}
       try {
         gps = await Geolocator.isLocationServiceEnabled();
       } catch (_) {}
-      return (permission: perm, gpsOn: gps);
+      try {
+        // Android answers precise / reduced (an error without any location permission); other platforms may not.
+        accuracy = await Geolocator.getLocationAccuracy();
+      } catch (_) {}
+      return (permission: perm, gpsOn: gps, accuracy: accuracy);
     });
 
-/// Blocks the entire app until location permission is "Allow all the time" and GPS is on (FR-M-090), with guided
+/// Blocks the entire app until location permission is "Allow all the time", precise and GPS is on (FR-M-090,
+/// FR-MF-175), with guided
 /// steps: each step says what to press, and the gate opens by itself once everything is done. Shown over the app
 /// shell once the user is signed in. It only reads the phone's settings; it never takes a location itself.
 ///
@@ -117,6 +126,16 @@ class _LocationGateScreenState extends ConsumerState<LocationGateScreen> with Wi
     await _check();
   }
 
+  /// Precise location is switched on in the app's permission screen (Settings → Apps → আশার আলো → Permissions →
+  /// Location → "Use precise location"). `Geolocator.requestTemporaryFullAccuracy` is iOS-only (the Android plugin
+  /// does not implement it), so Android goes straight to the app's settings; the gate re-checks on return.
+  Future<void> _allowPrecise() async {
+    try {
+      await Geolocator.openAppSettings();
+    } catch (_) {}
+    await _check();
+  }
+
   Future<void> _turnOnGps() async {
     await turnOnGps();
     await _check();
@@ -159,6 +178,13 @@ class _LocationGateScreenState extends ConsumerState<LocationGateScreen> with Wi
               hint: l.locationGateStepAlwaysHint,
               done: !_missing.contains(LocationGateStep.always),
               action: next == LocationGateStep.always ? (label: l.locationGateAllowAlways, icon: AloIcons.share_location_rounded, onPressed: _allowAlways) : null,
+            ),
+            _GateStepTile(
+              key: const Key('gate-step-precise'),
+              title: l.locationGateStepPrecise,
+              hint: l.locationGateStepPreciseHint,
+              done: !_missing.contains(LocationGateStep.precise),
+              action: next == LocationGateStep.precise ? (label: l.locationGatePreciseOpen, icon: AloIcons.gps_fixed_rounded, onPressed: _allowPrecise) : null,
             ),
             _GateStepTile(
               key: const Key('gate-step-gps'),

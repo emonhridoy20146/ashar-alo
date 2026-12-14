@@ -5061,7 +5061,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'যে স্ক্রিন খুলবে সেখানে: অনুমতি → লোকেশন → \"সবসময় অনুমতি দিন\"। তারপর অ্যাপে ফিরে আসুন।';
 
   @override
-  String get locationGateStepGps => '৩. GPS চালু করুন';
+  String get locationGateStepGps => '৪. GPS চালু করুন';
 
   @override
   String get locationGateStepGpsHint =>
@@ -7932,4 +7932,51 @@ class AppLocalizationsBn extends AppLocalizations {
   String stmtPrinted(String time) {
     return 'তৈরি: $time';
   }
+
+  @override
+  String get dutyBreakLocationOff => 'বিরতি — লোকেশন বন্ধ';
+
+  @override
+  String get fixGradeGood => 'ভালো';
+
+  @override
+  String get fixGradeFair => 'মাঝারি';
+
+  @override
+  String get fixGradePoor => 'দুর্বল';
+
+  @override
+  String fixAccuracyMetres(String m) {
+    return '±$m মি';
+  }
+
+  @override
+  String fixGradeSemantics(String label) {
+    return 'লোকেশনের মান: $label';
+  }
+
+  @override
+  String get locationGateStepPrecise => '৩. \"সঠিক অবস্থান\" চালু করুন';
+
+  @override
+  String get locationGateStepPreciseHint =>
+      'ফোন এখন শুধু \"আনুমানিক অবস্থান\" দিচ্ছে; তাতে অবস্থান ১–৩ কিমি পর্যন্ত ভুল হতে পারে। বোতাম চাপুন, তারপর: সেটিংস → অ্যাপস → আশার আলো → অনুমতি → লোকেশন → \"Use precise location\" (সঠিক অবস্থান) চালু করুন। তারপর অ্যাপে ফিরে আসুন।';
+
+  @override
+  String get locationGatePreciseOpen => 'অ্যাপের সেটিংস খুলুন';
+
+  @override
+  String pinPoorFix(String m) {
+    return 'ফোনের অবস্থান দুর্বল (±$m মি)। এখান থেকে পিন বসালে ভুল জায়গায় পড়তে পারে। খোলা জায়গায় গিয়ে আবার চেষ্টা করুন, অথবা ম্যাপ সরিয়ে নিজে পিন বসান।';
+  }
+
+  @override
+  String get pinRetryFix => 'আবার চেষ্টা';
+
+  @override
+  String get pinPlaceOnMap => 'ম্যাপে বসান';
+
+  @override
+  String get pinPlaceOnMapHint =>
+      'ম্যাপ টেনে পিনটা গ্রাহকের দরজার উপর আনুন, অথবা ম্যাপে সেই জায়গায় চাপ দিন। তারপর নিচের বোতাম চাপুন।';
 }

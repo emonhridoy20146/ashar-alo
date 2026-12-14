@@ -162,6 +162,12 @@ Sections: গ্রাহকের তথ্য · জামিনদার · �
 - **Samity line:** users-three icon (18) + "কোড · নাম" in `bodySmall`, ink-2, one line, under the member's name in rows and under the member header. Nothing when the member has no samity or the user lacks `mf.samity.view`. TalkBack: "সমিতি: কোড · নাম".
 - **Samity filter chip:** first chip of the members filter row; label "সমিতি" or "সমিতি (২)" when picked; opens a bottom sheet with "সব সমিতি" and one checkbox row (≥ 48 dp) per samity, closed ones marked "বন্ধ", button "শেষ". Hidden when the user has one samity or none.
 
+### 4.7 Location marks: fix grade, break, precise gate (FR-MF-170, 175, 176)
+- **Fix grade** (`FixGradeBadge`, `lib/core/location/fix_grade.dart`): a 24 dp `StatusPill` with icon + word + "±N মি" / "±N m" — ভালো (good, ≤ 30 m, crosshair, `paid` colours), মাঝারি (fair, ≤ 100 m, target, `dueToday`), দুর্বল (poor, > 100 m, warning, `overdue`). Shown only where a fix already exists (set pin, work-in / work-out GPS line, tracking card); never a new GPS read for it, never a block.
+- **Poor fix on the set-pin screen:** a warning `Notice` that says what it means and two outlined 48 dp buttons under it: "আবার চেষ্টা" (asks the GPS again) and "ম্যাপে বসান" (the notice steps aside for an info notice "drag the map…"). The send button is unchanged.
+- **Break:** while a break pauses location the duty chip, the attendance status and the tracking card say **"বিরতি — লোকেশন বন্ধ"** (warning tone, coffee icon); never a red / danger state.
+- **Location gate** keeps its look; the steps are 1 permission · 2 all the time · 3 precise location ("সঠিক অবস্থান", with the path Settings → Apps → আশার আলো → Permissions → Location → "Use precise location") · 4 GPS.
+
 ## 5. Receipts
 80 mm card/PDF: org full name (bn), registration no., branch name and phone, "আদায় রসিদ", receipt no., date-time (Dhaka), customer name + father's name, loan no., amount (figures + words), method (+ txn ref), staff name and code, outstanding after this collection with "সিঙ্কের পর চূড়ান্ত" until confirmed, hotline. English variant from the language setting.
 

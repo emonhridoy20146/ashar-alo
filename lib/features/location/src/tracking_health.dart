@@ -2,8 +2,10 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/location/tracking/break_policy.dart';
 import '../../../core/location/tracking/native_tracking_service.dart';
 import '../../../core/permissions/permission_service.dart';
+import '../../../core/providers.dart';
 import '../../attendance/attendance.dart';
 import 'location_tracker.dart';
 
@@ -47,10 +49,18 @@ enum TrackingIssue {
   batteryOptimised,
 }
 
-/// Pure rule (unit-tested). Off duty there is never an issue: tracking is off on purpose (CLAUDE.md §2.6).
-TrackingIssue? trackingIssueFor({required bool onDuty, required bool locationOn, required bool trackerRunning, required DeviceTrackingProbe probe}) {
+/// Pure rule (unit-tested). Off duty there is never an issue: tracking is off on purpose (CLAUDE.md §2.6). A break
+/// that pauses sampling ([breakPaused], FR-MF-170, ADR-MF-021) is not "tracking stopped" either: the stopped tracker
+/// and native service are expected then; only the other warnings still apply.
+TrackingIssue? trackingIssueFor({
+  required bool onDuty,
+  required bool locationOn,
+  required bool trackerRunning,
+  required DeviceTrackingProbe probe,
+  bool breakPaused = false,
+}) {
   if (!onDuty || !locationOn) return null;
-  if (!trackerRunning || probe.nativeRunning == false) return TrackingIssue.notRunning;
+  if (!breakPaused && (!trackerRunning || probe.nativeRunning == false)) return TrackingIssue.notRunning;
   if (probe.authFailed == true) return TrackingIssue.authRefused;
   if (probe.batteryOptimised == true) return TrackingIssue.batteryOptimised;
   return null;
@@ -70,6 +80,12 @@ bool _onDuty(Ref ref) {
 
 final trackingOnDutyProvider = Provider<bool>(_onDuty);
 
+/// On a break with sampling paused for it (no `location.trackDuringBreak`), FR-MF-170.
+final trackingBreakPausedProvider = Provider<bool>((ref) => breakPausesTracking(
+      onBreak: ref.watch(todayAttendanceProvider).value?.status == DayStatus.onBreak,
+      settings: ref.watch(serverSettingsProvider),
+    ));
+
 final trackingIssueProvider = Provider<TrackingIssue?>((ref) {
   final probe = ref.watch(trackingProbeStateProvider).value;
   if (probe == null) return null;
@@ -78,6 +94,7 @@ final trackingIssueProvider = Provider<TrackingIssue?>((ref) {
     locationOn: ref.watch(accessProvider).flag('module.location'),
     trackerRunning: ref.watch(trackingStatusProvider).running,
     probe: probe,
+    breakPaused: ref.watch(trackingBreakPausedProvider),
   );
   // A refused token is renewed at once while the app is open (FR-M-077).
   if (issue == TrackingIssue.authRefused) unawaited(ref.read(locationTrackerProvider).ensureTrackingToken(force: true));
