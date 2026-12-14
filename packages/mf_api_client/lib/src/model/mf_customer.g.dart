@@ -42,6 +42,11 @@ MfCustomer _$MfCustomerFromJson(
       'branch',
       (v) => MfBranchRef.fromJson(v as Map<String, dynamic>),
     ),
+    samityId: $checkedConvert('samityId', (v) => v as String?),
+    samity: $checkedConvert(
+      'samity',
+      (v) => v == null ? null : MfSamityRef.fromJson(v as Map<String, dynamic>),
+    ),
     name: $checkedConvert(
       'name',
       (v) => MfName.fromJson(v as Map<String, dynamic>),
@@ -126,6 +131,8 @@ Map<String, dynamic> _$MfCustomerToJson(MfCustomer instance) =>
       'code': instance.code,
       'memberNo': ?instance.memberNo,
       'branch': instance.branch.toJson(),
+      'samityId': ?instance.samityId,
+      'samity': ?instance.samity?.toJson(),
       'name': instance.name.toJson(),
       'fatherName': instance.fatherName,
       'phone': instance.phone,

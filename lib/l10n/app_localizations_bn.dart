@@ -7373,6 +7373,11 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String offlineTimeHint(String minutes) {
+    return 'নামাতে প্রায় $minutes মিনিট লাগবে; এই পাতা খোলা রাখুন।';
+  }
+
+  @override
   String offlineZoomCut(String cap, String zoom) {
     return '$capটির বেশি টাইল হয়ে যেত, তাই জুম $zoom পর্যন্ত নামানো হবে।';
   }

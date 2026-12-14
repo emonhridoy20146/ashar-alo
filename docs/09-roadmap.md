@@ -145,7 +145,8 @@ The app must not resemble the Howlader staff-app. Shipped in steps; every step k
 
 **Device checks (R6, route sheet / offline area — cannot be run in tests):**
 - [ ] Route on a real phone on duty: the first stop is the nearest due member, the fix grade matches the GPS (indoors "দুর্বল"), "পথ দেখুন" opens Google Maps / the maps app at the pin; off duty the GPS icon never lights up while the page is open.
-- [ ] Offline area (needs field-api `GET /mf/maps/config` with `offline.allowed: true`): download ~2,000 tiles on Wi-Fi at ≤ 16 tiles/s, then flight mode → the map shows the area's roads at zooms 10…`maxZoom`; Stop halts within a second; a second download says "আগেই ছিল" for every tile; the 300 MB cap still evicts the oldest tiles.
+- [ ] Office map choice (FR-MF-325, needs the deployed field-api ≥ 1.104.0): change the provider in admin-web settings → after the next sync (or app restart past 6 h) the app draws it; an older field-api keeps OSM with no message.
+- [ ] Offline area (needs field-api `GET /mf/maps/config` with `offline.allowed: true` and a `downloadUrl`): download ~2,000 tiles on Wi-Fi at the server's rate (default 2 tiles/s, about 17 minutes), then flight mode → the map shows the area's roads at zooms 10…`maxZoom`; Stop halts within a second; a second download says "আগেই ছিল" for every tile; the 300 MB cap still evicts the oldest tiles.
 
 Waiting for the owner (asked through the coordinator 2026-12-12): savings, server-side cash handover, disbursement tracking, an interest method for the calculator; field-api / admin-web changes need push access in the app session.
 

@@ -2291,6 +2291,8 @@
   "@offlineKm2": {"placeholders": {"n": {"type": "String"}}},
   "offlineWifiHint": "Wi-Fi তে নামানো ভালো: প্রায় {mb} MB ডেটা লাগতে পারে।",
   "@offlineWifiHint": {"placeholders": {"mb": {"type": "String"}}},
+  "offlineTimeHint": "নামাতে প্রায় {minutes} মিনিট লাগবে; এই পাতা খোলা রাখুন।",
+  "@offlineTimeHint": {"placeholders": {"minutes": {"type": "String"}}},
   "offlineZoomCut": "{cap}টির বেশি টাইল হয়ে যেত, তাই জুম {zoom} পর্যন্ত নামানো হবে।",
   "@offlineZoomCut": {"placeholders": {"cap": {"type": "String"}, "zoom": {"type": "String"}}},
   "offlineTooLarge": "এলাকা অনেক বড় ({area})। অফিস সর্বোচ্চ {max} নামানোর অনুমতি দিয়েছে। ম্যাপ আরও কাছে এনে আবার চেষ্টা করুন।",

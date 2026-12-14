@@ -115,6 +115,11 @@ class FieldApi {
   Future<AppConfig> appConfig() =>
       _call(() => _dio.get<dynamic>('/meta/app-config'), (d) => AppConfig.fromJson(d as Json));
 
+  /// `mfMapConfig` (`GET /mf/maps/config?client=app`, contract 1.104.0, any MF token): the map the office chose for
+  /// the app, in the `MapConfig` shape (provider, tile URL with its key, attribution, zooms, offline save rules, OSM
+  /// fallback). An older field-api answers 404; the caller keeps what it had (FR-MF-325).
+  Future<Json> mapConfig() => _call(() => _dio.get<dynamic>('/maps/config', queryParameters: {'client': 'app'}), (d) => d as Json);
+
   /// MF contract `mfLogin`: without a `deviceId` the server treats the caller as the web (cookie, no refresh
   /// token) and skips device approval, so the app always sends its device.
   Future<LoginResponse> login({required String phone, required String password, String? deviceId, String? appVersion, String? deviceLabel}) => _call(

@@ -26,7 +26,19 @@ MfNoticeCreate _$MfNoticeCreateFromJson(Map<String, dynamic> json) =>
           'roles',
           (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
         ),
+        userIds: $checkedConvert(
+          'userIds',
+          (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
+        ),
         requireAck: $checkedConvert('requireAck', (v) => v as bool?),
+        priority: $checkedConvert(
+          'priority',
+          (v) => $enumDecodeNullable(_$MfNoticeCreatePriorityEnumEnumMap, v),
+        ),
+        expiresAt: $checkedConvert(
+          'expiresAt',
+          (v) => v == null ? null : DateTime.parse(v as String),
+        ),
       );
       return val;
     });
@@ -37,5 +49,14 @@ Map<String, dynamic> _$MfNoticeCreateToJson(MfNoticeCreate instance) =>
       'body': instance.body.toJson(),
       'branchIds': ?instance.branchIds,
       'roles': ?instance.roles,
+      'userIds': ?instance.userIds,
       'requireAck': ?instance.requireAck,
+      'priority': ?_$MfNoticeCreatePriorityEnumEnumMap[instance.priority],
+      'expiresAt': ?instance.expiresAt?.toIso8601String(),
     };
+
+const _$MfNoticeCreatePriorityEnumEnumMap = {
+  MfNoticeCreatePriorityEnum.normal: 'normal',
+  MfNoticeCreatePriorityEnum.important: 'important',
+  MfNoticeCreatePriorityEnum.urgent: 'urgent',
+};

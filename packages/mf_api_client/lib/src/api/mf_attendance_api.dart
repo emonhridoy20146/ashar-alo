@@ -11,6 +11,7 @@ import 'package:dio/dio.dart';
 
 import 'package:mf_api_client/src/model/mf_attendance_correction.dart';
 import 'package:mf_api_client/src/model/mf_attendance_day.dart';
+import 'package:mf_api_client/src/model/mf_attendance_days200_response.dart';
 import 'package:mf_api_client/src/model/mf_attendance_event_create.dart';
 import 'package:mf_api_client/src/model/mf_attendance_event_create201_response.dart';
 import 'package:mf_api_client/src/model/mf_attendance_events200_response.dart';
@@ -134,9 +135,9 @@ _responseData = rawData == null ? null : deserialize<MfAttendanceDay, MfAttendan
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [MfAttendanceMonth200Response] as data
+  /// Returns a [Future] containing a [Response] with a [MfAttendanceDays200Response] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<MfAttendanceMonth200Response>> mfAttendanceDays({ 
+  Future<Response<MfAttendanceDays200Response>> mfAttendanceDays({ 
     String? date,
     DateTime? from,
     DateTime? to,
@@ -179,11 +180,11 @@ _responseData = rawData == null ? null : deserialize<MfAttendanceDay, MfAttendan
       onReceiveProgress: onReceiveProgress,
     );
 
-    MfAttendanceMonth200Response? _responseData;
+    MfAttendanceDays200Response? _responseData;
 
     try {
 final rawData = _response.data;
-_responseData = rawData == null ? null : deserialize<MfAttendanceMonth200Response, MfAttendanceMonth200Response>(rawData, 'MfAttendanceMonth200Response', growable: true);
+_responseData = rawData == null ? null : deserialize<MfAttendanceDays200Response, MfAttendanceDays200Response>(rawData, 'MfAttendanceDays200Response', growable: true);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -194,7 +195,7 @@ _responseData = rawData == null ? null : deserialize<MfAttendanceMonth200Respons
       );
     }
 
-    return Response<MfAttendanceMonth200Response>(
+    return Response<MfAttendanceDays200Response>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -933,9 +934,14 @@ _responseData = rawData == null ? null : deserialize<MfLeaveRequest, MfLeaveRequ
   }
 
   /// List leave requests
-  /// Permission: &#x60;mf.leave.request / mf.attendance.manage&#x60;. Gated by &#x60;module.microfinance&#x60; (403 FEATURE_DISABLED when off). MF token required (&#x60;aud: mf&#x60;); a Howlader token answers 401 TOKEN_AUDIENCE_MISMATCH.
+  /// Permission: &#x60;mf.leave.request / mf.attendance.manage&#x60;. Gated by &#x60;module.microfinance&#x60; (403 FEATURE_DISABLED when off). MF token required (&#x60;aud: mf&#x60;); a Howlader token answers 401 TOKEN_AUDIENCE_MISMATCH. Since 1.73.0 the office can filter (status, userId, branchId, from/to &#x3D; leave touching the range) and gets &#x60;counts&#x60; per status.
   ///
   /// Parameters:
+  /// * [status] 
+  /// * [userId] 
+  /// * [branchId] 
+  /// * [from] - Inclusive Asia/Dhaka business date (YYYY-MM-DD). Added to GET /inbox and GET /activity in 1.45.0; a value after `to` is 400
+  /// * [to] - Inclusive Asia/Dhaka business date (YYYY-MM-DD). Added to GET /inbox and GET /activity in 1.45.0
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -946,6 +952,11 @@ _responseData = rawData == null ? null : deserialize<MfLeaveRequest, MfLeaveRequ
   /// Returns a [Future] containing a [Response] with a [MfLeaveRequests200Response] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<MfLeaveRequests200Response>> mfLeaveRequests({ 
+    String? status,
+    String? userId,
+    String? branchId,
+    DateTime? from,
+    DateTime? to,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -966,9 +977,18 @@ _responseData = rawData == null ? null : deserialize<MfLeaveRequest, MfLeaveRequ
       validateStatus: validateStatus,
     );
 
+    final _queryParameters = <String, dynamic>{
+      if (status != null) r'status': status,
+      if (userId != null) r'userId': userId,
+      if (branchId != null) r'branchId': branchId,
+      if (from != null) r'from': from,
+      if (to != null) r'to': to,
+    };
+
     final _response = await _dio.request<Object>(
       _path,
       options: _options,
+      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,

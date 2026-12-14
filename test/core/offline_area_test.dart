@@ -9,13 +9,13 @@ void main() {
   // About 2.2 km × 2.2 km around Galachipa (the app's default map centre).
   final small = LatLngBounds(const LatLng(22.154, 90.416), const LatLng(22.174, 90.436));
 
-  MapProviderConfig cfg({bool allowed = true, double? maxAreaKm2, int? offlineMax, int maxZoom = 19, int minZoom = 0}) => MapProviderConfig(
+  MapProviderConfig cfg({bool allowed = true, double? maxAreaKm2, int? offlineMax, int maxZoom = 19, int minZoom = 0, int? maxTiles, int? rate}) => MapProviderConfig(
     kind: MapProviderKind.osm,
     urlTemplate: osmUrlTemplate,
     attribution: osmAttribution,
     minZoom: minZoom,
     maxZoom: maxZoom,
-    offline: MapOfflinePolicy(allowed: allowed, maxAreaKm2: maxAreaKm2, maxZoom: offlineMax),
+    offline: MapOfflinePolicy(allowed: allowed, maxAreaKm2: maxAreaKm2, maxZoom: offlineMax, downloadUrl: allowed ? osmUrlTemplate : null, maxTiles: maxTiles, maxRequestsPerSecond: rate),
   );
 
   group('tile numbers', () {
@@ -105,6 +105,45 @@ void main() {
   });
 
   group('plan', () {
+    test('refused when allowed but the server names no downloadUrl, or a URL other than the map drawn (contract 1.101.0)', () {
+      const noUrl = MapProviderConfig(
+        kind: MapProviderKind.osm,
+        urlTemplate: osmUrlTemplate,
+        attribution: osmAttribution,
+        offline: MapOfflinePolicy(allowed: true, maxZoom: 16),
+      );
+      expect(noUrl.canSaveOffline, isFalse);
+      expect(planOfflineArea(area: small, config: noUrl).refusal, OfflineRefusal.notAllowed);
+      const other = MapProviderConfig(
+        kind: MapProviderKind.custom,
+        urlTemplate: 'https://tiles.example.org/{z}/{x}/{y}.png',
+        attribution: 'x',
+        offline: MapOfflinePolicy(allowed: true, maxZoom: 16, downloadUrl: osmUrlTemplate),
+      );
+      expect(other.canSaveOffline, isFalse, reason: 'saved tiles must land where the maps read');
+      expect(planOfflineArea(area: small, config: other).refusal, OfflineRefusal.notAllowed);
+      expect(cfg().canSaveOffline, isTrue);
+    });
+
+    test("the server's maxTiles lowers the cap (never above 3,000)", () {
+      final full = planOfflineArea(area: small, config: cfg(offlineMax: 16));
+      expect(full.ok, isTrue);
+      final limit = full.tileCount ~/ 2;
+      final p = planOfflineArea(area: small, config: cfg(offlineMax: 16, maxTiles: limit));
+      expect(p.ok, isTrue);
+      expect(p.tileCount, lessThanOrEqualTo(limit));
+      expect(p.zoomCut, isTrue);
+      expect(offlineCapFor(const MapOfflinePolicy(maxTiles: 20000)), offlineTileCap);
+      expect(offlineCapFor(const MapOfflinePolicy(maxTiles: 500)), 500);
+      expect(offlineCapFor(const MapOfflinePolicy()), offlineTileCap);
+    });
+
+    test("the download rate is the server's maxRequestsPerSecond (default 2), never above 16 a second", () {
+      expect(offlineIntervalFor(const MapOfflinePolicy()), const Duration(milliseconds: 500));
+      expect(offlineIntervalFor(const MapOfflinePolicy(maxRequestsPerSecond: 5)), const Duration(milliseconds: 200));
+      expect(offlineIntervalFor(const MapOfflinePolicy(maxRequestsPerSecond: 100)), offlineTileInterval);
+    });
+
     test('refused when the office has not allowed downloads', () {
       final p = planOfflineArea(area: small, config: cfg(allowed: false));
       expect(p.ok, isFalse);

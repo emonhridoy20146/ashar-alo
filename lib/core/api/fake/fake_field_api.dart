@@ -124,6 +124,24 @@ class FakeFieldApi implements HttpClientAdapter {
   /// Sees every request that reached the fake server (headers included), e.g. an `Idempotency-Key` (FR-M-099).
   void Function(RequestOptions o)? onRequest;
   bool upgradeRequired = false;
+
+  /// `GET /mf/maps/config?client=app` (contract 1.104.0): the demo office keeps OpenStreetMap and does not allow
+  /// saving areas (bulk downloads are against OSM's tile policy). Null: an older field-api without the route (404).
+  Json? mapConfigAnswer = demoMapConfig;
+
+  static const Json demoMapConfig = {
+    'client': 'app',
+    'configuredProvider': 'osm',
+    'provider': 'osm',
+    'tileUrl': 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    'styleUrl': null,
+    'attribution': '© OpenStreetMap contributors',
+    'minZoom': 0,
+    'maxZoom': 19,
+    'problem': null,
+    'offline': {'allowed': false, 'maxAreaKm2': 0, 'maxZoom': 0, 'downloadUrl': null, 'maxTiles': 0, 'maxRequestsPerSecond': 2, 'refreshDays': 30},
+    'fallback': {'provider': 'osm', 'tileUrl': 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', 'styleUrl': null, 'attribution': '© OpenStreetMap contributors', 'minZoom': 0, 'maxZoom': 19},
+  };
   bool uploadsFail = false; // the storage host refuses photos (e.g. a misconfigured server)
   String trackingProvider = 'free'; // admin setting location.trackingProvider
   bool trackDuringBreak = false; // MF setting mf.location.trackDuringBreak (default false: breaks pause tracking)
@@ -1436,6 +1454,11 @@ class FakeFieldApi implements HttpClientAdapter {
             'maxZoom': 19,
           },
         });
+      case ('GET', '/maps/config'):
+        // FR-MF-325: tests set [mapConfigAnswer] (null: an older field-api without the route → 404).
+        final m = mapConfigAnswer;
+        if (m == null) return _json(404, _problem(404, 'NOT_FOUND', 'Not found'));
+        return _json(200, m);
       case ('POST', '/auth/login'):
         final b = body as Json;
         final who = ((b['login'] ?? b['phone']) as String?)?.replaceAll(RegExp(r'\D'), '');

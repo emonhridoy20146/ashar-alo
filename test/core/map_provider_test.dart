@@ -80,6 +80,41 @@ void main() {
     expect(MapProviderConfig.fromStored(jsonEncode({'provider': 'custom', 'tileUrl': 'ftp://x'})), isNull);
   });
 
+  test('contract 1.101.0 save rules are read: downloadUrl, maxTiles, rate, refreshDays and the terms note', () {
+    final c = MapProviderConfig.fromMapConfig({
+      ...barikoi,
+      'offline': {
+        'allowed': true,
+        'maxAreaKm2': 25,
+        'maxZoom': 17,
+        'downloadUrl': barikoi['tileUrl'],
+        'maxTiles': 20000,
+        'maxRequestsPerSecond': 2,
+        'refreshDays': 30,
+        'termsNote': {'bn': 'শুধু কাজের এলাকা রাখুন।', 'en': 'Keep only your work area.'},
+      },
+    });
+    expect(c.offline.downloadUrl, barikoi['tileUrl']);
+    expect((c.offline.maxTiles, c.offline.maxRequestsPerSecond, c.offline.refreshDays), (20000, 2, 30));
+    expect(c.offline.termsNote('bn'), 'শুধু কাজের এলাকা রাখুন।');
+    expect(c.offline.termsNote('en'), 'Keep only your work area.');
+    expect(c.canSaveOffline, isTrue);
+    expect(c.fromServer, isTrue, reason: 'a MapConfig answer carries `client`');
+    // Kept for offline starts exactly as read.
+    expect(MapProviderConfig.fromStored(jsonEncode(c.toJson())), c);
+    // Missing or zero rules fall back to the contract defaults.
+    const none = MapOfflinePolicy(allowed: true);
+    expect(none.requestsPerSecond(16), MapOfflinePolicy.defaultRequestsPerSecond);
+    expect(MapOfflinePolicy.fromJson({'allowed': true, 'maxTiles': 0, 'maxRequestsPerSecond': 0}).maxTiles, isNull);
+  });
+
+  test('the older tileProvider path is not marked as the server\'s answer', () {
+    expect(MapProviderConfig.fromTileProvider(TileProviderConfig.osmDev).fromServer, isFalse);
+    expect(MapProviderConfig.osm.fromServer, isFalse);
+    final stored = MapProviderConfig.fromStored(jsonEncode(MapProviderConfig.osm.toJson()));
+    expect(stored?.fromServer, isFalse);
+  });
+
   test('tiles stay fresh on the phone for a field month', () {
     expect(tileFreshAge, const Duration(days: 30));
     expect(tileCacheBytes, greaterThan(100 * 1000 * 1000));

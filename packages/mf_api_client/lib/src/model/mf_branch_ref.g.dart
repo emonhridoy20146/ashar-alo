@@ -14,7 +14,7 @@ MfBranchRef _$MfBranchRefFromJson(Map<String, dynamic> json) =>
         code: $checkedConvert('code', (v) => v as String),
         name: $checkedConvert(
           'name',
-          (v) => MfName.fromJson(v as Map<String, dynamic>),
+          (v) => v == null ? null : MfName.fromJson(v as Map<String, dynamic>),
         ),
       );
       return val;
@@ -24,5 +24,5 @@ Map<String, dynamic> _$MfBranchRefToJson(MfBranchRef instance) =>
     <String, dynamic>{
       'id': instance.id,
       'code': instance.code,
-      'name': instance.name.toJson(),
+      'name': instance.name?.toJson(),
     };

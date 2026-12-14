@@ -39,6 +39,8 @@ class MfCustomerPatch {
 
      this.note,
 
+     this.samityId,
+
      this.reason,
   });
 
@@ -150,6 +152,19 @@ class MfCustomerPatch {
 
 
 
+      /// Move the member to another samity of the same branch (null = none; refused for a limited caller and when `mf.customers.samityRequired` applies). Copies on the member's loans, collections, promises, visits, pin proposals and notes follow; the audit and history keep the old and new samity (name and code).
+  @JsonKey(
+    
+    name: r'samityId',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? samityId;
+
+
+
       /// Required for name, father name and NID changes
   @JsonKey(
     
@@ -176,6 +191,7 @@ class MfCustomerPatch {
       other.guarantor == guarantor &&
       other.memberNo == memberNo &&
       other.note == note &&
+      other.samityId == samityId &&
       other.reason == reason;
 
     @override
@@ -189,6 +205,7 @@ class MfCustomerPatch {
         guarantor.hashCode +
         memberNo.hashCode +
         note.hashCode +
+        (samityId == null ? 0 : samityId.hashCode) +
         reason.hashCode;
 
   factory MfCustomerPatch.fromJson(Map<String, dynamic> json) => _$MfCustomerPatchFromJson(json);

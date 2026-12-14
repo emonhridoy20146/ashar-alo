@@ -5,6 +5,8 @@
 // ignore_for_file: unused_element
 import 'package:mf_api_client/src/model/mf_point.dart';
 import 'package:mf_api_client/src/model/mf_user_ref.dart';
+import 'package:mf_api_client/src/model/mf_branch_ref.dart';
+import 'package:mf_api_client/src/model/mf_member_ref.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'mf_pin_proposal.g.dart';
@@ -23,6 +25,10 @@ class MfPinProposal {
     required  this.id,
 
     required  this.customerId,
+
+     this.customer,
+
+     this.branch,
 
     required  this.status,
 
@@ -70,6 +76,30 @@ class MfPinProposal {
 
 
   final String customerId;
+
+
+
+  @JsonKey(
+    
+    name: r'customer',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final MfMemberRef? customer;
+
+
+
+  @JsonKey(
+    
+    name: r'branch',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final MfBranchRef? branch;
 
 
 
@@ -223,6 +253,8 @@ class MfPinProposal {
     bool operator ==(Object other) => identical(this, other) || other is MfPinProposal &&
       other.id == id &&
       other.customerId == customerId &&
+      other.customer == customer &&
+      other.branch == branch &&
       other.status == status &&
       other.method == method &&
       other.point == point &&
@@ -240,6 +272,8 @@ class MfPinProposal {
     int get hashCode =>
         id.hashCode +
         customerId.hashCode +
+        customer.hashCode +
+        branch.hashCode +
         status.hashCode +
         method.hashCode +
         point.hashCode +

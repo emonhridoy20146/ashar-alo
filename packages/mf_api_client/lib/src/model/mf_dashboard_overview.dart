@@ -34,6 +34,14 @@ class MfDashboardOverview {
 
      this.conflicts,
 
+     this.collectionRate,
+
+     this.payStates,
+
+     this.pending,
+
+     this.trackingIssues,
+
      this.topStaff,
   });
 
@@ -135,6 +143,54 @@ class MfDashboardOverview {
 
   @JsonKey(
     
+    name: r'collectionRate',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final Map<String, Object>? collectionRate;
+
+
+
+  @JsonKey(
+    
+    name: r'payStates',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final Map<String, int>? payStates;
+
+
+
+  @JsonKey(
+    
+    name: r'pending',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final Map<String, int>? pending;
+
+
+
+  @JsonKey(
+    
+    name: r'trackingIssues',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? trackingIssues;
+
+
+
+  @JsonKey(
+    
     name: r'topStaff',
     required: false,
     includeIfNull: false,
@@ -157,6 +213,10 @@ class MfDashboardOverview {
       other.attendance == attendance &&
       other.pinsWaiting == pinsWaiting &&
       other.conflicts == conflicts &&
+      other.collectionRate == collectionRate &&
+      other.payStates == payStates &&
+      other.pending == pending &&
+      other.trackingIssues == trackingIssues &&
       other.topStaff == topStaff;
 
     @override
@@ -169,6 +229,10 @@ class MfDashboardOverview {
         attendance.hashCode +
         pinsWaiting.hashCode +
         conflicts.hashCode +
+        collectionRate.hashCode +
+        payStates.hashCode +
+        pending.hashCode +
+        trackingIssues.hashCode +
         topStaff.hashCode;
 
   factory MfDashboardOverview.fromJson(Map<String, dynamic> json) => _$MfDashboardOverviewFromJson(json);

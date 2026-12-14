@@ -18,15 +18,20 @@ import 'package:mf_api_client/src/model/mf_pin_proposal.dart';
 import 'package:mf_api_client/src/model/mf_pin_proposal_create.dart';
 import 'package:mf_api_client/src/model/mf_pin_proposal_result.dart';
 import 'package:mf_api_client/src/model/mf_pin_proposals200_response.dart';
+import 'package:mf_api_client/src/model/mf_pin_proposals_mine200_response.dart';
 import 'package:mf_api_client/src/model/mf_point.dart';
 import 'package:mf_api_client/src/model/mf_promise.dart';
+import 'package:mf_api_client/src/model/mf_promise_cancel.dart';
 import 'package:mf_api_client/src/model/mf_promise_create.dart';
+import 'package:mf_api_client/src/model/mf_promise_detail.dart';
+import 'package:mf_api_client/src/model/mf_promise_resolve.dart';
+import 'package:mf_api_client/src/model/mf_promise_summary.dart';
 import 'package:mf_api_client/src/model/mf_promises200_response.dart';
-import 'package:mf_api_client/src/model/mf_reason.dart';
 import 'package:mf_api_client/src/model/mf_reason_required.dart';
 import 'package:mf_api_client/src/model/mf_visit.dart';
 import 'package:mf_api_client/src/model/mf_visit_write.dart';
 import 'package:mf_api_client/src/model/mf_visits200_response.dart';
+import 'package:mf_api_client/src/model/mf_visits_summary200_response.dart';
 import 'package:mf_api_client/src/model/problem.dart';
 
 class MfFieldApi {
@@ -665,6 +670,7 @@ _responseData = rawData == null ? null : deserialize<MfPinProposal, MfPinProposa
   /// Parameters:
   /// * [status] 
   /// * [branchId] 
+  /// * [userId] - Added in 1.73.0: who proposed.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -677,6 +683,7 @@ _responseData = rawData == null ? null : deserialize<MfPinProposal, MfPinProposa
   Future<Response<MfPinProposals200Response>> mfPinProposals({ 
     String? status,
     String? branchId,
+    String? userId,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -700,6 +707,7 @@ _responseData = rawData == null ? null : deserialize<MfPinProposal, MfPinProposa
     final _queryParameters = <String, dynamic>{
       if (status != null) r'status': status,
       if (branchId != null) r'branchId': branchId,
+      if (userId != null) r'userId': userId,
     };
 
     final _response = await _dio.request<Object>(
@@ -749,9 +757,9 @@ _responseData = rawData == null ? null : deserialize<MfPinProposals200Response, 
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [MfPinProposals200Response] as data
+  /// Returns a [Future] containing a [Response] with a [MfPinProposalsMine200Response] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<MfPinProposals200Response>> mfPinProposalsMine({ 
+  Future<Response<MfPinProposalsMine200Response>> mfPinProposalsMine({ 
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -780,11 +788,11 @@ _responseData = rawData == null ? null : deserialize<MfPinProposals200Response, 
       onReceiveProgress: onReceiveProgress,
     );
 
-    MfPinProposals200Response? _responseData;
+    MfPinProposalsMine200Response? _responseData;
 
     try {
 final rawData = _response.data;
-_responseData = rawData == null ? null : deserialize<MfPinProposals200Response, MfPinProposals200Response>(rawData, 'MfPinProposals200Response', growable: true);
+_responseData = rawData == null ? null : deserialize<MfPinProposalsMine200Response, MfPinProposalsMine200Response>(rawData, 'MfPinProposalsMine200Response', growable: true);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -795,7 +803,7 @@ _responseData = rawData == null ? null : deserialize<MfPinProposals200Response, 
       );
     }
 
-    return Response<MfPinProposals200Response>(
+    return Response<MfPinProposalsMine200Response>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -808,11 +816,11 @@ _responseData = rawData == null ? null : deserialize<MfPinProposals200Response, 
   }
 
   /// Cancel a promise
-  /// Permission: &#x60;mf.promise.create&#x60;. Gated by &#x60;module.microfinance&#x60; (403 FEATURE_DISABLED when off). MF token required (&#x60;aud: mf&#x60;); a Howlader token answers 401 TOKEN_AUDIENCE_MISMATCH.
+  /// Permission: &#x60;mf.promise.create&#x60;. Only an open promise; a staff member cancels their own, a manager those of their branches. &#x60;reasonCode&#x60; added in 1.73.0. Gated by &#x60;module.microfinance&#x60; (403 FEATURE_DISABLED when off). MF token required (&#x60;aud: mf&#x60;); a Howlader token answers 401 TOKEN_AUDIENCE_MISMATCH.
   ///
   /// Parameters:
   /// * [id] 
-  /// * [mfReason] 
+  /// * [mfPromiseCancel] 
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -824,7 +832,7 @@ _responseData = rawData == null ? null : deserialize<MfPinProposals200Response, 
   /// Throws [DioException] if API call or serialization fails
   Future<Response<MfPromise>> mfPromiseCancel({ 
     required String id,
-    required MfReason mfReason,
+    required MfPromiseCancel mfPromiseCancel,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -849,7 +857,7 @@ _responseData = rawData == null ? null : deserialize<MfPinProposals200Response, 
     dynamic _bodyData;
 
     try {
-_bodyData=jsonEncode(mfReason);
+_bodyData=jsonEncode(mfPromiseCancel);
     } catch(error, stackTrace) {
       throw DioException(
          requestOptions: _options.compose(
@@ -987,6 +995,168 @@ _responseData = rawData == null ? null : deserialize<MfPromise, MfPromise>(rawDa
     );
   }
 
+  /// One promise with its chain
+  /// Added in 1.73.0. Permission: &#x60;mf.promise.view&#x60;. &#x60;chain&#x60; holds every promise of the same chain, original first. 404 outside the caller scope.
+  ///
+  /// Parameters:
+  /// * [id] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [MfPromiseDetail] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<MfPromiseDetail>> mfPromiseGet({ 
+    required String id,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/mf/promises/{id}'.replaceAll('{' r'id' '}', id.toString());
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    MfPromiseDetail? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<MfPromiseDetail, MfPromiseDetail>(rawData, 'MfPromiseDetail', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<MfPromiseDetail>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Resolve a promise by hand
+  /// Added in 1.73.0. Permission: &#x60;mf.promise.resolve&#x60; (office). An open, broken or partly kept promise is closed as &#x60;resolved&#x60; with a note (e.g. the member paid outside the app); 422 BUSINESS_RULE NOT_RESOLVABLE otherwise. Audited; the broken-promise inbox items close.
+  ///
+  /// Parameters:
+  /// * [id] 
+  /// * [mfPromiseResolve] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [MfPromise] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<MfPromise>> mfPromiseResolve({ 
+    required String id,
+    required MfPromiseResolve mfPromiseResolve,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/mf/promises/{id}/resolve'.replaceAll('{' r'id' '}', id.toString());
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+_bodyData=jsonEncode(mfPromiseResolve);
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    MfPromise? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<MfPromise, MfPromise>(rawData, 'MfPromise', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<MfPromise>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// List promises
   /// Permission: &#x60;mf.promise.view&#x60;. Gated by &#x60;module.microfinance&#x60; (403 FEATURE_DISABLED when off). MF token required (&#x60;aud: mf&#x60;); a Howlader token answers 401 TOKEN_AUDIENCE_MISMATCH.
   ///
@@ -998,7 +1168,9 @@ _responseData = rawData == null ? null : deserialize<MfPromise, MfPromise>(rawDa
   /// * [branchId] 
   /// * [userId] 
   /// * [customerId] 
-  /// * [withoutFollowUp] 
+  /// * [withoutFollowUp] - Broken or partly kept promises nobody followed up (alias noFollowUp, added 1.73.0; combine with status to narrow).
+  /// * [noFollowUp] 
+  /// * [q] - Added 1.73.0: member name, code, phone or loan number.
   /// * [cursor] 
   /// * [limit] 
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
@@ -1019,6 +1191,8 @@ _responseData = rawData == null ? null : deserialize<MfPromise, MfPromise>(rawDa
     String? userId,
     String? customerId,
     bool? withoutFollowUp,
+    bool? noFollowUp,
+    String? q,
     String? cursor,
     int? limit = 25,
     CancelToken? cancelToken,
@@ -1050,6 +1224,8 @@ _responseData = rawData == null ? null : deserialize<MfPromise, MfPromise>(rawDa
       if (userId != null) r'userId': userId,
       if (customerId != null) r'customerId': customerId,
       if (withoutFollowUp != null) r'withoutFollowUp': withoutFollowUp,
+      if (noFollowUp != null) r'noFollowUp': noFollowUp,
+      if (q != null) r'q': q,
       if (cursor != null) r'cursor': cursor,
       if (limit != null) r'limit': limit,
     };
@@ -1079,6 +1255,97 @@ _responseData = rawData == null ? null : deserialize<MfPromises200Response, MfPr
     }
 
     return Response<MfPromises200Response>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Promise counts and KPIs
+  /// Added in 1.73.0. Permission: &#x60;mf.promise.view&#x60;. Counts per status for the same filters as the list (from/to on the promised date, branchId, userId, customerId, q), plus open today, due this 7 days (ignoring the date range), broken / partly kept without a follow-up and the kept rate. Open promises past their date are judged first.
+  ///
+  /// Parameters:
+  /// * [from] - Inclusive Asia/Dhaka business date (YYYY-MM-DD). Added to GET /inbox and GET /activity in 1.45.0; a value after `to` is 400
+  /// * [to] - Inclusive Asia/Dhaka business date (YYYY-MM-DD). Added to GET /inbox and GET /activity in 1.45.0
+  /// * [branchId] 
+  /// * [userId] 
+  /// * [customerId] 
+  /// * [q] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [MfPromiseSummary] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<MfPromiseSummary>> mfPromisesSummary({ 
+    DateTime? from,
+    DateTime? to,
+    String? branchId,
+    String? userId,
+    String? customerId,
+    String? q,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/mf/promises/summary';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (from != null) r'from': from,
+      if (to != null) r'to': to,
+      if (branchId != null) r'branchId': branchId,
+      if (userId != null) r'userId': userId,
+      if (customerId != null) r'customerId': customerId,
+      if (q != null) r'q': q,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    MfPromiseSummary? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<MfPromiseSummary, MfPromiseSummary>(rawData, 'MfPromiseSummary', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<MfPromiseSummary>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1349,8 +1616,9 @@ _responseData = rawData == null ? null : deserialize<MfVisit, MfVisit>(rawData, 
   /// * [to] - Inclusive Asia/Dhaka business date (YYYY-MM-DD). Added to GET /inbox and GET /activity in 1.45.0
   /// * [branchId] 
   /// * [userId] 
-  /// * [outcome] 
+  /// * [outcome] - One outcome or several separated by commas (several added in 1.73.0).
   /// * [customerId] 
+  /// * [flag] - Added in 1.73.0: only visits with this flag (far_from_pin, no_location, mock_location, ...).
   /// * [cursor] 
   /// * [limit] 
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
@@ -1369,6 +1637,7 @@ _responseData = rawData == null ? null : deserialize<MfVisit, MfVisit>(rawData, 
     String? userId,
     String? outcome,
     String? customerId,
+    String? flag,
     String? cursor,
     int? limit = 25,
     CancelToken? cancelToken,
@@ -1398,6 +1667,7 @@ _responseData = rawData == null ? null : deserialize<MfVisit, MfVisit>(rawData, 
       if (userId != null) r'userId': userId,
       if (outcome != null) r'outcome': outcome,
       if (customerId != null) r'customerId': customerId,
+      if (flag != null) r'flag': flag,
       if (cursor != null) r'cursor': cursor,
       if (limit != null) r'limit': limit,
     };
@@ -1427,6 +1697,94 @@ _responseData = rawData == null ? null : deserialize<MfVisits200Response, MfVisi
     }
 
     return Response<MfVisits200Response>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Visit counts per outcome
+  /// Added in 1.73.0. Permission: &#x60;mf.visit.view&#x60;. Counts for the same filters as the list (from/to, branchId, userId, customerId, flag) except outcome: total, per outcome, staff, members, flagged, far from pin, no location.
+  ///
+  /// Parameters:
+  /// * [from] - Inclusive Asia/Dhaka business date (YYYY-MM-DD). Added to GET /inbox and GET /activity in 1.45.0; a value after `to` is 400
+  /// * [to] - Inclusive Asia/Dhaka business date (YYYY-MM-DD). Added to GET /inbox and GET /activity in 1.45.0
+  /// * [branchId] 
+  /// * [userId] 
+  /// * [flag] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [MfVisitsSummary200Response] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<MfVisitsSummary200Response>> mfVisitsSummary({ 
+    DateTime? from,
+    DateTime? to,
+    String? branchId,
+    String? userId,
+    String? flag,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/mf/visits/summary';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (from != null) r'from': from,
+      if (to != null) r'to': to,
+      if (branchId != null) r'branchId': branchId,
+      if (userId != null) r'userId': userId,
+      if (flag != null) r'flag': flag,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    MfVisitsSummary200Response? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<MfVisitsSummary200Response, MfVisitsSummary200Response>(rawData, 'MfVisitsSummary200Response', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<MfVisitsSummary200Response>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

@@ -16,6 +16,7 @@ import 'package:mf_api_client/src/model/mf_phone.dart';
 import 'package:mf_api_client/src/model/mf_customer_list_item_activity.dart';
 import 'package:mf_api_client/src/model/mf_guarantor.dart';
 import 'package:mf_api_client/src/model/mf_loan.dart';
+import 'package:mf_api_client/src/model/mf_samity_ref.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'mf_customer.g.dart';
@@ -38,6 +39,10 @@ class MfCustomer {
      this.memberNo,
 
     required  this.branch,
+
+     this.samityId,
+
+     this.samity,
 
     required  this.name,
 
@@ -133,6 +138,30 @@ class MfCustomer {
 
 
   final MfBranchRef branch;
+
+
+
+  @JsonKey(
+    
+    name: r'samityId',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? samityId;
+
+
+
+  @JsonKey(
+    
+    name: r'samity',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final MfSamityRef? samity;
 
 
 
@@ -434,6 +463,8 @@ class MfCustomer {
       other.code == code &&
       other.memberNo == memberNo &&
       other.branch == branch &&
+      other.samityId == samityId &&
+      other.samity == samity &&
       other.name == name &&
       other.fatherName == fatherName &&
       other.phone == phone &&
@@ -465,6 +496,8 @@ class MfCustomer {
         code.hashCode +
         memberNo.hashCode +
         branch.hashCode +
+        samityId.hashCode +
+        samity.hashCode +
         name.hashCode +
         fatherName.hashCode +
         phone.hashCode +

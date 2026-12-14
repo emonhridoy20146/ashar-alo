@@ -27,7 +27,13 @@ class MfNoticeCreate {
 
      this.roles,
 
+     this.userIds,
+
      this.requireAck,
+
+     this.priority,
+
+     this.expiresAt,
   });
 
   @JsonKey(
@@ -78,6 +84,19 @@ class MfNoticeCreate {
 
 
 
+      /// Specific people. Must be active users in the caller's scope, else 400 VALIDATION_FAILED. Cannot be combined with branchIds or roles.
+  @JsonKey(
+    
+    name: r'userIds',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<String>? userIds;
+
+
+
   @JsonKey(
     
     name: r'requireAck',
@@ -90,6 +109,31 @@ class MfNoticeCreate {
 
 
 
+  @JsonKey(
+    
+    name: r'priority',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final MfNoticeCreatePriorityEnum? priority;
+
+
+
+      /// A future time, else 400 VALIDATION_FAILED.
+  @JsonKey(
+    
+    name: r'expiresAt',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final DateTime? expiresAt;
+
+
+
 
 
     @override
@@ -98,7 +142,10 @@ class MfNoticeCreate {
       other.body == body &&
       other.branchIds == branchIds &&
       other.roles == roles &&
-      other.requireAck == requireAck;
+      other.userIds == userIds &&
+      other.requireAck == requireAck &&
+      other.priority == priority &&
+      other.expiresAt == expiresAt;
 
     @override
     int get hashCode =>
@@ -106,7 +153,10 @@ class MfNoticeCreate {
         body.hashCode +
         branchIds.hashCode +
         roles.hashCode +
-        requireAck.hashCode;
+        userIds.hashCode +
+        requireAck.hashCode +
+        priority.hashCode +
+        expiresAt.hashCode;
 
   factory MfNoticeCreate.fromJson(Map<String, dynamic> json) => _$MfNoticeCreateFromJson(json);
 
@@ -118,4 +168,22 @@ class MfNoticeCreate {
   }
 
 }
+
+
+enum MfNoticeCreatePriorityEnum {
+@JsonValue(r'normal')
+normal(r'normal'),
+@JsonValue(r'important')
+important(r'important'),
+@JsonValue(r'urgent')
+urgent(r'urgent');
+
+const MfNoticeCreatePriorityEnum(this.value);
+
+final String value;
+
+@override
+String toString() => value;
+}
+
 

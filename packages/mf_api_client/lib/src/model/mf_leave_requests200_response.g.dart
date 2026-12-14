@@ -17,10 +17,19 @@ MfLeaveRequests200Response _$MfLeaveRequests200ResponseFromJson(
           .map((e) => MfLeaveRequest.fromJson(e as Map<String, dynamic>))
           .toList(),
     ),
+    counts: $checkedConvert(
+      'counts',
+      (v) => (v as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry(k, (e as num).toInt()),
+      ),
+    ),
   );
   return val;
 });
 
 Map<String, dynamic> _$MfLeaveRequests200ResponseToJson(
   MfLeaveRequests200Response instance,
-) => <String, dynamic>{'items': instance.items.map((e) => e.toJson()).toList()};
+) => <String, dynamic>{
+  'items': instance.items.map((e) => e.toJson()).toList(),
+  'counts': ?instance.counts,
+};

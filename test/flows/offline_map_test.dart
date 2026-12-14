@@ -53,7 +53,7 @@ void main() {
     kind: MapProviderKind.osm,
     urlTemplate: osmUrlTemplate,
     attribution: osmAttribution,
-    offline: MapOfflinePolicy(allowed: true, maxAreaKm2: maxAreaKm2, maxZoom: maxZoom),
+    offline: MapOfflinePolicy(allowed: true, maxAreaKm2: maxAreaKm2, maxZoom: maxZoom, downloadUrl: osmUrlTemplate, maxRequestsPerSecond: 2),
   );
 
   Future<Harness> open(WidgetTester t, {MapProviderConfig? config, FakeWarmer? warmer}) async {
@@ -152,6 +152,39 @@ void main() {
     await settle(t);
     expect(find.textContaining('নামানো বন্ধ করা হয়েছে'), findsOneWidget);
     expect(find.byKey(const Key('offline-cancel')), findsNothing);
+    await close(t, h);
+  });
+
+  testWidgets('allowed but without a downloadUrl (or another URL than the map drawn): stays hidden', (t) async {
+    for (final policy in const [
+      MapOfflinePolicy(allowed: true, maxAreaKm2: 500, maxZoom: 14),
+      MapOfflinePolicy(allowed: true, maxAreaKm2: 500, maxZoom: 14, downloadUrl: 'https://tiles.example.org/{z}/{x}/{y}.png'),
+    ]) {
+      final h = await open(t, config: const MapProviderConfig(kind: MapProviderKind.osm, urlTemplate: osmUrlTemplate, attribution: osmAttribution).copyWithOffline(policy));
+      h.read(routerProvider).go('/map');
+      await settle(t);
+      expect(find.byKey(const Key('map-offline')), findsNothing);
+      await close(t, h);
+    }
+  });
+
+  testWidgets("the screen says how long it takes at the server's rate and shows the provider's terms note", (t) async {
+    const policy = MapOfflinePolicy(
+      allowed: true,
+      maxAreaKm2: 500,
+      maxZoom: 14,
+      downloadUrl: osmUrlTemplate,
+      maxRequestsPerSecond: 2,
+      termsNoteBn: 'শুধু কাজের এলাকা রাখুন।',
+      termsNoteEn: 'Keep only your work area.',
+    );
+    final h = await open(t, config: const MapProviderConfig(kind: MapProviderKind.osm, urlTemplate: osmUrlTemplate, attribution: osmAttribution).copyWithOffline(policy));
+    unawaited(h.read(routerProvider).push('/map/offline'));
+    await settle(t);
+    expect(find.byKey(const Key('offline-time')), findsOneWidget);
+    expect(find.textContaining('মিনিট লাগবে'), findsOneWidget);
+    expect(find.byKey(const Key('offline-terms')), findsOneWidget);
+    expect(find.text('শুধু কাজের এলাকা রাখুন।'), findsOneWidget);
     await close(t, h);
   });
 

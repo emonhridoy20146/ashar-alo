@@ -22,6 +22,32 @@ MfLeaveRequest _$MfLeaveRequestFromJson(Map<String, dynamic> json) =>
           (v) => $enumDecode(_$MfLeaveRequestStatusEnumEnumMap, v),
         ),
         reason: $checkedConvert('reason', (v) => v as String?),
+        days: $checkedConvert('days', (v) => (v as num?)?.toInt()),
+        user: $checkedConvert(
+          'user',
+          (v) =>
+              v == null ? null : MfUserRef.fromJson(v as Map<String, dynamic>),
+        ),
+        branch: $checkedConvert(
+          'branch',
+          (v) => v == null
+              ? null
+              : MfLeaveRequestBranch.fromJson(v as Map<String, dynamic>),
+        ),
+        approvedDaysThisYear: $checkedConvert(
+          'approvedDaysThisYear',
+          (v) => (v as num?)?.toInt(),
+        ),
+        annualDays: $checkedConvert('annualDays', (v) => (v as num?)?.toInt()),
+        createdAt: $checkedConvert(
+          'createdAt',
+          (v) => v == null ? null : DateTime.parse(v as String),
+        ),
+        decidedAt: $checkedConvert(
+          'decidedAt',
+          (v) => v == null ? null : DateTime.parse(v as String),
+        ),
+        decisionReason: $checkedConvert('decisionReason', (v) => v as String?),
       );
       return val;
     });
@@ -34,6 +60,14 @@ Map<String, dynamic> _$MfLeaveRequestToJson(MfLeaveRequest instance) =>
       'to': instance.to.toIso8601String(),
       'status': _$MfLeaveRequestStatusEnumEnumMap[instance.status]!,
       'reason': ?instance.reason,
+      'days': ?instance.days,
+      'user': ?instance.user?.toJson(),
+      'branch': ?instance.branch?.toJson(),
+      'approvedDaysThisYear': ?instance.approvedDaysThisYear,
+      'annualDays': ?instance.annualDays,
+      'createdAt': ?instance.createdAt?.toIso8601String(),
+      'decidedAt': ?instance.decidedAt?.toIso8601String(),
+      'decisionReason': ?instance.decisionReason,
     };
 
 const _$MfLeaveRequestStatusEnumEnumMap = {

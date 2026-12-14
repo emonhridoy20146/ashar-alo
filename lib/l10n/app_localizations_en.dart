@@ -7421,6 +7421,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String offlineTimeHint(String minutes) {
+    return 'It takes about $minutes min; keep this page open.';
+  }
+
+  @override
   String offlineZoomCut(String cap, String zoom) {
     return 'It would be more than $cap tiles, so zoom is saved up to $zoom.';
   }

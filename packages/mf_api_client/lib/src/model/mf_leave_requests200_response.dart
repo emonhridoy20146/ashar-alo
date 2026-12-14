@@ -20,6 +20,8 @@ class MfLeaveRequests200Response {
   MfLeaveRequests200Response({
 
     required  this.items,
+
+     this.counts,
   });
 
   @JsonKey(
@@ -34,15 +36,29 @@ class MfLeaveRequests200Response {
 
 
 
+  @JsonKey(
+    
+    name: r'counts',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final Map<String, int>? counts;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is MfLeaveRequests200Response &&
-      other.items == items;
+      other.items == items &&
+      other.counts == counts;
 
     @override
     int get hashCode =>
-        items.hashCode;
+        items.hashCode +
+        counts.hashCode;
 
   factory MfLeaveRequests200Response.fromJson(Map<String, dynamic> json) => _$MfLeaveRequests200ResponseFromJson(json);
 

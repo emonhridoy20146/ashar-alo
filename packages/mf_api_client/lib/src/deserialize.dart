@@ -1,3 +1,7 @@
+import 'package:mf_api_client/src/model/i18n_text.dart';
+import 'package:mf_api_client/src/model/map_config.dart';
+import 'package:mf_api_client/src/model/map_config_fallback.dart';
+import 'package:mf_api_client/src/model/map_config_offline.dart';
 import 'package:mf_api_client/src/model/mf_address.dart';
 import 'package:mf_api_client/src/model/mf_adjustment.dart';
 import 'package:mf_api_client/src/model/mf_adjustment_create.dart';
@@ -6,6 +10,8 @@ import 'package:mf_api_client/src/model/mf_app_config_org.dart';
 import 'package:mf_api_client/src/model/mf_assignee.dart';
 import 'package:mf_api_client/src/model/mf_attendance_correction.dart';
 import 'package:mf_api_client/src/model/mf_attendance_day.dart';
+import 'package:mf_api_client/src/model/mf_attendance_days200_response.dart';
+import 'package:mf_api_client/src/model/mf_attendance_days200_response_summary.dart';
 import 'package:mf_api_client/src/model/mf_attendance_event.dart';
 import 'package:mf_api_client/src/model/mf_attendance_event_create.dart';
 import 'package:mf_api_client/src/model/mf_attendance_event_create201_response.dart';
@@ -24,6 +30,7 @@ import 'package:mf_api_client/src/model/mf_bulk_assign.dart';
 import 'package:mf_api_client/src/model/mf_collection.dart';
 import 'package:mf_api_client/src/model/mf_collection_conflicts200_response.dart';
 import 'package:mf_api_client/src/model/mf_collection_create.dart';
+import 'package:mf_api_client/src/model/mf_collection_customer.dart';
 import 'package:mf_api_client/src/model/mf_collection_page.dart';
 import 'package:mf_api_client/src/model/mf_collection_page_totals.dart';
 import 'package:mf_api_client/src/model/mf_collection_resolution.dart';
@@ -68,6 +75,7 @@ import 'package:mf_api_client/src/model/mf_inbox_snooze.dart';
 import 'package:mf_api_client/src/model/mf_job.dart';
 import 'package:mf_api_client/src/model/mf_leave_create.dart';
 import 'package:mf_api_client/src/model/mf_leave_request.dart';
+import 'package:mf_api_client/src/model/mf_leave_request_branch.dart';
 import 'package:mf_api_client/src/model/mf_leave_requests200_response.dart';
 import 'package:mf_api_client/src/model/mf_loan.dart';
 import 'package:mf_api_client/src/model/mf_loan_create.dart';
@@ -77,6 +85,7 @@ import 'package:mf_api_client/src/model/mf_loan_list_item.dart';
 import 'package:mf_api_client/src/model/mf_loan_list_item_all_of_customer.dart';
 import 'package:mf_api_client/src/model/mf_loan_patch.dart';
 import 'package:mf_api_client/src/model/mf_loan_plan.dart';
+import 'package:mf_api_client/src/model/mf_loan_plan_input.dart';
 import 'package:mf_api_client/src/model/mf_loans200_response.dart';
 import 'package:mf_api_client/src/model/mf_location_latest200_response.dart';
 import 'package:mf_api_client/src/model/mf_location_points.dart';
@@ -95,17 +104,24 @@ import 'package:mf_api_client/src/model/mf_media_purge.dart';
 import 'package:mf_api_client/src/model/mf_media_upload.dart';
 import 'package:mf_api_client/src/model/mf_media_upload_request.dart';
 import 'package:mf_api_client/src/model/mf_media_url.dart';
+import 'package:mf_api_client/src/model/mf_member_ref.dart';
 import 'package:mf_api_client/src/model/mf_name.dart';
 import 'package:mf_api_client/src/model/mf_note.dart';
 import 'package:mf_api_client/src/model/mf_note_write.dart';
 import 'package:mf_api_client/src/model/mf_notes200_response.dart';
 import 'package:mf_api_client/src/model/mf_notice.dart';
+import 'package:mf_api_client/src/model/mf_notice_audience.dart';
 import 'package:mf_api_client/src/model/mf_notice_create.dart';
+import 'package:mf_api_client/src/model/mf_notice_created_by.dart';
+import 'package:mf_api_client/src/model/mf_notice_recipients200_response.dart';
+import 'package:mf_api_client/src/model/mf_notice_recipients200_response_items_inner.dart';
 import 'package:mf_api_client/src/model/mf_notices200_response.dart';
 import 'package:mf_api_client/src/model/mf_notification.dart';
 import 'package:mf_api_client/src/model/mf_notifications200_response.dart';
 import 'package:mf_api_client/src/model/mf_notifications_read.dart';
 import 'package:mf_api_client/src/model/mf_override.dart';
+import 'package:mf_api_client/src/model/mf_override_bulk.dart';
+import 'package:mf_api_client/src/model/mf_override_bulk_items_inner.dart';
 import 'package:mf_api_client/src/model/mf_password_change.dart';
 import 'package:mf_api_client/src/model/mf_permission_def.dart';
 import 'package:mf_api_client/src/model/mf_phone.dart';
@@ -116,19 +132,40 @@ import 'package:mf_api_client/src/model/mf_pin_proposal.dart';
 import 'package:mf_api_client/src/model/mf_pin_proposal_create.dart';
 import 'package:mf_api_client/src/model/mf_pin_proposal_result.dart';
 import 'package:mf_api_client/src/model/mf_pin_proposals200_response.dart';
+import 'package:mf_api_client/src/model/mf_pin_proposals_mine200_response.dart';
+import 'package:mf_api_client/src/model/mf_place.dart';
+import 'package:mf_api_client/src/model/mf_place_create.dart';
+import 'package:mf_api_client/src/model/mf_place_patch.dart';
+import 'package:mf_api_client/src/model/mf_places200_response.dart';
 import 'package:mf_api_client/src/model/mf_point.dart';
 import 'package:mf_api_client/src/model/mf_promise.dart';
+import 'package:mf_api_client/src/model/mf_promise_cancel.dart';
 import 'package:mf_api_client/src/model/mf_promise_create.dart';
+import 'package:mf_api_client/src/model/mf_promise_customer.dart';
+import 'package:mf_api_client/src/model/mf_promise_detail.dart';
+import 'package:mf_api_client/src/model/mf_promise_resolve.dart';
+import 'package:mf_api_client/src/model/mf_promise_summary.dart';
 import 'package:mf_api_client/src/model/mf_promises200_response.dart';
 import 'package:mf_api_client/src/model/mf_push_token.dart';
 import 'package:mf_api_client/src/model/mf_rbac_effective200_response.dart';
+import 'package:mf_api_client/src/model/mf_rbac_override_branch_bulk200_response.dart';
+import 'package:mf_api_client/src/model/mf_rbac_overrides_branch_list200_response.dart';
+import 'package:mf_api_client/src/model/mf_rbac_overrides_branch_list200_response_items_inner.dart';
+import 'package:mf_api_client/src/model/mf_rbac_overrides_branch_list200_response_items_inner_updated_by.dart';
 import 'package:mf_api_client/src/model/mf_rbac_permissions200_response.dart';
 import 'package:mf_api_client/src/model/mf_reason.dart';
 import 'package:mf_api_client/src/model/mf_reason_required.dart';
 import 'package:mf_api_client/src/model/mf_receipt_block.dart';
 import 'package:mf_api_client/src/model/mf_receipt_block_request.dart';
 import 'package:mf_api_client/src/model/mf_refresh_request.dart';
+import 'package:mf_api_client/src/model/mf_report_portfolio_trend200_response.dart';
+import 'package:mf_api_client/src/model/mf_report_portfolio_trend200_response_items_inner.dart';
 import 'package:mf_api_client/src/model/mf_report_rows.dart';
+import 'package:mf_api_client/src/model/mf_samities200_response.dart';
+import 'package:mf_api_client/src/model/mf_samity.dart';
+import 'package:mf_api_client/src/model/mf_samity_create.dart';
+import 'package:mf_api_client/src/model/mf_samity_patch.dart';
+import 'package:mf_api_client/src/model/mf_samity_ref.dart';
 import 'package:mf_api_client/src/model/mf_schedule.dart';
 import 'package:mf_api_client/src/model/mf_search_result.dart';
 import 'package:mf_api_client/src/model/mf_session.dart';
@@ -163,6 +200,7 @@ import 'package:mf_api_client/src/model/mf_users200_response.dart';
 import 'package:mf_api_client/src/model/mf_visit.dart';
 import 'package:mf_api_client/src/model/mf_visit_write.dart';
 import 'package:mf_api_client/src/model/mf_visits200_response.dart';
+import 'package:mf_api_client/src/model/mf_visits_summary200_response.dart';
 import 'package:mf_api_client/src/model/problem.dart';
 
 final _regList = RegExp(r'^List<(.*)>$');
@@ -183,6 +221,17 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return (valueString == 'true' || valueString == '1') as ReturnType;
         case 'double':
           return (value is double ? value : double.parse('$value')) as ReturnType;
+        case 'I18nText':
+          return I18nText.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MapConfig':
+          return MapConfig.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MapConfigFallback':
+          return MapConfigFallback.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MapConfigOffline':
+          return MapConfigOffline.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MapProviderId':
+          
+          
         case 'MfAddress':
           return MfAddress.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfAdjustment':
@@ -199,6 +248,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return MfAttendanceCorrection.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfAttendanceDay':
           return MfAttendanceDay.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfAttendanceDays200Response':
+          return MfAttendanceDays200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfAttendanceDays200ResponseSummary':
+          return MfAttendanceDays200ResponseSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfAttendanceEvent':
           return MfAttendanceEvent.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfAttendanceEventCreate':
@@ -235,6 +288,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return MfCollectionConflicts200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfCollectionCreate':
           return MfCollectionCreate.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfCollectionCustomer':
+          return MfCollectionCustomer.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfCollectionFlag':
           
           
@@ -299,6 +354,9 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return MfDuplicatesResult.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfEffectivePermission':
           return MfEffectivePermission.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfEnumWeeklyOffDays':
+          
+          
         case 'MfExportRequest':
           return MfExportRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfFlag':
@@ -329,6 +387,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return MfLeaveCreate.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfLeaveRequest':
           return MfLeaveRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfLeaveRequestBranch':
+          return MfLeaveRequestBranch.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfLeaveRequests200Response':
           return MfLeaveRequests200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfLoan':
@@ -347,6 +407,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return MfLoanPatch.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfLoanPlan':
           return MfLoanPlan.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfLoanPlanInput':
+          return MfLoanPlanInput.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfLoans200Response':
           return MfLoans200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfLocationLatest200Response':
@@ -383,6 +445,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return MfMediaUploadRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfMediaUrl':
           return MfMediaUrl.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfMemberRef':
+          return MfMemberRef.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfName':
           return MfName.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfNote':
@@ -393,8 +457,16 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return MfNotes200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfNotice':
           return MfNotice.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfNoticeAudience':
+          return MfNoticeAudience.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfNoticeCreate':
           return MfNoticeCreate.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfNoticeCreatedBy':
+          return MfNoticeCreatedBy.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfNoticeRecipients200Response':
+          return MfNoticeRecipients200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfNoticeRecipients200ResponseItemsInner':
+          return MfNoticeRecipients200ResponseItemsInner.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfNotices200Response':
           return MfNotices200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfNotification':
@@ -405,6 +477,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return MfNotificationsRead.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfOverride':
           return MfOverride.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfOverrideBulk':
+          return MfOverrideBulk.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfOverrideBulkItemsInner':
+          return MfOverrideBulkItemsInner.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfPasswordChange':
           return MfPasswordChange.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfPayState':
@@ -428,18 +504,46 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return MfPinProposalResult.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfPinProposals200Response':
           return MfPinProposals200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfPinProposalsMine200Response':
+          return MfPinProposalsMine200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfPlace':
+          return MfPlace.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfPlaceCreate':
+          return MfPlaceCreate.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfPlacePatch':
+          return MfPlacePatch.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfPlaces200Response':
+          return MfPlaces200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfPoint':
           return MfPoint.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfPromise':
           return MfPromise.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfPromiseCancel':
+          return MfPromiseCancel.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfPromiseCreate':
           return MfPromiseCreate.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfPromiseCustomer':
+          return MfPromiseCustomer.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfPromiseDetail':
+          return MfPromiseDetail.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfPromiseResolve':
+          return MfPromiseResolve.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfPromiseSummary':
+          return MfPromiseSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfPromises200Response':
           return MfPromises200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfPushToken':
           return MfPushToken.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfRbacEffective200Response':
           return MfRbacEffective200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfRbacOverrideBranchBulk200Response':
+          return MfRbacOverrideBranchBulk200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfRbacOverridesBranchList200Response':
+          return MfRbacOverridesBranchList200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfRbacOverridesBranchList200ResponseItemsInner':
+          return MfRbacOverridesBranchList200ResponseItemsInner.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfRbacOverridesBranchList200ResponseItemsInnerUpdatedBy':
+          return MfRbacOverridesBranchList200ResponseItemsInnerUpdatedBy.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfRbacPermissions200Response':
           return MfRbacPermissions200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfReason':
@@ -452,8 +556,22 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return MfReceiptBlockRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfRefreshRequest':
           return MfRefreshRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfReportPortfolioTrend200Response':
+          return MfReportPortfolioTrend200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfReportPortfolioTrend200ResponseItemsInner':
+          return MfReportPortfolioTrend200ResponseItemsInner.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfReportRows':
           return MfReportRows.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfSamities200Response':
+          return MfSamities200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfSamity':
+          return MfSamity.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfSamityCreate':
+          return MfSamityCreate.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfSamityPatch':
+          return MfSamityPatch.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfSamityRef':
+          return MfSamityRef.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfSchedule':
           return MfSchedule.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfSearchResult':
@@ -528,6 +646,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return MfVisitWrite.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MfVisits200Response':
           return MfVisits200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MfVisitsSummary200Response':
+          return MfVisitsSummary200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PayState':
           
           

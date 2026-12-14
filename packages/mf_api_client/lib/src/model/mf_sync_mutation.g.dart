@@ -57,4 +57,6 @@ const _$MfSyncMutationEntityEnumMap = {
   MfSyncMutationEntity.mediaLink: 'media_link',
   MfSyncMutationEntity.noticeAck: 'notice_ack',
   MfSyncMutationEntity.leaveRequest: 'leave_request',
+  MfSyncMutationEntity.place: 'place',
+  MfSyncMutationEntity.placeEdit: 'place_edit',
 };

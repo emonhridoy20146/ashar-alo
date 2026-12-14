@@ -539,6 +539,7 @@ _responseData = rawData == null ? null : deserialize<MfCollection, MfCollection>
   /// * [flag] 
   /// * [customerId] 
   /// * [loanId] 
+  /// * [q] - Case-insensitive text; matches the customer's name or member code, or the receipt number. Totals follow it.
   /// * [cursor] 
   /// * [limit] 
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
@@ -560,6 +561,7 @@ _responseData = rawData == null ? null : deserialize<MfCollection, MfCollection>
     String? flag,
     String? customerId,
     String? loanId,
+    String? q,
     String? cursor,
     int? limit = 25,
     CancelToken? cancelToken,
@@ -592,6 +594,7 @@ _responseData = rawData == null ? null : deserialize<MfCollection, MfCollection>
       if (flag != null) r'flag': flag,
       if (customerId != null) r'customerId': customerId,
       if (loanId != null) r'loanId': loanId,
+      if (q != null) r'q': q,
       if (cursor != null) r'cursor': cursor,
       if (limit != null) r'limit': limit,
     };

@@ -17,7 +17,7 @@ import '../../customers/customers.dart';
 
 /// Whether the office lets this phone download map areas (`MapConfig.offline.allowed`); every entry to the
 /// download hides without it (FR-MF-328).
-final offlineMapAllowedProvider = Provider<bool>((ref) => ref.watch(mapProviderConfigProvider).offline.allowed);
+final offlineMapAllowedProvider = Provider<bool>((ref) => ref.watch(mapProviderConfigProvider).canSaveOffline);
 
 /// FR-MF-328 — এলাকার ম্যাপ নামিয়ে রাখুন: saves the tiles of one area (the part of the map in view, or the branch's
 /// member pins with some room) into the tile cache every map reads, within the office's offline policy. The
@@ -103,7 +103,7 @@ class _OfflineAreaScreenState extends ConsumerState<OfflineAreaScreen> {
       OfflineRefusal.notAllowed => l.offlineNotAllowed,
       OfflineRefusal.noArea => l.offlineNoArea,
       OfflineRefusal.tooLarge => l.offlineTooLarge(km2(plan.areaKm2), km2(plan.maxAreaKm2 ?? 0)),
-      OfflineRefusal.tooManyTiles => l.offlineTooManyTiles(f.count(offlineTileCap)),
+      OfflineRefusal.tooManyTiles => l.offlineTooManyTiles(f.count(offlineCapFor(config.offline))),
     };
     final p = _progress;
     final r = _result;
@@ -136,9 +136,21 @@ class _OfflineAreaScreenState extends ConsumerState<OfflineAreaScreen> {
                   note(const Key('offline-refused'), sem.danger, AloIcons.block_rounded, refusal)
                 else ...[
                   note(const Key('offline-wifi'), sem.info, AloIcons.wifi_rounded, l.offlineWifiHint(f.num((plan.approxBytes / 1000000).ceil()))),
+                  const SizedBox(height: Space.s8),
+                  // The server's rate (default 2 a second) sets how long it takes; say so before it starts.
+                  note(
+                    const Key('offline-time'),
+                    sem.info,
+                    AloIcons.schedule_rounded,
+                    l.offlineTimeHint(f.num((plan.tileCount / config.offline.requestsPerSecond(offlineTilesPerSecond) / 60).ceil().clamp(1, 1 << 30))),
+                  ),
+                  if (config.offline.termsNote(Localizations.localeOf(context).languageCode) case final terms?) ...[
+                    const SizedBox(height: Space.s8),
+                    note(const Key('offline-terms'), sem.info, AloIcons.info_outline_rounded, terms),
+                  ],
                   if (plan.zoomCut) ...[
                     const SizedBox(height: Space.s8),
-                    note(const Key('offline-zoom-cut'), sem.warning, AloIcons.info_outline_rounded, l.offlineZoomCut(f.count(offlineTileCap), f.num(plan.maxZoom))),
+                    note(const Key('offline-zoom-cut'), sem.warning, AloIcons.info_outline_rounded, l.offlineZoomCut(f.count(offlineCapFor(config.offline)), f.num(plan.maxZoom))),
                   ],
                   const SizedBox(height: Space.s20),
                   if (p != null && (_running || r != null)) ...[

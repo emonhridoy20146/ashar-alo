@@ -24,19 +24,21 @@ class MfCustomerCreate {
 
     required  this.branchId,
 
+     this.samityId,
+
     required  this.name,
 
-    required  this.fatherName,
+     this.fatherName,
 
-    required  this.motherName,
+     this.motherName,
 
     required  this.phone,
 
-    required  this.address,
+     this.address,
 
      this.nid,
 
-    required  this.guarantor,
+     this.guarantor,
 
      this.memberNo,
 
@@ -59,6 +61,19 @@ class MfCustomerCreate {
 
 
 
+      /// Optional. Must be an active samity of `branchId` inside the caller's samity limit (else 400). Required (400) when `mf.customers.samityRequired` is on and the branch has an active samity, and always for a caller limited to some samities.
+  @JsonKey(
+    
+    name: r'samityId',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? samityId;
+
+
+
   @JsonKey(
     
     name: r'name',
@@ -74,24 +89,24 @@ class MfCustomerCreate {
   @JsonKey(
     
     name: r'fatherName',
-    required: true,
+    required: false,
     includeIfNull: false,
   )
 
 
-  final String fatherName;
+  final String? fatherName;
 
 
 
   @JsonKey(
     
     name: r'motherName',
-    required: true,
+    required: false,
     includeIfNull: false,
   )
 
 
-  final String motherName;
+  final String? motherName;
 
 
 
@@ -110,12 +125,12 @@ class MfCustomerCreate {
   @JsonKey(
     
     name: r'address',
-    required: true,
+    required: false,
     includeIfNull: false,
   )
 
 
-  final MfAddress address;
+  final MfAddress? address;
 
 
 
@@ -134,12 +149,12 @@ class MfCustomerCreate {
   @JsonKey(
     
     name: r'guarantor',
-    required: true,
+    required: false,
     includeIfNull: false,
   )
 
 
-  final MfGuarantor guarantor;
+  final MfGuarantor? guarantor;
 
 
 
@@ -196,6 +211,7 @@ class MfCustomerCreate {
     @override
     bool operator ==(Object other) => identical(this, other) || other is MfCustomerCreate &&
       other.branchId == branchId &&
+      other.samityId == samityId &&
       other.name == name &&
       other.fatherName == fatherName &&
       other.motherName == motherName &&
@@ -211,6 +227,7 @@ class MfCustomerCreate {
     @override
     int get hashCode =>
         branchId.hashCode +
+        (samityId == null ? 0 : samityId.hashCode) +
         name.hashCode +
         fatherName.hashCode +
         motherName.hashCode +

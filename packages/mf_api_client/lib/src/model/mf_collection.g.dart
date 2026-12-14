@@ -40,6 +40,12 @@ MfCollection _$MfCollectionFromJson(Map<String, dynamic> json) =>
           'collector',
           (v) => MfUserRef.fromJson(v as Map<String, dynamic>),
         ),
+        customer: $checkedConvert(
+          'customer',
+          (v) => v == null
+              ? null
+              : MfCollectionCustomer.fromJson(v as Map<String, dynamic>),
+        ),
         amountPoisha: $checkedConvert(
           'amountPoisha',
           (v) => (v as num).toInt(),
@@ -124,6 +130,7 @@ Map<String, dynamic> _$MfCollectionToJson(
   'loanId': instance.loanId,
   'branchId': instance.branchId,
   'collector': instance.collector.toJson(),
+  'customer': ?instance.customer?.toJson(),
   'amountPoisha': instance.amountPoisha,
   'method': instance.method,
   'transactionRef': ?instance.transactionRef,

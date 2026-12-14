@@ -1,6 +1,6 @@
 name: mf_api_client
-version: 1.67.0
-description: Generated MF client (field-api contract 1.67.0, MF tags only). Do not edit.
+version: 1.104.0
+description: Generated MF client (field-api contract 1.104.0, MF tags only). Do not edit.
 
 environment:
   sdk: ^3.14.0

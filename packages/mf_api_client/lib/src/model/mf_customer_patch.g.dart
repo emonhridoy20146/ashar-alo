@@ -30,6 +30,7 @@ MfCustomerPatch _$MfCustomerPatchFromJson(Map<String, dynamic> json) =>
         ),
         memberNo: $checkedConvert('memberNo', (v) => v as String?),
         note: $checkedConvert('note', (v) => v as String?),
+        samityId: $checkedConvert('samityId', (v) => v as String?),
         reason: $checkedConvert('reason', (v) => v as String?),
       );
       return val;
@@ -46,5 +47,6 @@ Map<String, dynamic> _$MfCustomerPatchToJson(MfCustomerPatch instance) =>
       'guarantor': ?instance.guarantor?.toJson(),
       'memberNo': ?instance.memberNo,
       'note': ?instance.note,
+      'samityId': ?instance.samityId,
       'reason': ?instance.reason,
     };
