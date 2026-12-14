@@ -52,6 +52,24 @@ class FakeFieldApi implements HttpClientAdapter {
   final List<Json> adminPins = [
     {'id': 'pp-1', 'customerId': 'c-1013', 'status': 'pending', 'method': 'gps', 'distanceM': 180, 'proposedBy': {'id': 'u-fs-021', 'name': {'bn': 'সজীব আহমেদ', 'en': 'Sajib Ahmed'}}},
   ];
+  /// Collections held in conflict (`GET /mf/collections/conflicts`, `MfCollection`): seed members and demo staff, so a
+  /// tap lands on a member page. The overview's `conflicts` count is this list's length.
+  final List<Json> adminConflicts = [
+    {
+      'id': 'mc-1', 'clientId': 'mc-1', 'customerId': 'c-1008', 'loanId': 'P-2407', 'branchId': 'br-01', //
+      'collector': {'id': 'u-fs-021', 'name': {'bn': 'সজীব আহমেদ', 'en': 'Sajib Ahmed'}, 'employeeCode': 'FS-021'},
+      'amountPoisha': 120000, 'method': 'cash', 'receiptNo': 'BRL01-FS021-000199', 'recordedAt': '2026-11-16T09:00:00.000Z',
+      'deviceTime': '2026-11-16T09:00:00.000Z', 'receivedAt': '2026-11-16T09:04:00.000Z', 'businessDate': '2026-11-16', 'status': 'conflict', 'counted': false,
+      'conflictCode': 'LOAN_CLOSED', 'flags': <String>[],
+    },
+    {
+      'id': 'mc-2', 'clientId': 'mc-2', 'customerId': 'c-1004', 'loanId': 'P-2403', 'branchId': 'br-01', //
+      'collector': {'id': 'u-fs-022', 'name': {'bn': 'মিতু আক্তার', 'en': 'Mitu Akter'}, 'employeeCode': 'FS-022'},
+      'amountPoisha': 50000, 'method': 'bkash', 'receiptNo': 'BRL01-FS022-000081', 'recordedAt': '2026-11-17T04:20:00.000Z',
+      'deviceTime': '2026-11-17T04:20:00.000Z', 'receivedAt': '2026-11-17T06:10:00.000Z', 'businessDate': '2026-11-17', 'status': 'conflict', 'counted': false,
+      'conflictCode': 'NOT_IN_SCOPE_AT_RECORD_TIME', 'flags': <String>['late_sync'],
+    },
+  ];
 
   /// The notification centre of the demo / tests (MF `GET /notifications`): ids that were marked read.
   final Set<String> notificationsRead = {};
@@ -266,7 +284,7 @@ class FakeFieldApi implements HttpClientAdapter {
     'module.customers': true, 'module.tags': true, 'module.collections': true, 'module.cash': true, //
     'module.visits': true, 'module.notes': true, 'module.promises': true, 'module.attendance': true,
     'module.handovers': true, 'module.location': true, 'module.notifications': true, 'module.sync': true,
-    'module.cowork': true, 'module.targets': true, 'module.reports': true, 'module.tasks': true, 'module.places': true, 'module.prospects': true, 'module.requests': true, 'module.microfinance': false,
+    'module.cowork': true, 'module.targets': true, 'module.reports': true, 'module.inbox': true, 'module.tasks': true, 'module.places': true, 'module.prospects': true, 'module.requests': true, 'module.microfinance': false,
   };
 
   Json get _settings => {
@@ -1606,7 +1624,7 @@ class FakeFieldApi implements HttpClientAdapter {
           return _json(r.$1, r.$2);
         }
         // ── Admin in the app (FR-M-098): office routes ──
-        if (path == '/dashboard/overview' || path == '/inbox' || path.startsWith('/inbox/') || path == '/location/latest' || path.startsWith('/pin-proposals')) {
+        if (path == '/dashboard/overview' || path == '/inbox' || path.startsWith('/inbox/') || path == '/location/latest' || path.startsWith('/pin-proposals') || (o.method == 'GET' && path == '/collections/conflicts')) {
           if (adminForbidden) return _json(403, _problem(403, 'FORBIDDEN', 'No permission'));
           if (path == '/dashboard/overview') {
             return _json(200, {
@@ -1615,9 +1633,10 @@ class FakeFieldApi implements HttpClientAdapter {
               'portfolio': {'outstandingPoisha': 98000000, 'loans': 412, 'link': '/loans'},
               'promises': {'brokenCount': 3, 'link': '/promises'},
               'pinsWaiting': adminPins.where((p) => p['status'] == 'pending').length,
-              'conflicts': 1,
+              'conflicts': adminConflicts.where((c) => c['status'] == 'conflict').length,
             });
           }
+          if (path == '/collections/conflicts') return _json(200, {'items': adminConflicts.where((c) => c['status'] == 'conflict').toList(), 'nextCursor': null});
           if (o.method == 'GET' && path == '/inbox') return _json(200, {'items': adminInbox.where((i) => i['status'] == 'open').toList(), 'nextCursor': null});
           if (o.method == 'POST' && path.endsWith('/resolve')) {
             final id = path.split('/')[2];

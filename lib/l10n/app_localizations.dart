@@ -2102,12 +2102,6 @@ abstract class AppLocalizations {
   /// **'Reference / slip no.'**
   String get cashReference;
 
-  /// No description provided for @cashDepositSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Deposited · it goes to the ERP'**
-  String get cashDepositSaved;
-
   /// No description provided for @cashDeposits.
   ///
   /// In en, this message translates to:
@@ -4166,6 +4160,48 @@ abstract class AppLocalizations {
   /// **'Nothing here for your permissions.'**
   String get officeNothingYet;
 
+  /// No description provided for @officeConflictsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No collection is waiting for a decision'**
+  String get officeConflictsEmpty;
+
+  /// No description provided for @officeConflictsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only to look at. The office decides each one in admin-web: apply to another loan, apply anyway, refund or void, always with a note.'**
+  String get officeConflictsNote;
+
+  /// No description provided for @officeConflictLoanClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan was already closed'**
+  String get officeConflictLoanClosed;
+
+  /// No description provided for @officeConflictLoanNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan not found'**
+  String get officeConflictLoanNotFound;
+
+  /// No description provided for @officeConflictCustomerClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer was already closed'**
+  String get officeConflictCustomerClosed;
+
+  /// No description provided for @officeConflictOutOfScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Outside the staff member\'s branches when taken'**
+  String get officeConflictOutOfScope;
+
+  /// No description provided for @officeConflictOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Held for the office'**
+  String get officeConflictOther;
+
   /// No description provided for @pageNotFoundTitle.
   ///
   /// In en, this message translates to:
@@ -4231,12 +4267,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Target to date {toDate} · whole month {month}'**
   String perfTargetToDate(String toDate, String month);
-
-  /// No description provided for @perfPosted.
-  ///
-  /// In en, this message translates to:
-  /// **'Posted in ERP'**
-  String get perfPosted;
 
   /// No description provided for @perfPendingErp.
   ///
@@ -4423,12 +4453,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You have too few days present in this period to be ranked'**
   String get leaderNotRankedMe;
-
-  /// No description provided for @leaderFootnote.
-  ///
-  /// In en, this message translates to:
-  /// **'Collected counts money taken in the field (posted and pending in ERP). Co-work visits add to everyone\'s credit.'**
-  String get leaderFootnote;
 
   /// No description provided for @noticesTitle.
   ///
@@ -5216,12 +5240,6 @@ abstract class AppLocalizations {
   /// **'Cash on hand, by collection'**
   String get cashInHandTitle;
 
-  /// No description provided for @cashInHandInvoice.
-  ///
-  /// In en, this message translates to:
-  /// **'Invoice {no}'**
-  String cashInHandInvoice(String no);
-
   /// No description provided for @cashInHandPartOf.
   ///
   /// In en, this message translates to:
@@ -5251,12 +5269,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n} older collections are not listed; the total above includes them.'**
   String cashInHandMore(String n);
-
-  /// No description provided for @cashInHandHow.
-  ///
-  /// In en, this message translates to:
-  /// **'A deposit hands in all the cash and every mobile or bank collection you hold at once, and they then go to the ERP. Until you deposit, each line can be changed or deleted; after it, nothing can. Tap a line to open the customer.'**
-  String get cashInHandHow;
 
   /// No description provided for @cashActionEdit.
   ///
@@ -5341,24 +5353,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This collection is already deposited, so it cannot be changed or deleted.'**
   String get cashActionCovered;
-
-  /// No description provided for @cashActionNotEditable.
-  ///
-  /// In en, this message translates to:
-  /// **'This collection is already with the ERP and cannot be changed here. Ask the office.'**
-  String get cashActionNotEditable;
-
-  /// No description provided for @cashActionPosted.
-  ///
-  /// In en, this message translates to:
-  /// **'This collection is already posted to the ERP. Ask the office.'**
-  String get cashActionPosted;
-
-  /// No description provided for @cashActionBusy.
-  ///
-  /// In en, this message translates to:
-  /// **'It is being sent to the ERP right now. Try again in a minute.'**
-  String get cashActionBusy;
 
   /// No description provided for @cashActionNotAllowed.
   ///
@@ -5450,29 +5444,11 @@ abstract class AppLocalizations {
   /// **'Office'**
   String get boardRoleOffice;
 
-  /// No description provided for @boardNoPosted.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing verified yet'**
-  String get boardNoPosted;
-
   /// No description provided for @boardEmpty.
   ///
   /// In en, this message translates to:
   /// **'Nobody has a verified collection in this period yet.'**
   String get boardEmpty;
-
-  /// No description provided for @boardFootnoteAll.
-  ///
-  /// In en, this message translates to:
-  /// **'Only collections the ERP has accepted are counted; money still waiting for the ERP is not. Every branch is on this board.'**
-  String get boardFootnoteAll;
-
-  /// No description provided for @boardFootnoteBranch.
-  ///
-  /// In en, this message translates to:
-  /// **'Only collections the ERP has accepted are counted; money still waiting for the ERP is not. This board shows your branch.'**
-  String get boardFootnoteBranch;
 
   /// No description provided for @boardCrown.
   ///
@@ -5731,12 +5707,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last visit {date}'**
   String monthLastVisit(String date);
-
-  /// No description provided for @monthPaid.
-  ///
-  /// In en, this message translates to:
-  /// **'In the ERP: {amount}'**
-  String monthPaid(String amount);
 
   /// No description provided for @monthPending.
   ///
@@ -6362,12 +6332,6 @@ abstract class AppLocalizations {
   /// **'{count} collections in all'**
   String cashDepositTotalCount(String count);
 
-  /// No description provided for @cashDepositAllHint.
-  ///
-  /// In en, this message translates to:
-  /// **'No part deposits: all the cash you hold and every mobile or bank collection go together, and then go to the ERP.'**
-  String get cashDepositAllHint;
-
   /// No description provided for @cashDepositNothing.
   ///
   /// In en, this message translates to:
@@ -6385,18 +6349,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Confirm the deposit'**
   String get cashDepositConfirmTitle;
-
-  /// No description provided for @cashDepositConfirmOnline.
-  ///
-  /// In en, this message translates to:
-  /// **'Depositing {cash} cash and {nonCash} mobile/bank ({count} collections) sends them to the ERP as payments right away when online. After the deposit they cannot be changed or deleted.'**
-  String cashDepositConfirmOnline(String cash, String nonCash, String count);
-
-  /// No description provided for @cashDepositConfirmOffline.
-  ///
-  /// In en, this message translates to:
-  /// **'There is no internet now. Depositing {cash} cash and {nonCash} mobile/bank ({count} collections) sends them to the ERP as payments as soon as the phone is online. After the deposit they cannot be changed or deleted.'**
-  String cashDepositConfirmOffline(String cash, String nonCash, String count);
 
   /// No description provided for @cashDepositChanged.
   ///
@@ -8978,815 +8930,11 @@ abstract class AppLocalizations {
   /// **'Messages and notices'**
   String get pushChannelGeneral;
 
-  /// No description provided for @hrAttendanceTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'My attendance (ERP)'**
-  String get hrAttendanceTitle;
-
-  /// No description provided for @hrOffDayTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'My weekly off'**
-  String get hrOffDayTitle;
-
-  /// No description provided for @hrPayslipTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'My salary'**
-  String get hrPayslipTitle;
-
-  /// No description provided for @hrAdvanceTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'My advance'**
-  String get hrAdvanceTitle;
-
-  /// No description provided for @hrTargetTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'My target'**
-  String get hrTargetTitle;
-
-  /// No description provided for @hrSettingsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'The office\'s records (ERP)'**
-  String get hrSettingsTitle;
-
-  /// No description provided for @hrMeSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Attendance, salary, advance, target'**
-  String get hrMeSubtitle;
-
-  /// No description provided for @hrSourceErp.
-  ///
-  /// In en, this message translates to:
-  /// **'as the office counts it'**
-  String get hrSourceErp;
-
-  /// No description provided for @hrSourceLocal.
-  ///
-  /// In en, this message translates to:
-  /// **'as the app counts it'**
-  String get hrSourceLocal;
-
-  /// No description provided for @hrStale.
-  ///
-  /// In en, this message translates to:
-  /// **'Last ERP data · {at}'**
-  String hrStale(String at);
-
-  /// No description provided for @hrSavedAt.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved on the phone · {at}'**
-  String hrSavedAt(String at);
-
-  /// No description provided for @hrLocked.
-  ///
-  /// In en, this message translates to:
-  /// **'payroll finalized'**
-  String get hrLocked;
-
-  /// No description provided for @hrReasonSyncOff.
-  ///
-  /// In en, this message translates to:
-  /// **'ERP link off'**
-  String get hrReasonSyncOff;
-
-  /// No description provided for @hrReasonNotLinked.
-  ///
-  /// In en, this message translates to:
-  /// **'no ERP employee'**
-  String get hrReasonNotLinked;
-
-  /// No description provided for @hrReasonErpHrOff.
-  ///
-  /// In en, this message translates to:
-  /// **'HR off in the ERP'**
-  String get hrReasonErpHrOff;
-
-  /// No description provided for @hrReasonErpDown.
-  ///
-  /// In en, this message translates to:
-  /// **'the ERP did not answer'**
-  String get hrReasonErpDown;
-
-  /// No description provided for @hrReasonUnknown.
-  ///
-  /// In en, this message translates to:
-  /// **'reason not known'**
-  String get hrReasonUnknown;
-
-  /// No description provided for @hrOffline.
-  ///
-  /// In en, this message translates to:
-  /// **'Offline — look again when there is network'**
-  String get hrOffline;
-
-  /// No description provided for @hrOfflineShowingSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Offline: you are seeing what was saved on the phone.'**
-  String get hrOfflineShowingSaved;
-
-  /// No description provided for @hrFeatureOff.
-  ///
-  /// In en, this message translates to:
-  /// **'The office has not turned the ERP records on yet.'**
-  String get hrFeatureOff;
-
-  /// No description provided for @hrNotLinked.
-  ///
-  /// In en, this message translates to:
-  /// **'Your account is not linked to an ERP employee — tell the office'**
-  String get hrNotLinked;
-
-  /// No description provided for @hrNotLinkedBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Once the office links it, your attendance, salary and target will show here.'**
-  String get hrNotLinkedBody;
-
   /// No description provided for @hrErpDown.
   ///
   /// In en, this message translates to:
   /// **'The ERP is not answering right now.'**
   String get hrErpDown;
-
-  /// No description provided for @hrMonthSummaryTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'The month'**
-  String get hrMonthSummaryTitle;
-
-  /// No description provided for @hrNoSummary.
-  ///
-  /// In en, this message translates to:
-  /// **'The month\'s figures have not come yet.'**
-  String get hrNoSummary;
-
-  /// No description provided for @hrNoDays.
-  ///
-  /// In en, this message translates to:
-  /// **'No days in this month'**
-  String get hrNoDays;
-
-  /// No description provided for @hrDays.
-  ///
-  /// In en, this message translates to:
-  /// **'{days} days'**
-  String hrDays(String days);
-
-  /// No description provided for @hrPayableDays.
-  ///
-  /// In en, this message translates to:
-  /// **'Days payable'**
-  String get hrPayableDays;
-
-  /// No description provided for @hrDeductionDays.
-  ///
-  /// In en, this message translates to:
-  /// **'Days deducted'**
-  String get hrDeductionDays;
-
-  /// No description provided for @hrPresentDays.
-  ///
-  /// In en, this message translates to:
-  /// **'Present'**
-  String get hrPresentDays;
-
-  /// No description provided for @hrAbsentDays.
-  ///
-  /// In en, this message translates to:
-  /// **'Absent'**
-  String get hrAbsentDays;
-
-  /// No description provided for @hrHalfDays.
-  ///
-  /// In en, this message translates to:
-  /// **'Half days'**
-  String get hrHalfDays;
-
-  /// No description provided for @hrLates.
-  ///
-  /// In en, this message translates to:
-  /// **'Late'**
-  String get hrLates;
-
-  /// No description provided for @hrLateCounts.
-  ///
-  /// In en, this message translates to:
-  /// **'small {small} · big {big}'**
-  String hrLateCounts(String small, String big);
-
-  /// No description provided for @hrOffDayDuties.
-  ///
-  /// In en, this message translates to:
-  /// **'Off-day duty'**
-  String get hrOffDayDuties;
-
-  /// No description provided for @hrOffDayDutyWithPay.
-  ///
-  /// In en, this message translates to:
-  /// **'{days} days · {money}'**
-  String hrOffDayDutyWithPay(String days, String money);
-
-  /// No description provided for @hrOvertime.
-  ///
-  /// In en, this message translates to:
-  /// **'Overtime'**
-  String get hrOvertime;
-
-  /// No description provided for @hrOvertimeOf.
-  ///
-  /// In en, this message translates to:
-  /// **'overtime {dur}'**
-  String hrOvertimeOf(String dur);
-
-  /// No description provided for @hrOffDaysLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Off days'**
-  String get hrOffDaysLabel;
-
-  /// No description provided for @hrOffsAndHolidays.
-  ///
-  /// In en, this message translates to:
-  /// **'weekly off {offs} · holidays {holidays}'**
-  String hrOffsAndHolidays(String offs, String holidays);
-
-  /// No description provided for @hrPendingDays.
-  ///
-  /// In en, this message translates to:
-  /// **'Pending'**
-  String get hrPendingDays;
-
-  /// No description provided for @hrHalfDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Half duty'**
-  String get hrHalfDay;
-
-  /// No description provided for @hrOffDayDutyBadge.
-  ///
-  /// In en, this message translates to:
-  /// **'off-day duty'**
-  String get hrOffDayDutyBadge;
-
-  /// No description provided for @hrDayLate.
-  ///
-  /// In en, this message translates to:
-  /// **'{dur} late'**
-  String hrDayLate(String dur);
-
-  /// No description provided for @hrCorrected.
-  ///
-  /// In en, this message translates to:
-  /// **'The office corrected it'**
-  String get hrCorrected;
-
-  /// No description provided for @hrCorrectedBy.
-  ///
-  /// In en, this message translates to:
-  /// **'The office corrected it: {reason}'**
-  String hrCorrectedBy(String reason);
-
-  /// No description provided for @hrStatusPresent.
-  ///
-  /// In en, this message translates to:
-  /// **'Present'**
-  String get hrStatusPresent;
-
-  /// No description provided for @hrStatusHalfDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Half duty'**
-  String get hrStatusHalfDay;
-
-  /// No description provided for @hrStatusAbsent.
-  ///
-  /// In en, this message translates to:
-  /// **'Absent'**
-  String get hrStatusAbsent;
-
-  /// No description provided for @hrStatusHoliday.
-  ///
-  /// In en, this message translates to:
-  /// **'Holiday'**
-  String get hrStatusHoliday;
-
-  /// No description provided for @hrStatusWeeklyOff.
-  ///
-  /// In en, this message translates to:
-  /// **'Weekly off'**
-  String get hrStatusWeeklyOff;
-
-  /// No description provided for @hrStatusOffDayDuty.
-  ///
-  /// In en, this message translates to:
-  /// **'Off-day duty'**
-  String get hrStatusOffDayDuty;
-
-  /// No description provided for @hrStatusPending.
-  ///
-  /// In en, this message translates to:
-  /// **'Pending'**
-  String get hrStatusPending;
-
-  /// No description provided for @hrStatusNotEmployed.
-  ///
-  /// In en, this message translates to:
-  /// **'Not employed'**
-  String get hrStatusNotEmployed;
-
-  /// No description provided for @hrRulesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'The rules'**
-  String get hrRulesTitle;
-
-  /// No description provided for @hrRulePerDay.
-  ///
-  /// In en, this message translates to:
-  /// **'One day\'s pay = the month\'s gross ÷ 30'**
-  String get hrRulePerDay;
-
-  /// No description provided for @hrRuleAbsent.
-  ///
-  /// In en, this message translates to:
-  /// **'One absent day = one day\'s pay cut'**
-  String get hrRuleAbsent;
-
-  /// No description provided for @hrRuleBigLate.
-  ///
-  /// In en, this message translates to:
-  /// **'A big late = half duty (half a day\'s pay cut)'**
-  String get hrRuleBigLate;
-
-  /// No description provided for @hrRuleSmallLate.
-  ///
-  /// In en, this message translates to:
-  /// **'3 small lates = one day\'s pay cut'**
-  String get hrRuleSmallLate;
-
-  /// No description provided for @hrRuleOffDayDuty.
-  ///
-  /// In en, this message translates to:
-  /// **'Attendance before 4 pm on a weekly off is off-day duty: 300 taka (or your own rate)'**
-  String get hrRuleOffDayDuty;
-
-  /// No description provided for @hrRuleOffDayDutyPaid.
-  ///
-  /// In en, this message translates to:
-  /// **'Attendance before 4 pm on a weekly off is off-day duty; {money} this month'**
-  String hrRuleOffDayDutyPaid(String money);
-
-  /// No description provided for @hrRuleOvertime.
-  ///
-  /// In en, this message translates to:
-  /// **'On an off day, overtime counts after 9 pm'**
-  String get hrRuleOvertime;
-
-  /// No description provided for @hrOffDayDutyHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Give attendance before 4 pm and off-day duty pays 300 taka'**
-  String get hrOffDayDutyHint;
-
-  /// No description provided for @hrOffDayChooseWork.
-  ///
-  /// In en, this message translates to:
-  /// **'I will work'**
-  String get hrOffDayChooseWork;
-
-  /// No description provided for @hrOffDayChooseOff.
-  ///
-  /// In en, this message translates to:
-  /// **'I will stay off'**
-  String get hrOffDayChooseOff;
-
-  /// No description provided for @hrOffDayWillWork.
-  ///
-  /// In en, this message translates to:
-  /// **'Working'**
-  String get hrOffDayWillWork;
-
-  /// No description provided for @hrOffDayWillRest.
-  ///
-  /// In en, this message translates to:
-  /// **'Off'**
-  String get hrOffDayWillRest;
-
-  /// No description provided for @hrOffDayWindowOpen.
-  ///
-  /// In en, this message translates to:
-  /// **'You can choose until 12 noon'**
-  String get hrOffDayWindowOpen;
-
-  /// No description provided for @hrOffDayTimeLeft.
-  ///
-  /// In en, this message translates to:
-  /// **'{dur} left'**
-  String hrOffDayTimeLeft(String dur);
-
-  /// No description provided for @hrOffDayOpensOn.
-  ///
-  /// In en, this message translates to:
-  /// **'You can choose from {date}'**
-  String hrOffDayOpensOn(String date);
-
-  /// No description provided for @hrOffDayWindowClosed.
-  ///
-  /// In en, this message translates to:
-  /// **'The time is over — it cannot be changed now'**
-  String get hrOffDayWindowClosed;
-
-  /// No description provided for @hrOffDaySavedWork.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved: you will work'**
-  String get hrOffDaySavedWork;
-
-  /// No description provided for @hrOffDaySavedOff.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved: you will stay off'**
-  String get hrOffDaySavedOff;
-
-  /// No description provided for @hrOffDayNeedsNet.
-  ///
-  /// In en, this message translates to:
-  /// **'This needs the internet. Try again when there is network.'**
-  String get hrOffDayNeedsNet;
-
-  /// No description provided for @hrOffDayWindowRefused.
-  ///
-  /// In en, this message translates to:
-  /// **'The time is over; it cannot be changed.'**
-  String get hrOffDayWindowRefused;
-
-  /// No description provided for @hrOffDayErpRefused.
-  ///
-  /// In en, this message translates to:
-  /// **'The office\'s records refused it. Tell the branch office.'**
-  String get hrOffDayErpRefused;
-
-  /// No description provided for @hrOffDayOfflineBanner.
-  ///
-  /// In en, this message translates to:
-  /// **'Offline: the saved list. Choosing needs network.'**
-  String get hrOffDayOfflineBanner;
-
-  /// No description provided for @hrNoOffDays.
-  ///
-  /// In en, this message translates to:
-  /// **'No weekly off is coming'**
-  String get hrNoOffDays;
-
-  /// No description provided for @hrNoOffDaysBody.
-  ///
-  /// In en, this message translates to:
-  /// **'No off day is left in this month.'**
-  String get hrNoOffDaysBody;
-
-  /// No description provided for @hrHolidayOn.
-  ///
-  /// In en, this message translates to:
-  /// **'{weekday} · holiday'**
-  String hrHolidayOn(String weekday);
-
-  /// No description provided for @hrOffDayCardTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Weekly off on {date} — will you work?'**
-  String hrOffDayCardTitle(String date);
-
-  /// No description provided for @hrPayNet.
-  ///
-  /// In en, this message translates to:
-  /// **'Net pay'**
-  String get hrPayNet;
-
-  /// No description provided for @hrPayDraft.
-  ///
-  /// In en, this message translates to:
-  /// **'draft'**
-  String get hrPayDraft;
-
-  /// No description provided for @hrPayFinalized.
-  ///
-  /// In en, this message translates to:
-  /// **'final'**
-  String get hrPayFinalized;
-
-  /// No description provided for @hrPayDraftHint.
-  ///
-  /// In en, this message translates to:
-  /// **'The office has not finalized it yet; it can still change.'**
-  String get hrPayDraftHint;
-
-  /// No description provided for @hrPayPaid.
-  ///
-  /// In en, this message translates to:
-  /// **'Paid'**
-  String get hrPayPaid;
-
-  /// No description provided for @hrPayUnpaid.
-  ///
-  /// In en, this message translates to:
-  /// **'Unpaid'**
-  String get hrPayUnpaid;
-
-  /// No description provided for @hrPayComponents.
-  ///
-  /// In en, this message translates to:
-  /// **'What the salary is made of'**
-  String get hrPayComponents;
-
-  /// No description provided for @hrPayGross.
-  ///
-  /// In en, this message translates to:
-  /// **'Gross'**
-  String get hrPayGross;
-
-  /// No description provided for @hrPayPerDay.
-  ///
-  /// In en, this message translates to:
-  /// **'One day is {money} (gross ÷ 30)'**
-  String hrPayPerDay(String money);
-
-  /// No description provided for @hrPayBasic.
-  ///
-  /// In en, this message translates to:
-  /// **'Basic salary'**
-  String get hrPayBasic;
-
-  /// No description provided for @hrPayHouseRent.
-  ///
-  /// In en, this message translates to:
-  /// **'House rent'**
-  String get hrPayHouseRent;
-
-  /// No description provided for @hrPayMedical.
-  ///
-  /// In en, this message translates to:
-  /// **'Medical'**
-  String get hrPayMedical;
-
-  /// No description provided for @hrPayTransport.
-  ///
-  /// In en, this message translates to:
-  /// **'Transport'**
-  String get hrPayTransport;
-
-  /// No description provided for @hrPayMobile.
-  ///
-  /// In en, this message translates to:
-  /// **'Mobile allowance'**
-  String get hrPayMobile;
-
-  /// No description provided for @hrPayOther.
-  ///
-  /// In en, this message translates to:
-  /// **'Other allowance'**
-  String get hrPayOther;
-
-  /// No description provided for @hrPayDeductions.
-  ///
-  /// In en, this message translates to:
-  /// **'What was taken off'**
-  String get hrPayDeductions;
-
-  /// No description provided for @hrPayNoDeductions.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing was taken off this month'**
-  String get hrPayNoDeductions;
-
-  /// No description provided for @hrPayDeductAbsent.
-  ///
-  /// In en, this message translates to:
-  /// **'Absent'**
-  String get hrPayDeductAbsent;
-
-  /// No description provided for @hrPayDeductHalfDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Half days'**
-  String get hrPayDeductHalfDay;
-
-  /// No description provided for @hrPayDeductLate.
-  ///
-  /// In en, this message translates to:
-  /// **'Late'**
-  String get hrPayDeductLate;
-
-  /// No description provided for @hrPayDeductNotEmployed.
-  ///
-  /// In en, this message translates to:
-  /// **'Not employed'**
-  String get hrPayDeductNotEmployed;
-
-  /// No description provided for @hrPayExplain.
-  ///
-  /// In en, this message translates to:
-  /// **'{money} × {days} days'**
-  String hrPayExplain(String money, String days);
-
-  /// No description provided for @hrPayDeductionTotal.
-  ///
-  /// In en, this message translates to:
-  /// **'Taken off in all'**
-  String get hrPayDeductionTotal;
-
-  /// No description provided for @hrPayCapped.
-  ///
-  /// In en, this message translates to:
-  /// **'Capped: the full amount was {money}'**
-  String hrPayCapped(String money);
-
-  /// No description provided for @hrPayAdditions.
-  ///
-  /// In en, this message translates to:
-  /// **'What was added'**
-  String get hrPayAdditions;
-
-  /// No description provided for @hrPayNoAdditions.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing was added this month'**
-  String get hrPayNoAdditions;
-
-  /// No description provided for @hrPayOffDayPay.
-  ///
-  /// In en, this message translates to:
-  /// **'Off-day duty pay'**
-  String get hrPayOffDayPay;
-
-  /// No description provided for @hrPayOffDayPayExplain.
-  ///
-  /// In en, this message translates to:
-  /// **'worked {days} off days'**
-  String hrPayOffDayPayExplain(String days);
-
-  /// No description provided for @hrPayPerformanceBonus.
-  ///
-  /// In en, this message translates to:
-  /// **'Performance bonus'**
-  String get hrPayPerformanceBonus;
-
-  /// No description provided for @hrPayOvertimeBonus.
-  ///
-  /// In en, this message translates to:
-  /// **'Overtime bonus'**
-  String get hrPayOvertimeBonus;
-
-  /// No description provided for @hrPayAdditionTotal.
-  ///
-  /// In en, this message translates to:
-  /// **'Added in all'**
-  String get hrPayAdditionTotal;
-
-  /// No description provided for @hrPayNone.
-  ///
-  /// In en, this message translates to:
-  /// **'This month\'s salary is not made yet'**
-  String get hrPayNone;
-
-  /// No description provided for @hrPayNoneBody.
-  ///
-  /// In en, this message translates to:
-  /// **'It will show here once the office has made it.'**
-  String get hrPayNoneBody;
-
-  /// No description provided for @hrAdvanceOutstanding.
-  ///
-  /// In en, this message translates to:
-  /// **'Still owed'**
-  String get hrAdvanceOutstanding;
-
-  /// No description provided for @hrAdvanceTaken.
-  ///
-  /// In en, this message translates to:
-  /// **'Taken in all'**
-  String get hrAdvanceTaken;
-
-  /// No description provided for @hrAdvanceRecovered.
-  ///
-  /// In en, this message translates to:
-  /// **'Recovered'**
-  String get hrAdvanceRecovered;
-
-  /// No description provided for @hrAdvanceNextDeduction.
-  ///
-  /// In en, this message translates to:
-  /// **'The next salary will take'**
-  String get hrAdvanceNextDeduction;
-
-  /// No description provided for @hrAdvanceDeductedThisMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'Taken off this month'**
-  String get hrAdvanceDeductedThisMonth;
-
-  /// No description provided for @hrAdvanceLeftAfter.
-  ///
-  /// In en, this message translates to:
-  /// **'Owed after this'**
-  String get hrAdvanceLeftAfter;
-
-  /// No description provided for @hrAdvanceItems.
-  ///
-  /// In en, this message translates to:
-  /// **'The advances'**
-  String get hrAdvanceItems;
-
-  /// No description provided for @hrAdvanceMonthly.
-  ///
-  /// In en, this message translates to:
-  /// **'{money} a month'**
-  String hrAdvanceMonthly(String money);
-
-  /// No description provided for @hrAdvanceNone.
-  ///
-  /// In en, this message translates to:
-  /// **'You have no advance'**
-  String get hrAdvanceNone;
-
-  /// No description provided for @hrTargetCollection.
-  ///
-  /// In en, this message translates to:
-  /// **'Collection target'**
-  String get hrTargetCollection;
-
-  /// No description provided for @hrTargetSales.
-  ///
-  /// In en, this message translates to:
-  /// **'Sales target'**
-  String get hrTargetSales;
-
-  /// No description provided for @hrTargetOf.
-  ///
-  /// In en, this message translates to:
-  /// **'Target'**
-  String get hrTargetOf;
-
-  /// No description provided for @hrTargetLeft.
-  ///
-  /// In en, this message translates to:
-  /// **'Left'**
-  String get hrTargetLeft;
-
-  /// No description provided for @hrTargetMet.
-  ///
-  /// In en, this message translates to:
-  /// **'The target is met'**
-  String get hrTargetMet;
-
-  /// No description provided for @hrTargetPerDay.
-  ///
-  /// In en, this message translates to:
-  /// **'{money} a day needed ({days} working days left)'**
-  String hrTargetPerDay(String money, String days);
-
-  /// No description provided for @hrTargetMonthOver.
-  ///
-  /// In en, this message translates to:
-  /// **'The month is over'**
-  String get hrTargetMonthOver;
-
-  /// No description provided for @hrTargetNone.
-  ///
-  /// In en, this message translates to:
-  /// **'No target this month'**
-  String get hrTargetNone;
-
-  /// No description provided for @hrTargetNoneBody.
-  ///
-  /// In en, this message translates to:
-  /// **'It will show here once the office sets one.'**
-  String get hrTargetNoneBody;
-
-  /// No description provided for @hrTargetBranches.
-  ///
-  /// In en, this message translates to:
-  /// **'By branch'**
-  String get hrTargetBranches;
-
-  /// No description provided for @hrTargetBranchLine.
-  ///
-  /// In en, this message translates to:
-  /// **'collected {collection} · sales {sales} ({count})'**
-  String hrTargetBranchLine(String collection, String sales, String count);
-
-  /// No description provided for @hrTargetErpNote.
-  ///
-  /// In en, this message translates to:
-  /// **'This is the ERP\'s monthly target. The app\'s daily target is separate.'**
-  String get hrTargetErpNote;
 
   /// No description provided for @attOverrideBadge.
   ///
@@ -10076,30 +9224,6 @@ abstract class AppLocalizations {
   /// **'Target {value}'**
   String adminTargetOf(String value);
 
-  /// No description provided for @adminErpPosted.
-  ///
-  /// In en, this message translates to:
-  /// **'In the ERP'**
-  String get adminErpPosted;
-
-  /// No description provided for @adminPendingInErp.
-  ///
-  /// In en, this message translates to:
-  /// **'Pending in ERP'**
-  String get adminPendingInErp;
-
-  /// No description provided for @adminPendingInErpAmount.
-  ///
-  /// In en, this message translates to:
-  /// **'Pending in ERP {amount}'**
-  String adminPendingInErpAmount(String amount);
-
-  /// No description provided for @adminPendingInErpNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Field collections the ERP has not posted yet. Not an official balance.'**
-  String get adminPendingInErpNote;
-
   /// No description provided for @adminThisMonth.
   ///
   /// In en, this message translates to:
@@ -10165,24 +9289,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Over cash limit'**
   String get adminOverLimit;
-
-  /// No description provided for @adminErpLine.
-  ///
-  /// In en, this message translates to:
-  /// **'ERP last synced {time}'**
-  String adminErpLine(String time);
-
-  /// No description provided for @adminErpNever.
-  ///
-  /// In en, this message translates to:
-  /// **'ERP has not synced yet'**
-  String get adminErpNever;
-
-  /// No description provided for @adminErpFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} failed to post'**
-  String adminErpFailed(String count);
 
   /// No description provided for @adminPresent.
   ///
@@ -10520,24 +9626,6 @@ abstract class AppLocalizations {
   /// **'Changes'**
   String get adminOverrideHistory;
 
-  /// No description provided for @adminErpSyncState.
-  ///
-  /// In en, this message translates to:
-  /// **'ERP: {state}'**
-  String adminErpSyncState(String state);
-
-  /// No description provided for @adminErpSynced.
-  ///
-  /// In en, this message translates to:
-  /// **'accepted'**
-  String get adminErpSynced;
-
-  /// No description provided for @adminErpRefused.
-  ///
-  /// In en, this message translates to:
-  /// **'refused'**
-  String get adminErpRefused;
-
   /// No description provided for @adminRuleFutureDate.
   ///
   /// In en, this message translates to:
@@ -10549,12 +9637,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You cannot change your own attendance.'**
   String get adminRuleOwnDay;
-
-  /// No description provided for @adminRuleLocked.
-  ///
-  /// In en, this message translates to:
-  /// **'The ERP has finalised payroll for this day; it cannot be changed.'**
-  String get adminRuleLocked;
 
   /// No description provided for @adminInboxTitle.
   ///
@@ -10592,12 +9674,6 @@ abstract class AppLocalizations {
   /// **'Collections'**
   String get adminCollectionsTitle;
 
-  /// No description provided for @adminCollectionsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Today\'s receipts, pending in ERP, conflicts'**
-  String get adminCollectionsHint;
-
   /// No description provided for @adminCashHint.
   ///
   /// In en, this message translates to:
@@ -10633,12 +9709,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Type at least 2 letters and search.'**
   String get adminLookupHelp;
-
-  /// No description provided for @adminOnlyReturned.
-  ///
-  /// In en, this message translates to:
-  /// **'returned invoice only'**
-  String get adminOnlyReturned;
 
   /// No description provided for @adminApprovalsTitle.
   ///
@@ -10705,12 +9775,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Conflict'**
   String get adminStatusConflict;
-
-  /// No description provided for @adminStatusPostFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'ERP posting failed'**
-  String get adminStatusPostFailed;
 
   /// No description provided for @adminStatusVoided.
   ///
@@ -10789,12 +9853,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Receipt {receipt} · {collector}'**
   String adminReceiptLine(String receipt, String collector);
-
-  /// No description provided for @adminResolveRetry.
-  ///
-  /// In en, this message translates to:
-  /// **'Send to the ERP again'**
-  String get adminResolveRetry;
 
   /// No description provided for @adminResolveAdvance.
   ///
@@ -11150,132 +10208,6 @@ abstract class AppLocalizations {
   /// **'Office'**
   String get adminSectionOffice;
 
-  /// No description provided for @adminHrTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'HR and salary'**
-  String get adminHrTitle;
-
-  /// No description provided for @adminHrErpNote.
-  ///
-  /// In en, this message translates to:
-  /// **'These are the ERP\'s own figures for the month.'**
-  String get adminHrErpNote;
-
-  /// No description provided for @adminHrAttendance.
-  ///
-  /// In en, this message translates to:
-  /// **'Attendance (ERP)'**
-  String get adminHrAttendance;
-
-  /// No description provided for @adminHrPayable.
-  ///
-  /// In en, this message translates to:
-  /// **'Days paid'**
-  String get adminHrPayable;
-
-  /// No description provided for @adminHrDeducted.
-  ///
-  /// In en, this message translates to:
-  /// **'Days deducted'**
-  String get adminHrDeducted;
-
-  /// No description provided for @adminHrLocal.
-  ///
-  /// In en, this message translates to:
-  /// **'The ERP has not answered; these are the app\'s own counts.'**
-  String get adminHrLocal;
-
-  /// No description provided for @adminHrPayslip.
-  ///
-  /// In en, this message translates to:
-  /// **'Payslip'**
-  String get adminHrPayslip;
-
-  /// No description provided for @adminHrNoPayslip.
-  ///
-  /// In en, this message translates to:
-  /// **'No payslip for this month yet.'**
-  String get adminHrNoPayslip;
-
-  /// No description provided for @adminHrGross.
-  ///
-  /// In en, this message translates to:
-  /// **'Gross'**
-  String get adminHrGross;
-
-  /// No description provided for @adminHrDeductions.
-  ///
-  /// In en, this message translates to:
-  /// **'Deductions'**
-  String get adminHrDeductions;
-
-  /// No description provided for @adminHrNet.
-  ///
-  /// In en, this message translates to:
-  /// **'Net'**
-  String get adminHrNet;
-
-  /// No description provided for @adminHrPaid.
-  ///
-  /// In en, this message translates to:
-  /// **'Paid'**
-  String get adminHrPaid;
-
-  /// No description provided for @adminHrUnpaid.
-  ///
-  /// In en, this message translates to:
-  /// **'Unpaid'**
-  String get adminHrUnpaid;
-
-  /// No description provided for @adminHrFinal.
-  ///
-  /// In en, this message translates to:
-  /// **'Final'**
-  String get adminHrFinal;
-
-  /// No description provided for @adminHrDraft.
-  ///
-  /// In en, this message translates to:
-  /// **'Draft — may change'**
-  String get adminHrDraft;
-
-  /// No description provided for @adminHrAdvance.
-  ///
-  /// In en, this message translates to:
-  /// **'Advance still owed'**
-  String get adminHrAdvance;
-
-  /// No description provided for @adminHrTarget.
-  ///
-  /// In en, this message translates to:
-  /// **'ERP target'**
-  String get adminHrTarget;
-
-  /// No description provided for @adminHrCollectionTarget.
-  ///
-  /// In en, this message translates to:
-  /// **'Collection target'**
-  String get adminHrCollectionTarget;
-
-  /// No description provided for @adminHrCollected.
-  ///
-  /// In en, this message translates to:
-  /// **'Collected'**
-  String get adminHrCollected;
-
-  /// No description provided for @adminHrSalesTarget.
-  ///
-  /// In en, this message translates to:
-  /// **'Sales target'**
-  String get adminHrSalesTarget;
-
-  /// No description provided for @adminHrSales.
-  ///
-  /// In en, this message translates to:
-  /// **'Sales'**
-  String get adminHrSales;
-
   /// No description provided for @adminPrevMonth.
   ///
   /// In en, this message translates to:
@@ -11287,42 +10219,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next month'**
   String get adminNextMonth;
-
-  /// No description provided for @adminHrQualityTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'HR data problems'**
-  String get adminHrQualityTitle;
-
-  /// No description provided for @adminHrQualityHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Staff without an ERP employee, refused attendance'**
-  String get adminHrQualityHint;
-
-  /// No description provided for @adminHrSyncOff.
-  ///
-  /// In en, this message translates to:
-  /// **'The ERP HR link is off; nothing is sent to the ERP.'**
-  String get adminHrSyncOff;
-
-  /// No description provided for @adminHrUnlinked.
-  ///
-  /// In en, this message translates to:
-  /// **'No ERP employee'**
-  String get adminHrUnlinked;
-
-  /// No description provided for @adminHrWaiting.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} waiting'**
-  String adminHrWaiting(String count);
-
-  /// No description provided for @adminHrProblems.
-  ///
-  /// In en, this message translates to:
-  /// **'Refused by the ERP'**
-  String get adminHrProblems;
 
   /// No description provided for @adminNoticesTitle.
   ///
@@ -11456,72 +10352,6 @@ abstract class AppLocalizations {
   /// **'Read only here. Change settings in admin-web, where each has its own form.'**
   String get adminSettingsReadOnly;
 
-  /// No description provided for @adminSystemTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'ERP and sync'**
-  String get adminSystemTitle;
-
-  /// No description provided for @adminSystemHint.
-  ///
-  /// In en, this message translates to:
-  /// **'ERP link, sync from ERP, phones\' sync'**
-  String get adminSystemHint;
-
-  /// No description provided for @adminErpOk.
-  ///
-  /// In en, this message translates to:
-  /// **'ERP link is working'**
-  String get adminErpOk;
-
-  /// No description provided for @adminErpTrouble.
-  ///
-  /// In en, this message translates to:
-  /// **'ERP link has problems'**
-  String get adminErpTrouble;
-
-  /// No description provided for @adminErpMode.
-  ///
-  /// In en, this message translates to:
-  /// **'Mode'**
-  String get adminErpMode;
-
-  /// No description provided for @adminErpWaiting.
-  ///
-  /// In en, this message translates to:
-  /// **'Waiting to post'**
-  String get adminErpWaiting;
-
-  /// No description provided for @adminErpFailedLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to post'**
-  String get adminErpFailedLabel;
-
-  /// No description provided for @adminErpFailures.
-  ///
-  /// In en, this message translates to:
-  /// **'Failures in a row'**
-  String get adminErpFailures;
-
-  /// No description provided for @adminErpSyncNow.
-  ///
-  /// In en, this message translates to:
-  /// **'Sync from ERP now'**
-  String get adminErpSyncNow;
-
-  /// No description provided for @adminErpSyncNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Customers changed in the ERP are pulled in the background. Money is never changed.'**
-  String get adminErpSyncNote;
-
-  /// No description provided for @adminErpSyncQueued.
-  ///
-  /// In en, this message translates to:
-  /// **'ERP sync started.'**
-  String get adminErpSyncQueued;
-
   /// No description provided for @adminPhonesSync.
   ///
   /// In en, this message translates to:
@@ -11629,24 +10459,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Server problem'**
   String get adminServerTitle;
-
-  /// No description provided for @adminServerProblem.
-  ///
-  /// In en, this message translates to:
-  /// **'The server or the ERP did not answer. Your internet is fine — try again in a moment.'**
-  String get adminServerProblem;
-
-  /// No description provided for @adminServerShowingLast.
-  ///
-  /// In en, this message translates to:
-  /// **'Server or ERP problem — showing what was loaded at {time}. Pull down to try again.'**
-  String adminServerShowingLast(String time);
-
-  /// No description provided for @adminServerAction.
-  ///
-  /// In en, this message translates to:
-  /// **'The server or the ERP did not answer. Nothing was saved — try again in a moment.'**
-  String get adminServerAction;
 
   /// No description provided for @adminAsOfUpdating.
   ///
@@ -12438,12 +11250,6 @@ abstract class AppLocalizations {
   /// **'Me'**
   String get promiseByMe;
 
-  /// No description provided for @detailInvoices.
-  ///
-  /// In en, this message translates to:
-  /// **'Invoice'**
-  String get detailInvoices;
-
   /// No description provided for @detailInvoiceNo.
   ///
   /// In en, this message translates to:
@@ -12491,12 +11297,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'waiting to be posted'**
   String get promisePendingInErp;
-
-  /// No description provided for @adminTargetsMonthly.
-  ///
-  /// In en, this message translates to:
-  /// **'Monthly (ERP)'**
-  String get adminTargetsMonthly;
 
   /// No description provided for @adminTargetsDaily.
   ///
@@ -12546,47 +11346,11 @@ abstract class AppLocalizations {
   /// **'By today about {pct}% of the month is gone (the line on each bar).'**
   String adminTargetsExpected(String pct);
 
-  /// No description provided for @adminTargetsCounts.
-  ///
-  /// In en, this message translates to:
-  /// **'{linked} of {all} linked to the ERP · {behind} behind on collection'**
-  String adminTargetsCounts(String linked, String all, String behind);
-
-  /// No description provided for @adminTargetsErpNote.
-  ///
-  /// In en, this message translates to:
-  /// **'ERP figures, as the ERP sent them. Field collections are shown on the Daily tab, never added to these.'**
-  String get adminTargetsErpNote;
-
-  /// No description provided for @adminTargetsStale.
-  ///
-  /// In en, this message translates to:
-  /// **'The ERP could not be reached. Showing its answer from {time}.'**
-  String adminTargetsStale(String time);
-
-  /// No description provided for @adminTargetsHrOff.
-  ///
-  /// In en, this message translates to:
-  /// **'ERP HR sync is off, so monthly ERP targets cannot be shown here. Daily field targets still work.'**
-  String get adminTargetsHrOff;
-
-  /// No description provided for @adminTargetNotLinked.
-  ///
-  /// In en, this message translates to:
-  /// **'Not linked to an ERP employee: no ERP target.'**
-  String get adminTargetNotLinked;
-
   /// No description provided for @adminTargetEdit.
   ///
   /// In en, this message translates to:
   /// **'Set target'**
   String get adminTargetEdit;
-
-  /// No description provided for @adminTargetFor.
-  ///
-  /// In en, this message translates to:
-  /// **'Monthly ERP target for {month}'**
-  String adminTargetFor(String month);
 
   /// No description provided for @adminTargetNotes.
   ///
@@ -12618,53 +11382,17 @@ abstract class AppLocalizations {
   /// **'Remove target'**
   String get adminTargetRemove;
 
-  /// No description provided for @adminTargetErpNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved in the ERP at once.'**
-  String get adminTargetErpNote;
-
-  /// No description provided for @adminTargetSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Target saved in the ERP.'**
-  String get adminTargetSaved;
-
   /// No description provided for @adminTargetRemoved.
   ///
   /// In en, this message translates to:
   /// **'Target removed.'**
   String get adminTargetRemoved;
 
-  /// No description provided for @adminTargetErpRejected.
-  ///
-  /// In en, this message translates to:
-  /// **'The ERP refused it: {message}'**
-  String adminTargetErpRejected(String message);
-
   /// No description provided for @adminFieldMonthToDate.
   ///
   /// In en, this message translates to:
   /// **'Field, month to date'**
   String get adminFieldMonthToDate;
-
-  /// No description provided for @adminErpAsOf.
-  ///
-  /// In en, this message translates to:
-  /// **'ERP as of {time}'**
-  String adminErpAsOf(String time);
-
-  /// No description provided for @adminErpSource.
-  ///
-  /// In en, this message translates to:
-  /// **'ERP: {name}'**
-  String adminErpSource(String name);
-
-  /// No description provided for @adminErpCorrectionTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Corrected in the ERP'**
-  String get adminErpCorrectionTitle;
 
   /// No description provided for @attOverrideStatusErp.
   ///
@@ -12749,60 +11477,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Collected ({count})'**
   String adminStatsCollected(String count);
-
-  /// No description provided for @adminStatsInErp.
-  ///
-  /// In en, this message translates to:
-  /// **'In the ERP'**
-  String get adminStatsInErp;
-
-  /// No description provided for @adminStatsErpTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'The ERP\'s own figure'**
-  String get adminStatsErpTitle;
-
-  /// No description provided for @adminStatsErpCollected.
-  ///
-  /// In en, this message translates to:
-  /// **'Collected'**
-  String get adminStatsErpCollected;
-
-  /// No description provided for @adminStatsErpField.
-  ///
-  /// In en, this message translates to:
-  /// **'From the field app'**
-  String get adminStatsErpField;
-
-  /// No description provided for @adminStatsErpOffice.
-  ///
-  /// In en, this message translates to:
-  /// **'At the office'**
-  String get adminStatsErpOffice;
-
-  /// No description provided for @adminStatsErpSales.
-  ///
-  /// In en, this message translates to:
-  /// **'Sales ({count})'**
-  String adminStatsErpSales(String count);
-
-  /// No description provided for @adminStatsErpNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Not added to field money'**
-  String get adminStatsErpNote;
-
-  /// No description provided for @adminStatsNotLinked.
-  ///
-  /// In en, this message translates to:
-  /// **'Not linked to an ERP employee: no ERP figure.'**
-  String get adminStatsNotLinked;
-
-  /// No description provided for @adminStatsErpNone.
-  ///
-  /// In en, this message translates to:
-  /// **'The ERP did not answer; its figure is not shown.'**
-  String get adminStatsErpNone;
 
   /// No description provided for @adminStatsPromises.
   ///
@@ -13300,12 +11974,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Now: {text}'**
   String adminAddressNow(String text);
-
-  /// No description provided for @adminAddressErp.
-  ///
-  /// In en, this message translates to:
-  /// **'ERP: {text}'**
-  String adminAddressErp(String text);
 
   /// No description provided for @syncEntityAddress.
   ///

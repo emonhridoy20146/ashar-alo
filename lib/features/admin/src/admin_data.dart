@@ -41,6 +41,8 @@ class AdminService {
   Future<AdminResult<List<Json>>> onDuty() => _run(_api.adminOnDuty);
   Future<AdminResult<List<Json>>> brokenPromises() => _run(_api.adminBrokenPromises);
   Future<AdminResult<List<Json>>> pendingPins() => _run(_api.adminPendingPins);
+  /// `GET /mf/collections/conflicts` (`mf.collection.resolve`): the first page, enough for one branch's queue.
+  Future<AdminResult<List<Json>>> conflicts() => _run(() async => (((await _api.listConflicts(limit: 100))['items'] as List?) ?? const []).cast<Json>());
   Future<AdminResult<Json>> decidePin(String id, {required bool approve, String? reason}) => _run(() => _api.adminPinDecision(id, approve: approve, reason: reason));
 }
 

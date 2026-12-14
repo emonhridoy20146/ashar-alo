@@ -131,7 +131,7 @@ presentation → application (use cases) → domain (pure rules: payState, outst
 | `notifications` | `mf.module.notifications` | — | `notifications`, `notices` | `notice_ack` |
 | `media` | — | — | `media_queue` | (HTTP upload) |
 | `reports` | `mf.module.reports` | — | `kv` cache | — |
-| `admin` | — | office keys (FR-MF-307) | none (online) | — |
+| `admin` | — (each list its own: `mf.module.reports`, `.inbox`, `.location`, `.promises`, `.customers`, `.collections`; ADR-MF-023) | office keys (FR-MF-307) | none (online) | — |
 | `sync` | — | — | `outbox`, `sync_state`, `id_map` | — |
 | `settings` | — | — | `kv_settings` | — |
 

@@ -8,12 +8,12 @@ import 'package:ashar_alo/core/providers.dart';
 import '../flows/helpers.dart';
 import 'shot_helpers.dart';
 
-/// The office section (FR-MF-307, ADR-MF-011) as a branch manager sees it: the hub and its four lists, in bn / en,
+/// The office section (FR-MF-307, ADR-MF-011) as a branch manager sees it: the hub and its five lists, in bn / en,
 /// light / dark and at text scale 1.3, plus the offline answer. Replaces the Howlader admin shots (dashboard, live,
 /// attendance board, payroll, targets…) whose screens this app never had; those goldens drew a "page not found".
 /// Regenerate: `flutter test --tags screenshots --update-goldens`.
 Future<void> asOffice(Harness h) async {
-  h.api.extraPermissions.addAll(['mf.report.view', 'mf.location.view', 'mf.inbox.view', 'mf.pin.approve']);
+  h.api.extraPermissions.addAll(['mf.report.view', 'mf.location.view', 'mf.inbox.view', 'mf.pin.approve', 'mf.collection.resolve']);
   await h.read(syncEngineProvider).syncNow();
 }
 
@@ -25,7 +25,7 @@ void main() {
     await takeShot(t, h, name, go: route);
   }
 
-  for (final (name, route) in [('hub', '/admin'), ('inbox', '/admin/inbox'), ('on-duty', '/admin/on-duty'), ('broken', '/admin/broken-promises'), ('pins', '/admin/pins')]) {
+  for (final (name, route) in [('hub', '/admin'), ('inbox', '/admin/inbox'), ('on-duty', '/admin/on-duty'), ('broken', '/admin/broken-promises'), ('pins', '/admin/pins'), ('conflicts', '/admin/conflicts')]) {
     testWidgets('office $name bn light', (t) => shot(t, 'admin/$name-bn-light', route));
     testWidgets('office $name en dark', (t) => shot(t, 'admin/$name-en-dark', route, lang: 'en', dark: true));
     testWidgets('office $name bn 360 text 1.3', (t) => shot(t, 'admin/$name-bn-360-scale130', route, textScale: 1.3, width: 360, height: 1200));
