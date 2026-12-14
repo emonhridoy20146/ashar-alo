@@ -15,10 +15,43 @@ import '../../../l10n/app_localizations.dart';
 import 'admin_data.dart';
 import 'admin_widgets.dart';
 
-/// Any of these opens the Admin tab (FR-MF-307); each screen and action then checks its own key.
-const _officeKeys = [Perm.reportView, Perm.locationView, Perm.attendanceView, Perm.inboxView, Perm.customerLocationApprove];
+/// The lists of the office section (FR-MF-307), each with its own key and its own module flag (the flags of
+/// `docs/02-requirements.md §3`, as admin-web gates the same pages, `docs/07-admin-web-scope.md §2`). Turning one
+/// module off hides only its list: the office is not tied to `mf.module.reports` any more.
+enum OfficeList {
+  /// Today's numbers (`GET /mf/dashboard/overview`).
+  reports(Perm.reportView, 'module.reports'),
 
-bool hasOfficeKey(AccessSnapshot a) => _officeKeys.any(a.can);
+  /// The needs-attention inbox (`GET /mf/inbox`).
+  inbox(Perm.inboxView, 'module.inbox'),
+
+  /// Staff on duty with their last place (`GET /mf/location/latest`).
+  onDuty(Perm.locationView, 'module.location'),
+
+  /// Broken promises nobody followed up (`GET /mf/promises`). Every field officer holds `mf.promise.view`, so this
+  /// list alone does not open the office; it is shown there to those the office is open to.
+  brokenPromises(Perm.promiseView, 'module.promises', opensOffice: false),
+
+  /// Pin moves waiting for a decision (`GET /mf/pin-proposals`); pins belong to `mf.module.customers`.
+  pins(Perm.customerLocationApprove, 'module.customers'),
+
+  /// Collections in conflict (`GET /mf/collections/conflicts`), decided in admin-web.
+  conflicts(Perm.collectionResolve, 'module.collections');
+
+  const OfficeList(this.permission, this.flag, {this.opensOffice = true});
+  final String permission;
+  final String flag;
+
+  /// Whether being able to see this list is enough to show the office entry.
+  final bool opensOffice;
+
+  /// The user holds the key and the module is on.
+  bool allows(AccessSnapshot a) => a.can(permission) && a.flag(flag);
+}
+
+/// The office entry is shown when the user can see at least one of its lists (FR-MF-307); each screen and action
+/// then checks its own key and flag again, and handles 403 / 404.
+bool hasOfficeKey(AccessSnapshot a) => OfficeList.values.any((x) => x.opensOffice && x.allows(a));
 
 /// The Admin tab: today's numbers on top, then the lists a manager works through. Online only; "ইন্টারনেট প্রয়োজন"
 /// with a retry when there is no network.
@@ -44,7 +77,7 @@ class _AdminScreenState extends ConsumerState<AdminScreen> {
   Future<void> _load() async {
     setState(() => _loading = true);
     final access = ref.read(accessProvider);
-    final r = access.can(Perm.reportView) ? await ref.read(adminServiceProvider).overview() : const AdminResult<Map<String, dynamic>>.ok(null);
+    final r = OfficeList.reports.allows(access) ? await ref.read(adminServiceProvider).overview() : const AdminResult<Map<String, dynamic>>.ok(null);
     if (!mounted) return;
     setState(() {
       _overview = r;
@@ -63,10 +96,11 @@ class _AdminScreenState extends ConsumerState<AdminScreen> {
     final err = _overview?.error;
     int n(Object? v) => ((v as num?) ?? 0).toInt();
     final links = [
-      if (access.can(Perm.inboxView)) AdminLinkTile(icon: AloIcons.inbox_rounded, label: l.officeInbox, route: '/admin/inbox'),
-      if (access.can(Perm.locationView)) AdminLinkTile(icon: AloIcons.my_location_rounded, label: l.officeOnDuty, route: '/admin/on-duty'),
-      if (access.can(Perm.promiseView)) AdminLinkTile(icon: AloIcons.handshake_rounded, label: l.officeBrokenPromises, route: '/admin/broken-promises'),
-      if (access.can(Perm.customerLocationApprove)) AdminLinkTile(icon: AloIcons.pin_drop_rounded, label: l.officePins, route: '/admin/pins'),
+      if (OfficeList.inbox.allows(access)) AdminLinkTile(icon: AloIcons.inbox_rounded, label: l.officeInbox, route: '/admin/inbox'),
+      if (OfficeList.onDuty.allows(access)) AdminLinkTile(icon: AloIcons.my_location_rounded, label: l.officeOnDuty, route: '/admin/on-duty'),
+      if (OfficeList.brokenPromises.allows(access)) AdminLinkTile(icon: AloIcons.handshake_rounded, label: l.officeBrokenPromises, route: '/admin/broken-promises'),
+      if (OfficeList.pins.allows(access)) AdminLinkTile(icon: AloIcons.pin_drop_rounded, label: l.officePins, route: '/admin/pins'),
+      if (OfficeList.conflicts.allows(access)) AdminLinkTile(icon: AloIcons.sync_problem_rounded, label: l.officeConflicts, route: '/admin/conflicts'),
     ];
     const rule = Divider(height: 1, indent: Space.screen, endIndent: Space.screen);
     return Scaffold(
@@ -101,11 +135,11 @@ class _AdminScreenState extends ConsumerState<AdminScreen> {
                 ]),
               ),
               // A count opens its list only for a holder of that list's key (the list would only say "not allowed").
-              _CountRow(label: l.officeBrokenPromises, count: f.num(n((o['promises'] as Map?)?['brokenCount'])), route: access.can(Perm.promiseView) ? '/admin/broken-promises' : null),
+              _CountRow(label: l.officeBrokenPromises, count: f.num(n((o['promises'] as Map?)?['brokenCount'])), route: OfficeList.brokenPromises.allows(access) ? '/admin/broken-promises' : null),
               rule,
-              _CountRow(label: l.officePinsWaiting, count: f.num(n(o['pinsWaiting'])), route: access.can(Perm.customerLocationApprove) ? '/admin/pins' : null),
+              _CountRow(label: l.officePinsWaiting, count: f.num(n(o['pinsWaiting'])), route: OfficeList.pins.allows(access) ? '/admin/pins' : null),
               rule,
-              _CountRow(label: l.officeConflicts, count: f.num(n(o['conflicts']))),
+              _CountRow(label: l.officeConflicts, count: f.num(n(o['conflicts'])), route: OfficeList.conflicts.allows(access) ? '/admin/conflicts' : null),
               rule,
               // `date` is not in the contract's MfDashboardOverview: the line only when the server sends one.
               if (o['date'] case final String date when RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(date))
@@ -115,7 +149,7 @@ class _AdminScreenState extends ConsumerState<AdminScreen> {
                 ),
             ],
             // An office key that opens nothing here (e.g. only attendance): say so rather than leave a blank page.
-            if (!access.can(Perm.reportView) && links.isEmpty) EmptyState(icon: AloIcons.lock_outline_rounded, title: l.officeNothingYet, body: ''),
+            if (!OfficeList.reports.allows(access) && links.isEmpty) EmptyState(icon: AloIcons.lock_outline_rounded, title: l.officeNothingYet, body: ''),
             if (links.isNotEmpty) ...[
               const SizedBox(height: Space.s24),
               Padding(padding: const EdgeInsets.symmetric(horizontal: Space.screen), child: Container(height: 1.5, color: cs.onSurface)),

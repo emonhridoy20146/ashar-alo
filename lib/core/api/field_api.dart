@@ -450,7 +450,8 @@ class FieldApi {
         (d) => d as Json,
       );
 
-  /// `listConflicts` (collection.view): collections the ERP refused, waiting for an office decision.
+  /// `GET /mf/collections/conflicts` (`mfCollectionConflicts`, `mf.collection.resolve`): collections field-api holds in
+  /// conflict (`conflictCode`), waiting for an office decision. `{ items: MfCollection[], nextCursor }`.
   Future<Json> listConflicts({String? branchId, String? cursor, int limit = 50}) => _call(
         () => _dio.get<dynamic>('/collections/conflicts', queryParameters: {'branchId': ?branchId, 'cursor': ?cursor, 'limit': limit}),
         (d) => d as Json,

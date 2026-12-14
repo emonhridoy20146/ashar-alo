@@ -5,6 +5,7 @@ import 'package:ashar_alo/app/app.dart';
 import 'package:ashar_alo/app/router.dart';
 import 'package:ashar_alo/core/api/fake/fake_field_api.dart';
 import 'package:ashar_alo/core/permissions/permission_service.dart';
+import 'package:ashar_alo/core/theme/alo_icons.dart';
 import 'package:ashar_alo/core/ui/alo_dock.dart';
 import 'package:ashar_alo/features/customers/customers.dart';
 
@@ -187,5 +188,135 @@ void main() {
     await t.tap(find.byKey(const Key('not-found-home')));
     await settle(t);
     expect(h.read(routerProvider).state.uri.path, '/today');
+  });
+
+  // ── Each office list behind its own key and module flag (2026-12-14): reports off hides only the numbers. ──
+
+  void flagsOff(Harness h, List<String> off) {
+    final a = h.read(accessProvider);
+    h.read(accessProvider.notifier).set(flags: {...a.flags, for (final f in off) f: false});
+  }
+
+  Future<bool> officeEntryShown(WidgetTester t, Harness h) async {
+    await go(t, h, '/me');
+    return find.byKey(const Key('me-office')).evaluate().isNotEmpty;
+  }
+
+  testWidgets('reports off: the office stays, with pins and inbox; only today\'s numbers are gone', (t) async {
+    final h = await open(t, manager: true);
+    flagsOff(h, ['module.reports']);
+    expect(await officeEntryShown(t, h), isTrue);
+    await go(t, h, '/admin');
+    expect(find.text('আজ আদায়'), findsNothing);
+    expect(find.text('আদায়ের দ্বন্দ্ব'), findsOneWidget);
+    for (final label in ['ইনবক্স', 'পিন অনুমোদন', 'ডিউটিতে কর্মী', 'কথা রাখেননি']) {
+      expect(find.text(label), findsOneWidget, reason: label);
+    }
+    expect(find.text('আপনার অনুমতিতে এখানে দেখার মতো কোনো তালিকা নেই।'), findsNothing);
+    await t.tap(find.text('পিন অনুমোদন'));
+    await settle(t);
+    expect(find.byKey(const Key('pin-approve')), findsOneWidget);
+  });
+
+  testWidgets('one module off hides only its own list, and its page says "not allowed"', (t) async {
+    final h = await open(t, manager: true);
+    flagsOff(h, ['module.inbox', 'module.customers']);
+    await go(t, h, '/admin');
+    expect(find.text('আজ আদায়'), findsOneWidget);
+    expect(find.text('ইনবক্স'), findsNothing);
+    expect(find.text('পিন অনুমোদন'), findsNothing);
+    expect(find.text('ডিউটিতে কর্মী'), findsOneWidget);
+    // The pins count stays a plain figure: its list is off.
+    await t.tap(find.text('অপেক্ষমাণ পিন'));
+    await settle(t);
+    expect(h.read(routerProvider).state.uri.path, '/admin');
+    await go(t, h, '/admin/inbox');
+    expect(find.text('এটি দেখার বা করার অনুমতি আপনার নেই।'), findsOneWidget);
+  });
+
+  testWidgets('every office module off: no office entry, even for a manager', (t) async {
+    final h = await open(t, manager: true);
+    expect(await officeEntryShown(t, h), isTrue);
+    flagsOff(h, ['module.reports', 'module.inbox', 'module.location', 'module.customers', 'module.collections']);
+    expect(await officeEntryShown(t, h), isFalse);
+  });
+
+  testWidgets('a field officer has no office entry, though broken promises are open to them', (t) async {
+    final h = await open(t);
+    expect(h.read(accessProvider).can('mf.promise.view'), isTrue);
+    expect(await officeEntryShown(t, h), isFalse);
+  });
+
+  testWidgets('pin approval alone, reports off: the office entry is there', (t) async {
+    final h = await open(t, keys: ['mf.pin.approve']);
+    flagsOff(h, ['module.reports']);
+    expect(await officeEntryShown(t, h), isTrue);
+  });
+
+  // ── Collection conflicts (GET /mf/collections/conflicts, mf.collection.resolve). ──
+
+  testWidgets('the conflicts count opens the list: members from the phone, amount, why, who and when; a tap opens the member', (t) async {
+    final h = await open(t, manager: true);
+    await go(t, h, '/admin');
+    await t.tap(find.text('আদায়ের দ্বন্দ্ব').first);
+    await settle(t);
+    expect(h.read(routerProvider).state.uri.path, '/admin/conflicts');
+    final c1008 = (await t.runAsync(() => h.read(customerRepositoryProvider).getOne('c-1008')))!;
+    final c1004 = (await t.runAsync(() => h.read(customerRepositoryProvider).getOne('c-1004')))!;
+    expect(find.text(c1008.row.nameBn), findsOneWidget);
+    expect(find.text(c1004.row.nameBn), findsOneWidget);
+    expect(find.textContaining('ঋণ আগেই বন্ধ ছিল'), findsOneWidget);
+    expect(find.textContaining('নেওয়ার সময় কর্মীর শাখার বাইরে ছিল'), findsOneWidget);
+    expect(find.textContaining('সজীব আহমেদ'), findsOneWidget);
+    expect(find.textContaining('অ্যাডমিন-ওয়েবে'), findsOneWidget);
+    expect(find.textContaining(RegExp(r'অ্যাডমিন · [২2]$')), findsOneWidget);
+    await t.tap(find.text(c1008.row.nameBn));
+    await settle(t);
+    expect(h.read(routerProvider).state.uri.path, '/customers/c-1008');
+  });
+
+  testWidgets('conflicts: empty, offline and refused (403) each say so in Bangla', (t) async {
+    final h = await open(t, manager: true);
+    for (final c in h.api.adminConflicts) {
+      c['status'] = 'resolved_applied';
+    }
+    await go(t, h, '/admin/conflicts');
+    expect(find.text('সিদ্ধান্তের অপেক্ষায় কোনো আদায় নেই'), findsOneWidget);
+    expect(find.textContaining('অ্যাডমিন-ওয়েবে'), findsNothing);
+
+    h.api.adminForbidden = true;
+    await go(t, h, '/today');
+    await go(t, h, '/admin/conflicts');
+    expect(find.text('এটি দেখার বা করার অনুমতি আপনার নেই।'), findsOneWidget);
+
+    h.api.adminForbidden = false;
+    h.api.offline = true;
+    await go(t, h, '/today');
+    await go(t, h, '/admin/conflicts');
+    expect(find.text('ইন্টারনেট লাগবে। সংযোগ পেলে আবার চেষ্টা করুন।'), findsOneWidget);
+  });
+
+  testWidgets('conflicts are not asked for without mf.collection.resolve or with collections off', (t) async {
+    final h = await open(t, keys: ['mf.report.view']);
+    await go(t, h, '/admin');
+    expect(find.text('আদায়ের দ্বন্দ্ব'), findsOneWidget);
+    await t.tap(find.text('আদায়ের দ্বন্দ্ব'));
+    await settle(t);
+    expect(h.read(routerProvider).state.uri.path, '/admin');
+    await go(t, h, '/admin/conflicts');
+    expect(find.text('এটি দেখার বা করার অনুমতি আপনার নেই।'), findsOneWidget);
+  });
+
+  testWidgets('collections off: no conflicts link, and the count does not open', (t) async {
+    final h = await open(t, manager: true);
+    await go(t, h, '/admin');
+    expect(find.byIcon(AloIcons.sync_problem_rounded), findsOneWidget);
+    flagsOff(h, ['module.collections']);
+    await go(t, h, '/today');
+    await go(t, h, '/admin');
+    expect(find.byIcon(AloIcons.sync_problem_rounded), findsNothing);
+    await t.tap(find.text('আদায়ের দ্বন্দ্ব'));
+    await settle(t);
+    expect(h.read(routerProvider).state.uri.path, '/admin');
   });
 }

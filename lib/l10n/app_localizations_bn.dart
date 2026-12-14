@@ -1135,9 +1135,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get cashReference => 'রেফারেন্স / স্লিপ নং';
 
   @override
-  String get cashDepositSaved => 'জমা হয়েছে · ইআরপিতে যাবে';
-
-  @override
   String get cashDeposits => 'জমা';
 
   @override
@@ -2321,6 +2318,28 @@ class AppLocalizationsBn extends AppLocalizations {
       'আপনার অনুমতিতে এখানে দেখার মতো কোনো তালিকা নেই।';
 
   @override
+  String get officeConflictsEmpty => 'সিদ্ধান্তের অপেক্ষায় কোনো আদায় নেই';
+
+  @override
+  String get officeConflictsNote =>
+      'শুধু দেখার জন্য। অফিস প্রতিটি অ্যাডমিন-ওয়েবে মীমাংসা করে: অন্য ঋণে জমা, তবুও জমা, ফেরত বা বাতিল — সবসময় নোটসহ।';
+
+  @override
+  String get officeConflictLoanClosed => 'ঋণ আগেই বন্ধ ছিল';
+
+  @override
+  String get officeConflictLoanNotFound => 'ঋণ পাওয়া যায়নি';
+
+  @override
+  String get officeConflictCustomerClosed => 'গ্রাহক আগেই বন্ধ ছিল';
+
+  @override
+  String get officeConflictOutOfScope => 'নেওয়ার সময় কর্মীর শাখার বাইরে ছিল';
+
+  @override
+  String get officeConflictOther => 'অফিসের সিদ্ধান্তের অপেক্ষায়';
+
+  @override
   String get pageNotFoundTitle => 'পাতাটি পাওয়া যায়নি';
 
   @override
@@ -2356,9 +2375,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String perfTargetToDate(String toDate, String month) {
     return 'আজ পর্যন্ত লক্ষ্য $toDate · পুরো মাসে $month';
   }
-
-  @override
-  String get perfPosted => 'ইআরপি-তে জমা';
 
   @override
   String get perfPendingErp => 'অফিসে অপেক্ষমাণ';
@@ -2461,10 +2477,6 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get leaderNotRankedMe =>
       'এই সময়ে আপনার উপস্থিতি কম, তাই র‍্যাঙ্ক নেই';
-
-  @override
-  String get leaderFootnote =>
-      'আদায় ধরা হয় মাঠে নেওয়া টাকা (ইআরপি-তে জমা ও অপেক্ষমাণ)। কো-ওয়ার্ক ভিজিট সবার ক্রেডিটে যোগ হয়।';
 
   @override
   String get noticesTitle => 'নোটিশ';
@@ -2927,11 +2939,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get cashInHandTitle => 'হাতে থাকা নগদের হিসাব';
 
   @override
-  String cashInHandInvoice(String no) {
-    return 'ইনভয়েস $no';
-  }
-
-  @override
   String cashInHandPartOf(String amount) {
     return 'মোট $amount-এর বাকি';
   }
@@ -2952,10 +2959,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String cashInHandMore(String n) {
     return 'আরও $nটি পুরনো আদায় তালিকায় নেই; ওপরের মোটে ধরা আছে।';
   }
-
-  @override
-  String get cashInHandHow =>
-      'জমা দিলে হাতে থাকা সব নগদ ও সব মোবাইল/ব্যাংক আদায় একসাথে জমা হয়, তারপর ইআরপিতে যায়। জমার আগে প্রতিটি লাইন বদলানো বা মোছা যায়, জমার পর আর যায় না। গ্রাহক খুলতে লাইনে চাপ দিন।';
 
   @override
   String get cashActionEdit => 'পরিবর্তন';
@@ -3002,18 +3005,6 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get cashActionCovered =>
       'এই আদায় জমা হয়ে গেছে, তাই আর বদলানো বা মোছা যাবে না।';
-
-  @override
-  String get cashActionNotEditable =>
-      'এই আদায় ইতিমধ্যে ERP-তে চলে গেছে, এখান থেকে পরিবর্তন করা যাবে না। অফিসকে জানান।';
-
-  @override
-  String get cashActionPosted =>
-      'এই আদায় ERP-তে পোস্ট হয়ে গেছে। অফিসকে জানান।';
-
-  @override
-  String get cashActionBusy =>
-      'এখন ERP-তে পাঠানো হচ্ছে। এক মিনিট পর আবার চেষ্টা করুন।';
 
   @override
   String get cashActionNotAllowed => 'আপনি এই আদায় পরিবর্তন করতে পারবেন না।';
@@ -3069,18 +3060,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get boardRoleOffice => 'অফিস';
 
   @override
-  String get boardNoPosted => 'এখনো কিছু যাচাই হয়নি';
-
-  @override
   String get boardEmpty => 'এই সময়ে কারও যাচাই হওয়া আদায় নেই।';
-
-  @override
-  String get boardFootnoteAll =>
-      'শুধু ইআরপি-তে গৃহীত আদায় গোনা হয়; ইআরপি-র অপেক্ষায় থাকা টাকা নয়। সব শাখা এই বোর্ডে আছে।';
-
-  @override
-  String get boardFootnoteBranch =>
-      'শুধু ইআরপি-তে গৃহীত আদায় গোনা হয়; ইআরপি-র অপেক্ষায় থাকা টাকা নয়। এই বোর্ডে শুধু আপনার শাখা।';
 
   @override
   String get boardCrown => 'প্রথম স্থান';
@@ -3224,11 +3204,6 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String monthLastVisit(String date) {
     return 'সর্বশেষ ভিজিট $date';
-  }
-
-  @override
-  String monthPaid(String amount) {
-    return 'ERP-তে জমা $amount';
   }
 
   @override
@@ -3606,10 +3581,6 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get cashDepositAllHint =>
-      'আংশিক জমা হয় না: হাতে থাকা সব নগদ আর সব মোবাইল/ব্যাংক আদায় একসাথে জমা হয়, তারপর ইআরপিতে যায়।';
-
-  @override
   String get cashDepositNothing => 'জমা দেওয়ার মতো কিছু হাতে নেই।';
 
   @override
@@ -3617,16 +3588,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get cashDepositConfirmTitle => 'জমা নিশ্চিত করুন';
-
-  @override
-  String cashDepositConfirmOnline(String cash, String nonCash, String count) {
-    return 'এই $cash নগদ ও $nonCash মোবাইল/ব্যাংক (মোট $countটি আদায়) জমা দিলে অনলাইনে থাকলে সাথে সাথে ইআরপিতে পেমেন্ট হিসেবে চলে যাবে। জমার পর আর বদলানো বা মুছে ফেলা যাবে না।';
-  }
-
-  @override
-  String cashDepositConfirmOffline(String cash, String nonCash, String count) {
-    return 'এখন ইন্টারনেট নেই। এই $cash নগদ ও $nonCash মোবাইল/ব্যাংক (মোট $countটি আদায়) জমা দিলে ফোন অনলাইনে আসার সাথে সাথে ইআরপিতে পেমেন্ট হিসেবে চলে যাবে। জমার পর আর বদলানো বা মুছে ফেলা যাবে না।';
-  }
 
   @override
   String get cashDepositChanged =>
@@ -5152,456 +5113,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get pushChannelGeneral => 'বার্তা ও নোটিশ';
 
   @override
-  String get hrAttendanceTitle => 'আমার হাজিরা (ERP)';
-
-  @override
-  String get hrOffDayTitle => 'আমার weekly off';
-
-  @override
-  String get hrPayslipTitle => 'আমার বেতন';
-
-  @override
-  String get hrAdvanceTitle => 'আমার অগ্রিম';
-
-  @override
-  String get hrTargetTitle => 'আমার target';
-
-  @override
-  String get hrSettingsTitle => 'অফিসের হিসাব (ERP)';
-
-  @override
-  String get hrMeSubtitle => 'হাজিরা, বেতন, অগ্রিম, target';
-
-  @override
-  String get hrSourceErp => 'ERP অনুযায়ী';
-
-  @override
-  String get hrSourceLocal => 'অ্যাপের হিসাব';
-
-  @override
-  String hrStale(String at) {
-    return 'ERP-এর শেষ তথ্য · $at';
-  }
-
-  @override
-  String hrSavedAt(String at) {
-    return 'ফোনে সেভ · $at';
-  }
-
-  @override
-  String get hrLocked => 'বেতন চূড়ান্ত';
-
-  @override
-  String get hrReasonSyncOff => 'ERP যোগ হয়নি';
-
-  @override
-  String get hrReasonNotLinked => 'employee জোড়া নেই';
-
-  @override
-  String get hrReasonErpHrOff => 'ERP-তে HR বন্ধ';
-
-  @override
-  String get hrReasonErpDown => 'ERP সাড়া দেয়নি';
-
-  @override
-  String get hrReasonUnknown => 'কারণ জানা নেই';
-
-  @override
-  String get hrOffline => 'অফলাইন — নেট এলে আবার দেখুন';
-
-  @override
-  String get hrOfflineShowingSaved => 'অফলাইন: ফোনে সেভ করা তথ্য দেখছেন।';
-
-  @override
-  String get hrFeatureOff => 'অফিস এখনও ERP-এর হিসাব চালু করেনি।';
-
-  @override
-  String get hrNotLinked => 'ERP এ আপনার employee জোড়া নেই, office এ জানান';
-
-  @override
-  String get hrNotLinkedBody =>
-      'অফিস জোড়া দিলে এখানে আপনার হাজিরা, বেতন আর target দেখতে পাবেন।';
-
-  @override
   String get hrErpDown => 'ERP এখন সাড়া দিচ্ছে না।';
-
-  @override
-  String get hrMonthSummaryTitle => 'মাসের হিসাব';
-
-  @override
-  String get hrNoSummary => 'এ মাসের হিসাব এখনও আসেনি।';
-
-  @override
-  String get hrNoDays => 'এ মাসের কোনো দিন নেই';
-
-  @override
-  String hrDays(String days) {
-    return '$days দিন';
-  }
-
-  @override
-  String get hrPayableDays => 'পাওয়া যাবে';
-
-  @override
-  String get hrDeductionDays => 'কাটা যাবে';
-
-  @override
-  String get hrPresentDays => 'উপস্থিত';
-
-  @override
-  String get hrAbsentDays => 'অনুপস্থিত';
-
-  @override
-  String get hrHalfDays => 'অর্ধেক ডিউটি';
-
-  @override
-  String get hrLates => 'দেরি';
-
-  @override
-  String hrLateCounts(String small, String big) {
-    return 'ছোট $small · বড় $big';
-  }
-
-  @override
-  String get hrOffDayDuties => 'off-day ডিউটি';
-
-  @override
-  String hrOffDayDutyWithPay(String days, String money) {
-    return '$days দিন · $money';
-  }
-
-  @override
-  String get hrOvertime => 'overtime';
-
-  @override
-  String hrOvertimeOf(String dur) {
-    return 'overtime $dur';
-  }
-
-  @override
-  String get hrOffDaysLabel => 'ছুটি';
-
-  @override
-  String hrOffsAndHolidays(String offs, String holidays) {
-    return 'weekly off $offs · ছুটি $holidays';
-  }
-
-  @override
-  String get hrPendingDays => 'অপেক্ষায়';
-
-  @override
-  String get hrHalfDay => 'অর্ধেক ডিউটি';
-
-  @override
-  String get hrOffDayDutyBadge => 'off-day ডিউটি';
-
-  @override
-  String hrDayLate(String dur) {
-    return '$dur দেরি';
-  }
-
-  @override
-  String get hrCorrected => 'অফিস ঠিক করেছে';
-
-  @override
-  String hrCorrectedBy(String reason) {
-    return 'অফিস ঠিক করেছে: $reason';
-  }
-
-  @override
-  String get hrStatusPresent => 'উপস্থিত';
-
-  @override
-  String get hrStatusHalfDay => 'অর্ধেক ডিউটি';
-
-  @override
-  String get hrStatusAbsent => 'অনুপস্থিত';
-
-  @override
-  String get hrStatusHoliday => 'ছুটির দিন';
-
-  @override
-  String get hrStatusWeeklyOff => 'weekly off';
-
-  @override
-  String get hrStatusOffDayDuty => 'off-day ডিউটি';
-
-  @override
-  String get hrStatusPending => 'অপেক্ষায়';
-
-  @override
-  String get hrStatusNotEmployed => 'চাকরিতে ছিলেন না';
-
-  @override
-  String get hrRulesTitle => 'নিয়ম';
-
-  @override
-  String get hrRulePerDay => 'এক দিনের বেতন = মাসের মোট বেতন ÷ ৩০';
-
-  @override
-  String get hrRuleAbsent => 'এক দিন অনুপস্থিত = এক দিনের বেতন কাটা';
-
-  @override
-  String get hrRuleBigLate => 'বড় দেরি = অর্ধেক ডিউটি (আধ দিনের বেতন কাটা)';
-
-  @override
-  String get hrRuleSmallLate => '৩টি ছোট দেরি = এক দিনের বেতন কাটা';
-
-  @override
-  String get hrRuleOffDayDuty =>
-      'weekly off-এ বিকাল ৪টার আগে হাজিরা দিলে off-day ডিউটি: ৩০০ টাকা (বা আপনার নিজের rate)';
-
-  @override
-  String hrRuleOffDayDutyPaid(String money) {
-    return 'weekly off-এ বিকাল ৪টার আগে হাজিরা দিলে off-day ডিউটি; এ মাসে $money';
-  }
-
-  @override
-  String get hrRuleOvertime => 'off day-তে রাত ৯টার পরে overtime গোনা হয়';
-
-  @override
-  String get hrOffDayDutyHint => '৪টার আগে হাজিরা দিলে ৩০০ টাকা off-day ডিউটি';
-
-  @override
-  String get hrOffDayChooseWork => 'কাজ করব';
-
-  @override
-  String get hrOffDayChooseOff => 'ছুটি থাকব';
-
-  @override
-  String get hrOffDayWillWork => 'কাজ করবেন';
-
-  @override
-  String get hrOffDayWillRest => 'ছুটি';
-
-  @override
-  String get hrOffDayWindowOpen => 'দুপুর ১২টা পর্যন্ত বাছতে পারবেন';
-
-  @override
-  String hrOffDayTimeLeft(String dur) {
-    return 'আর $dur বাকি';
-  }
-
-  @override
-  String hrOffDayOpensOn(String date) {
-    return '$date থেকে বাছতে পারবেন';
-  }
-
-  @override
-  String get hrOffDayWindowClosed => 'সময় শেষ — আর বদলানো যাবে না';
-
-  @override
-  String get hrOffDaySavedWork => 'লেখা হয়েছে: কাজ করবেন';
-
-  @override
-  String get hrOffDaySavedOff => 'লেখা হয়েছে: ছুটি থাকবেন';
-
-  @override
-  String get hrOffDayNeedsNet =>
-      'এটি বদলাতে ইন্টারনেট দরকার। নেট এলে আবার চাপ দিন।';
-
-  @override
-  String get hrOffDayWindowRefused => 'সময় শেষ হয়ে গেছে, আর বদলানো যাবে না।';
-
-  @override
-  String get hrOffDayErpRefused => 'অফিসের হিসাব এটি নেয়নি। শাখা অফিসে জানান।';
-
-  @override
-  String get hrOffDayOfflineBanner =>
-      'অফলাইন: ফোনে সেভ করা তালিকা। বাছতে নেট দরকার।';
-
-  @override
-  String get hrNoOffDays => 'আসছে কোনো weekly off নেই';
-
-  @override
-  String get hrNoOffDaysBody => 'এ মাসে আর কোনো ছুটির দিন বাকি নেই।';
-
-  @override
-  String hrHolidayOn(String weekday) {
-    return '$weekday · ছুটির দিন';
-  }
-
-  @override
-  String hrOffDayCardTitle(String date) {
-    return '$date-এ weekly off — কাজ করবেন?';
-  }
-
-  @override
-  String get hrPayNet => 'হাতে পাবেন (net)';
-
-  @override
-  String get hrPayDraft => 'খসড়া';
-
-  @override
-  String get hrPayFinalized => 'চূড়ান্ত';
-
-  @override
-  String get hrPayDraftHint => 'অফিস এখনও চূড়ান্ত করেনি, বদলাতে পারে।';
-
-  @override
-  String get hrPayPaid => 'দেওয়া হয়েছে';
-
-  @override
-  String get hrPayUnpaid => 'বাকি';
-
-  @override
-  String get hrPayComponents => 'বেতনের অংশ';
-
-  @override
-  String get hrPayGross => 'মোট (gross)';
-
-  @override
-  String hrPayPerDay(String money) {
-    return 'এক দিনের হিসাব $money (gross ÷ ৩০)';
-  }
-
-  @override
-  String get hrPayBasic => 'মূল বেতন';
-
-  @override
-  String get hrPayHouseRent => 'বাড়ি ভাড়া';
-
-  @override
-  String get hrPayMedical => 'চিকিৎসা';
-
-  @override
-  String get hrPayTransport => 'যাতায়াত';
-
-  @override
-  String get hrPayMobile => 'মোবাইল';
-
-  @override
-  String get hrPayOther => 'অন্যান্য';
-
-  @override
-  String get hrPayDeductions => 'যা কাটা হয়েছে';
-
-  @override
-  String get hrPayNoDeductions => 'এ মাসে কিছু কাটা হয়নি';
-
-  @override
-  String get hrPayDeductAbsent => 'অনুপস্থিত';
-
-  @override
-  String get hrPayDeductHalfDay => 'অর্ধেক ডিউটি';
-
-  @override
-  String get hrPayDeductLate => 'দেরি';
-
-  @override
-  String get hrPayDeductNotEmployed => 'চাকরিতে ছিলেন না';
-
-  @override
-  String hrPayExplain(String money, String days) {
-    return '$money × $days দিন';
-  }
-
-  @override
-  String get hrPayDeductionTotal => 'মোট কাটা';
-
-  @override
-  String hrPayCapped(String money) {
-    return 'সীমা আছে: পুরো হিসাব ছিল $money';
-  }
-
-  @override
-  String get hrPayAdditions => 'যা যোগ হয়েছে';
-
-  @override
-  String get hrPayNoAdditions => 'এ মাসে কিছু যোগ হয়নি';
-
-  @override
-  String get hrPayOffDayPay => 'off-day ডিউটি';
-
-  @override
-  String hrPayOffDayPayExplain(String days) {
-    return '$days দিন off day-তে কাজ';
-  }
-
-  @override
-  String get hrPayPerformanceBonus => 'performance bonus';
-
-  @override
-  String get hrPayOvertimeBonus => 'overtime bonus';
-
-  @override
-  String get hrPayAdditionTotal => 'মোট যোগ';
-
-  @override
-  String get hrPayNone => 'এ মাসের বেতন এখনও হয়নি';
-
-  @override
-  String get hrPayNoneBody => 'অফিস বেতন করলে এখানে দেখতে পাবেন।';
-
-  @override
-  String get hrAdvanceOutstanding => 'এখনও দিতে হবে';
-
-  @override
-  String get hrAdvanceTaken => 'মোট নিয়েছেন';
-
-  @override
-  String get hrAdvanceRecovered => 'শোধ হয়েছে';
-
-  @override
-  String get hrAdvanceNextDeduction => 'পরের বেতনে কাটা যাবে';
-
-  @override
-  String get hrAdvanceDeductedThisMonth => 'এ মাসে কাটা হয়েছে';
-
-  @override
-  String get hrAdvanceLeftAfter => 'এরপর বাকি';
-
-  @override
-  String get hrAdvanceItems => 'অগ্রিমগুলো';
-
-  @override
-  String hrAdvanceMonthly(String money) {
-    return 'মাসে $money করে কাটা';
-  }
-
-  @override
-  String get hrAdvanceNone => 'আপনার কোনো অগ্রিম নেই';
-
-  @override
-  String get hrTargetCollection => 'আদায়ের target';
-
-  @override
-  String get hrTargetSales => 'বিক্রির target';
-
-  @override
-  String get hrTargetOf => 'target';
-
-  @override
-  String get hrTargetLeft => 'বাকি';
-
-  @override
-  String get hrTargetMet => 'target হয়ে গেছে';
-
-  @override
-  String hrTargetPerDay(String money, String days) {
-    return 'দিনে দরকার $money ($days কাজের দিন বাকি)';
-  }
-
-  @override
-  String get hrTargetMonthOver => 'মাস শেষ';
-
-  @override
-  String get hrTargetNone => 'এ মাসে কোনো target নেই';
-
-  @override
-  String get hrTargetNoneBody => 'অফিস target দিলে এখানে দেখতে পাবেন।';
-
-  @override
-  String get hrTargetBranches => 'শাখা অনুযায়ী';
-
-  @override
-  String hrTargetBranchLine(String collection, String sales, String count) {
-    return 'আদায় $collection · বিক্রি $sales ($countটি)';
-  }
-
-  @override
-  String get hrTargetErpNote =>
-      'এটি ERP-এর মাসিক target। অ্যাপের দিনের target আলাদা।';
 
   @override
   String get attOverrideBadge => 'অ্যাডমিন পরিবর্তন করেছেন';
@@ -5770,21 +5282,6 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get adminErpPosted => 'ERP তে জমা';
-
-  @override
-  String get adminPendingInErp => 'ERP তে বাকি';
-
-  @override
-  String adminPendingInErpAmount(String amount) {
-    return 'ERP তে বাকি $amount';
-  }
-
-  @override
-  String get adminPendingInErpNote =>
-      'মাঠের কালেকশন, ERP এখনো জমা করেনি। এটি অফিসিয়াল হিসাব নয়।';
-
-  @override
   String get adminThisMonth => 'এই মাসে';
 
   @override
@@ -5818,19 +5315,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get adminOverLimit => 'ক্যাশ সীমার বেশি';
-
-  @override
-  String adminErpLine(String time) {
-    return 'ERP শেষ সিঙ্ক $time';
-  }
-
-  @override
-  String get adminErpNever => 'ERP এখনো সিঙ্ক হয়নি';
-
-  @override
-  String adminErpFailed(String count) {
-    return '$countটি জমা হয়নি';
-  }
 
   @override
   String get adminPresent => 'উপস্থিত';
@@ -6029,25 +5513,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get adminOverrideHistory => 'পরিবর্তনের ইতিহাস';
 
   @override
-  String adminErpSyncState(String state) {
-    return 'ERP: $state';
-  }
-
-  @override
-  String get adminErpSynced => 'গ্রহণ করেছে';
-
-  @override
-  String get adminErpRefused => 'ফেরত দিয়েছে';
-
-  @override
   String get adminRuleFutureDate => 'আজকের পরের দিন পরিবর্তন করা যায় না।';
 
   @override
   String get adminRuleOwnDay => 'নিজের হাজিরা নিজে পরিবর্তন করা যায় না।';
-
-  @override
-  String get adminRuleLocked =>
-      'এই দিনের বেতন ERP তে চূড়ান্ত হয়েছে; পরিবর্তন করা যাবে না।';
 
   @override
   String get adminInboxTitle => 'মনোযোগ দরকার';
@@ -6068,9 +5537,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get adminCollectionsTitle => 'কালেকশন';
 
   @override
-  String get adminCollectionsHint => 'আজকের রসিদ, ERP তে বাকি, কনফ্লিক্ট';
-
-  @override
   String get adminCashHint => 'প্রত্যেক স্টাফের হাতে ক্যাশ ও জমা';
 
   @override
@@ -6087,9 +5553,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get adminLookupHelp => 'কমপক্ষে ২ অক্ষর লিখে খুঁজুন।';
-
-  @override
-  String get adminOnlyReturned => 'শুধু ফেরত ইনভয়েস';
 
   @override
   String get adminApprovalsTitle => 'অনুমোদন';
@@ -6125,9 +5588,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get adminStatusConflict => 'কনফ্লিক্ট';
-
-  @override
-  String get adminStatusPostFailed => 'ERP তে জমা ব্যর্থ';
 
   @override
   String get adminStatusVoided => 'বাতিল';
@@ -6171,9 +5631,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String adminReceiptLine(String receipt, String collector) {
     return 'রসিদ $receipt · $collector';
   }
-
-  @override
-  String get adminResolveRetry => 'আবার ERP তে পাঠান';
 
   @override
   String get adminResolveAdvance => 'অগ্রিম হিসেবে জমা';
@@ -6376,93 +5833,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get adminSectionOffice => 'অফিস';
 
   @override
-  String get adminHrTitle => 'এইচআর ও বেতন';
-
-  @override
-  String get adminHrErpNote => 'এগুলো মাসের ERP এর নিজস্ব হিসাব।';
-
-  @override
-  String get adminHrAttendance => 'হাজিরা (ERP)';
-
-  @override
-  String get adminHrPayable => 'বেতনের দিন';
-
-  @override
-  String get adminHrDeducted => 'কাটা দিন';
-
-  @override
-  String get adminHrLocal => 'ERP উত্তর দেয়নি; এগুলো অ্যাপের নিজস্ব হিসাব।';
-
-  @override
-  String get adminHrPayslip => 'বেতন স্লিপ';
-
-  @override
-  String get adminHrNoPayslip => 'এই মাসের বেতন স্লিপ এখনো হয়নি।';
-
-  @override
-  String get adminHrGross => 'মোট বেতন';
-
-  @override
-  String get adminHrDeductions => 'কর্তন';
-
-  @override
-  String get adminHrNet => 'নিট বেতন';
-
-  @override
-  String get adminHrPaid => 'পরিশোধিত';
-
-  @override
-  String get adminHrUnpaid => 'বাকি';
-
-  @override
-  String get adminHrFinal => 'চূড়ান্ত';
-
-  @override
-  String get adminHrDraft => 'খসড়া — বদলাতে পারে';
-
-  @override
-  String get adminHrAdvance => 'অগ্রিম বাকি';
-
-  @override
-  String get adminHrTarget => 'ERP টার্গেট';
-
-  @override
-  String get adminHrCollectionTarget => 'কালেকশন টার্গেট';
-
-  @override
-  String get adminHrCollected => 'কালেকশন';
-
-  @override
-  String get adminHrSalesTarget => 'বিক্রয় টার্গেট';
-
-  @override
-  String get adminHrSales => 'বিক্রয়';
-
-  @override
   String get adminPrevMonth => 'আগের মাস';
 
   @override
   String get adminNextMonth => 'পরের মাস';
-
-  @override
-  String get adminHrQualityTitle => 'এইচআর ডেটা সমস্যা';
-
-  @override
-  String get adminHrQualityHint => 'ERP কর্মী নেই এমন স্টাফ, ফেরত হাজিরা';
-
-  @override
-  String get adminHrSyncOff => 'ERP এইচআর সংযোগ বন্ধ; ERP তে কিছু যায় না।';
-
-  @override
-  String get adminHrUnlinked => 'ERP কর্মী নেই';
-
-  @override
-  String adminHrWaiting(String count) {
-    return '$countটি অপেক্ষায়';
-  }
-
-  @override
-  String get adminHrProblems => 'ERP ফেরত দিয়েছে';
 
   @override
   String get adminNoticesTitle => 'নোটিশ';
@@ -6536,40 +5910,6 @@ class AppLocalizationsBn extends AppLocalizations {
       'এখানে শুধু দেখা যায়। সেটিংস admin-web এ বদলান।';
 
   @override
-  String get adminSystemTitle => 'ERP ও সিঙ্ক';
-
-  @override
-  String get adminSystemHint => 'ERP সংযোগ, ERP থেকে সিঙ্ক, ফোনের সিঙ্ক';
-
-  @override
-  String get adminErpOk => 'ERP সংযোগ ঠিক আছে';
-
-  @override
-  String get adminErpTrouble => 'ERP সংযোগে সমস্যা';
-
-  @override
-  String get adminErpMode => 'মোড';
-
-  @override
-  String get adminErpWaiting => 'জমার অপেক্ষায়';
-
-  @override
-  String get adminErpFailedLabel => 'জমা ব্যর্থ';
-
-  @override
-  String get adminErpFailures => 'পরপর ব্যর্থ';
-
-  @override
-  String get adminErpSyncNow => 'এখনই ERP থেকে সিঙ্ক';
-
-  @override
-  String get adminErpSyncNote =>
-      'ERP তে বদলানো গ্রাহক পেছনে আনা হবে। টাকার হিসাব বদলায় না।';
-
-  @override
-  String get adminErpSyncQueued => 'ERP সিঙ্ক শুরু হয়েছে।';
-
-  @override
   String get adminPhonesSync => 'ফোন';
 
   @override
@@ -6628,19 +5968,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get adminServerTitle => 'সার্ভারে সমস্যা';
-
-  @override
-  String get adminServerProblem =>
-      'সার্ভার বা ERP উত্তর দেয়নি। আপনার ইন্টারনেট ঠিক আছে — একটু পরে আবার চেষ্টা করুন।';
-
-  @override
-  String adminServerShowingLast(String time) {
-    return 'সার্ভার বা ERP তে সমস্যা — $time এ লোড করা তথ্য দেখানো হচ্ছে। আবার চেষ্টা করতে নিচে টানুন।';
-  }
-
-  @override
-  String get adminServerAction =>
-      'সার্ভার বা ERP উত্তর দেয়নি। কিছুই সেভ হয়নি — একটু পরে আবার চেষ্টা করুন।';
 
   @override
   String adminAsOfUpdating(String time) {
@@ -7109,9 +6436,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get promiseByMe => 'আমি';
 
   @override
-  String get detailInvoices => 'ইনভয়েস';
-
-  @override
   String detailInvoiceNo(String no) {
     return 'ঋণ $no';
   }
@@ -7148,9 +6472,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get promisePendingInErp => 'জমার অপেক্ষায়';
 
   @override
-  String get adminTargetsMonthly => 'মাসিক (ERP)';
-
-  @override
   String get adminTargetsDaily => 'দৈনিক (মাঠ)';
 
   @override
@@ -7181,34 +6502,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String adminTargetsCounts(String linked, String all, String behind) {
-    return '$all জনের মধ্যে $linked জন ERP তে যুক্ত · কালেকশনে পিছিয়ে $behind জন';
-  }
-
-  @override
-  String get adminTargetsErpNote =>
-      'ERP যা পাঠিয়েছে সেই হিসাব। মাঠের কালেকশন দৈনিক ট্যাবে, এর সাথে যোগ করা হয় না।';
-
-  @override
-  String adminTargetsStale(String time) {
-    return 'ERP পাওয়া যায়নি। $time এর তথ্য দেখানো হচ্ছে।';
-  }
-
-  @override
-  String get adminTargetsHrOff =>
-      'ERP HR সিঙ্ক বন্ধ, তাই মাসিক ERP টার্গেট এখানে দেখানো যাচ্ছে না। দৈনিক মাঠের টার্গেট চলছে।';
-
-  @override
-  String get adminTargetNotLinked =>
-      'ERP কর্মীর সাথে যুক্ত নন: ERP টার্গেট নেই।';
-
-  @override
   String get adminTargetEdit => 'টার্গেট দিন';
-
-  @override
-  String adminTargetFor(String month) {
-    return '$month মাসের ERP টার্গেট';
-  }
 
   @override
   String get adminTargetNotes => 'নোট (ইচ্ছা হলে)';
@@ -7226,34 +6520,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get adminTargetRemove => 'টার্গেট মুছুন';
 
   @override
-  String get adminTargetErpNote => 'সাথে সাথে ERP তে সেভ হবে।';
-
-  @override
-  String get adminTargetSaved => 'টার্গেট ERP তে সেভ হয়েছে।';
-
-  @override
   String get adminTargetRemoved => 'টার্গেট মুছে ফেলা হয়েছে।';
 
   @override
-  String adminTargetErpRejected(String message) {
-    return 'ERP নেয়নি: $message';
-  }
-
-  @override
   String get adminFieldMonthToDate => 'মাঠ, মাসের এ পর্যন্ত';
-
-  @override
-  String adminErpAsOf(String time) {
-    return 'ERP, $time পর্যন্ত';
-  }
-
-  @override
-  String adminErpSource(String name) {
-    return 'ERP: $name';
-  }
-
-  @override
-  String get adminErpCorrectionTitle => 'ERP তে সংশোধন';
 
   @override
   String attOverrideStatusErp(String status) {
@@ -7304,36 +6574,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String adminStatsCollected(String count) {
     return 'আদায় ($countটি)';
   }
-
-  @override
-  String get adminStatsInErp => 'ERP তে উঠেছে';
-
-  @override
-  String get adminStatsErpTitle => 'ERP এর নিজের হিসাব';
-
-  @override
-  String get adminStatsErpCollected => 'আদায়';
-
-  @override
-  String get adminStatsErpField => 'ফিল্ড অ্যাপ থেকে';
-
-  @override
-  String get adminStatsErpOffice => 'অফিসে';
-
-  @override
-  String adminStatsErpSales(String count) {
-    return 'বিক্রি ($countটি)';
-  }
-
-  @override
-  String get adminStatsErpNote => 'মাঠের টাকার সাথে যোগ হয় না';
-
-  @override
-  String get adminStatsNotLinked => 'ERP কর্মীর সাথে যুক্ত নন: ERP হিসাব নেই।';
-
-  @override
-  String get adminStatsErpNone =>
-      'ERP উত্তর দেয়নি; তার হিসাব দেখানো যাচ্ছে না।';
 
   @override
   String get adminStatsPromises => 'প্রতিশ্রুতি';
@@ -7617,11 +6857,6 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String adminAddressNow(String text) {
     return 'এখন: $text';
-  }
-
-  @override
-  String adminAddressErp(String text) {
-    return 'ERP: $text';
   }
 
   @override

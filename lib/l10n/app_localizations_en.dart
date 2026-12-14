@@ -1136,9 +1136,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cashReference => 'Reference / slip no.';
 
   @override
-  String get cashDepositSaved => 'Deposited · it goes to the ERP';
-
-  @override
   String get cashDeposits => 'Deposits';
 
   @override
@@ -2325,6 +2322,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get officeNothingYet => 'Nothing here for your permissions.';
 
   @override
+  String get officeConflictsEmpty => 'No collection is waiting for a decision';
+
+  @override
+  String get officeConflictsNote =>
+      'Only to look at. The office decides each one in admin-web: apply to another loan, apply anyway, refund or void, always with a note.';
+
+  @override
+  String get officeConflictLoanClosed => 'Loan was already closed';
+
+  @override
+  String get officeConflictLoanNotFound => 'Loan not found';
+
+  @override
+  String get officeConflictCustomerClosed => 'Customer was already closed';
+
+  @override
+  String get officeConflictOutOfScope =>
+      'Outside the staff member\'s branches when taken';
+
+  @override
+  String get officeConflictOther => 'Held for the office';
+
+  @override
   String get pageNotFoundTitle => 'Page not found';
 
   @override
@@ -2360,9 +2380,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String perfTargetToDate(String toDate, String month) {
     return 'Target to date $toDate · whole month $month';
   }
-
-  @override
-  String get perfPosted => 'Posted in ERP';
 
   @override
   String get perfPendingErp => 'Pending at the office';
@@ -2466,10 +2483,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get leaderNotRankedMe =>
       'You have too few days present in this period to be ranked';
-
-  @override
-  String get leaderFootnote =>
-      'Collected counts money taken in the field (posted and pending in ERP). Co-work visits add to everyone\'s credit.';
 
   @override
   String get noticesTitle => 'Notices';
@@ -2935,11 +2948,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cashInHandTitle => 'Cash on hand, by collection';
 
   @override
-  String cashInHandInvoice(String no) {
-    return 'Invoice $no';
-  }
-
-  @override
   String cashInHandPartOf(String amount) {
     return 'left of $amount';
   }
@@ -2960,10 +2968,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String cashInHandMore(String n) {
     return '$n older collections are not listed; the total above includes them.';
   }
-
-  @override
-  String get cashInHandHow =>
-      'A deposit hands in all the cash and every mobile or bank collection you hold at once, and they then go to the ERP. Until you deposit, each line can be changed or deleted; after it, nothing can. Tap a line to open the customer.';
 
   @override
   String get cashActionEdit => 'Change';
@@ -3010,18 +3014,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cashActionCovered =>
       'This collection is already deposited, so it cannot be changed or deleted.';
-
-  @override
-  String get cashActionNotEditable =>
-      'This collection is already with the ERP and cannot be changed here. Ask the office.';
-
-  @override
-  String get cashActionPosted =>
-      'This collection is already posted to the ERP. Ask the office.';
-
-  @override
-  String get cashActionBusy =>
-      'It is being sent to the ERP right now. Try again in a minute.';
 
   @override
   String get cashActionNotAllowed => 'You cannot change this collection.';
@@ -3078,19 +3070,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boardRoleOffice => 'Office';
 
   @override
-  String get boardNoPosted => 'Nothing verified yet';
-
-  @override
   String get boardEmpty =>
       'Nobody has a verified collection in this period yet.';
-
-  @override
-  String get boardFootnoteAll =>
-      'Only collections the ERP has accepted are counted; money still waiting for the ERP is not. Every branch is on this board.';
-
-  @override
-  String get boardFootnoteBranch =>
-      'Only collections the ERP has accepted are counted; money still waiting for the ERP is not. This board shows your branch.';
 
   @override
   String get boardCrown => 'First place';
@@ -3235,11 +3216,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String monthLastVisit(String date) {
     return 'Last visit $date';
-  }
-
-  @override
-  String monthPaid(String amount) {
-    return 'In the ERP: $amount';
   }
 
   @override
@@ -3618,10 +3594,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get cashDepositAllHint =>
-      'No part deposits: all the cash you hold and every mobile or bank collection go together, and then go to the ERP.';
-
-  @override
   String get cashDepositNothing => 'Nothing in hand to deposit.';
 
   @override
@@ -3629,16 +3601,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cashDepositConfirmTitle => 'Confirm the deposit';
-
-  @override
-  String cashDepositConfirmOnline(String cash, String nonCash, String count) {
-    return 'Depositing $cash cash and $nonCash mobile/bank ($count collections) sends them to the ERP as payments right away when online. After the deposit they cannot be changed or deleted.';
-  }
-
-  @override
-  String cashDepositConfirmOffline(String cash, String nonCash, String count) {
-    return 'There is no internet now. Depositing $cash cash and $nonCash mobile/bank ($count collections) sends them to the ERP as payments as soon as the phone is online. After the deposit they cannot be changed or deleted.';
-  }
 
   @override
   String get cashDepositChanged =>
@@ -5187,463 +5149,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pushChannelGeneral => 'Messages and notices';
 
   @override
-  String get hrAttendanceTitle => 'My attendance (ERP)';
-
-  @override
-  String get hrOffDayTitle => 'My weekly off';
-
-  @override
-  String get hrPayslipTitle => 'My salary';
-
-  @override
-  String get hrAdvanceTitle => 'My advance';
-
-  @override
-  String get hrTargetTitle => 'My target';
-
-  @override
-  String get hrSettingsTitle => 'The office\'s records (ERP)';
-
-  @override
-  String get hrMeSubtitle => 'Attendance, salary, advance, target';
-
-  @override
-  String get hrSourceErp => 'as the office counts it';
-
-  @override
-  String get hrSourceLocal => 'as the app counts it';
-
-  @override
-  String hrStale(String at) {
-    return 'Last ERP data · $at';
-  }
-
-  @override
-  String hrSavedAt(String at) {
-    return 'Saved on the phone · $at';
-  }
-
-  @override
-  String get hrLocked => 'payroll finalized';
-
-  @override
-  String get hrReasonSyncOff => 'ERP link off';
-
-  @override
-  String get hrReasonNotLinked => 'no ERP employee';
-
-  @override
-  String get hrReasonErpHrOff => 'HR off in the ERP';
-
-  @override
-  String get hrReasonErpDown => 'the ERP did not answer';
-
-  @override
-  String get hrReasonUnknown => 'reason not known';
-
-  @override
-  String get hrOffline => 'Offline — look again when there is network';
-
-  @override
-  String get hrOfflineShowingSaved =>
-      'Offline: you are seeing what was saved on the phone.';
-
-  @override
-  String get hrFeatureOff =>
-      'The office has not turned the ERP records on yet.';
-
-  @override
-  String get hrNotLinked =>
-      'Your account is not linked to an ERP employee — tell the office';
-
-  @override
-  String get hrNotLinkedBody =>
-      'Once the office links it, your attendance, salary and target will show here.';
-
-  @override
   String get hrErpDown => 'The ERP is not answering right now.';
-
-  @override
-  String get hrMonthSummaryTitle => 'The month';
-
-  @override
-  String get hrNoSummary => 'The month\'s figures have not come yet.';
-
-  @override
-  String get hrNoDays => 'No days in this month';
-
-  @override
-  String hrDays(String days) {
-    return '$days days';
-  }
-
-  @override
-  String get hrPayableDays => 'Days payable';
-
-  @override
-  String get hrDeductionDays => 'Days deducted';
-
-  @override
-  String get hrPresentDays => 'Present';
-
-  @override
-  String get hrAbsentDays => 'Absent';
-
-  @override
-  String get hrHalfDays => 'Half days';
-
-  @override
-  String get hrLates => 'Late';
-
-  @override
-  String hrLateCounts(String small, String big) {
-    return 'small $small · big $big';
-  }
-
-  @override
-  String get hrOffDayDuties => 'Off-day duty';
-
-  @override
-  String hrOffDayDutyWithPay(String days, String money) {
-    return '$days days · $money';
-  }
-
-  @override
-  String get hrOvertime => 'Overtime';
-
-  @override
-  String hrOvertimeOf(String dur) {
-    return 'overtime $dur';
-  }
-
-  @override
-  String get hrOffDaysLabel => 'Off days';
-
-  @override
-  String hrOffsAndHolidays(String offs, String holidays) {
-    return 'weekly off $offs · holidays $holidays';
-  }
-
-  @override
-  String get hrPendingDays => 'Pending';
-
-  @override
-  String get hrHalfDay => 'Half duty';
-
-  @override
-  String get hrOffDayDutyBadge => 'off-day duty';
-
-  @override
-  String hrDayLate(String dur) {
-    return '$dur late';
-  }
-
-  @override
-  String get hrCorrected => 'The office corrected it';
-
-  @override
-  String hrCorrectedBy(String reason) {
-    return 'The office corrected it: $reason';
-  }
-
-  @override
-  String get hrStatusPresent => 'Present';
-
-  @override
-  String get hrStatusHalfDay => 'Half duty';
-
-  @override
-  String get hrStatusAbsent => 'Absent';
-
-  @override
-  String get hrStatusHoliday => 'Holiday';
-
-  @override
-  String get hrStatusWeeklyOff => 'Weekly off';
-
-  @override
-  String get hrStatusOffDayDuty => 'Off-day duty';
-
-  @override
-  String get hrStatusPending => 'Pending';
-
-  @override
-  String get hrStatusNotEmployed => 'Not employed';
-
-  @override
-  String get hrRulesTitle => 'The rules';
-
-  @override
-  String get hrRulePerDay => 'One day\'s pay = the month\'s gross ÷ 30';
-
-  @override
-  String get hrRuleAbsent => 'One absent day = one day\'s pay cut';
-
-  @override
-  String get hrRuleBigLate => 'A big late = half duty (half a day\'s pay cut)';
-
-  @override
-  String get hrRuleSmallLate => '3 small lates = one day\'s pay cut';
-
-  @override
-  String get hrRuleOffDayDuty =>
-      'Attendance before 4 pm on a weekly off is off-day duty: 300 taka (or your own rate)';
-
-  @override
-  String hrRuleOffDayDutyPaid(String money) {
-    return 'Attendance before 4 pm on a weekly off is off-day duty; $money this month';
-  }
-
-  @override
-  String get hrRuleOvertime => 'On an off day, overtime counts after 9 pm';
-
-  @override
-  String get hrOffDayDutyHint =>
-      'Give attendance before 4 pm and off-day duty pays 300 taka';
-
-  @override
-  String get hrOffDayChooseWork => 'I will work';
-
-  @override
-  String get hrOffDayChooseOff => 'I will stay off';
-
-  @override
-  String get hrOffDayWillWork => 'Working';
-
-  @override
-  String get hrOffDayWillRest => 'Off';
-
-  @override
-  String get hrOffDayWindowOpen => 'You can choose until 12 noon';
-
-  @override
-  String hrOffDayTimeLeft(String dur) {
-    return '$dur left';
-  }
-
-  @override
-  String hrOffDayOpensOn(String date) {
-    return 'You can choose from $date';
-  }
-
-  @override
-  String get hrOffDayWindowClosed =>
-      'The time is over — it cannot be changed now';
-
-  @override
-  String get hrOffDaySavedWork => 'Saved: you will work';
-
-  @override
-  String get hrOffDaySavedOff => 'Saved: you will stay off';
-
-  @override
-  String get hrOffDayNeedsNet =>
-      'This needs the internet. Try again when there is network.';
-
-  @override
-  String get hrOffDayWindowRefused => 'The time is over; it cannot be changed.';
-
-  @override
-  String get hrOffDayErpRefused =>
-      'The office\'s records refused it. Tell the branch office.';
-
-  @override
-  String get hrOffDayOfflineBanner =>
-      'Offline: the saved list. Choosing needs network.';
-
-  @override
-  String get hrNoOffDays => 'No weekly off is coming';
-
-  @override
-  String get hrNoOffDaysBody => 'No off day is left in this month.';
-
-  @override
-  String hrHolidayOn(String weekday) {
-    return '$weekday · holiday';
-  }
-
-  @override
-  String hrOffDayCardTitle(String date) {
-    return 'Weekly off on $date — will you work?';
-  }
-
-  @override
-  String get hrPayNet => 'Net pay';
-
-  @override
-  String get hrPayDraft => 'draft';
-
-  @override
-  String get hrPayFinalized => 'final';
-
-  @override
-  String get hrPayDraftHint =>
-      'The office has not finalized it yet; it can still change.';
-
-  @override
-  String get hrPayPaid => 'Paid';
-
-  @override
-  String get hrPayUnpaid => 'Unpaid';
-
-  @override
-  String get hrPayComponents => 'What the salary is made of';
-
-  @override
-  String get hrPayGross => 'Gross';
-
-  @override
-  String hrPayPerDay(String money) {
-    return 'One day is $money (gross ÷ 30)';
-  }
-
-  @override
-  String get hrPayBasic => 'Basic salary';
-
-  @override
-  String get hrPayHouseRent => 'House rent';
-
-  @override
-  String get hrPayMedical => 'Medical';
-
-  @override
-  String get hrPayTransport => 'Transport';
-
-  @override
-  String get hrPayMobile => 'Mobile allowance';
-
-  @override
-  String get hrPayOther => 'Other allowance';
-
-  @override
-  String get hrPayDeductions => 'What was taken off';
-
-  @override
-  String get hrPayNoDeductions => 'Nothing was taken off this month';
-
-  @override
-  String get hrPayDeductAbsent => 'Absent';
-
-  @override
-  String get hrPayDeductHalfDay => 'Half days';
-
-  @override
-  String get hrPayDeductLate => 'Late';
-
-  @override
-  String get hrPayDeductNotEmployed => 'Not employed';
-
-  @override
-  String hrPayExplain(String money, String days) {
-    return '$money × $days days';
-  }
-
-  @override
-  String get hrPayDeductionTotal => 'Taken off in all';
-
-  @override
-  String hrPayCapped(String money) {
-    return 'Capped: the full amount was $money';
-  }
-
-  @override
-  String get hrPayAdditions => 'What was added';
-
-  @override
-  String get hrPayNoAdditions => 'Nothing was added this month';
-
-  @override
-  String get hrPayOffDayPay => 'Off-day duty pay';
-
-  @override
-  String hrPayOffDayPayExplain(String days) {
-    return 'worked $days off days';
-  }
-
-  @override
-  String get hrPayPerformanceBonus => 'Performance bonus';
-
-  @override
-  String get hrPayOvertimeBonus => 'Overtime bonus';
-
-  @override
-  String get hrPayAdditionTotal => 'Added in all';
-
-  @override
-  String get hrPayNone => 'This month\'s salary is not made yet';
-
-  @override
-  String get hrPayNoneBody => 'It will show here once the office has made it.';
-
-  @override
-  String get hrAdvanceOutstanding => 'Still owed';
-
-  @override
-  String get hrAdvanceTaken => 'Taken in all';
-
-  @override
-  String get hrAdvanceRecovered => 'Recovered';
-
-  @override
-  String get hrAdvanceNextDeduction => 'The next salary will take';
-
-  @override
-  String get hrAdvanceDeductedThisMonth => 'Taken off this month';
-
-  @override
-  String get hrAdvanceLeftAfter => 'Owed after this';
-
-  @override
-  String get hrAdvanceItems => 'The advances';
-
-  @override
-  String hrAdvanceMonthly(String money) {
-    return '$money a month';
-  }
-
-  @override
-  String get hrAdvanceNone => 'You have no advance';
-
-  @override
-  String get hrTargetCollection => 'Collection target';
-
-  @override
-  String get hrTargetSales => 'Sales target';
-
-  @override
-  String get hrTargetOf => 'Target';
-
-  @override
-  String get hrTargetLeft => 'Left';
-
-  @override
-  String get hrTargetMet => 'The target is met';
-
-  @override
-  String hrTargetPerDay(String money, String days) {
-    return '$money a day needed ($days working days left)';
-  }
-
-  @override
-  String get hrTargetMonthOver => 'The month is over';
-
-  @override
-  String get hrTargetNone => 'No target this month';
-
-  @override
-  String get hrTargetNoneBody => 'It will show here once the office sets one.';
-
-  @override
-  String get hrTargetBranches => 'By branch';
-
-  @override
-  String hrTargetBranchLine(String collection, String sales, String count) {
-    return 'collected $collection · sales $sales ($count)';
-  }
-
-  @override
-  String get hrTargetErpNote =>
-      'This is the ERP\'s monthly target. The app\'s daily target is separate.';
 
   @override
   String get attOverrideBadge => 'Changed by admin';
@@ -5816,21 +5322,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get adminErpPosted => 'In the ERP';
-
-  @override
-  String get adminPendingInErp => 'Pending in ERP';
-
-  @override
-  String adminPendingInErpAmount(String amount) {
-    return 'Pending in ERP $amount';
-  }
-
-  @override
-  String get adminPendingInErpNote =>
-      'Field collections the ERP has not posted yet. Not an official balance.';
-
-  @override
   String get adminThisMonth => 'This month';
 
   @override
@@ -5864,19 +5355,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminOverLimit => 'Over cash limit';
-
-  @override
-  String adminErpLine(String time) {
-    return 'ERP last synced $time';
-  }
-
-  @override
-  String get adminErpNever => 'ERP has not synced yet';
-
-  @override
-  String adminErpFailed(String count) {
-    return '$count failed to post';
-  }
 
   @override
   String get adminPresent => 'Present';
@@ -6076,25 +5554,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminOverrideHistory => 'Changes';
 
   @override
-  String adminErpSyncState(String state) {
-    return 'ERP: $state';
-  }
-
-  @override
-  String get adminErpSynced => 'accepted';
-
-  @override
-  String get adminErpRefused => 'refused';
-
-  @override
   String get adminRuleFutureDate => 'A day after today cannot be changed.';
 
   @override
   String get adminRuleOwnDay => 'You cannot change your own attendance.';
-
-  @override
-  String get adminRuleLocked =>
-      'The ERP has finalised payroll for this day; it cannot be changed.';
 
   @override
   String get adminInboxTitle => 'Needs attention';
@@ -6115,10 +5578,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminCollectionsTitle => 'Collections';
 
   @override
-  String get adminCollectionsHint =>
-      'Today\'s receipts, pending in ERP, conflicts';
-
-  @override
   String get adminCashHint => 'Cash with each staff member and deposits';
 
   @override
@@ -6135,9 +5594,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminLookupHelp => 'Type at least 2 letters and search.';
-
-  @override
-  String get adminOnlyReturned => 'returned invoice only';
 
   @override
   String get adminApprovalsTitle => 'Approvals';
@@ -6173,9 +5629,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminStatusConflict => 'Conflict';
-
-  @override
-  String get adminStatusPostFailed => 'ERP posting failed';
 
   @override
   String get adminStatusVoided => 'Voided';
@@ -6219,9 +5672,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String adminReceiptLine(String receipt, String collector) {
     return 'Receipt $receipt · $collector';
   }
-
-  @override
-  String get adminResolveRetry => 'Send to the ERP again';
 
   @override
   String get adminResolveAdvance => 'Post as advance';
@@ -6425,97 +5875,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminSectionOffice => 'Office';
 
   @override
-  String get adminHrTitle => 'HR and salary';
-
-  @override
-  String get adminHrErpNote =>
-      'These are the ERP\'s own figures for the month.';
-
-  @override
-  String get adminHrAttendance => 'Attendance (ERP)';
-
-  @override
-  String get adminHrPayable => 'Days paid';
-
-  @override
-  String get adminHrDeducted => 'Days deducted';
-
-  @override
-  String get adminHrLocal =>
-      'The ERP has not answered; these are the app\'s own counts.';
-
-  @override
-  String get adminHrPayslip => 'Payslip';
-
-  @override
-  String get adminHrNoPayslip => 'No payslip for this month yet.';
-
-  @override
-  String get adminHrGross => 'Gross';
-
-  @override
-  String get adminHrDeductions => 'Deductions';
-
-  @override
-  String get adminHrNet => 'Net';
-
-  @override
-  String get adminHrPaid => 'Paid';
-
-  @override
-  String get adminHrUnpaid => 'Unpaid';
-
-  @override
-  String get adminHrFinal => 'Final';
-
-  @override
-  String get adminHrDraft => 'Draft — may change';
-
-  @override
-  String get adminHrAdvance => 'Advance still owed';
-
-  @override
-  String get adminHrTarget => 'ERP target';
-
-  @override
-  String get adminHrCollectionTarget => 'Collection target';
-
-  @override
-  String get adminHrCollected => 'Collected';
-
-  @override
-  String get adminHrSalesTarget => 'Sales target';
-
-  @override
-  String get adminHrSales => 'Sales';
-
-  @override
   String get adminPrevMonth => 'Previous month';
 
   @override
   String get adminNextMonth => 'Next month';
-
-  @override
-  String get adminHrQualityTitle => 'HR data problems';
-
-  @override
-  String get adminHrQualityHint =>
-      'Staff without an ERP employee, refused attendance';
-
-  @override
-  String get adminHrSyncOff =>
-      'The ERP HR link is off; nothing is sent to the ERP.';
-
-  @override
-  String get adminHrUnlinked => 'No ERP employee';
-
-  @override
-  String adminHrWaiting(String count) {
-    return '$count waiting';
-  }
-
-  @override
-  String get adminHrProblems => 'Refused by the ERP';
 
   @override
   String get adminNoticesTitle => 'Notices';
@@ -6589,40 +5952,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Read only here. Change settings in admin-web, where each has its own form.';
 
   @override
-  String get adminSystemTitle => 'ERP and sync';
-
-  @override
-  String get adminSystemHint => 'ERP link, sync from ERP, phones\' sync';
-
-  @override
-  String get adminErpOk => 'ERP link is working';
-
-  @override
-  String get adminErpTrouble => 'ERP link has problems';
-
-  @override
-  String get adminErpMode => 'Mode';
-
-  @override
-  String get adminErpWaiting => 'Waiting to post';
-
-  @override
-  String get adminErpFailedLabel => 'Failed to post';
-
-  @override
-  String get adminErpFailures => 'Failures in a row';
-
-  @override
-  String get adminErpSyncNow => 'Sync from ERP now';
-
-  @override
-  String get adminErpSyncNote =>
-      'Customers changed in the ERP are pulled in the background. Money is never changed.';
-
-  @override
-  String get adminErpSyncQueued => 'ERP sync started.';
-
-  @override
   String get adminPhonesSync => 'Phones';
 
   @override
@@ -6681,19 +6010,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminServerTitle => 'Server problem';
-
-  @override
-  String get adminServerProblem =>
-      'The server or the ERP did not answer. Your internet is fine — try again in a moment.';
-
-  @override
-  String adminServerShowingLast(String time) {
-    return 'Server or ERP problem — showing what was loaded at $time. Pull down to try again.';
-  }
-
-  @override
-  String get adminServerAction =>
-      'The server or the ERP did not answer. Nothing was saved — try again in a moment.';
 
   @override
   String adminAsOfUpdating(String time) {
@@ -7161,9 +6477,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get promiseByMe => 'Me';
 
   @override
-  String get detailInvoices => 'Invoice';
-
-  @override
   String detailInvoiceNo(String no) {
     return 'Loan $no';
   }
@@ -7200,9 +6513,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get promisePendingInErp => 'waiting to be posted';
 
   @override
-  String get adminTargetsMonthly => 'Monthly (ERP)';
-
-  @override
   String get adminTargetsDaily => 'Daily (field)';
 
   @override
@@ -7233,34 +6543,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String adminTargetsCounts(String linked, String all, String behind) {
-    return '$linked of $all linked to the ERP · $behind behind on collection';
-  }
-
-  @override
-  String get adminTargetsErpNote =>
-      'ERP figures, as the ERP sent them. Field collections are shown on the Daily tab, never added to these.';
-
-  @override
-  String adminTargetsStale(String time) {
-    return 'The ERP could not be reached. Showing its answer from $time.';
-  }
-
-  @override
-  String get adminTargetsHrOff =>
-      'ERP HR sync is off, so monthly ERP targets cannot be shown here. Daily field targets still work.';
-
-  @override
-  String get adminTargetNotLinked =>
-      'Not linked to an ERP employee: no ERP target.';
-
-  @override
   String get adminTargetEdit => 'Set target';
-
-  @override
-  String adminTargetFor(String month) {
-    return 'Monthly ERP target for $month';
-  }
 
   @override
   String get adminTargetNotes => 'Note (optional)';
@@ -7278,34 +6561,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminTargetRemove => 'Remove target';
 
   @override
-  String get adminTargetErpNote => 'Saved in the ERP at once.';
-
-  @override
-  String get adminTargetSaved => 'Target saved in the ERP.';
-
-  @override
   String get adminTargetRemoved => 'Target removed.';
 
   @override
-  String adminTargetErpRejected(String message) {
-    return 'The ERP refused it: $message';
-  }
-
-  @override
   String get adminFieldMonthToDate => 'Field, month to date';
-
-  @override
-  String adminErpAsOf(String time) {
-    return 'ERP as of $time';
-  }
-
-  @override
-  String adminErpSource(String name) {
-    return 'ERP: $name';
-  }
-
-  @override
-  String get adminErpCorrectionTitle => 'Corrected in the ERP';
 
   @override
   String attOverrideStatusErp(String status) {
@@ -7357,37 +6616,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String adminStatsCollected(String count) {
     return 'Collected ($count)';
   }
-
-  @override
-  String get adminStatsInErp => 'In the ERP';
-
-  @override
-  String get adminStatsErpTitle => 'The ERP\'s own figure';
-
-  @override
-  String get adminStatsErpCollected => 'Collected';
-
-  @override
-  String get adminStatsErpField => 'From the field app';
-
-  @override
-  String get adminStatsErpOffice => 'At the office';
-
-  @override
-  String adminStatsErpSales(String count) {
-    return 'Sales ($count)';
-  }
-
-  @override
-  String get adminStatsErpNote => 'Not added to field money';
-
-  @override
-  String get adminStatsNotLinked =>
-      'Not linked to an ERP employee: no ERP figure.';
-
-  @override
-  String get adminStatsErpNone =>
-      'The ERP did not answer; its figure is not shown.';
 
   @override
   String get adminStatsPromises => 'Promises';
@@ -7672,11 +6900,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String adminAddressNow(String text) {
     return 'Now: $text';
-  }
-
-  @override
-  String adminAddressErp(String text) {
-    return 'ERP: $text';
   }
 
   @override

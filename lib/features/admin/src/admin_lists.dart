@@ -15,6 +15,7 @@ import '../../../core/ui/paper.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../customers/customers.dart' show customerProvider;
 import 'admin_data.dart';
+import 'admin_screen.dart' show OfficeList;
 import 'admin_widgets.dart';
 
 typedef _Loader = Future<AdminResult<List<Json>>> Function(AdminService s);
@@ -22,13 +23,18 @@ typedef _RowBuilder = Widget Function(BuildContext context, WidgetRef ref, Json 
 
 /// An online list: loads on open and on pull, tells offline / not allowed / failed, and never stores the rows.
 class _AdminListScreen extends ConsumerStatefulWidget {
-  const _AdminListScreen({required this.title, required this.key_, required this.load, required this.row, required this.emptyIcon, required this.emptyText});
+  const _AdminListScreen({required this.title, required this.list, required this.load, required this.row, required this.emptyIcon, required this.emptyText, this.note});
   final String title;
-  final String key_;
+
+  /// Which office list this is: its key and module flag are checked before anything is asked of the server.
+  final OfficeList list;
   final _Loader load;
   final _RowBuilder row;
   final IconData emptyIcon;
   final String emptyText;
+
+  /// A margin note under the page head while there are rows (e.g. where the rows are decided).
+  final String? note;
   @override
   ConsumerState<_AdminListScreen> createState() => _AdminListScreenState();
 }
@@ -46,7 +52,7 @@ class _AdminListScreenState extends ConsumerState<_AdminListScreen> {
   Future<void> _reload() async {
     if (!mounted) return;
     setState(() => _loading = true);
-    final r = ref.read(accessProvider).can(widget.key_) ? await widget.load(ref.read(adminServiceProvider)) : const AdminResult<List<Json>>.err(AdminError.forbidden);
+    final r = widget.list.allows(ref.read(accessProvider)) ? await widget.load(ref.read(adminServiceProvider)) : const AdminResult<List<Json>>.err(AdminError.forbidden);
     if (!mounted) return;
     setState(() {
       _r = r;
@@ -75,9 +81,9 @@ class _AdminListScreenState extends ConsumerState<_AdminListScreen> {
                         physics: const AlwaysScrollableScrollPhysics(),
                         padding: const EdgeInsets.only(bottom: Space.s48),
                         itemCount: rows.length + 1,
-                        // Ledger rows on the paper, ruled off; the first "row" is the page head.
+                        // Ledger rows on the paper, ruled off; the first "row" is the page head (with its note).
                         separatorBuilder: (_, i) => i == 0 ? Padding(padding: const EdgeInsets.symmetric(horizontal: Space.screen), child: Container(height: 1.5, color: Theme.of(context).colorScheme.onSurface)) : const Divider(height: 1, indent: Space.screen, endIndent: Space.screen),
-                        itemBuilder: (c, i) => i == 0 ? head : widget.row(c, ref, rows[i - 1], _reload),
+                        itemBuilder: (c, i) => i == 0 ? (widget.note == null ? head : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [head, _HeadNote(widget.note!)])) : widget.row(c, ref, rows[i - 1], _reload),
                       ),
       ),
     );
@@ -139,7 +145,7 @@ class AdminInboxScreen extends StatelessWidget {
     final l = AppLocalizations.of(context);
     return _AdminListScreen(
       title: l.officeInbox,
-      key_: Perm.inboxView,
+      list: OfficeList.inbox,
       load: (s) => s.inbox(),
       emptyIcon: AloIcons.inbox_rounded,
       emptyText: l.officeInboxEmpty,
@@ -198,7 +204,7 @@ class AdminOnDutyScreen extends StatelessWidget {
     final l = AppLocalizations.of(context);
     return _AdminListScreen(
       title: l.officeOnDuty,
-      key_: Perm.locationView,
+      list: OfficeList.onDuty,
       load: (s) => s.onDuty(),
       emptyIcon: AloIcons.my_location_rounded,
       emptyText: l.officeOnDutyEmpty,
@@ -235,7 +241,7 @@ class AdminBrokenPromisesScreen extends StatelessWidget {
     final l = AppLocalizations.of(context);
     return _AdminListScreen(
       title: l.officeBrokenPromises,
-      key_: Perm.promiseView,
+      list: OfficeList.brokenPromises,
       load: (s) => s.brokenPromises(),
       emptyIcon: AloIcons.handshake_rounded,
       emptyText: l.officeBrokenEmpty,
@@ -276,7 +282,7 @@ class AdminPinsScreen extends StatelessWidget {
     final l = AppLocalizations.of(context);
     return _AdminListScreen(
       title: l.officePins,
-      key_: Perm.customerLocationApprove,
+      list: OfficeList.pins,
       load: (s) => s.pendingPins(),
       emptyIcon: AloIcons.pin_drop_rounded,
       emptyText: l.officePinsEmpty,
@@ -354,6 +360,71 @@ class _PinRowState extends ConsumerState<_PinRow> {
           Expanded(child: FilledButton(key: const Key('pin-approve'), style: FilledButton.styleFrom(minimumSize: const Size(0, Sizes.minTarget)), onPressed: _busy ? null : () => _decidePin(true), child: Text(l.officeApprove))),
         ]),
       ]),
+    );
+  }
+}
+
+/// A margin note under a list's page head (info tone): one or two lines on what the list is for.
+class _HeadNote extends StatelessWidget {
+  const _HeadNote(this.text);
+  final String text;
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s12),
+        child: MarginNote(tone: context.semanticColors.info, child: Text(text, style: Theme.of(context).textTheme.bodyMedium)),
+      );
+}
+
+/// Why the server holds a collection in conflict (`MfCollection.conflictCode`), in the user's language.
+String _conflictReason(AppLocalizations l, Object? code) => switch (code) {
+      'LOAN_CLOSED' => l.officeConflictLoanClosed,
+      'LOAN_NOT_FOUND' => l.officeConflictLoanNotFound,
+      'CUSTOMER_CLOSED' => l.officeConflictCustomerClosed,
+      'NOT_IN_SCOPE_AT_RECORD_TIME' => l.officeConflictOutOfScope,
+      _ => l.officeConflictOther,
+    };
+
+/// `/admin/conflicts` (FR-MF-307): collections field-api holds in conflict (`GET /mf/collections/conflicts`,
+/// `mf.collection.resolve`). Read only: the decision (apply, refund, void, with a note and proof) is made in
+/// admin-web; a tap opens the member. The amount is the server's, never an official balance change.
+class AdminConflictsScreen extends StatelessWidget {
+  const AdminConflictsScreen({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return _AdminListScreen(
+      title: l.officeConflicts,
+      list: OfficeList.conflicts,
+      load: (s) => s.conflicts(),
+      emptyIcon: AloIcons.sync_problem_rounded,
+      emptyText: l.officeConflictsEmpty,
+      note: l.officeConflictsNote,
+      row: (context, ref, r, _) {
+        final f = ref.watch(fmtProvider);
+        final cid = r['customerId'] as String?;
+        final t = Theme.of(context).textTheme;
+        final cs = Theme.of(context).colorScheme;
+        final member = _customerName(context, ref, cid);
+        final who = _name(context, r['collector']);
+        final at = DateTime.tryParse((r['recordedAt'] as String?) ?? '');
+        final date = r['businessDate'] != null ? _date(f, r['businessDate']) : (at == null ? '' : f.dateTime(at.toUtc()));
+        final receipt = (r['receiptNo'] as String?) ?? '';
+        // The member on the left (from the phone's list; the answer has only the id), why it is held and who took it
+        // on which day under it; the amount in its column on the right.
+        final meta = [_conflictReason(l, r['conflictCode']), [date, who].where((x) => x.isNotEmpty).join(' · ')].where((x) => x.isNotEmpty).join('\n');
+        return ListTile(
+          minTileHeight: Sizes.row2,
+          contentPadding: const EdgeInsetsDirectional.only(start: Space.screen, end: Space.s12),
+          onTap: cid == null ? null : () => context.push('/customers/$cid'),
+          leading: _Mark(AloIcons.sync_problem_rounded, context.semanticColors.warning),
+          title: Text(member.isNotEmpty ? member : receipt, maxLines: 1, overflow: TextOverflow.ellipsis),
+          subtitle: Text(meta, maxLines: 3, overflow: TextOverflow.ellipsis),
+          trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+            MoneyText(((r['amountPoisha'] as num?) ?? 0).toInt(), style: t.titleMedium),
+            Icon(AloIcons.chevron_right_rounded, size: 20, color: cid == null ? Colors.transparent : cs.onSurfaceVariant),
+          ]),
+        );
+      },
     );
   }
 }
