@@ -104,6 +104,7 @@ MF-1 starts when **all** of these are true:
 - [ ] Points taken before the break but not yet sent (flight mode) go out during the break once online.
 - [ ] Android 12+: grant "Approximate" in the permission dialog → the gate shows step 3 on duty only; turning on "Use precise location" in Settings and coming back opens the gate; off duty the app is never blocked.
 - [ ] Android 11 and older (no approximate option): step 3 never shows.
+- [ ] Off duty (FR-MF-177): open the customer list, Today and a member page — the location icon in the status bar never lights up and no distance shows; after work-in the distances come back.
 - [ ] Real GPS accuracy: indoors (> 100 m) the set-pin screen shows "দুর্বল ±N মি" with the warning, "আবার চেষ্টা" asks again, "ম্যাপে বসান" lets the pin be dragged and sent; outdoors (≤ 30 m) "ভালো"; a collection and a work-in with a poor fix still save.
 
 **Acceptance (MF-6):** no location point is stored before work-in or after work-out (server refuses `OFF_DUTY`; device test with app killed); closing the app on duty keeps points flowing (live map fresh < 5 min); GPS off on duty raises a tracking incident and an alert; late and absent are correct for a Friday weekly off and a holiday.
