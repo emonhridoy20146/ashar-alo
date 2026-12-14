@@ -27,7 +27,7 @@ Future<void> seedTags(Harness h) async {
   await tag('c-1017', 'bad', 'refused_to_pay', 'বারবার বলার পরও দিতে চান না');
   await tag('c-1018', 'legal', 'refused_to_pay', 'উকিল নোটিশ পাঠানো হয়েছে');
   await tag('c-1020', 'bad', 'fraud_suspected', 'ভুয়া ঠিকানা দিয়েছিলেন');
-  await tag('c-1022', 'bad', 'repeated_broken_প্রতিশ্রুতি', 'চারবার কথা দিয়ে রাখেননি');
+  await tag('c-1022', 'bad', 'repeated_broken_promise', 'চারবার কথা দিয়ে রাখেননি');
   await tag('c-1024', 'bad', 'plan_ended_unpaid', 'মেয়াদ শেষ, টাকা বাকি');
 }
 

@@ -109,7 +109,7 @@ void main() {
     final section = find.byKey(const Key('promise-history-section'), skipOffstage: false);
     await t.scrollUntilVisible(section, 300, scrollable: find.byType(Scrollable).first);
     await settle(t);
-    expect(find.descendant(of: section, matching: find.text('এই মাসে 1 প্রতিশ্রুতি · 1 ভাঙা')), findsOneWidget);
+    expect(find.descendant(of: section, matching: find.text('এই মাসে 1 promise · 1 ভাঙা')), findsOneWidget);
     expect(find.descendant(of: section, matching: find.text('ভেঙেছে ×2 · 9 দিন')), findsOneWidget);
     final all = find.byKey(const Key('promise-history-all'));
     expect(t.getSize(all).height, greaterThanOrEqualTo(48));

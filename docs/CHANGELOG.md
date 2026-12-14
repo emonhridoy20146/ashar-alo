@@ -1,6 +1,11 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (1.104.0).
+### Changed — wording: "promise" and "হাজিরা" (owner 2026-12-14)
+- **Promise:** "প্রতিশ্রুতি" is now "promise" in Latin letters, the staff-app form. It is "Promise" at the start of a text or sentence, and takes a hyphen before a suffix ("promise-এর"). 56 Bangla strings changed.
+- **Attendance:** "উপস্থিতি" is now "হাজিরা" (4 strings).
+- The demo data, the tests that look for these words and 49 goldens are updated. The glossary in design guide §7 is updated.
+
 ### Removed — Howlader returned products (owner 2026-12-14, ADR-MF-024)
 - **Removed:**
   - the "ফেরত পণ্যের গ্রাহক" mark on list rows, work rows, the member header and map pins;

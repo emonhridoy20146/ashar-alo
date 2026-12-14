@@ -25,7 +25,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get actionVisit => 'ভিজিট';
 
   @override
-  String get actionPromise => 'প্রতিশ্রুতি';
+  String get actionPromise => 'Promise';
 
   @override
   String get actionNote => 'নোট';
@@ -61,7 +61,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get actionShareReceipt => 'রসিদ শেয়ার';
 
   @override
-  String get actionNewPromise => 'নতুন প্রতিশ্রুতি';
+  String get actionNewPromise => 'নতুন promise';
 
   @override
   String get loginSubtitle =>
@@ -264,7 +264,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get primerNotificationsBody =>
-      'প্রতিশ্রুতির রিমাইন্ডার ও ম্যানেজারের বার্তার জন্য।';
+      'Promise-এর রিমাইন্ডার ও ম্যানেজারের বার্তার জন্য।';
 
   @override
   String get primerBattery => 'ব্যাটারি অপটিমাইজেশন';
@@ -379,7 +379,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get dutyRowShift => 'অফিস সময়';
 
   @override
-  String get dutyRowIn => 'উপস্থিতি';
+  String get dutyRowIn => 'হাজিরা';
 
   @override
   String get dutyRowBreak => 'বিরতি';
@@ -436,7 +436,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get todayPromisedSection => 'আজ প্রতিশ্রুতি';
+  String get todayPromisedSection => 'আজ promise';
 
   @override
   String get todayDueSection => 'আজ দেয়';
@@ -448,10 +448,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get todayAllDone => 'আজকের কাজ শেষ';
 
   @override
-  String get todayAllDoneBody => 'আজকের কোনো প্রতিশ্রুতি বা দেয় বাকি নেই।';
+  String get todayAllDoneBody => 'আজকের কোনো promise বা দেয় বাকি নেই।';
 
   @override
-  String get homeKpiPromised => 'প্রতিশ্রুতি';
+  String get homeKpiPromised => 'Promise';
 
   @override
   String get homeKpiDue => 'আজ দেয়';
@@ -468,7 +468,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get homeWorkListTitle => 'আজকের কাজের তালিকা';
 
   @override
-  String get homeWorkListBody => 'প্রতিশ্রুতি, আজ দেয়, তারপর কাছের বকেয়া';
+  String get homeWorkListBody => 'Promise, আজ দেয়, তারপর কাছের বকেয়া';
 
   @override
   String get homeLoading => 'লোড হচ্ছে…';
@@ -499,7 +499,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get filterOverdue => 'বকেয়া';
 
   @override
-  String get filterPromisedToday => 'প্রতিশ্রুতি আজ';
+  String get filterPromisedToday => 'Promise আজ';
 
   @override
   String get filterMine => 'আমার';
@@ -584,7 +584,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get statusDueToday => 'আজ দেয়';
 
   @override
-  String get statusPromised => 'প্রতিশ্রুতি';
+  String get statusPromised => 'Promise';
 
   @override
   String get statusCurrent => 'নিয়মিত';
@@ -683,7 +683,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String detailOpenPromise(String amount, String date) {
-    return '$date-এ $amount দেওয়ার প্রতিশ্রুতি';
+    return '$date-এ $amount দেওয়ার promise';
   }
 
   @override
@@ -727,7 +727,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String timelinePromise(String amount, String date) {
-    return '$date-এর জন্য $amount প্রতিশ্রুতি';
+    return '$date-এর জন্য $amount promise';
   }
 
   @override
@@ -754,7 +754,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String collectChipPromise(String amount) {
-    return 'প্রতিশ্রুতি $amount';
+    return 'Promise $amount';
   }
 
   @override
@@ -870,7 +870,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get visitOutcomePartial => 'আংশিক দিয়েছেন';
 
   @override
-  String get visitOutcomePromised => 'প্রতিশ্রুতি দিয়েছেন';
+  String get visitOutcomePromised => 'Promise দিয়েছেন';
 
   @override
   String get visitOutcomeNotHome => 'বাড়িতে নেই';
@@ -911,7 +911,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get promiseTitle => 'টাকা দেওয়ার প্রতিশ্রুতি';
+  String get promiseTitle => 'টাকা দেওয়ার promise';
 
   @override
   String get promiseDate => 'তারিখ';
@@ -938,7 +938,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get promiseReminder => 'সেদিন সকাল ৯টায় রিমাইন্ডার পাবেন।';
 
   @override
-  String get promiseSaved => 'প্রতিশ্রুতি সংরক্ষিত';
+  String get promiseSaved => 'Promise সংরক্ষিত';
 
   @override
   String get noteTitle => 'নোট লিখুন';
@@ -1040,7 +1040,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get syncEntityNote => 'নোট';
 
   @override
-  String get syncEntityPromise => 'প্রতিশ্রুতি';
+  String get syncEntityPromise => 'Promise';
 
   @override
   String get syncEntityDeposit => 'জমা';
@@ -1143,10 +1143,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get workOutMobile => 'মোবাইল';
 
   @override
-  String get attHubTitle => 'উপস্থিতি';
+  String get attHubTitle => 'হাজিরা';
 
   @override
-  String get attHubHistory => 'উপস্থিতির ইতিহাস';
+  String get attHubHistory => 'হাজিরার ইতিহাস';
 
   @override
   String get attHubWorkTime => 'কাজের সময়';
@@ -1193,7 +1193,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get performanceBtn => 'পারফরম্যান্স';
 
   @override
-  String get attendanceBtn => 'উপস্থিতি';
+  String get attendanceBtn => 'হাজিরা';
 
   @override
   String get updateTitle => 'আপডেট প্রয়োজন';
@@ -1228,11 +1228,11 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get promiseNoActiveLoan =>
-      'এই সদস্যের কোনো চালু ঋণ নেই, তাই প্রতিশ্রুতি নেওয়া যাবে না।';
+      'এই সদস্যের কোনো চালু ঋণ নেই, তাই promise নেওয়া যাবে না।';
 
   @override
   String promiseReplaces(String amount, String date) {
-    return 'এটি $date তারিখের $amount প্রতিশ্রুতির জায়গা নেবে।';
+    return 'এটি $date তারিখের $amount promise-এর জায়গা নেবে।';
   }
 
   @override
@@ -1255,7 +1255,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String reminderTitle(String name) {
-    return 'আজ প্রতিশ্রুতি: $name';
+    return 'আজ promise: $name';
   }
 
   @override
@@ -1817,7 +1817,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get officeBrokenEmpty =>
-      'ফলো-আপের অপেক্ষায় কথা না রাখা কোনো প্রতিশ্রুতি নেই';
+      'ফলো-আপের অপেক্ষায় কথা না রাখা কোনো promise নেই';
 
   @override
   String get officePins => 'পিন অনুমোদন';
@@ -1978,7 +1978,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get perfTitle => 'আমার পারফরম্যান্স';
 
   @override
-  String get perfMeSubtitle => 'এই মাসের আদায়, ভিজিট, প্রতিশ্রুতি';
+  String get perfMeSubtitle => 'এই মাসের আদায়, ভিজিট, promise';
 
   @override
   String get perfPrevMonth => 'আগের মাস';
@@ -1998,7 +1998,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get perfPendingErp => 'অফিসে অপেক্ষমাণ';
 
   @override
-  String get perfPromisesKept => 'প্রতিশ্রুতি রক্ষা';
+  String get perfPromisesKept => 'Promise রক্ষা';
 
   @override
   String perfReceipts(String count) {
@@ -2009,7 +2009,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get perfVisitsTotal => 'ভিজিট';
 
   @override
-  String get perfPromisesMade => 'প্রতিশ্রুতি নেওয়া হয়েছে';
+  String get perfPromisesMade => 'Promise নেওয়া হয়েছে';
 
   @override
   String get reportNotAllowed => 'এই রিপোর্ট দেখার অনুমতি আপনার নেই।';
@@ -2482,11 +2482,11 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get alertsEmptyBody =>
-      'আজকের প্রতিশ্রুতি, নতুন কাজ, যৌথ কাজের অনুরোধ ও অফিসের নোটিশ এখানে দেখা যাবে।';
+      'আজকের promise, নতুন কাজ, যৌথ কাজের অনুরোধ ও অফিসের নোটিশ এখানে দেখা যাবে।';
 
   @override
   String alertPromiseToday(String amount) {
-    return 'আজ $amount দেওয়ার প্রতিশ্রুতি';
+    return 'আজ $amount দেওয়ার promise';
   }
 
   @override
@@ -2519,7 +2519,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get workPosted => 'অফিসে জমা';
 
   @override
-  String get workPromises => 'প্রতিশ্রুতি';
+  String get workPromises => 'Promise';
 
   @override
   String get workEmptyTitle => 'এই দিনে কোনো কাজ রেকর্ড নেই';
@@ -2535,7 +2535,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get teamEmptyBody =>
-      'আপনার শাখার সহকর্মীদের ভিজিট, প্রতিশ্রুতি, আদায় ও পিন নামসহ এখানে দেখা যাবে।';
+      'আপনার শাখার সহকর্মীদের ভিজিট, promise, আদায় ও পিন নামসহ এখানে দেখা যাবে।';
 
   @override
   String get alertsTeamSection => 'আজ অন্য কর্মীরা';
@@ -2545,7 +2545,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get workEmptyBody =>
-      'ভিজিট, আদায়, প্রতিশ্রুতি, নোট, পিন, কল ও শেষ করা কাজ এখানে দেখা যাবে।';
+      'ভিজিট, আদায়, promise, নোট, পিন, কল ও শেষ করা কাজ এখানে দেখা যাবে।';
 
   @override
   String get workPrevDay => 'আগের দিন';
@@ -2575,10 +2575,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get marksPaidNone => 'এ মাসে টাকা জমা হয়নি';
 
   @override
-  String get marksPromiseOpen => 'প্রতিশ্রুতি আছে';
+  String get marksPromiseOpen => 'Promise আছে';
 
   @override
-  String get marksPromiseNone => 'প্রতিশ্রুতি নেই';
+  String get marksPromiseNone => 'Promise নেই';
 
   @override
   String get marksPinSet => 'ম্যাপে পিন আছে';
@@ -2601,7 +2601,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String monthPromise(String date) {
-    return 'প্রতিশ্রুতি $date';
+    return 'Promise $date';
   }
 
   @override
@@ -2646,7 +2646,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String timelinePromiseBy(String name) {
-    return 'প্রতিশ্রুতি নিয়েছেন $name';
+    return 'Promise নিয়েছেন $name';
   }
 
   @override
@@ -3008,12 +3008,12 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String monthPromiseAmount(String amount) {
-    return 'প্রতিশ্রুতি: $amount';
+    return 'Promise: $amount';
   }
 
   @override
   String promisedBy(String name) {
-    return 'প্রতিশ্রুতি নিয়েছেন: $name';
+    return 'Promise নিয়েছেন: $name';
   }
 
   @override
@@ -3123,7 +3123,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'আপনার অ্যাকাউন্টে হাজিরা দিতে হয় না। এখানে কিছু করার নেই।';
 
   @override
-  String get promiseFollowUpAction => 'নতুন প্রতিশ্রুতি (ফলো-আপ)';
+  String get promiseFollowUpAction => 'নতুন promise (ফলো-আপ)';
 
   @override
   String promiseFollowUpOf(String amount, String date) {
@@ -3411,13 +3411,13 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get marksPaidEarlier => 'আগে দেওয়া, এই প্রতিশ্রুতির জন্য নয়';
+  String get marksPaidEarlier => 'আগে দেওয়া, এই promise-এর জন্য নয়';
 
   @override
-  String get marksPromiseBroken => 'শেষ প্রতিশ্রুতি ভেঙেছে';
+  String get marksPromiseBroken => 'শেষ promise ভেঙেছে';
 
   @override
-  String get marksPromisePartial => 'শেষ প্রতিশ্রুতি আংশিক রেখেছেন';
+  String get marksPromisePartial => 'শেষ promise আংশিক রেখেছেন';
 
   @override
   String promiseMarkBroken(String days) {
@@ -3436,36 +3436,36 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String promiseMarkPaidOpen(String date) {
-    return 'পরিশোধ · প্রতিশ্রুতি খোলা $date';
+    return 'পরিশোধ · promise খোলা $date';
   }
 
   @override
-  String get promiseMarkPaidOpenNoDate => 'পরিশোধ · প্রতিশ্রুতি খোলা';
+  String get promiseMarkPaidOpenNoDate => 'পরিশোধ · promise খোলা';
 
   @override
   String promiseMarkAgain(String date) {
-    return 'আবার প্রতিশ্রুতি $date';
+    return 'আবার promise $date';
   }
 
   @override
-  String get promiseMarkAgainNoDate => 'আবার প্রতিশ্রুতি';
+  String get promiseMarkAgainNoDate => 'আবার promise';
 
   @override
   String promiseMarkOpen(String date) {
-    return 'প্রতিশ্রুতি $date';
+    return 'Promise $date';
   }
 
   @override
-  String get promiseMarkOpenNoDate => 'প্রতিশ্রুতি খোলা';
+  String get promiseMarkOpenNoDate => 'Promise খোলা';
 
   @override
   String get homeKpiBroken => 'কথা রাখেননি';
 
   @override
-  String get quickPromises => 'প্রতিশ্রুতি';
+  String get quickPromises => 'Promise';
 
   @override
-  String get promiseScreenTitle => 'প্রতিশ্রুতি';
+  String get promiseScreenTitle => 'Promise';
 
   @override
   String get promiseTabBroken => 'কথা রাখেননি';
@@ -3485,20 +3485,20 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get promiseTabEmpty => 'এখানে কোনো প্রতিশ্রুতি নেই';
+  String get promiseTabEmpty => 'এখানে কোনো promise নেই';
 
   @override
   String get promiseBrokenEmpty => 'কথা রাখেননি এমন কেউ নেই';
 
   @override
   String get promiseBrokenEmptyBody =>
-      'সবাই প্রতিশ্রুতি রেখেছেন, বা পরে টাকা দিয়েছেন।';
+      'সবাই promise রেখেছেন, বা পরে টাকা দিয়েছেন।';
 
   @override
-  String get promiseResolvedKept => 'প্রতিশ্রুতি রেখেছেন';
+  String get promiseResolvedKept => 'Promise রেখেছেন';
 
   @override
-  String get promiseResolvedPaid => 'প্রতিশ্রুতি ভাঙার পরে টাকা দিয়েছেন';
+  String get promiseResolvedPaid => 'Promise ভাঙার পরে টাকা দিয়েছেন';
 
   @override
   String promiseForDate(String date) {
@@ -3506,13 +3506,13 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get promiseHistoryTitle => 'প্রতিশ্রুতির ইতিহাস';
+  String get promiseHistoryTitle => 'Promise-এর ইতিহাস';
 
   @override
   String get promiseHistorySeeAll => 'সব দেখুন';
 
   @override
-  String get promiseHistoryEmpty => 'এখনো কোনো প্রতিশ্রুতি নেই';
+  String get promiseHistoryEmpty => 'এখনো কোনো promise নেই';
 
   @override
   String promiseHistoryRow(String amount, String date) {
@@ -3545,11 +3545,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get promiseHistoryMore => 'আরও দেখুন';
 
   @override
-  String get promiseMonthNone => 'এই মাসে কোনো প্রতিশ্রুতি নেই';
+  String get promiseMonthNone => 'এই মাসে কোনো promise নেই';
 
   @override
   String promiseMonthMade(String n) {
-    return 'এই মাসে $n প্রতিশ্রুতি';
+    return 'এই মাসে $n promise';
   }
 
   @override
@@ -3712,7 +3712,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get trackingAlertChannel => 'লোকেশন সতর্কতা';
 
   @override
-  String get pushChannelPromises => 'প্রতিশ্রুতির রিমাইন্ডার';
+  String get pushChannelPromises => 'Promise-এর রিমাইন্ডার';
 
   @override
   String get pushChannelGeneral => 'বার্তা ও নোটিশ';
@@ -3771,7 +3771,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get syncEntityPins => 'লোকেশন প্রস্তাব';
 
   @override
-  String get syncEntityPromises => 'প্রতিশ্রুতি';
+  String get syncEntityPromises => 'Promise';
 
   @override
   String get syncEntityVisits => 'ভিজিট';
