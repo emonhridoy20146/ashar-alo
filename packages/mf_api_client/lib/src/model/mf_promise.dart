@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:mf_api_client/src/model/mf_user_ref.dart';
+import 'package:mf_api_client/src/model/mf_promise_customer.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'mf_promise.g.dart';
@@ -23,25 +24,57 @@ class MfPromise {
 
     required  this.clientId,
 
-    required  this.customerId,
+     this.customerId,
 
-    required  this.loanId,
+     this.loanId,
+
+     this.branchId,
 
      this.createdBy,
 
-    required  this.promisedDate,
+     this.customer,
 
-    required  this.promisedAmountPoisha,
+     this.branch,
 
-    required  this.status,
+     this.promisedDate,
 
-    required  this.paidTowardPoisha,
+     this.promisedAmountPoisha,
+
+     this.status,
+
+     this.paidTowardPoisha,
+
+     this.shortfallPoisha,
+
+     this.daysLate,
 
      this.followUpOf,
 
-    required  this.attempt,
+     this.followUpId,
+
+     this.chainRootId,
+
+     this.attempt,
 
      this.note,
+
+     this.createdAt,
+
+     this.closedAt,
+
+     this.cancelReason,
+
+     this.reasonCode,
+
+     this.cancelledBy,
+
+     this.resolveNote,
+
+     this.resolvedBy,
+
+     this.resolvedAt,
+
+     this.resolvedFrom,
   });
 
   @JsonKey(
@@ -71,24 +104,36 @@ class MfPromise {
   @JsonKey(
     
     name: r'customerId',
-    required: true,
+    required: false,
     includeIfNull: false,
   )
 
 
-  final String customerId;
+  final String? customerId;
 
 
 
   @JsonKey(
     
     name: r'loanId',
-    required: true,
+    required: false,
     includeIfNull: false,
   )
 
 
-  final String loanId;
+  final String? loanId;
+
+
+
+  @JsonKey(
+    
+    name: r'branchId',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? branchId;
 
 
 
@@ -106,13 +151,37 @@ class MfPromise {
 
   @JsonKey(
     
-    name: r'promisedDate',
-    required: true,
+    name: r'customer',
+    required: false,
     includeIfNull: false,
   )
 
 
-  final DateTime promisedDate;
+  final MfPromiseCustomer? customer;
+
+
+
+  @JsonKey(
+    
+    name: r'branch',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final MfPromiseCustomer? branch;
+
+
+
+  @JsonKey(
+    
+    name: r'promisedDate',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final DateTime? promisedDate;
 
 
 
@@ -120,24 +189,24 @@ class MfPromise {
   @JsonKey(
     
     name: r'promisedAmountPoisha',
-    required: true,
+    required: false,
     includeIfNull: false,
   )
 
 
-  final int promisedAmountPoisha;
+  final int? promisedAmountPoisha;
 
 
 
   @JsonKey(
     
     name: r'status',
-    required: true,
+    required: false,
     includeIfNull: false,
   )
 
 
-  final String status;
+  final MfPromiseStatusEnum? status;
 
 
 
@@ -145,12 +214,38 @@ class MfPromise {
   @JsonKey(
     
     name: r'paidTowardPoisha',
-    required: true,
+    required: false,
     includeIfNull: false,
   )
 
 
-  final int paidTowardPoisha;
+  final int? paidTowardPoisha;
+
+
+
+      /// Poisha (1 taka = 100 poisha)
+  @JsonKey(
+    
+    name: r'shortfallPoisha',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? shortfallPoisha;
+
+
+
+      /// Days from the promised date to the day it was kept or resolved, or to today while it is unpaid; 0 for cancelled / superseded.
+  @JsonKey(
+    
+    name: r'daysLate',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? daysLate;
 
 
 
@@ -166,15 +261,40 @@ class MfPromise {
 
 
 
+      /// The newest follow-up that is not cancelled; null = nobody followed up.
   @JsonKey(
     
-    name: r'attempt',
-    required: true,
+    name: r'followUpId',
+    required: false,
     includeIfNull: false,
   )
 
 
-  final int attempt;
+  final String? followUpId;
+
+
+
+  @JsonKey(
+    
+    name: r'chainRootId',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? chainRootId;
+
+
+
+  @JsonKey(
+    
+    name: r'attempt',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? attempt;
 
 
 
@@ -190,6 +310,116 @@ class MfPromise {
 
 
 
+  @JsonKey(
+    
+    name: r'createdAt',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final DateTime? createdAt;
+
+
+
+  @JsonKey(
+    
+    name: r'closedAt',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final DateTime? closedAt;
+
+
+
+  @JsonKey(
+    
+    name: r'cancelReason',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? cancelReason;
+
+
+
+      /// Cancel: customer_asked, wrong_amount, wrong_date, member_unreachable, entered_by_mistake, other. Resolve: paid_outside_app, rescheduled, member_unreachable, waived, other.
+  @JsonKey(
+    
+    name: r'reasonCode',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? reasonCode;
+
+
+
+  @JsonKey(
+    
+    name: r'cancelledBy',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final MfUserRef? cancelledBy;
+
+
+
+  @JsonKey(
+    
+    name: r'resolveNote',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? resolveNote;
+
+
+
+  @JsonKey(
+    
+    name: r'resolvedBy',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final MfUserRef? resolvedBy;
+
+
+
+  @JsonKey(
+    
+    name: r'resolvedAt',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final DateTime? resolvedAt;
+
+
+
+      /// The status the office resolved it from: open, broken or partially_kept.
+  @JsonKey(
+    
+    name: r'resolvedFrom',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? resolvedFrom;
+
+
+
 
 
     @override
@@ -198,14 +428,30 @@ class MfPromise {
       other.clientId == clientId &&
       other.customerId == customerId &&
       other.loanId == loanId &&
+      other.branchId == branchId &&
       other.createdBy == createdBy &&
+      other.customer == customer &&
+      other.branch == branch &&
       other.promisedDate == promisedDate &&
       other.promisedAmountPoisha == promisedAmountPoisha &&
       other.status == status &&
       other.paidTowardPoisha == paidTowardPoisha &&
+      other.shortfallPoisha == shortfallPoisha &&
+      other.daysLate == daysLate &&
       other.followUpOf == followUpOf &&
+      other.followUpId == followUpId &&
+      other.chainRootId == chainRootId &&
       other.attempt == attempt &&
-      other.note == note;
+      other.note == note &&
+      other.createdAt == createdAt &&
+      other.closedAt == closedAt &&
+      other.cancelReason == cancelReason &&
+      other.reasonCode == reasonCode &&
+      other.cancelledBy == cancelledBy &&
+      other.resolveNote == resolveNote &&
+      other.resolvedBy == resolvedBy &&
+      other.resolvedAt == resolvedAt &&
+      other.resolvedFrom == resolvedFrom;
 
     @override
     int get hashCode =>
@@ -213,14 +459,30 @@ class MfPromise {
         clientId.hashCode +
         customerId.hashCode +
         loanId.hashCode +
+        branchId.hashCode +
         createdBy.hashCode +
+        customer.hashCode +
+        branch.hashCode +
         promisedDate.hashCode +
         promisedAmountPoisha.hashCode +
         status.hashCode +
         paidTowardPoisha.hashCode +
+        shortfallPoisha.hashCode +
+        daysLate.hashCode +
         followUpOf.hashCode +
+        (followUpId == null ? 0 : followUpId.hashCode) +
+        chainRootId.hashCode +
         attempt.hashCode +
-        note.hashCode;
+        note.hashCode +
+        createdAt.hashCode +
+        (closedAt == null ? 0 : closedAt.hashCode) +
+        cancelReason.hashCode +
+        reasonCode.hashCode +
+        cancelledBy.hashCode +
+        resolveNote.hashCode +
+        resolvedBy.hashCode +
+        (resolvedAt == null ? 0 : resolvedAt.hashCode) +
+        (resolvedFrom == null ? 0 : resolvedFrom.hashCode);
 
   factory MfPromise.fromJson(Map<String, dynamic> json) => _$MfPromiseFromJson(json);
 
@@ -232,4 +494,30 @@ class MfPromise {
   }
 
 }
+
+
+enum MfPromiseStatusEnum {
+@JsonValue(r'open')
+open(r'open'),
+@JsonValue(r'kept')
+kept(r'kept'),
+@JsonValue(r'partially_kept')
+partiallyKept(r'partially_kept'),
+@JsonValue(r'broken')
+broken(r'broken'),
+@JsonValue(r'resolved')
+resolved(r'resolved'),
+@JsonValue(r'cancelled')
+cancelled(r'cancelled'),
+@JsonValue(r'superseded')
+superseded(r'superseded');
+
+const MfPromiseStatusEnum(this.value);
+
+final String value;
+
+@override
+String toString() => value;
+}
+
 

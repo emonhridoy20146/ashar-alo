@@ -11,11 +11,19 @@ import 'map_tiles.dart';
 /// At most this many tiles in one download, whatever the policy says.
 const offlineTileCap = 3000;
 
-/// Tiles fetched per second at most (OSM's tile policy asks clients not to bulk-download fast).
+/// Tiles fetched per second at most, whatever the server allows (the server's `offline.maxRequestsPerSecond`,
+/// default 2, is used when lower).
 const offlineTilesPerSecond = 16;
 
-/// The pause between two tiles fetched from the network.
+/// The pause between two tiles fetched from the network at the app's ceiling.
 const offlineTileInterval = Duration(microseconds: 1000000 ~/ offlineTilesPerSecond);
+
+/// The pause between two network fetches under [policy]: `1 s / maxRequestsPerSecond` (default 2 a second), never
+/// faster than [offlineTilesPerSecond].
+Duration offlineIntervalFor(MapOfflinePolicy policy) => Duration(microseconds: 1000000 ~/ policy.requestsPerSecond(offlineTilesPerSecond));
+
+/// Most tiles one download may hold under [policy]: the server's `offline.maxTiles`, never above [offlineTileCap].
+int offlineCapFor(MapOfflinePolicy policy) => math.min(offlineTileCap, policy.maxTiles ?? offlineTileCap);
 
 /// The lowest zoom saved: a whole upazila in view (the app opens maps at 12). Lower zooms are a few tiles each and
 /// the officer never works at them.
@@ -121,7 +129,8 @@ LatLngBounds? boundsAroundPins(Iterable<LatLng> pins, {double paddingM = offline
 
 /// Why an area cannot be downloaded.
 enum OfflineRefusal {
-  /// The office has not allowed area downloads (`offline.allowed` false or missing).
+  /// The office has not allowed area downloads (`offline.allowed` false or missing, no `downloadUrl`, or a
+  /// `downloadUrl` that is not the map the phone draws).
   notAllowed,
 
   /// No area: no visible map and no member pin.
@@ -156,16 +165,17 @@ class OfflinePlan {
 }
 
 /// Plans the download of [area] under [config]'s offline policy (FR-MF-328):
-/// refused unless `offline.allowed`; refused when the area is larger than `offline.maxAreaKm2`; zooms from
+/// refused unless `offline.allowed` with a `downloadUrl` equal to the drawn template; refused when the area is larger than `offline.maxAreaKm2`; zooms from
 /// [offlineMinZoom] (never below the provider's `minZoom`, never above the top zoom) up to `offline.maxZoom` and never above the provider's
-/// `maxZoom`; the top zoom comes down one at a time until the tiles fit in [cap], refused when even the lowest zoom
+/// `maxZoom`; the top zoom comes down one at a time until the tiles fit in the smaller of [cap] and the server's `maxTiles`, refused when even the lowest zoom
 /// does not fit.
-OfflinePlan planOfflineArea({required LatLngBounds? area, required MapProviderConfig config, int cap = offlineTileCap}) {
+OfflinePlan planOfflineArea({required LatLngBounds? area, required MapProviderConfig config, int? cap}) {
   final policy = config.offline;
+  final limitTiles = math.min(cap ?? offlineTileCap, offlineCapFor(policy));
   final top = math.min(policy.maxZoom ?? config.maxZoom, config.maxZoom);
   // A provider whose top zoom is under [offlineMinZoom] still gets its own zooms.
   final low = math.min(math.max(offlineMinZoom, config.minZoom), top);
-  if (!policy.allowed) return OfflinePlan(areaKm2: 0, minZoom: low, maxZoom: top, tileCount: 0, refusal: OfflineRefusal.notAllowed);
+  if (!config.canSaveOffline) return OfflinePlan(areaKm2: 0, minZoom: low, maxZoom: top, tileCount: 0, refusal: OfflineRefusal.notAllowed);
   if (area == null) return OfflinePlan(areaKm2: 0, minZoom: low, maxZoom: top, tileCount: 0, refusal: OfflineRefusal.noArea);
   final km2 = areaKm2(area);
   final limit = policy.maxAreaKm2;
@@ -174,10 +184,10 @@ OfflinePlan planOfflineArea({required LatLngBounds? area, required MapProviderCo
   }
   var z = top;
   var n = countTiles(area, low, z);
-  while (n > cap && z > low) {
+  while (n > limitTiles && z > low) {
     z--;
     n = countTiles(area, low, z);
   }
-  if (n > cap) return OfflinePlan(areaKm2: km2, minZoom: low, maxZoom: z, tileCount: n, refusal: OfflineRefusal.tooManyTiles, maxAreaKm2: limit);
+  if (n > limitTiles) return OfflinePlan(areaKm2: km2, minZoom: low, maxZoom: z, tileCount: n, refusal: OfflineRefusal.tooManyTiles, maxAreaKm2: limit);
   return OfflinePlan(areaKm2: km2, minZoom: low, maxZoom: z, tileCount: n, zoomCut: z < top, maxAreaKm2: limit);
 }

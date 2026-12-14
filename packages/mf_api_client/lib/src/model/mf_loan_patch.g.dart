@@ -16,8 +16,9 @@ MfLoanPatch _$MfLoanPatchFromJson(Map<String, dynamic> json) =>
         ),
         plan: $checkedConvert(
           'plan',
-          (v) =>
-              v == null ? null : MfLoanPlan.fromJson(v as Map<String, dynamic>),
+          (v) => v == null
+              ? null
+              : MfLoanPlanInput.fromJson(v as Map<String, dynamic>),
         ),
         bookLoanNo: $checkedConvert('bookLoanNo', (v) => v as String?),
         note: $checkedConvert('note', (v) => v as String?),

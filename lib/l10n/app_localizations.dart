@@ -12869,6 +12869,12 @@ abstract class AppLocalizations {
   /// **'Better on Wi-Fi: it may use about {mb} MB of data.'**
   String offlineWifiHint(String mb);
 
+  /// No description provided for @offlineTimeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It takes about {minutes} min; keep this page open.'**
+  String offlineTimeHint(String minutes);
+
   /// No description provided for @offlineZoomCut.
   ///
   /// In en, this message translates to:

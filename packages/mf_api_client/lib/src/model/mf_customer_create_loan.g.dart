@@ -33,7 +33,9 @@ MfCustomerCreateLoan _$MfCustomerCreateLoanFromJson(
     ),
     plan: $checkedConvert(
       'plan',
-      (v) => v == null ? null : MfLoanPlan.fromJson(v as Map<String, dynamic>),
+      (v) => v == null
+          ? null
+          : MfLoanPlanInput.fromJson(v as Map<String, dynamic>),
     ),
     bookLoanNo: $checkedConvert('bookLoanNo', (v) => v as String?),
   );

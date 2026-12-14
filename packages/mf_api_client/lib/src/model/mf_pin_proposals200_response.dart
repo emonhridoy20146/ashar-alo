@@ -20,6 +20,8 @@ class MfPinProposals200Response {
   MfPinProposals200Response({
 
     required  this.items,
+
+     this.counts,
   });
 
   @JsonKey(
@@ -34,15 +36,30 @@ class MfPinProposals200Response {
 
 
 
+      /// Added in 1.73.0: proposals per status (pending, approved, rejected, superseded) for the other filters, for the status chips.
+  @JsonKey(
+    
+    name: r'counts',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final Map<String, int>? counts;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is MfPinProposals200Response &&
-      other.items == items;
+      other.items == items &&
+      other.counts == counts;
 
     @override
     int get hashCode =>
-        items.hashCode;
+        items.hashCode +
+        counts.hashCode;
 
   factory MfPinProposals200Response.fromJson(Map<String, dynamic> json) => _$MfPinProposals200ResponseFromJson(json);
 

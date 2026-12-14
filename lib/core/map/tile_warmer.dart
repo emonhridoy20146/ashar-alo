@@ -33,7 +33,7 @@ class WarmResult {
 /// The download loop (FR-MF-328), without any network or cache of its own so it can be tested: tiles are handled
 /// one after another; a tile [isFresh] reports is skipped at once; every other one is [fetch]ed, with [wait] of
 /// [interval] before each network fetch after the first (≤ [offlineTilesPerSecond] a second). [cancelled] is asked
-/// before every tile. At most [offlineTileCap] tiles are handled, whatever is passed in.
+/// before every tile. At most [cap] tiles (never above [offlineTileCap]) are handled, whatever is passed in.
 Future<WarmResult> warmTiles({
   required List<TileCoordinates> tiles,
   required Future<bool> Function(TileCoordinates t) isFresh,
@@ -41,9 +41,11 @@ Future<WarmResult> warmTiles({
   required bool Function() cancelled,
   void Function(WarmProgress p)? onProgress,
   Duration interval = offlineTileInterval,
+  int cap = offlineTileCap,
   Future<void> Function(Duration d)? wait,
 }) async {
-  final work = tiles.length > offlineTileCap ? tiles.sublist(0, offlineTileCap) : tiles;
+  final limit = cap < offlineTileCap ? cap : offlineTileCap;
+  final work = tiles.length > limit ? tiles.sublist(0, limit) : tiles;
   final pause = wait ?? (d) => Future<void>.delayed(d);
   var p = WarmProgress(total: work.length);
   onProgress?.call(p);
@@ -97,6 +99,9 @@ class ProviderTileWarmer implements TileWarmer {
     final cache = provider.cachingProvider;
     return warmTiles(
       tiles: tiles,
+      // The server's save rules (contract 1.101.0): its rate (default 2 a second) and its tile limit.
+      interval: offlineIntervalFor(config.offline),
+      cap: offlineCapFor(config.offline),
       cancelled: cancelled,
       onProgress: onProgress,
       isFresh: (t) async {

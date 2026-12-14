@@ -26,6 +26,8 @@ class MfMe {
 
     required  this.role,
 
+     this.samityIds,
+
     required  this.branches,
 
     required  this.homeBranchId,
@@ -78,6 +80,19 @@ class MfMe {
 
 
   final MfMeRoleEnum role;
+
+
+
+      /// Samities the user is limited to (empty = no limit)
+  @JsonKey(
+    
+    name: r'samityIds',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<String>? samityIds;
 
 
 
@@ -196,6 +211,7 @@ class MfMe {
       other.id == id &&
       other.name == name &&
       other.role == role &&
+      other.samityIds == samityIds &&
       other.branches == branches &&
       other.homeBranchId == homeBranchId &&
       other.permissions == permissions &&
@@ -211,6 +227,7 @@ class MfMe {
         id.hashCode +
         name.hashCode +
         role.hashCode +
+        samityIds.hashCode +
         branches.hashCode +
         homeBranchId.hashCode +
         permissions.hashCode +

@@ -3579,6 +3579,8 @@
   "@offlineKm2": {"placeholders": {"n": {"type": "String"}}},
   "offlineWifiHint": "Better on Wi-Fi: it may use about {mb} MB of data.",
   "@offlineWifiHint": {"placeholders": {"mb": {"type": "String"}}},
+  "offlineTimeHint": "It takes about {minutes} min; keep this page open.",
+  "@offlineTimeHint": {"placeholders": {"minutes": {"type": "String"}}},
   "offlineZoomCut": "It would be more than {cap} tiles, so zoom is saved up to {zoom}.",
   "@offlineZoomCut": {"placeholders": {"cap": {"type": "String"}, "zoom": {"type": "String"}}},
   "offlineTooLarge": "The area is too large ({area}). The office allows at most {max}. Zoom the map in and try again.",

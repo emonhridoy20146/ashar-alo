@@ -32,6 +32,10 @@ MfMe _$MfMeFromJson(Map<String, dynamic> json) => $checkedCreate('MfMe', json, (
       (v) => MfName.fromJson(v as Map<String, dynamic>),
     ),
     role: $checkedConvert('role', (v) => $enumDecode(_$MfMeRoleEnumEnumMap, v)),
+    samityIds: $checkedConvert(
+      'samityIds',
+      (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
+    ),
     branches: $checkedConvert(
       'branches',
       (v) => (v as List<dynamic>)
@@ -63,6 +67,7 @@ Map<String, dynamic> _$MfMeToJson(MfMe instance) => <String, dynamic>{
   'id': instance.id,
   'name': instance.name.toJson(),
   'role': _$MfMeRoleEnumEnumMap[instance.role]!,
+  'samityIds': ?instance.samityIds,
   'branches': instance.branches.map((e) => e.toJson()).toList(),
   'homeBranchId': instance.homeBranchId,
   'permissions': instance.permissions,

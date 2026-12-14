@@ -34,7 +34,11 @@ enum MfSyncMutationEntity {
       @JsonValue(r'notice_ack')
       noticeAck(r'notice_ack'),
       @JsonValue(r'leave_request')
-      leaveRequest(r'leave_request');
+      leaveRequest(r'leave_request'),
+      @JsonValue(r'place')
+      place(r'place'),
+      @JsonValue(r'place_edit')
+      placeEdit(r'place_edit');
 
   const MfSyncMutationEntity(this.value);
 

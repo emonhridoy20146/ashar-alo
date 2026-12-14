@@ -18,11 +18,11 @@ class MfGuarantor {
   /// Returns a new [MfGuarantor] instance.
   MfGuarantor({
 
-    required  this.name,
+     this.name,
 
-    required  this.phone,
+     this.phone,
 
-    required  this.address,
+     this.address,
 
      this.relation,
   });
@@ -30,36 +30,36 @@ class MfGuarantor {
   @JsonKey(
     
     name: r'name',
-    required: true,
+    required: false,
     includeIfNull: false,
   )
 
 
-  final String name;
+  final String? name;
 
 
 
   @JsonKey(
     
     name: r'phone',
-    required: true,
+    required: false,
     includeIfNull: false,
   )
 
 
-  final String phone;
+  final String? phone;
 
 
 
   @JsonKey(
     
     name: r'address',
-    required: true,
+    required: false,
     includeIfNull: false,
   )
 
 
-  final String address;
+  final String? address;
 
 
 

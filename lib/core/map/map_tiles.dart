@@ -26,25 +26,93 @@ enum MapProviderKind {
 const osmUrlTemplate = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const osmAttribution = '© OpenStreetMap contributors';
 
-/// Whether the office lets phones download an area for offline use (`MapConfig.offline`). The app only caches tiles
-/// it has drawn until this says `allowed`.
+/// Whether the office lets phones save an area for offline use (`MapConfig.offline`, contract 1.104.0; the save rules
+/// `downloadUrl`, `maxTiles`, `maxRequestsPerSecond`, `refreshDays` and `termsNote` came in 1.101.0). The app only
+/// caches tiles it has drawn until this says `allowed` and names a `downloadUrl`.
 @immutable
 class MapOfflinePolicy {
-  const MapOfflinePolicy({this.allowed = false, this.maxAreaKm2, this.maxZoom});
-  factory MapOfflinePolicy.fromJson(Object? j) => j is Map<String, dynamic>
-      ? MapOfflinePolicy(allowed: j['allowed'] == true, maxAreaKm2: (j['maxAreaKm2'] as num?)?.toDouble(), maxZoom: (j['maxZoom'] as num?)?.toInt())
-      : const MapOfflinePolicy();
+  const MapOfflinePolicy({
+    this.allowed = false,
+    this.maxAreaKm2,
+    this.maxZoom,
+    this.downloadUrl,
+    this.maxTiles,
+    this.maxRequestsPerSecond,
+    this.refreshDays,
+    this.termsNoteBn,
+    this.termsNoteEn,
+  });
+  factory MapOfflinePolicy.fromJson(Object? j) {
+    if (j is! Map<String, dynamic>) return const MapOfflinePolicy();
+    final note = j['termsNote'] is Map<String, dynamic> ? j['termsNote'] as Json : const <String, dynamic>{};
+    int? posInt(Object? v) => (v is num && v > 0) ? v.toInt() : null;
+    return MapOfflinePolicy(
+      allowed: j['allowed'] == true,
+      maxAreaKm2: (j['maxAreaKm2'] as num?)?.toDouble(),
+      maxZoom: (j['maxZoom'] as num?)?.toInt(),
+      downloadUrl: j['downloadUrl'] is String ? j['downloadUrl'] as String : null,
+      maxTiles: posInt(j['maxTiles']),
+      maxRequestsPerSecond: posInt(j['maxRequestsPerSecond']),
+      refreshDays: posInt(j['refreshDays']),
+      termsNoteBn: note['bn'] is String && (note['bn'] as String).isNotEmpty ? note['bn'] as String : null,
+      termsNoteEn: note['en'] is String && (note['en'] as String).isNotEmpty ? note['en'] as String : null,
+    );
+  }
   final bool allowed;
   final double? maxAreaKm2;
   final int? maxZoom;
 
-  Json toJson() => {'allowed': allowed, 'maxAreaKm2': maxAreaKm2, 'maxZoom': maxZoom};
+  /// The only URL that may be saved in bulk (raster `{z}/{x}/{y}`); null when saving is not allowed.
+  final String? downloadUrl;
+
+  /// Most tiles one saved area may hold (the server's default is 20000; the app never goes above [offlineTileCap]).
+  final int? maxTiles;
+
+  /// Download rate while saving; the contract's default is 2 when the server gives none.
+  final int? maxRequestsPerSecond;
+
+  /// A saved area older than this is downloaded again (or dropped).
+  final int? refreshDays;
+
+  /// A short note on the provider's terms for offline use, shown on the save screen.
+  final String? termsNoteBn;
+  final String? termsNoteEn;
+
+  /// The contract's default rate when the server names none.
+  static const defaultRequestsPerSecond = 2;
+
+  /// Requests per second actually used: the server's, never above the app's own ceiling.
+  int requestsPerSecond(int ceiling) => (maxRequestsPerSecond ?? defaultRequestsPerSecond).clamp(1, ceiling);
+
+  /// The terms note in [lang] (the other language when only one is given).
+  String? termsNote(String lang) => lang == 'en' ? (termsNoteEn ?? termsNoteBn) : (termsNoteBn ?? termsNoteEn);
+
+  Json toJson() => {
+    'allowed': allowed,
+    'maxAreaKm2': maxAreaKm2,
+    'maxZoom': maxZoom,
+    'downloadUrl': downloadUrl,
+    'maxTiles': ?maxTiles,
+    'maxRequestsPerSecond': ?maxRequestsPerSecond,
+    'refreshDays': ?refreshDays,
+    if (termsNoteBn != null || termsNoteEn != null) 'termsNote': {'bn': ?termsNoteBn, 'en': ?termsNoteEn},
+  };
 
   @override
-  bool operator ==(Object other) => other is MapOfflinePolicy && other.allowed == allowed && other.maxAreaKm2 == maxAreaKm2 && other.maxZoom == maxZoom;
+  bool operator ==(Object other) =>
+      other is MapOfflinePolicy &&
+      other.allowed == allowed &&
+      other.maxAreaKm2 == maxAreaKm2 &&
+      other.maxZoom == maxZoom &&
+      other.downloadUrl == downloadUrl &&
+      other.maxTiles == maxTiles &&
+      other.maxRequestsPerSecond == maxRequestsPerSecond &&
+      other.refreshDays == refreshDays &&
+      other.termsNoteBn == termsNoteBn &&
+      other.termsNoteEn == termsNoteEn;
 
   @override
-  int get hashCode => Object.hash(allowed, maxAreaKm2, maxZoom);
+  int get hashCode => Object.hash(allowed, maxAreaKm2, maxZoom, downloadUrl, maxTiles, maxRequestsPerSecond, refreshDays, termsNoteBn, termsNoteEn);
 }
 
 /// The map provider the app draws with: the office's choice from field-api's `MapConfig`, with its OSM fallback.
@@ -61,6 +129,7 @@ class MapProviderConfig {
     this.fallbackAttribution,
     this.problem,
     this.offline = const MapOfflinePolicy(),
+    this.fromServer = false,
   });
 
   /// From field-api's `MapConfig` (contract 1.95.0; the MF route `GET /mf/maps/config?client=app` answers the same
@@ -76,6 +145,8 @@ class MapProviderConfig {
     final tile = j['tileUrl'];
     final offline = MapOfflinePolicy.fromJson(j['offline']);
     final problem = j['problem'] as String?;
+    // `client` is set on every MapConfig answer (and kept when stored); the older tileProvider path has none.
+    final fromServer = j['client'] is String;
     int zoom(Object? v, int d) => ((v as num?)?.toInt() ?? d).clamp(0, 22);
     if (tile is String && _usable(tile)) {
       return MapProviderConfig(
@@ -88,6 +159,7 @@ class MapProviderConfig {
         fallbackAttribution: named == null ? null : fbAttribution,
         problem: problem,
         offline: offline,
+        fromServer: fromServer,
       );
     }
     return MapProviderConfig(
@@ -98,6 +170,7 @@ class MapProviderConfig {
       maxZoom: zoom(fallback['maxZoom'], 19),
       problem: problem,
       offline: offline,
+      fromServer: fromServer,
     );
   }
 
@@ -117,6 +190,7 @@ class MapProviderConfig {
 
   /// Stored on the phone (key [storeKey]) in the `MapConfig` shape, so an offline start draws with the last good one.
   Json toJson() => {
+    if (fromServer) 'client': 'app',
     'provider': kind.name,
     'tileUrl': urlTemplate,
     'attribution': attribution,
@@ -154,6 +228,21 @@ class MapProviderConfig {
     fallbackAttribution: fallbackAttribution,
     problem: problem,
     offline: offline,
+    fromServer: fromServer,
+  );
+
+  MapProviderConfig copyWithOffline(MapOfflinePolicy o) => MapProviderConfig(
+    kind: kind,
+    urlTemplate: urlTemplate,
+    attribution: attribution,
+    subdomains: subdomains,
+    minZoom: minZoom,
+    maxZoom: maxZoom,
+    fallbackUrlTemplate: fallbackUrlTemplate,
+    fallbackAttribution: fallbackAttribution,
+    problem: problem,
+    offline: o,
+    fromServer: fromServer,
   );
 
   static const osm = MapProviderConfig(kind: MapProviderKind.osm, urlTemplate: osmUrlTemplate, attribution: osmAttribution);
@@ -175,6 +264,13 @@ class MapProviderConfig {
   /// The server's reason the chosen provider is not drawn (`KEY_MISSING`, `PROVIDER_UNAVAILABLE`), or null.
   final String? problem;
   final MapOfflinePolicy offline;
+
+  /// Came from field-api's `GET /mf/maps/config` (FR-MF-325); the older app-config tileProvider never replaces it.
+  final bool fromServer;
+
+  /// Saving an area is allowed and the server's `downloadUrl` is the template the maps draw with, so saved tiles land
+  /// in the cache the maps read (a different URL would fill a cache no map uses).
+  bool get canSaveOffline => offline.allowed && offline.downloadUrl != null && offline.downloadUrl == urlTemplate;
 
   /// What a tile that fails on [urlTemplate] is fetched from: the server's fallback, or OSM — never the same URL.
   String? get effectiveFallback {
@@ -201,11 +297,12 @@ class MapProviderConfig {
       other.fallbackAttribution == fallbackAttribution &&
       other.problem == problem &&
       other.offline == offline &&
+      other.fromServer == fromServer &&
       other.subdomains.join(',') == subdomains.join(',');
 
   @override
   int get hashCode =>
-      Object.hash(kind, urlTemplate, attribution, minZoom, maxZoom, fallbackUrlTemplate, fallbackAttribution, problem, offline, subdomains.join(','));
+      Object.hash(kind, urlTemplate, attribution, minZoom, maxZoom, fallbackUrlTemplate, fallbackAttribution, problem, offline, fromServer, subdomains.join(','));
 }
 
 /// How long a tile on the phone counts as fresh, whatever the tile server says: a field month, so a village visited

@@ -45,7 +45,9 @@ const _$MfSyncItemEntityEnumMap = {
   MfSyncItemEntity.notice: 'notice',
   MfSyncItemEntity.notification: 'notification',
   MfSyncItemEntity.branch: 'branch',
+  MfSyncItemEntity.samity: 'samity',
   MfSyncItemEntity.staff: 'staff',
   MfSyncItemEntity.shift: 'shift',
   MfSyncItemEntity.holiday: 'holiday',
+  MfSyncItemEntity.place: 'place',
 };

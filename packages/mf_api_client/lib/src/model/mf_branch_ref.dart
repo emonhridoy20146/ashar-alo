@@ -54,11 +54,11 @@ class MfBranchRef {
     
     name: r'name',
     required: true,
-    includeIfNull: false,
+    includeIfNull: true,
   )
 
 
-  final MfName name;
+  final MfName? name;
 
 
 
@@ -74,7 +74,7 @@ class MfBranchRef {
     int get hashCode =>
         id.hashCode +
         code.hashCode +
-        name.hashCode;
+        (name == null ? 0 : name.hashCode);
 
   factory MfBranchRef.fromJson(Map<String, dynamic> json) => _$MfBranchRefFromJson(json);
 

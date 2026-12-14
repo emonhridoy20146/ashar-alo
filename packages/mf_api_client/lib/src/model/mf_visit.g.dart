@@ -29,6 +29,14 @@ MfVisit _$MfVisitFromJson(
       'user',
       (v) => MfUserRef.fromJson(v as Map<String, dynamic>),
     ),
+    customer: $checkedConvert(
+      'customer',
+      (v) => v == null ? null : MfMemberRef.fromJson(v as Map<String, dynamic>),
+    ),
+    branch: $checkedConvert(
+      'branch',
+      (v) => v == null ? null : MfBranchRef.fromJson(v as Map<String, dynamic>),
+    ),
     checkInAt: $checkedConvert('checkInAt', (v) => DateTime.parse(v as String)),
     checkOutAt: $checkedConvert(
       'checkOutAt',
@@ -60,6 +68,8 @@ Map<String, dynamic> _$MfVisitToJson(MfVisit instance) => <String, dynamic>{
   'clientId': instance.clientId,
   'customerId': instance.customerId,
   'user': instance.user.toJson(),
+  'customer': ?instance.customer?.toJson(),
+  'branch': ?instance.branch?.toJson(),
   'checkInAt': instance.checkInAt.toIso8601String(),
   'checkOutAt': ?instance.checkOutAt?.toIso8601String(),
   'outcome': instance.outcome,

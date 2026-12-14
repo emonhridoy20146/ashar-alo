@@ -1,5 +1,13 @@
 # Changelog — ashar-alo
 
+All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (1.104.0).
+### Changed — the map follows the office's choice from field-api (FR-MF-325, FR-MF-328, contract 1.104.0, 2026-12-14)
+- **Contract re-pinned to field-api 1.104.0** (`contract/openapi.yaml`, from 1.71.0) and `packages/mf_api_client` regenerated with `tool/gen_api.sh`. `tool/filter_mf_openapi.py` now lifts an inline enum inside an array property (`weeklyOffDays`) into one named schema (`MfEnumWeeklyOffDays`), because openapi-generator 7.10 named it after the wrong class and json_serializable failed; the JSON on the wire is unchanged.
+- **`GET /mf/maps/config?client=app`** (`FieldApi.mapConfig`, `refreshMapConfig`): asked after the first sync of a run, then at most every 6 hours; the answer is drawn and stored for offline starts (`client` marks it as the server's). A 404 from an older field-api, no network or any error keeps what the phone had, without a message. The older app-config `tileProvider` is used only until the server has answered once and never replaces that answer.
+- **Offline save rules (contract 1.101.0):** `offline.downloadUrl`, `maxTiles`, `maxRequestsPerSecond`, `refreshDays`, `termsNote` are read. Saving an area needs `allowed` **and** a `downloadUrl` equal to the tile template the maps draw (other URLs would fill a cache no map reads). The download runs at the server's rate (default 2 tiles a second, never above 16) and stops at the server's `maxTiles` (never above 3,000). The page says how long it takes and shows the terms note. String: `offlineTimeHint`.
+- Demo: the fake server answers the route with OpenStreetMap and saving not allowed (OSM's tile policy forbids bulk downloads), so the save entry stays hidden in the demo.
+- Tests: `test/flows/map_config_refresh_test.dart` (asked once, drawn, stored, not replaced by app-config, throttled; 404 keeps the stored choice); new cases in `map_provider_test`, `offline_area_test`, `offline_map_test`. The test sign-in waits for the map call (`mapConfigLoadProvider`).
+
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (none yet).
 ### Fixed — no position read off duty (FR-MF-177, 2026-12-14)
 - `currentFixProvider` (customer list, Today and member-page distances, the map's own dot) read the phone's last known position even off duty. It now reads nothing unless `mayReadPositionProvider` allows it: on duty, or on a break while `location.trackDuringBreak` is on. Off duty the lists and the member page simply show no distance; nothing else changes.

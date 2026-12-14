@@ -18,7 +18,7 @@ class MfAddress {
   /// Returns a new [MfAddress] instance.
   MfAddress({
 
-    required  this.line,
+     this.line,
 
      this.village,
 
@@ -32,12 +32,12 @@ class MfAddress {
   @JsonKey(
     
     name: r'line',
-    required: true,
+    required: false,
     includeIfNull: false,
   )
 
 
-  final String line;
+  final String? line;
 
 
 

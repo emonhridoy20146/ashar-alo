@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:mf_api_client/src/model/mf_enum_weekly_off_days.dart';
 import 'package:mf_api_client/src/model/mf_name.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -29,7 +30,13 @@ class MfUserPatch {
 
      this.branchIds,
 
+     this.samityIds,
+
      this.employeeCode,
+
+     this.shiftId,
+
+     this.weeklyOffDays,
 
      this.linkedFosUserId,
   });
@@ -94,6 +101,19 @@ class MfUserPatch {
 
 
 
+      /// Samities (clusters) this person is limited to; empty = no limit (every samity of their branches). Each must belong to one of their branches (400 VALIDATION_FAILED otherwise). Taking a branch away drops its samities. All-branch roles (super admin, area manager) carry none (the list is stored and returned empty).
+  @JsonKey(
+    
+    name: r'samityIds',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<String>? samityIds;
+
+
+
   @JsonKey(
     
     name: r'employeeCode',
@@ -103,6 +123,32 @@ class MfUserPatch {
 
 
   final String? employeeCode;
+
+
+
+      /// The person's own shift (`/mf/shifts`); null follows the branch's default shift
+  @JsonKey(
+    
+    name: r'shiftId',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? shiftId;
+
+
+
+      /// The person's own weekly off days (empty = works every day); null follows the branch
+  @JsonKey(
+    
+    name: r'weeklyOffDays',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<MfEnumWeeklyOffDays>? weeklyOffDays;
 
 
 
@@ -128,7 +174,10 @@ class MfUserPatch {
       other.username == username &&
       other.role == role &&
       other.branchIds == branchIds &&
+      other.samityIds == samityIds &&
       other.employeeCode == employeeCode &&
+      other.shiftId == shiftId &&
+      other.weeklyOffDays == weeklyOffDays &&
       other.linkedFosUserId == linkedFosUserId;
 
     @override
@@ -138,7 +187,10 @@ class MfUserPatch {
         username.hashCode +
         role.hashCode +
         branchIds.hashCode +
+        samityIds.hashCode +
         employeeCode.hashCode +
+        (shiftId == null ? 0 : shiftId.hashCode) +
+        (weeklyOffDays == null ? 0 : weeklyOffDays.hashCode) +
         (linkedFosUserId == null ? 0 : linkedFosUserId.hashCode);
 
   factory MfUserPatch.fromJson(Map<String, dynamic> json) => _$MfUserPatchFromJson(json);

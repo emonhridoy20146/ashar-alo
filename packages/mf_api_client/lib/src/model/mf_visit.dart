@@ -5,7 +5,9 @@
 // ignore_for_file: unused_element
 import 'package:mf_api_client/src/model/mf_user_ref.dart';
 import 'package:mf_api_client/src/model/mf_geo_fix.dart';
+import 'package:mf_api_client/src/model/mf_branch_ref.dart';
 import 'package:mf_api_client/src/model/mf_customer_all_of_photo.dart';
+import 'package:mf_api_client/src/model/mf_member_ref.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'mf_visit.g.dart';
@@ -28,6 +30,10 @@ class MfVisit {
     required  this.customerId,
 
     required  this.user,
+
+     this.customer,
+
+     this.branch,
 
     required  this.checkInAt,
 
@@ -91,6 +97,30 @@ class MfVisit {
 
 
   final MfUserRef user;
+
+
+
+  @JsonKey(
+    
+    name: r'customer',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final MfMemberRef? customer;
+
+
+
+  @JsonKey(
+    
+    name: r'branch',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final MfBranchRef? branch;
 
 
 
@@ -198,6 +228,8 @@ class MfVisit {
       other.clientId == clientId &&
       other.customerId == customerId &&
       other.user == user &&
+      other.customer == customer &&
+      other.branch == branch &&
       other.checkInAt == checkInAt &&
       other.checkOutAt == checkOutAt &&
       other.outcome == outcome &&
@@ -213,6 +245,8 @@ class MfVisit {
         clientId.hashCode +
         customerId.hashCode +
         user.hashCode +
+        customer.hashCode +
+        branch.hashCode +
         checkInAt.hashCode +
         checkOutAt.hashCode +
         outcome.hashCode +

@@ -75,9 +75,9 @@ Future<void> loadAppConfig(ProviderContainer c) async {
   try {
     final cfg = await c.read(fieldApiProvider).appConfig();
     if (cfg.tileProvider != null) c.read(tileConfigProvider.notifier).state = cfg.tileProvider!;
-    // FR-MF-325: until the MF map route exists (GET /mf/maps/config, contract 1.97.x) the provider comes from the older
-    // tileProvider, else OSM; kept for offline starts.
-    if (cfg.tileProvider != null) {
+    // FR-MF-325: the older tileProvider only until field-api's own answer (GET /mf/maps/config, contract 1.104.0,
+    // signed in) has been received once; that one is never replaced from here.
+    if (cfg.tileProvider != null && !c.read(mapProviderConfigProvider).fromServer) {
       final map = MapProviderConfig.fromTileProvider(cfg.tileProvider);
       c.read(mapProviderConfigProvider.notifier).state = map;
       await c.read(databaseProvider).kvSet(MapProviderConfig.storeKey, jsonEncode(map.toJson()));

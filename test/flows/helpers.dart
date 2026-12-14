@@ -84,6 +84,8 @@ class Harness {
     await s.runBootstrap();
     // The snapshot continues in the background after its first page; tests start from a complete one.
     await container.read(syncEngineProvider).idle;
+    // FR-MF-325: the office's map choice is asked after the first snapshot; tests start once it has answered.
+    await container.read(mapConfigLoadProvider);
   }
 
   Future<void> dispose() async {

@@ -7,6 +7,7 @@ import 'package:mf_api_client/src/model/mf_user_ref.dart';
 import 'package:mf_api_client/src/model/mf_geo_fix.dart';
 import 'package:mf_api_client/src/model/mf_collection_flag.dart';
 import 'package:mf_api_client/src/model/mf_collection_status.dart';
+import 'package:mf_api_client/src/model/mf_collection_customer.dart';
 import 'package:mf_api_client/src/model/mf_collection_void.dart';
 import 'package:mf_api_client/src/model/mf_collection_resolution.dart';
 import 'package:json_annotation/json_annotation.dart';
@@ -35,6 +36,8 @@ class MfCollection {
     required  this.branchId,
 
     required  this.collector,
+
+     this.customer,
 
     required  this.amountPoisha,
 
@@ -150,6 +153,18 @@ class MfCollection {
 
 
   final MfUserRef collector;
+
+
+
+  @JsonKey(
+    
+    name: r'customer',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final MfCollectionCustomer? customer;
 
 
 
@@ -429,6 +444,7 @@ class MfCollection {
       other.loanId == loanId &&
       other.branchId == branchId &&
       other.collector == collector &&
+      other.customer == customer &&
       other.amountPoisha == amountPoisha &&
       other.method == method &&
       other.transactionRef == transactionRef &&
@@ -460,6 +476,7 @@ class MfCollection {
         loanId.hashCode +
         branchId.hashCode +
         collector.hashCode +
+        customer.hashCode +
         amountPoisha.hashCode +
         method.hashCode +
         transactionRef.hashCode +

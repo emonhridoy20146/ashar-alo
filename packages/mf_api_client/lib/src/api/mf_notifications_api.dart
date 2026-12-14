@@ -12,9 +12,9 @@ import 'package:dio/dio.dart';
 import 'package:mf_api_client/src/model/mf_inbox200_response.dart';
 import 'package:mf_api_client/src/model/mf_inbox_item.dart';
 import 'package:mf_api_client/src/model/mf_inbox_snooze.dart';
-import 'package:mf_api_client/src/model/mf_location_latest200_response.dart';
 import 'package:mf_api_client/src/model/mf_notice.dart';
 import 'package:mf_api_client/src/model/mf_notice_create.dart';
+import 'package:mf_api_client/src/model/mf_notice_recipients200_response.dart';
 import 'package:mf_api_client/src/model/mf_notices200_response.dart';
 import 'package:mf_api_client/src/model/mf_notifications200_response.dart';
 import 'package:mf_api_client/src/model/mf_notifications_read.dart';
@@ -286,6 +286,77 @@ _responseData = rawData == null ? null : deserialize<MfInboxItem, MfInboxItem>(r
     );
   }
 
+  /// Acknowledge a notice
+  /// Any signed-in MF user the notice is addressed to. Idempotent: a second call answers 200 with the same notice. Gated by &#x60;module.microfinance&#x60; (403 FEATURE_DISABLED when off). MF token required (&#x60;aud: mf&#x60;); a Howlader token answers 401 TOKEN_AUDIENCE_MISMATCH.
+  ///
+  /// Parameters:
+  /// * [id] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [MfNotice] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<MfNotice>> mfNoticeAck({ 
+    required String id,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/mf/notices/{id}/ack'.replaceAll('{' r'id' '}', id.toString());
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    MfNotice? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<MfNotice, MfNotice>(rawData, 'MfNotice', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<MfNotice>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Broadcast a notice
   /// Permission: &#x60;mf.notice.broadcast&#x60;. Gated by &#x60;module.microfinance&#x60; (403 FEATURE_DISABLED when off). MF token required (&#x60;aud: mf&#x60;); a Howlader token answers 401 TOKEN_AUDIENCE_MISMATCH.
   ///
@@ -376,7 +447,7 @@ _responseData = rawData == null ? null : deserialize<MfNotice, MfNotice>(rawData
   }
 
   /// Notice recipients and acks
-  /// Permission: &#x60;mf.notice.broadcast&#x60;. Gated by &#x60;module.microfinance&#x60; (403 FEATURE_DISABLED when off). MF token required (&#x60;aud: mf&#x60;); a Howlader token answers 401 TOKEN_AUDIENCE_MISMATCH.
+  /// Permission: &#x60;mf.notice.broadcast&#x60;. Items are &#x60;{ userId, name, role, readAt }&#x60; (&#x60;readAt&#x60; null until read); &#x60;employeeCode&#x60;, &#x60;acked&#x60;, &#x60;ackedAt&#x60; stay. Gated by &#x60;module.microfinance&#x60; (403 FEATURE_DISABLED when off). MF token required (&#x60;aud: mf&#x60;); a Howlader token answers 401 TOKEN_AUDIENCE_MISMATCH.
   ///
   /// Parameters:
   /// * [id] 
@@ -387,9 +458,9 @@ _responseData = rawData == null ? null : deserialize<MfNotice, MfNotice>(rawData
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [MfLocationLatest200Response] as data
+  /// Returns a [Future] containing a [Response] with a [MfNoticeRecipients200Response] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<MfLocationLatest200Response>> mfNoticeRecipients({ 
+  Future<Response<MfNoticeRecipients200Response>> mfNoticeRecipients({ 
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -419,11 +490,11 @@ _responseData = rawData == null ? null : deserialize<MfNotice, MfNotice>(rawData
       onReceiveProgress: onReceiveProgress,
     );
 
-    MfLocationLatest200Response? _responseData;
+    MfNoticeRecipients200Response? _responseData;
 
     try {
 final rawData = _response.data;
-_responseData = rawData == null ? null : deserialize<MfLocationLatest200Response, MfLocationLatest200Response>(rawData, 'MfLocationLatest200Response', growable: true);
+_responseData = rawData == null ? null : deserialize<MfNoticeRecipients200Response, MfNoticeRecipients200Response>(rawData, 'MfNoticeRecipients200Response', growable: true);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -434,7 +505,7 @@ _responseData = rawData == null ? null : deserialize<MfLocationLatest200Response
       );
     }
 
-    return Response<MfLocationLatest200Response>(
+    return Response<MfNoticeRecipients200Response>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -446,8 +517,8 @@ _responseData = rawData == null ? null : deserialize<MfLocationLatest200Response
     );
   }
 
-  /// Notices for me
-  /// Gated by &#x60;module.microfinance&#x60; (403 FEATURE_DISABLED when off). MF token required (&#x60;aud: mf&#x60;); a Howlader token answers 401 TOKEN_AUDIENCE_MISMATCH.
+  /// Notices for me (office list with &#x60;mf.notice.broadcast&#x60;)
+  /// Without &#x60;mf.notice.broadcast&#x60;: the notices addressed to the caller that have not expired. With it: the office list (notices the caller sent, those in their branch scope, all for an all-branch role, and those addressed to them), expired ones included (&#x60;expired: true&#x60;), each with &#x60;createdBy&#x60;, &#x60;audience&#x60;, &#x60;recipientCount&#x60;, &#x60;ackCount&#x60;. Gated by &#x60;module.microfinance&#x60; (403 FEATURE_DISABLED when off). MF token required (&#x60;aud: mf&#x60;); a Howlader token answers 401 TOKEN_AUDIENCE_MISMATCH.
   ///
   /// Parameters:
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation

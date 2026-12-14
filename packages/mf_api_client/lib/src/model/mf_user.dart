@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:mf_api_client/src/model/mf_enum_weekly_off_days.dart';
 import 'package:mf_api_client/src/model/mf_user_device.dart';
 import 'package:mf_api_client/src/model/mf_name.dart';
 import 'package:json_annotation/json_annotation.dart';
@@ -32,6 +33,8 @@ class MfUser {
 
     required  this.branchIds,
 
+     this.samityIds,
+
     required  this.employeeCode,
 
     required  this.active,
@@ -39,6 +42,10 @@ class MfUser {
      this.linkedFosUserId,
 
      this.lastLoginAt,
+
+     this.shiftId,
+
+     this.weeklyOffDays,
 
      this.device,
   });
@@ -115,6 +122,19 @@ class MfUser {
 
 
 
+      /// Samities (clusters) this person is limited to; empty = no limit (every samity of their branches). Each must belong to one of their branches (400 VALIDATION_FAILED otherwise). Taking a branch away drops its samities. All-branch roles (super admin, area manager) carry none (the list is stored and returned empty).
+  @JsonKey(
+    
+    name: r'samityIds',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<String>? samityIds;
+
+
+
   @JsonKey(
     
     name: r'employeeCode',
@@ -163,6 +183,32 @@ class MfUser {
 
 
 
+      /// The person's own shift (`/mf/shifts`); null follows the branch's default shift
+  @JsonKey(
+    
+    name: r'shiftId',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? shiftId;
+
+
+
+      /// The person's own weekly off days (empty = works every day); null follows the branch
+  @JsonKey(
+    
+    name: r'weeklyOffDays',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<MfEnumWeeklyOffDays>? weeklyOffDays;
+
+
+
   @JsonKey(
     
     name: r'device',
@@ -185,10 +231,13 @@ class MfUser {
       other.username == username &&
       other.role == role &&
       other.branchIds == branchIds &&
+      other.samityIds == samityIds &&
       other.employeeCode == employeeCode &&
       other.active == active &&
       other.linkedFosUserId == linkedFosUserId &&
       other.lastLoginAt == lastLoginAt &&
+      other.shiftId == shiftId &&
+      other.weeklyOffDays == weeklyOffDays &&
       other.device == device;
 
     @override
@@ -199,10 +248,13 @@ class MfUser {
         username.hashCode +
         role.hashCode +
         branchIds.hashCode +
+        samityIds.hashCode +
         employeeCode.hashCode +
         active.hashCode +
         (linkedFosUserId == null ? 0 : linkedFosUserId.hashCode) +
         (lastLoginAt == null ? 0 : lastLoginAt.hashCode) +
+        (shiftId == null ? 0 : shiftId.hashCode) +
+        (weeklyOffDays == null ? 0 : weeklyOffDays.hashCode) +
         device.hashCode;
 
   factory MfUser.fromJson(Map<String, dynamic> json) => _$MfUserFromJson(json);

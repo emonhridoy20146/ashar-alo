@@ -31,12 +31,16 @@ enum MfSyncItemEntity {
       notification(r'notification'),
       @JsonValue(r'branch')
       branch(r'branch'),
+      @JsonValue(r'samity')
+      samity(r'samity'),
       @JsonValue(r'staff')
       staff(r'staff'),
       @JsonValue(r'shift')
       shift(r'shift'),
       @JsonValue(r'holiday')
-      holiday(r'holiday');
+      holiday(r'holiday'),
+      @JsonValue(r'place')
+      place(r'place');
 
   const MfSyncItemEntity(this.value);
 

@@ -23,7 +23,7 @@ void main() {
     kind: MapProviderKind.osm,
     urlTemplate: osmUrlTemplate,
     attribution: osmAttribution,
-    offline: MapOfflinePolicy(allowed: true, maxAreaKm2: maxAreaKm2, maxZoom: 16),
+    offline: MapOfflinePolicy(allowed: true, maxAreaKm2: maxAreaKm2, maxZoom: 16, downloadUrl: osmUrlTemplate, maxRequestsPerSecond: 2),
   );
   testWidgets('offline map bn light', (t) async {
     final h = await readyShot(t, setup: (h) async => h.read(mapProviderConfigProvider.notifier).state = allowing(maxAreaKm2: 500));

@@ -182,6 +182,8 @@ final syncEngineProvider = Provider<SyncEngine>((ref) {
         ref.read(attendanceRequiredProvider.notifier).state = s.attendanceRequired!;
         unawaited(db.kvSet('attendance_required', jsonEncode(s.attendanceRequired)));
       }
+      // FR-MF-325: the office's map choice, once a sync shows the session works (throttled; best effort).
+      unawaited(refreshMapConfig(ref));
       if (s.settings != null) {
         ref.read(serverSettingsProvider.notifier).state = s.settings!;
         unawaited(db.kvSet('server_settings', jsonEncode(s.settings)));
@@ -280,8 +282,43 @@ final pendingMediaCountProvider = StreamProvider<int>((ref) {
 /// Map tile provider from `/meta/app-config` (ADR-014); dev default is OSM.
 final tileConfigProvider = StateProvider<TileProviderConfig>((ref) => TileProviderConfig.osmDev);
 
-/// The map provider every map draws with (FR-MF-325): set from app-config at start; OSM until then.
+/// The map provider every map draws with (FR-MF-325): field-api's `GET /mf/maps/config` once signed in (kept on the
+/// phone for offline starts); before that, or on an older server, app-config's tileProvider; OSM until then.
 final mapProviderConfigProvider = StateProvider<MapProviderConfig>((ref) => MapProviderConfig.osm);
+
+/// How often the office's map choice is asked again while the app runs (it changes rarely).
+const mapConfigRefresh = Duration(hours: 6);
+
+/// When the map choice was last asked (this run only); null: not yet.
+final mapConfigFetchedAtProvider = StateProvider<DateTime?>((ref) => null);
+
+/// FR-MF-325: asks field-api for the office's map (`mfMapConfig`) at most every [mapConfigRefresh] (or at once with
+/// [force]), draws with it and keeps it for offline starts. Best effort: offline, a 404 from an older field-api or any
+/// other error keeps what the phone had (the stored choice, app-config's tileProvider, or OSM) without a message.
+Future<void> refreshMapConfig(Ref ref, {bool force = false}) {
+  final now = ref.read(clockProvider).nowUtc();
+  final last = ref.read(mapConfigFetchedAtProvider);
+  if (!force && last != null && now.difference(last) < mapConfigRefresh) return ref.read(mapConfigLoadProvider) ?? Future<void>.value();
+  ref.read(mapConfigFetchedAtProvider.notifier).state = now;
+  final load = _loadMapConfig(ref);
+  ref.read(mapConfigLoadProvider.notifier).state = load;
+  return load;
+}
+
+/// The last map-config request of this run (tests wait for it before setting a map of their own).
+final mapConfigLoadProvider = StateProvider<Future<void>?>((ref) => null);
+
+Future<void> _loadMapConfig(Ref ref) async {
+  try {
+    final j = await ref.read(fieldApiProvider).mapConfig();
+    if (!ref.mounted) return;
+    final map = MapProviderConfig.fromMapConfig({...j, 'client': j['client'] ?? 'app'});
+    ref.read(mapProviderConfigProvider.notifier).state = map;
+    await ref.read(databaseProvider).kvSet(MapProviderConfig.storeKey, jsonEncode(map.toJson()));
+  } catch (_) {
+    // Kept as it was (FR-MF-325): the call is new in contract 1.104.0 and the deployed field-api may be older.
+  }
+}
 
 /// Tiles are disabled in widget tests / screenshots (no network there).
 final mapTilesEnabledProvider = Provider<bool>((ref) => true);

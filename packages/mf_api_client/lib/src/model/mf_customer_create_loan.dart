@@ -3,7 +3,7 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:mf_api_client/src/model/mf_loan_plan.dart';
+import 'package:mf_api_client/src/model/mf_loan_plan_input.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'mf_customer_create_loan.g.dart';
@@ -104,7 +104,7 @@ class MfCustomerCreateLoan {
   )
 
 
-  final MfLoanPlan? plan;
+  final MfLoanPlanInput? plan;
 
 
 

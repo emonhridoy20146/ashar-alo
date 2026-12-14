@@ -43,6 +43,27 @@ MfDashboardOverview _$MfDashboardOverviewFromJson(
     ),
     pinsWaiting: $checkedConvert('pinsWaiting', (v) => (v as num?)?.toInt()),
     conflicts: $checkedConvert('conflicts', (v) => (v as num?)?.toInt()),
+    collectionRate: $checkedConvert(
+      'collectionRate',
+      (v) =>
+          (v as Map<String, dynamic>?)?.map((k, e) => MapEntry(k, e as Object)),
+    ),
+    payStates: $checkedConvert(
+      'payStates',
+      (v) => (v as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry(k, (e as num).toInt()),
+      ),
+    ),
+    pending: $checkedConvert(
+      'pending',
+      (v) => (v as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry(k, (e as num).toInt()),
+      ),
+    ),
+    trackingIssues: $checkedConvert(
+      'trackingIssues',
+      (v) => (v as num?)?.toInt(),
+    ),
     topStaff: $checkedConvert(
       'topStaff',
       (v) => (v as List<dynamic>?)
@@ -68,5 +89,9 @@ Map<String, dynamic> _$MfDashboardOverviewToJson(
   'attendance': ?instance.attendance,
   'pinsWaiting': ?instance.pinsWaiting,
   'conflicts': ?instance.conflicts,
+  'collectionRate': ?instance.collectionRate,
+  'payStates': ?instance.payStates,
+  'pending': ?instance.pending,
+  'trackingIssues': ?instance.trackingIssues,
   'topStaff': ?instance.topStaff,
 };
