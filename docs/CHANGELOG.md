@@ -1,6 +1,10 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (1.104.0).
+### Fixed — manager audit round 2: every manager page tested (2026-12-14)
+- **`test/flows/manager_routes_test.dart`:** signed in as the demo branch manager, it opens all 8 office pages and 19 field pages. That is the hub, inbox, staff on duty, the on-duty map, broken promises, pin approvals, conflicts and today's collections, plus Today, customers, member pages, khata books, statement, route, map, promises, attendance, notices, performance, settings and sync. It runs on a 360 dp phone in bn at font scale 1.0 and 1.3, and in en at 1.3. It fails on a crash, an error box, an overflow, "page not found", or "not allowed" on an office list the manager holds.
+- **The one bug it found:** on the member page the risk badge ("ঝুঁকি গ্রেড … · বেশি ঝুঁকি") overflowed a 360 dp phone by 38 dp at font scale 1.0 and by up to 153 dp at 1.3, for a member with a high risk grade. Its text now wraps.
+
 ### Removed — 830 unused strings (2026-12-14)
 - 830 keys with zero references in `lib/`, `test/` and `tool/` were removed from `app_bn.arb` and `app_en.arb` (1,331 keys each after this and #53). Same proof as #48: whole-identifier search of every `.dart` file outside the generated localizations; no dynamic lookups; the open PR #53 uses none. Mostly Howlader staff-app leftovers (co-work, tasks, prospects, requests, tags, leaderboard, ERP cash / handover). The full list: `docs/removed-strings-2026-12-14.md`. No screen or feature changed.
 
