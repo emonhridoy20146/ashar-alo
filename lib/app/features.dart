@@ -15,6 +15,7 @@ import '../features/onboarding/onboarding.dart';
 import '../features/places/places.dart';
 import '../features/promises/promises.dart';
 import '../features/reports/reports.dart';
+import '../features/route/route.dart';
 import '../features/samity/samity.dart';
 import '../features/settings/settings.dart';
 import '../features/sync/sync.dart';
@@ -42,6 +43,7 @@ List<FeatureManifest> buildFeatureManifests(SyncHandlerRegistry Function() regis
       samityManifest,
       reportsManifest,
       khataManifest,
+      routeManifest,
       syncManifest,
       settingsManifest,
     ];

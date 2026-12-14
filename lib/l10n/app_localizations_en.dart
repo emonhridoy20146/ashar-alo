@@ -8072,4 +8072,184 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pinPlaceOnMapHint =>
       'Drag the map until the pin sits on the customer\'s door, or tap that spot on the map. Then press the button below.';
+
+  @override
+  String get routeTitle => 'Today\'s route';
+
+  @override
+  String get routeFigDue => 'Due today';
+
+  @override
+  String get routeFigPinned => 'With a pin';
+
+  @override
+  String get routeFigTotal => 'Route (straight line)';
+
+  @override
+  String get routeSortedNearest => 'Nearest first from where you are';
+
+  @override
+  String get routeOffDuty => 'Start duty to sort by distance';
+
+  @override
+  String get routeOffDutyBody =>
+      'Off duty the app does not read your location, so the list is in the usual order (samity, then name).';
+
+  @override
+  String get routeOnBreak =>
+      'Break — location off. Sorted by distance again when the break ends';
+
+  @override
+  String get routeLocating => 'Finding your location…';
+
+  @override
+  String get routeNoFix => 'No location found';
+
+  @override
+  String get routeNoFixBody =>
+      'The list is in the usual order. Step into the open and try again.';
+
+  @override
+  String get routeRelocate => 'Locate again';
+
+  @override
+  String routeStopNo(String no) {
+    return 'Stop $no';
+  }
+
+  @override
+  String routeFromYou(String d) {
+    return '$d from you';
+  }
+
+  @override
+  String routeFromPrevious(String d) {
+    return '$d from the previous';
+  }
+
+  @override
+  String routeNoPin(String count) {
+    return 'No pin ($count)';
+  }
+
+  @override
+  String get routeNoPinHint =>
+      'These members have no location pin, so they are not in the route order.';
+
+  @override
+  String get routeEmpty => 'No one is due today';
+
+  @override
+  String get routeEmptyBody =>
+      'Members with an instalment due today show here.';
+
+  @override
+  String get routeInstalment => 'Instalment';
+
+  @override
+  String routePaidToday(String amount) {
+    return 'Collected today $amount';
+  }
+
+  @override
+  String routeNavigateA11y(String name) {
+    return '$name: directions';
+  }
+
+  @override
+  String routeCollectA11y(String name) {
+    return '$name: collect';
+  }
+
+  @override
+  String get offlineMapTitle => 'Save the area map';
+
+  @override
+  String get offlineMapHint => 'See the roads without internet';
+
+  @override
+  String offlineMapBody(String days) {
+    return 'The map of this area is kept on the phone, so the roads show without internet (for up to $days days).';
+  }
+
+  @override
+  String get offlineAreaVisible => 'The part of the map in view';
+
+  @override
+  String get offlineAreaPins => 'Around the branch\'s member pins';
+
+  @override
+  String get offlineFigArea => 'Area';
+
+  @override
+  String get offlineFigZoom => 'Zoom';
+
+  @override
+  String get offlineFigTiles => 'Tiles';
+
+  @override
+  String offlineKm2(String n) {
+    return '$n km²';
+  }
+
+  @override
+  String offlineWifiHint(String mb) {
+    return 'Better on Wi-Fi: it may use about $mb MB of data.';
+  }
+
+  @override
+  String offlineZoomCut(String cap, String zoom) {
+    return 'It would be more than $cap tiles, so zoom is saved up to $zoom.';
+  }
+
+  @override
+  String offlineTooLarge(String area, String max) {
+    return 'The area is too large ($area). The office allows at most $max. Zoom the map in and try again.';
+  }
+
+  @override
+  String offlineTooManyTiles(String cap) {
+    return 'This area needs more than $cap tiles. Zoom the map in and try again.';
+  }
+
+  @override
+  String get offlineNoArea =>
+      'No area to save: no member of the branch has a pin.';
+
+  @override
+  String get offlineNotAllowed =>
+      'The office has not allowed map downloads yet.';
+
+  @override
+  String get offlineStart => 'Start download';
+
+  @override
+  String get offlineAgain => 'Download again';
+
+  @override
+  String get offlineCancel => 'Stop';
+
+  @override
+  String get offlineStayHint =>
+      'Leaving this page stops the download; what is saved stays.';
+
+  @override
+  String offlineProgress(String done, String total) {
+    return '$done / $total tiles';
+  }
+
+  @override
+  String get offlineDone => 'Map saved';
+
+  @override
+  String get offlineCancelled => 'Download stopped';
+
+  @override
+  String offlineResult(String fetched, String kept, String failed) {
+    return 'New $fetched · already saved $kept · not received $failed';
+  }
+
+  @override
+  String get offlineFailedHint =>
+      'Some tiles did not arrive — check the internet and try again.';
 }

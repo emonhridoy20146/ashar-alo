@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ashar_alo/core/format/amount_in_words.dart';
+import 'package:ashar_alo/core/format/dates.dart' show formatDistance;
 import 'package:ashar_alo/core/format/digits.dart';
 import 'package:ashar_alo/core/format/money.dart';
 
@@ -42,5 +43,15 @@ void main() {
   test('digits convert both ways', () {
     expect(toBanglaDigits('2026-11-15'), '২০২৬-১১-১৫');
     expect(localizeDigits('42', DigitStyle.latin), '42');
+  });
+
+  // FR-MF-327: the route's legs and total.
+  test('distance: metres under 1 km, km with one decimal from 1 km, in the language and digits asked', () {
+    expect(formatDistance(0, 'bn', DigitStyle.bangla), '০ মি');
+    expect(formatDistance(300, 'bn', DigitStyle.bangla), '৩০০ মি');
+    expect(formatDistance(999, 'en', DigitStyle.latin), '999 m');
+    expect(formatDistance(1000, 'bn', DigitStyle.bangla), '১.০ কিমি');
+    expect(formatDistance(2340, 'en', DigitStyle.latin), '2.3 km');
+    expect(formatDistance(12360, 'bn', DigitStyle.latin), '12.4 কিমি');
   });
 }

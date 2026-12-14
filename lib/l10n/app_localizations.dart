@@ -14002,6 +14002,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Drag the map until the pin sits on the customer\'s door, or tap that spot on the map. Then press the button below.'**
   String get pinPlaceOnMapHint;
+
+  /// No description provided for @routeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s route'**
+  String get routeTitle;
+
+  /// No description provided for @routeFigDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get routeFigDue;
+
+  /// No description provided for @routeFigPinned.
+  ///
+  /// In en, this message translates to:
+  /// **'With a pin'**
+  String get routeFigPinned;
+
+  /// No description provided for @routeFigTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Route (straight line)'**
+  String get routeFigTotal;
+
+  /// No description provided for @routeSortedNearest.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest first from where you are'**
+  String get routeSortedNearest;
+
+  /// No description provided for @routeOffDuty.
+  ///
+  /// In en, this message translates to:
+  /// **'Start duty to sort by distance'**
+  String get routeOffDuty;
+
+  /// No description provided for @routeOffDutyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Off duty the app does not read your location, so the list is in the usual order (samity, then name).'**
+  String get routeOffDutyBody;
+
+  /// No description provided for @routeOnBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Break — location off. Sorted by distance again when the break ends'**
+  String get routeOnBreak;
+
+  /// No description provided for @routeLocating.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding your location…'**
+  String get routeLocating;
+
+  /// No description provided for @routeNoFix.
+  ///
+  /// In en, this message translates to:
+  /// **'No location found'**
+  String get routeNoFix;
+
+  /// No description provided for @routeNoFixBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The list is in the usual order. Step into the open and try again.'**
+  String get routeNoFixBody;
+
+  /// No description provided for @routeRelocate.
+  ///
+  /// In en, this message translates to:
+  /// **'Locate again'**
+  String get routeRelocate;
+
+  /// No description provided for @routeStopNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop {no}'**
+  String routeStopNo(String no);
+
+  /// No description provided for @routeFromYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{d} from you'**
+  String routeFromYou(String d);
+
+  /// No description provided for @routeFromPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'{d} from the previous'**
+  String routeFromPrevious(String d);
+
+  /// No description provided for @routeNoPin.
+  ///
+  /// In en, this message translates to:
+  /// **'No pin ({count})'**
+  String routeNoPin(String count);
+
+  /// No description provided for @routeNoPinHint.
+  ///
+  /// In en, this message translates to:
+  /// **'These members have no location pin, so they are not in the route order.'**
+  String get routeNoPinHint;
+
+  /// No description provided for @routeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No one is due today'**
+  String get routeEmpty;
+
+  /// No description provided for @routeEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Members with an instalment due today show here.'**
+  String get routeEmptyBody;
+
+  /// No description provided for @routeInstalment.
+  ///
+  /// In en, this message translates to:
+  /// **'Instalment'**
+  String get routeInstalment;
+
+  /// No description provided for @routePaidToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected today {amount}'**
+  String routePaidToday(String amount);
+
+  /// No description provided for @routeNavigateA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: directions'**
+  String routeNavigateA11y(String name);
+
+  /// No description provided for @routeCollectA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: collect'**
+  String routeCollectA11y(String name);
+
+  /// No description provided for @offlineMapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the area map'**
+  String get offlineMapTitle;
+
+  /// No description provided for @offlineMapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'See the roads without internet'**
+  String get offlineMapHint;
+
+  /// No description provided for @offlineMapBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The map of this area is kept on the phone, so the roads show without internet (for up to {days} days).'**
+  String offlineMapBody(String days);
+
+  /// No description provided for @offlineAreaVisible.
+  ///
+  /// In en, this message translates to:
+  /// **'The part of the map in view'**
+  String get offlineAreaVisible;
+
+  /// No description provided for @offlineAreaPins.
+  ///
+  /// In en, this message translates to:
+  /// **'Around the branch\'s member pins'**
+  String get offlineAreaPins;
+
+  /// No description provided for @offlineFigArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get offlineFigArea;
+
+  /// No description provided for @offlineFigZoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom'**
+  String get offlineFigZoom;
+
+  /// No description provided for @offlineFigTiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Tiles'**
+  String get offlineFigTiles;
+
+  /// No description provided for @offlineKm2.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} km²'**
+  String offlineKm2(String n);
+
+  /// No description provided for @offlineWifiHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Better on Wi-Fi: it may use about {mb} MB of data.'**
+  String offlineWifiHint(String mb);
+
+  /// No description provided for @offlineZoomCut.
+  ///
+  /// In en, this message translates to:
+  /// **'It would be more than {cap} tiles, so zoom is saved up to {zoom}.'**
+  String offlineZoomCut(String cap, String zoom);
+
+  /// No description provided for @offlineTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The area is too large ({area}). The office allows at most {max}. Zoom the map in and try again.'**
+  String offlineTooLarge(String area, String max);
+
+  /// No description provided for @offlineTooManyTiles.
+  ///
+  /// In en, this message translates to:
+  /// **'This area needs more than {cap} tiles. Zoom the map in and try again.'**
+  String offlineTooManyTiles(String cap);
+
+  /// No description provided for @offlineNoArea.
+  ///
+  /// In en, this message translates to:
+  /// **'No area to save: no member of the branch has a pin.'**
+  String get offlineNoArea;
+
+  /// No description provided for @offlineNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'The office has not allowed map downloads yet.'**
+  String get offlineNotAllowed;
+
+  /// No description provided for @offlineStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start download'**
+  String get offlineStart;
+
+  /// No description provided for @offlineAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Download again'**
+  String get offlineAgain;
+
+  /// No description provided for @offlineCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get offlineCancel;
+
+  /// No description provided for @offlineStayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaving this page stops the download; what is saved stays.'**
+  String get offlineStayHint;
+
+  /// No description provided for @offlineProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {total} tiles'**
+  String offlineProgress(String done, String total);
+
+  /// No description provided for @offlineDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Map saved'**
+  String get offlineDone;
+
+  /// No description provided for @offlineCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Download stopped'**
+  String get offlineCancelled;
+
+  /// No description provided for @offlineResult.
+  ///
+  /// In en, this message translates to:
+  /// **'New {fetched} · already saved {kept} · not received {failed}'**
+  String offlineResult(String fetched, String kept, String failed);
+
+  /// No description provided for @offlineFailedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Some tiles did not arrive — check the internet and try again.'**
+  String get offlineFailedHint;
 }
 
 class _AppLocalizationsDelegate
