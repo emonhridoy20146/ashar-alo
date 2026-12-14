@@ -1334,7 +1334,6 @@
       }
     }
   },
-  "planReturned": "Returned by the office · not collectable",
   "planCancelled": "Cancelled by the office · not collectable",
   "planFreqMonthly": "Monthly",
   "planFreqWeekly": "Weekly",
@@ -1348,15 +1347,6 @@
     }
   },
   "planFreqCustom": "Custom dates",
-  "planProducts": "Products",
-  "planSerials": "Serial: {list}",
-  "@planSerials": {
-    "placeholders": {
-      "list": {
-        "type": "String"
-      }
-    }
-  },
   "planGuarantor": "Guarantor for this plan",
   "planWrittenOff": "Written off {amount}",
   "@planWrittenOff": {
@@ -1864,20 +1854,6 @@
   "settingsMeHint": "Language, theme, location, privacy",
   "settingsCalendarHint": "Holidays and duty hours",
   "statusReturned": "Returned",
-  "returnedCustomerMark": "Returned product customer",
-  "returnedCustomerOnlyA11y": "Returned product customer, every invoice returned, cannot be opened",
-  "returnedInvoicesTitle": "Returned invoices",
-  "returnedInvoicesNote": "Returned by the office. Counted in no total and nothing can be collected on them.",
-  "returnedInvoiceNoPayments": "No payments on this invoice",
-  "returnedPaymentsTitle": "Payments ({count})",
-  "returnedPaymentMark": "Payment to a returned invoice · not counted",
-  "@returnedPaymentsTitle": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
   "lateSmall": "Small late",
   "lateBig": "Big late",
   "lateToday": "{time} late today",

@@ -2300,9 +2300,6 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get planReturned => 'অফিসে ফেরত · আদায়যোগ্য নয়';
-
-  @override
   String get planCancelled => 'অফিসে বাতিল · আদায়যোগ্য নয়';
 
   @override
@@ -2321,14 +2318,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get planFreqCustom => 'নির্দিষ্ট তারিখে';
-
-  @override
-  String get planProducts => 'পণ্য';
-
-  @override
-  String planSerials(String list) {
-    return 'সিরিয়াল: $list';
-  }
 
   @override
   String get planGuarantor => 'এই কিস্তির জামিনদার';
@@ -3308,31 +3297,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get statusReturned => 'ফেরত';
-
-  @override
-  String get returnedCustomerMark => 'ফেরত পণ্যের গ্রাহক';
-
-  @override
-  String get returnedCustomerOnlyA11y =>
-      'ফেরত পণ্যের গ্রাহক, সব চালান ফেরত, খোলা যাবে না';
-
-  @override
-  String get returnedInvoicesTitle => 'ফেরত চালান';
-
-  @override
-  String get returnedInvoicesNote =>
-      'অফিসে ফেরত। কোনো হিসাবে ধরা হয় না, আদায়ও নেওয়া যায় না।';
-
-  @override
-  String get returnedInvoiceNoPayments => 'এই চালানে কোনো জমা নেই';
-
-  @override
-  String returnedPaymentsTitle(String count) {
-    return 'জমা ($countটি)';
-  }
-
-  @override
-  String get returnedPaymentMark => 'ফেরত চালানের জমা · হিসাবে ধরা হয় না';
 
   @override
   String get lateSmall => 'ছোট দেরি';

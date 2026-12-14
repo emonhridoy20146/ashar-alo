@@ -10,7 +10,6 @@ import '../domain/customer.dart';
 import '../domain/month_people.dart';
 import '../domain/phones.dart';
 import '../domain/promise_cycle.dart';
-import '../domain/returned_plan.dart';
 import '../domain/secondary_address.dart';
 import '../domain/schedule.dart';
 import '../domain/work_marks.dart';
@@ -492,13 +491,6 @@ class CustomerRepository {
     });
   }
 
-  /// The customer's invoices returned in the ERP (FR-M-085, contract 1.53.0), newest sale first. Shown in their
-  /// own section of the customer page with their payments; never counted and never collectable.
-  Stream<List<ReturnedPlan>> watchReturnedPlans(String customerId) => (_db.select(_db.returnedPlans)
-        ..where((t) => t.customerId.equals(customerId))
-        ..orderBy([(t) => OrderingTerm.desc(t.saleDate), (t) => OrderingTerm.desc(t.invoiceNo)]))
-      .watch()
-      .map((rows) => [for (final r in rows) ReturnedPlan(r)]);
 
   /// Plans (invoices) that already have an ERP payment on [day] (not removed, not an
   /// advance). The ERP takes one payment per installment invoice per day (OD-27).

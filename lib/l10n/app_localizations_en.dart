@@ -2306,9 +2306,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get planReturned => 'Returned by the office · not collectable';
-
-  @override
   String get planCancelled => 'Cancelled by the office · not collectable';
 
   @override
@@ -2327,14 +2324,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planFreqCustom => 'Custom dates';
-
-  @override
-  String get planProducts => 'Products';
-
-  @override
-  String planSerials(String list) {
-    return 'Serial: $list';
-  }
 
   @override
   String get planGuarantor => 'Guarantor for this plan';
@@ -3324,32 +3313,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statusReturned => 'Returned';
-
-  @override
-  String get returnedCustomerMark => 'Returned product customer';
-
-  @override
-  String get returnedCustomerOnlyA11y =>
-      'Returned product customer, every invoice returned, cannot be opened';
-
-  @override
-  String get returnedInvoicesTitle => 'Returned invoices';
-
-  @override
-  String get returnedInvoicesNote =>
-      'Returned by the office. Counted in no total and nothing can be collected on them.';
-
-  @override
-  String get returnedInvoiceNoPayments => 'No payments on this invoice';
-
-  @override
-  String returnedPaymentsTitle(String count) {
-    return 'Payments ($count)';
-  }
-
-  @override
-  String get returnedPaymentMark =>
-      'Payment to a returned invoice · not counted';
 
   @override
   String get lateSmall => 'Small late';

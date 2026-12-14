@@ -22,7 +22,7 @@ import '../../../core/ui/paper.dart';
 /// The members the books cover: the branch in view, without colleagues' members (the same scope as Home).
 final _bookCustomersProvider = Provider<AsyncValue<List<Customer>>>((ref) {
   final scope = ref.watch(homeScopeUserIdProvider);
-  return ref.watch(branchCustomersProvider).whenData((l) => [for (final c in l) if (!c.isOthers(scope) && !c.onlyReturned) c]);
+  return ref.watch(branchCustomersProvider).whenData((l) => [for (final c in l) if (!c.isOthers(scope)) c]);
 });
 
 /// The collection sheets (FR-MF-322), from the phone's members and today's collections on this phone.
