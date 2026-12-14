@@ -925,8 +925,6 @@ class FakeFieldApi implements HttpClientAdapter {
   /// The customer as the server has it now (latest change).
   Json? _customer(String id) => _log.lastWhere((c) => c.entity == 'customer' && c.id == id, orElse: () => _Change('customer', id, 'upsert', null)).data;
 
-  final _returnedPlans = <String>{};
-
   /// Tests / demo: the ERP adds an invoice to a customer (a copy of its first one under [erpPlanId] and
   /// [invoiceNo]), sent on the change feed like any customer change.
   void addInvoice(String customerId, String erpPlanId, String invoiceNo) {
@@ -934,47 +932,6 @@ class FakeFieldApi implements HttpClientAdapter {
     final plans = ((c?['plans'] as List?) ?? const []).cast<Json>();
     if (c == null || plans.isEmpty) return;
     serverChange('customer', customerId, {...c, 'plans': [...plans, {...plans.first, 'erpPlanId': erpPlanId, 'invoiceNo': invoiceNo}]});
-  }
-
-  /// Tests / demo (1.50.0 FR-CUS-023, 1.53.0 FR-CUS-024): the ERP returns an invoice. The customer stays and comes
-  /// again on the change feed without that plan in `plans`; it is in `returnedPlans` (`returned: true`,
-  /// `collectable: false`, status `closed`, no schedule, its [payments] each `returned: true`) and its id in
-  /// `returnedPlanIds`. The customer's payments to it are marked `returned`; the counts follow.
-  void returnInvoice(String customerId, String erpPlanId, {List<Json> payments = const []}) {
-    final c = _customer(customerId);
-    if (c == null) return;
-    _returnedPlans.add(erpPlanId);
-    final all = ((c['plans'] as List?) ?? const []).cast<Json>();
-    final plans = [for (final p in all) if (p['erpPlanId'] != erpPlanId) p];
-    final gone = all.where((p) => p['erpPlanId'] == erpPlanId).firstOrNull;
-    final returnedPlans = [
-      ...((c['returnedPlans'] as List?) ?? const []).cast<Json>().where((p) => p['erpPlanId'] != erpPlanId),
-      if (gone != null)
-        {
-          ...gone,
-          'status': 'closed',
-          'returned': true,
-          'collectable': false,
-          'schedule': const <Json>[],
-          'payments': [for (final x in payments) {...x, 'erpPlanId': erpPlanId, 'returned': true}],
-        },
-    ];
-    final returned = {...((c['returnedPlanIds'] as List?) ?? const []).cast<String>(), erpPlanId};
-    final open = plans.where((p) => p['status'] != 'cancelled').length;
-    serverChange('customer', customerId, {
-      ...c,
-      'plans': plans,
-      'returnedPlanIds': returned.toList(),
-      'returnedPlans': returnedPlans,
-      'returnedInvoiceCount': returnedPlans.length,
-      'onlyReturned': returnedPlans.isNotEmpty && open == 0,
-      'payments': [
-        for (final x in ((c['payments'] as List?) ?? const []).cast<Json>())
-          if (x['erpPlanId'] == erpPlanId) {...x, 'returned': true} else x,
-        for (final x in payments) {...x, 'erpPlanId': erpPlanId, 'returned': true},
-      ],
-      if (open == 0) ...{'totalOutstandingPoisha': 0, 'overduePoisha': 0, 'daysOverdue': 0, 'badges': const <String>[]},
-    });
   }
 
   // ---- Secondary address (contract 1.65.0, FR-CUS-025) ----
@@ -1982,19 +1939,7 @@ class FakeFieldApi implements HttpClientAdapter {
       }
       appliedPayloads[id] = payload;
       Json r;
-      if (entity == 'collection' && _returnedPlans.contains(payload['loanId'] ?? payload['erpPlanId'])) {
-        // FR-CUS-023: a collection recorded offline against an invoice that was returned meanwhile.
-        r = {
-          'mutationId': id,
-          'result': 'conflict',
-          'entityId': 'col-$id',
-          'status': 'conflict',
-          'conflict': {
-            'code': 'PLAN_CLOSED',
-            'message': {'bn': 'এই ঋণ আর খোলা নেই', 'en': 'This loan is no longer open'},
-          },
-        };
-      } else if (entity == 'collection' && payload['customerId'] == 'c-1008') {
+      if (entity == 'collection' && payload['customerId'] == 'c-1008') {
         r = {
           'mutationId': id,
           'result': 'conflict',

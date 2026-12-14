@@ -57,7 +57,7 @@ A user may be assigned **several MF branches** (`branchIds[]`); they work only w
 | Excluded | Why |
 |---|---|
 | ERP sync, ERP refresh, "Sync from ERP", ERP webhook | No ERP for Ashar Alo |
-| Invoices, products, returned invoices, cash sales | Howlader retail concepts |
+| Invoices, products, returned invoices, cash sales | Howlader retail concepts; the copied returned-products feature was removed from the app on 2026-12-14 (ADR-MF-024) |
 | ERP HR (payslips, advances, ERP attendance v2) | Howlader ERP only |
 | Collection posting outbox to Laravel, reconciliation with ERP | field-api is the money truth |
 | Bad-customer suggestion from ERP plan end | Replaced by MF "matured unpaid" status (FR-MF-047) |

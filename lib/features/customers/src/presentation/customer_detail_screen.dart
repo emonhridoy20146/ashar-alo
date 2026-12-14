@@ -34,7 +34,6 @@ import '../domain/bad_tag.dart';
 import '../domain/customer.dart';
 import '../domain/month_people.dart';
 import '../domain/phones.dart';
-import '../domain/returned_plan.dart';
 import '../domain/schedule.dart';
 import '../domain/work_marks.dart';
 import '../phone_numbers.dart';
@@ -42,7 +41,6 @@ import 'passbook.dart';
 import 'bad_tag_frame.dart';
 import 'invoice_kind_label.dart';
 import 'secondary_address_ui.dart';
-import 'returned_mark.dart';
 import '../../../../core/ui/paper.dart';
 
 Future<void> launchCall(String phone) => launchUrl(Uri(scheme: 'tel', path: phone));
@@ -192,8 +190,6 @@ class _DetailState extends ConsumerState<_Detail> {
             if (customer.guarantor != null) _GuarantorCard(customer: customer),
             for (final x in sections) _Pad(top: Space.s16, child: x.builder(context, customer.id)),
             _Plans(customerId: customer.id),
-            // FR-M-085: invoices returned in the ERP, apart from the counted ones; never collectable.
-            _ReturnedPlans(customerId: customer.id),
             _Timeline(customerId: customer.id),
             const SizedBox(height: Space.s48),
           ]),
@@ -375,8 +371,6 @@ class _Header extends ConsumerWidget {
     final stamps = [
       for (final b in badges)
         StatusBadge(b, label: b == AppStatus.overdue ? l.statusOverdueDays(f.daySpan(customer.row.daysOverdue)) : null),
-      // FR-M-085: an invoice of this customer was returned in the ERP.
-      if (customer.hasReturned) const ReturnedCustomerMark(dense: false),
       if (customer.erpRisk != null) _ErpRiskChip(risk: customer.erpRisk!),
     ];
     final body = Column(
@@ -914,9 +908,9 @@ class _Plans extends ConsumerWidget {
                       ].join(' · '),
                       style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant),
                     ),
-                    if (p.closedInErp) ...[
+                    if (p.closedInErp && p.plan.status == 'cancelled') ...[
                       const SizedBox(height: Space.s4),
-                      Text(p.plan.status == 'cancelled' ? l.planCancelled : l.planReturned, style: t.bodySmall!.copyWith(color: context.semanticColors.warning.fg, fontWeight: FontWeight.w600)),
+                      Text(l.planCancelled, style: t.bodySmall!.copyWith(color: context.semanticColors.warning.fg, fontWeight: FontWeight.w600)),
                     ],
                     const SizedBox(height: Space.s8),
                     ClipRRect(
@@ -982,109 +976,6 @@ class _Plans extends ConsumerWidget {
             ),
             ),
         ],
-    );
-  }
-}
-
-/// "ফেরত চালান / Returned invoices" (FR-M-085, contract 1.53.0): the customer's invoices returned in the ERP, each
-/// with the Returned chip and its payments. Nothing here is counted or collectable, so there is no collect action
-/// and no money in red. Hidden when the customer has none.
-class _ReturnedPlans extends ConsumerWidget {
-  const _ReturnedPlans({required this.customerId});
-  final String customerId;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = AppLocalizations.of(context);
-    final t = Theme.of(context).textTheme;
-    final cs = Theme.of(context).colorScheme;
-    final f = ref.watch(fmtProvider);
-    final plans = ref.watch(customerReturnedPlansProvider(customerId)).value ?? const <ReturnedPlan>[];
-    if (plans.isEmpty) return const SizedBox.shrink();
-    return Column(
-          key: const Key('returned-plans'),
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            SectionHeader(l.returnedInvoicesTitle),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s4),
-              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Padding(padding: const EdgeInsets.only(top: 2), child: Icon(statusIcon(AppStatus.returned), size: 18, color: context.statusColors.of(AppStatus.returned).fg)),
-                const SizedBox(width: Space.s8),
-                Expanded(child: Text(l.returnedInvoicesNote, style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant))),
-              ]),
-            ),
-            for (final (n, p) in plans.indexed) ...[
-              if (n > 0) const RowRule(),
-              Theme(
-                data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-                child: ExpansionTile(
-                  key: Key('returned-plan-${p.erpPlanId}'),
-                  initiallyExpanded: plans.length == 1,
-                  tilePadding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.s12, 0),
-                  childrenPadding: const EdgeInsets.fromLTRB(Space.screen, 0, Space.screen, Space.s12),
-                  expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
-                  iconColor: cs.onSurfaceVariant,
-                  collapsedIconColor: cs.onSurfaceVariant,
-                  title: Text(p.row.product.isEmpty ? (p.invoiceNo ?? '') : p.row.product, style: t.titleMedium!.copyWith(color: cs.onSurfaceVariant)),
-                  subtitle: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const SizedBox(height: Space.s4),
-                      Wrap(
-                        spacing: Space.s8,
-                        runSpacing: Space.s4,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          const StatusBadge(AppStatus.returned, dense: true),
-                          Text(
-                            [
-                              ?p.invoiceNo,
-                              if (isCashKind(p.kind)) l.planCashSale else if (p.kind == 'credit') l.planCreditSale,
-                              if (p.row.saleDate != null) f.date(p.row.saleDate!, withYear: true),
-                            ].join(' · '),
-                            style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: Space.s8),
-                      Text(
-                        '${l.planTotal} ${f.money(p.row.totalPayablePoisha)} · ${l.planPaidSoFar} ${f.money(p.row.paidPoisha)}',
-                        style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant),
-                      ),
-                    ],
-                  ),
-                  children: [
-                    if (p.items.isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: Space.s8),
-                        child: Text(p.items.map((i) => i.label).join(', '), style: t.bodyMedium),
-                      ),
-                    PassbookHead(l.returnedPaymentsTitle(f.num(p.payments.length)), top: Space.s4),
-                    if (p.payments.isEmpty)
-                      Text(l.returnedInvoiceNoPayments, style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
-                    for (final (i, x) in p.payments.indexed) ...[
-                      if (i > 0) const Divider(height: 1),
-                      ConstrainedBox(
-                        constraints: const BoxConstraints(minHeight: Sizes.minTarget),
-                        child: Row(children: [
-                          Expanded(
-                            child: Text(
-                              [f.date(x.date, withYear: true), ?x.receiptNo, ?x.methodLabel, if (x.reversed) l.timelineRemoved].join(' · '),
-                              style: t.bodyMedium,
-                            ),
-                          ),
-                          const SizedBox(width: Space.s8),
-                          // Shown, never counted: the plain colour, never the paid green.
-                          Text(f.money(x.amountPoisha), style: AppTheme.tabular(t.bodyMedium!).copyWith(color: cs.onSurfaceVariant)),
-                        ]),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-            ],
-          ],
     );
   }
 }
@@ -1231,7 +1122,9 @@ class _TimelineState extends ConsumerState<_Timeline> {
     final payments = ref.watch(customerPaymentsProvider(widget.customerId)).value ?? const <ErpPaymentRow>[];
     final amounts = <TimelineEntry, int>{};
     final entries = <TimelineEntry>[
+      // A payment the old Howlader data marked as returned is not shown (owner 2026-12-14: no returned products in Ashar Alo).
       for (final p in payments)
+        if (!p.returned)
         _paid(
           amounts,
           p.amountPoisha,
@@ -1239,10 +1132,7 @@ class _TimelineState extends ConsumerState<_Timeline> {
           at: DateTime.parse('${p.date}T06:00:00Z'),
           icon: AloIcons.receipt_long_rounded,
           title: l.timelineErpPayment(f.money(p.amountPoisha), p.source == 'office' ? l.timelineOffice : l.timelineField),
-          // FR-M-085: a payment to a returned invoice is shown marked, never counted.
-          statusChip: p.returned ? const StatusBadge(AppStatus.returned, key: Key('timeline-returned'), dense: true) : null,
           subtitle: [
-            if (p.returned) l.returnedPaymentMark,
             f.date(p.date, withYear: true),
             if (p.receiptNo != null) p.receiptNo!,
             if (p.methodLabel != null) p.methodLabel!,
@@ -1350,14 +1240,6 @@ class _PlanFacts extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (plan.items.isNotEmpty) ...[
-            Text(l.planProducts, style: t.labelMedium!.copyWith(color: cs.onSurfaceVariant)),
-            for (final it in plan.items) ...[
-              Text(it.label, style: t.bodyMedium),
-              if (it.serials.isNotEmpty) Text(l.planSerials(it.serials.join(', ')), style: AppTheme.mono(t.bodySmall!.copyWith(color: cs.onSurfaceVariant))),
-            ],
-            const SizedBox(height: Space.s8),
-          ],
           if (g != null) ...[
             Text(l.planGuarantor, style: t.labelMedium!.copyWith(color: cs.onSurfaceVariant)),
             Text([if (g.name.isNotEmpty) g.name, if (g.phone.isNotEmpty) f.num(g.phone)].join(' · '), style: t.bodyMedium),
