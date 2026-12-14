@@ -29,6 +29,18 @@ All notable changes. Format: Keep a Changelog. Contract version = field-api `doc
   9. Product and serial data still stored on plans (`plan.items`), no longer shown.
   10. Demo server: `addInvoice`, ERP HR routes, ERP posting (`erpReceiptNo`).
 
+### Docs — README and docs 01 / 03 / 04 / 07 / 09 match the app as built (2026-12-14)
+- **README:** rewritten. It used to say "docs only — no code yet". It now covers what the app does (officer areas and the office section), the design, contract 1.104.0, build commands, demo logins and releases.
+- **01:** the scope table has the ledgers, route and maps rows, and the office section as built.
+- **03:** office map and today's collections patterns (§4.9); `PathText` for settings paths (§4.10); every page at 360 dp and font scale 1.3 (§4.11).
+- **04:**
+  - The feature table is rebuilt from the 21 manifests, adding `khata`, `route`, `samity`, `notes`, `notices` and `places`; `home`, `loans`, `pins` and `media` were never features.
+  - The "removed" line is corrected: `places` is back, and the returned-invoices view stays pending the owner.
+  - New §4.6 Maps.
+  - Releases, contract pinning and the all-pages tests are added to §8.
+- **07:** new §6, what the app's office section does and what stays in admin-web.
+- **09:** a "where the app stands" summary. Status fixes: P0 ☑, M1–M3 ☑, M5 and M6 built ☑ (device passes open), M4 ◐ with the FLAG_SECURE audit open.
+
 ### Fixed — manager audit round 2: every manager page tested (2026-12-14)
 - **`test/flows/manager_routes_test.dart`:** signed in as the demo branch manager, it opens all 8 office pages and 19 field pages. That is the hub, inbox, staff on duty, the on-duty map, broken promises, pin approvals, conflicts and today's collections, plus Today, customers, member pages, khata books, statement, route, map, promises, attendance, notices, performance, settings and sync. It runs on a 360 dp phone in bn at font scale 1.0 and 1.3, and in en at 1.3. It fails on a crash, an error box, an overflow, "page not found", or "not allowed" on an office list the manager holds.
 - **The one bug it found:** on the member page the risk badge ("ঝুঁকি গ্রেড … · বেশি ঝুঁকি") overflowed a 360 dp phone by 38 dp at font scale 1.0 and by up to 153 dp at 1.3, for a member with a high risk grade. Its text now wraps.

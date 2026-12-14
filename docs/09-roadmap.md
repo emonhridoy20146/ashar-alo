@@ -4,6 +4,12 @@ Status legend: ☐ not started · ◐ in progress · ☑ done. Update in every P
 Repos: **A** field-api · **W** admin-web · **M** ashar-alo (this repo). Order inside every phase: **A contract → A implementation → W and M in parallel** (clients may start against a Prism mock of the contract).
 Estimates assume one AI-assisted developer per repo; planning aids, not commitments.
 
+## Where the app stands (2026-12-14)
+- **Release:** v0.13 — an APK is built on every merge to `main` (GitHub Releases `v0.13.0-build.<n>`); contract **1.104.0**.
+- **Built:** everything a field officer needs offline (Today, members, collect, khata books, statement, route, promises, visits, notes, duty and location, map with offline areas, notices, settings, sync centre) and the office section online (numbers, inbox, staff on duty with map, broken promises, pins, conflicts, today's collections).
+- **Tested:** unit, flow and golden tests; every officer page (#52) and every manager page (#55) opened at 360 dp in bn / en at font scale 1.0 and 1.3.
+- **Open:** device passes (lists below), FLAG_SECURE audit, MF-8 hardening and pilot; owner decisions in `10-open-questions.md` (savings, interest method, server cash handover, disbursement, returned-invoices feature, "অ্যাডমিন" / "অফিস").
+
 ## 0. Gate — start only after the current Howlader staff-app work (owner decision 2026-12-03, ADR-MF-015)
 
 MF-1 starts when **all** of these are true:
@@ -18,10 +24,10 @@ MF-1 starts when **all** of these are true:
 | Blocking open questions answered / defaults accepted | ☑ 2026-12-03 (all ★ defaults accepted) |
 | staff-app copy commit chosen | ☑ `fce4dfd8cd960f1b40b908ba9455e1f5fe559f3f` (staff-app main) |
 
-## Phase MF-0 — Requirements (this PR)
+## Phase MF-0 — Requirements
 | PR | Repo | Content | Status |
 |---|---|---|---|
-| P0 | M | README, CLAUDE.md, docs 01–10 | ◐ |
+| P0 | M | README, CLAUDE.md, docs 01–10 | ☑ (merged; docs kept current with every PR) |
 
 **Acceptance:** owner reviews the docs; answers or accepts defaults in `10-open-questions.md`; PR merged.
 
@@ -57,10 +63,10 @@ MF-1 starts when **all** of these are true:
 ## Phase MF-3 — App foundation (≈ 2–3 weeks)
 | PR | Repo | Content | FRs | Status |
 |---|---|---|---|---|
-| M1 | M | Bootstrap: copy staff-app at the gate commit; rename package/app id (`ashar_alo`, `bd.asharalo.field`); remove excluded features; brand theme (§2.2), launcher icon/splash, l10n bn/en with glossary; `config/live.env`; Makefile; `mf_lints`; CI (check + APK + GitHub Release), release keystore secrets; demo flavor with fake Ashar Alo data; `docs/upstream-ports.md`; `docs/CHANGELOG.md`. | 312, NFR-MF-MNT | ◐ (ashar-alo #5, brand/checks/CI PR: demo flavor open) |
+| M1 | M | Bootstrap: copy staff-app at the gate commit; rename package/app id (`ashar_alo`, `bd.asharalo.field`); remove excluded features; brand theme (§2.2), launcher icon/splash, l10n bn/en with glossary; `config/live.env`; Makefile; `mf_lints`; CI (check + APK + GitHub Release), release keystore secrets; demo flavor with fake Ashar Alo data; `docs/upstream-ports.md`; `docs/CHANGELOG.md`. | 312, NFR-MF-MNT | ☑ (copy, rename, brand, demo and live builds, CI) |
 | A5 | A | MF sync: change feed writes from every MF write path, `/mf/sync/bootstrap`, `/mf/sync/pull` (settings/permissions/flags/me), `/mf/sync/push` dispatcher (entity registry), device sync state, version gate, `/mf/meta/app-config`. | 017, 180–184 | ☑ (field-api #73) |
-| M2 | M | Generated `mf_api_client`; auth (MF login, refresh, device approval states, forced password change), PIN/biometric, onboarding with MF privacy text, sync engine against `/mf/sync`, sync centre, logout safety, settings screen, version gate. | 020, 025, 032, 300, 301, 308, 309, 311 | ◐ auth, sync models, device identity, consent text done; release job after M3 |
-| M3 | M | Local tables customers/loans/lines/branches/staff; Home work list with chips; Customers tab with offline search and branch switch; customer page (profile, guarantor, loans, timeline); call customer/guarantor; navigate; read-only map with pay-state pins. | 044, 045, 047, 302–304 | ◐ data layer, loans section, matured badge done; map pins, work-list chips, ERP removal open |
+| M2 | M | Generated `mf_api_client`; auth (MF login, refresh, device approval states, forced password change), PIN/biometric, onboarding with MF privacy text, sync engine against `/mf/sync`, sync centre, logout safety, settings screen, version gate. | 020, 025, 032, 300, 301, 308, 309, 311 | ☑ (generated client on contract 1.104.0, auth, sync engine, release APK on every merge to main) |
+| M3 | M | Local tables customers/loans/lines/branches/staff; Home work list with chips; Customers tab with offline search and branch switch; customer page (profile, guarantor, loans, timeline); call customer/guarantor; navigate; read-only map with pay-state pins. | 044, 045, 047, 302–304 | ☑ (data layer, work list, members, member page, map pins, ERP words removed) |
 | M3a | M | Samity (cluster): `samities` table, `samity` pull entity (after `branch`), member samity on list/Home/page, samity filter and search, `mf.samity.*` keys. Needs field-api contract 1.77.0 (#116). | 230 | ☑ (ashar-alo, draft PR; server PR #116 open) |
 
 **Acceptance (MF-3):**
@@ -74,7 +80,7 @@ MF-1 starts when **all** of these are true:
 |---|---|---|---|---|
 | A6 | A | Collections (record via POST and sync, idempotency, receipt blocks, lifecycle, conflicts + resolve, void, overpay, anomaly flags, transactional outstanding), nightly integrity job, minimal inbox items for conflicts/overpaid/mismatch. | 070–080 | ☑ (field-api #74) |
 | W3 | W | Collections list with totals, drawer, void dialog (names amount + customer), conflicts page with resolve, receipt print. | 073–080 | ◐ list, void, conflicts done (admin-web #61); drawer/print open |
-| M4 | M | Collect flow (loan choice, keypad chips, methods, txn ref, review with amount in words, hold-to-confirm), receipt numbers from blocks, receipt image/PDF share, estimated outstanding label, Problems list, money kick-sync, FLAG_SECURE. | 070–072, 079, 305, NFR-MF-SEC-006 | ◐ MF contract wiring, receipt wording done; hold-to-confirm, share image/PDF, FLAG_SECURE audit open |
+| M4 | M | Collect flow (loan choice, keypad chips, methods, txn ref, review with amount in words, hold-to-confirm), receipt numbers from blocks, receipt image/PDF share, estimated outstanding label, Problems list, money kick-sync, FLAG_SECURE. | 070–072, 079, 305, NFR-MF-SEC-006 | ◐ (collect flow with hold-to-confirm, receipt numbers, receipt share done; FLAG_SECURE audit open) |
 
 **Acceptance (MF-4):**
 1. Offline, staff records ৳500; the receipt shows a unique number and "ফোনে সংরক্ষিত"; back online it syncs once; replaying the same mutation (forced retry) returns `replayed` and the outstanding drops exactly once.
@@ -87,7 +93,7 @@ MF-1 starts when **all** of these are true:
 |---|---|---|---|---|
 | A7 | A | Visits (+ checkout), notes, contact attempts, MF media (presign/confirm/signed GET, `mf/` prefix), promises (create, cancel, follow-up, nightly evaluation, cycle, broken list), pin proposals (when_missing rule, approver direct, decisions), customer phones mutation. | 043, 100–106, 120–124, 140–142 | ☐ |
 | W4 | W | Visits list + map + photos; Promises (due, broken, without follow-up); Pin approvals queue with map compare. | 106, 120–124, 142 | ☐ |
-| M5 | M | Visit with camera photos and outcomes, far-from-customer confirm, notes, call logging, promise + reminder + broken list + follow-up, pin propose (GPS/map), extra phones, Today's Work. | 043, 100–105, 120–124, 140, 141, 306 | ☐ |
+| M5 | M | Visit with camera photos and outcomes, far-from-customer confirm, notes, call logging, promise + reminder + broken list + follow-up, pin propose (GPS/map), extra phones, Today's Work. | 043, 100–105, 120–124, 140, 141, 306 | ☑ built (visits, notes, contact attempts, promises with follow-up, pins); device pass in MF-8 |
 
 **Acceptance (MF-5):** a promise not paid by its date is "কথা রাখেননি" after the 00:30 run (frozen clock), shows on the app's Broken chip and admin's Broken list; a follow-up promise links with attempt 2; a staff pin for a customer without a pin applies at once, a move waits for approval and the approver's decision reaches the phone; visit photos upload after reconnect with no gallery option anywhere.
 
@@ -96,7 +102,7 @@ MF-1 starts when **all** of these are true:
 |---|---|---|---|---|
 | A8 | A | Attendance events/days/summary, shifts/holidays use, auto-close, corrections/override, leave, exempt; location points (time-series, TTL), tracking token, state events, heartbeat, watchdog incidents, latest/route/tracking status/gaps. | 160–174 | ☐ |
 | W5 | W | Attendance grid/month, events with selfies, correct/override, leave queue, live map, tracking health, routes. | 162–165, 173, 174 | ☐ |
-| M6 | M | Work-in/out/breaks with selfie, duty chip + persistent notification, native tracking service (ported Kotlin) with MF tracking token, location gate, OEM battery guide, attendance history and month. | 160–173, 310 | ☐ |
+| M6 | M | Work-in/out/breaks with selfie, duty chip + persistent notification, native tracking service (ported Kotlin) with MF tracking token, location gate, OEM battery guide, attendance history and month. | 160–173, 310 | ☑ built (duty, breaks pause location, native tracking service, gate with precise step, battery guide); device checks below |
 
 **Device checks (MF-6, breaks / precise / fix grade — ADR-MF-021; cannot be run in tests):**
 - [ ] Break on a real phone (Xiaomi / Oppo / Samsung): break start removes the tracking notification and no point is taken for the whole break (server route shows none); break end brings the notification and a point back within a minute, also with the app in the background or the screen off.

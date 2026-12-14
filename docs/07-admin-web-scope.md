@@ -90,3 +90,18 @@ The Microfinance pages live in the **existing admin-web** (Next.js static export
 
 ## 5. Tests (admin-web)
 MSW handlers from the MF OpenAPI examples; component tests for the customer form (validation, duplicate warning, amount in words), money dialogs, permission gating; Playwright journeys: (1) linked owner opens Microfinance via exchange, creates branch, user with two branches, customer + loan; (2) branch manager sees only own branches' customers (other branch id → 404 page); (3) void a collection with reason; (4) approve a pin; (5) MF-only admin login sees only the MF section; axe on every MF page at 390 px and 1440 px.
+
+## 6. What the app's office section does (and leaves to admin-web)
+The app has a small, online-only office section under "আরও" (FR-MF-307; as built 2026-12-14). It covers what a branch manager checks in the field. Every decision that needs a form, a reason or money stays in admin-web.
+
+| In the app (read, or a one-tap decision) | Left to admin-web |
+|---|---|
+| Today's numbers (`GET /mf/dashboard/overview`) | All reports, exports, ageing |
+| Inbox, with "নিষ্পত্তি" (`POST /mf/inbox/{id}/resolve`) | Snooze, assign, the full inbox history |
+| Staff on duty, as a list and on a map, with fix time and grade (`GET /mf/location/latest`, FR-MF-330) | Route history, stops, tracking health detail |
+| Broken promises nobody followed up | Promise reports |
+| Pin approvals: approve / reject (`POST /mf/pin-proposals/{id}/decision`) | Pin history, deleting a pin |
+| Collection conflicts, read only | Resolving a conflict (apply to another loan, apply anyway, refund, void, always with a note) |
+| Today's collections in labelled groups, read only (FR-MF-329) | Voiding a collection, any money correction |
+
+Each app list is gated by its own `mf.*` key and module flag (ADR-MF-023), the same gates admin-web uses for its pages. The app never stores office rows.
