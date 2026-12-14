@@ -30,7 +30,9 @@ import '../../../core/ui/paper.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../customers/customers.dart';
 
-const visitOutcomes = ['paid', 'partial_paid', 'promised', 'not_home', 'refused', 'shifted_address', 'customer_dead', 'runaway', 'product_returned_request', 'other'];
+/// The outcomes a visit can be saved with. The Howlader "wants to return a product" outcome is not offered (owner
+/// 2026-12-14: no returned products in Ashar Alo); a visit already saved with it still reads in history below.
+const visitOutcomes = ['paid', 'partial_paid', 'promised', 'not_home', 'refused', 'shifted_address', 'customer_dead', 'runaway', 'other'];
 
 String outcomeLabel(AppLocalizations l, String o) => switch (o) {
       'paid' => l.visitOutcomePaid,
@@ -41,6 +43,7 @@ String outcomeLabel(AppLocalizations l, String o) => switch (o) {
       'shifted_address' => l.visitOutcomeShifted,
       'customer_dead' => l.visitOutcomeDead,
       'runaway' => l.visitOutcomeRunaway,
+      // Only for visits saved before 2026-12-14 (no longer offered).
       'product_returned_request' => l.visitOutcomeReturn,
       'other' => l.visitOutcomeOther,
       // Contract: a value this app does not know yet is shown as its code.

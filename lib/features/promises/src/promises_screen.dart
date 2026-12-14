@@ -202,7 +202,7 @@ class PromiseCustomerRow extends ConsumerWidget {
       label: [customer.nameOf(lang), if (amount != null) f.money(amount), ?markText, ?resolved, details].where((x) => x.isNotEmpty).join(', '),
       excludeSemantics: true,
       child: InkWell(
-        onTap: customer.onlyReturned ? null : () => context.push('/customers/${customer.id}'),
+        onTap: () => context.push('/customers/${customer.id}'),
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: Sizes.row2),
           child: Padding(

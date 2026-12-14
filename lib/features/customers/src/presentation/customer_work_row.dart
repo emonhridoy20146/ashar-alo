@@ -14,7 +14,6 @@ import '../domain/promise_cycle.dart';
 import 'bad_tag_frame.dart';
 import 'invoice_kind_label.dart';
 import 'promise_cycle_mark.dart';
-import 'returned_mark.dart';
 import 'work_marks_row.dart';
 import 'samity_ui.dart';
 import 'secondary_address_ui.dart';
@@ -58,11 +57,9 @@ class CustomerWorkRow extends ConsumerWidget {
     // FR-M-086 (contract 1.54.0 §3.9p): the promise chip leads line 4; who took the promise follows it.
     final marker = workMarksFor(ref, customer).marker;
 
-    // FR-M-085: a customer whose every invoice was returned stays in the list with the marker, but the row does not
-    // open and offers no action (no Collect).
-    final open = customer.onlyReturned ? null : onTap;
-    final act = customer.onlyReturned ? null : action;
-    return returnedRowSemantics(context, customer, InkWell(
+    final open = onTap;
+    final act = action;
+    return (InkWell(
       onTap: open,
       // FR-M-081: a bad-tag customer's row sits in the frame of its tag kind, chip on the frame.
       child: BadTagRowBody(
@@ -104,11 +101,6 @@ class CustomerWorkRow extends ConsumerWidget {
             Align(alignment: AlignmentDirectional.centerStart, child: SamityLine(customer: customer)),
             // FR-M-101: the second address, when there is one.
             SecondaryAddressLine(customer: customer),
-            // FR-M-085: the customer has an invoice returned in the ERP (shown, never counted).
-            if (customer.hasReturned) ...[
-              const SizedBox(height: Space.s8),
-              const Align(alignment: AlignmentDirectional.centerStart, child: ReturnedCustomerMark()),
-            ],
             const SizedBox(height: Space.s8),
             Row(
               children: [

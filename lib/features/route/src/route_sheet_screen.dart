@@ -27,7 +27,7 @@ import 'domain/route_order.dart';
 final routeDueMembersProvider = Provider.family<AsyncValue<List<Customer>>, String>((ref, lang) {
   final scope = ref.watch(homeScopeUserIdProvider);
   return ref.watch(branchCustomersProvider).whenData((all) {
-    final due = [for (final c in all) if (c.row.dueToday && !c.isOthers(scope) && !c.onlyReturned) c];
+    final due = [for (final c in all) if (c.row.dueToday && !c.isOthers(scope)) c];
     due.sort((a, b) {
       final sa = a.samityLabel(lang), sb = b.samityLabel(lang);
       if (sa != sb) {

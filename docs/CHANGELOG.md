@@ -1,6 +1,34 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (1.104.0).
+### Removed — Howlader returned products (owner 2026-12-14, ADR-MF-024)
+- **Removed:**
+  - the "ফেরত পণ্যের গ্রাহক" mark on list rows, work rows, the member header and map pins;
+  - "every invoice returned" members not opening or offering Collect;
+  - the returned-invoices section with its payments on the member page;
+  - the "পণ্য" (products and serials) line on loan plans;
+  - the "returned" status on a plan;
+  - the returned mark in the payment timeline (such payments are no longer listed);
+  - the visit outcome "পণ্য ফেরত দিতে চান" from the choices.
+- **Code removed:** `returned_mark.dart`, `returned_plan.dart`, `customerReturnedPlansProvider`, `watchReturnedPlans`, the `hasReturned` / `onlyReturned` / `returnedInvoiceCount` getters, and the demo server's `returnInvoice` with its conflict path.
+- **Strings removed:** 10 (`planReturned`, `planProducts`, `planSerials`, `returnedCustomerMark`, `returnedCustomerOnlyA11y`, `returnedInvoicesTitle`, `returnedInvoicesNote`, `returnedInvoiceNoPayments`, `returnedPaymentsTitle`, `returnedPaymentMark`).
+- **Tests removed:** `returned_invoices_test`, `returned_visible_test`, `returned_invoice_flow_test`, `returned_visible_flow_test`, and the `returned/*` screenshots.
+- **Kept on purpose:**
+  - The data: `returned_plans`, `customers.returned_invoice_count` / `only_returned` and `erp_payments.returned` stay in the schema with their rows. No migration; the migration tests are unchanged.
+  - `visitOutcomeReturn`, so a visit saved with that outcome still reads in history.
+  - `AppStatus.returned`, now used only as the notices "unread" tone.
+- **Other Howlader-only leftovers found (listed, not removed; waiting for the owner):**
+  1. "নগদ বিক্রি / বাকিতে বিক্রি" on loan plans (`planCashSale`, `planCreditSale`) and the "বাকি বিক্রি" list filter (`filterCredit`).
+  2. The per-invoice "কিস্তি / বাকি" kind label on rows (`InvoiceKinds`, `invoice_kind_label.dart`).
+  3. Open invoice numbers on the member header (`InvoiceNoChip`, `detailInvoiceNo`).
+  4. "Closed in ERP" plan state (`closedInErp`).
+  5. ERP payments in the member timeline (`erp_payments`, `timelineErpPayment`).
+  6. The ERP risk-grade chip (`ErpRisk`); whether MF sends a risk grade is to be confirmed.
+  7. The ERP freshness line (`core/ui/erp_freshness.dart`).
+  8. `hrErpDown` ("ERP is not answering").
+  9. Product and serial data still stored on plans (`plan.items`), no longer shown.
+  10. Demo server: `addInvoice`, ERP HR routes, ERP posting (`erpReceiptNo`).
+
 ### Docs — README and docs 01 / 03 / 04 / 07 / 09 match the app as built (2026-12-14)
 - **README:** rewritten. It used to say "docs only — no code yet". It now covers what the app does (officer areas and the office section), the design, contract 1.104.0, build commands, demo logins and releases.
 - **01:** the scope table has the ledgers, route and maps rows, and the office section as built.
