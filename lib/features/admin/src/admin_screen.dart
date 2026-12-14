@@ -36,7 +36,12 @@ enum OfficeList {
   pins(Perm.customerLocationApprove, 'module.customers'),
 
   /// Collections in conflict (`GET /mf/collections/conflicts`), decided in admin-web.
-  conflicts(Perm.collectionResolve, 'module.collections');
+  conflicts(Perm.collectionResolve, 'module.collections'),
+
+  /// Today's collections that reached the office (`GET /mf/collections`, today's business date), read only and
+  /// grouped posted / waiting / problem / voided (FR-MF-329). Field officers may hold `mf.collection.view` for their
+  /// own receipts, so this list alone does not open the office.
+  collections(Perm.collectionView, 'module.collections', opensOffice: false);
 
   const OfficeList(this.permission, this.flag, {this.opensOffice = true});
   final String permission;
@@ -101,6 +106,7 @@ class _AdminScreenState extends ConsumerState<AdminScreen> {
       if (OfficeList.brokenPromises.allows(access)) AdminLinkTile(icon: AloIcons.handshake_rounded, label: l.officeBrokenPromises, route: '/admin/broken-promises'),
       if (OfficeList.pins.allows(access)) AdminLinkTile(icon: AloIcons.pin_drop_rounded, label: l.officePins, route: '/admin/pins'),
       if (OfficeList.conflicts.allows(access)) AdminLinkTile(icon: AloIcons.sync_problem_rounded, label: l.officeConflicts, route: '/admin/conflicts'),
+      if (OfficeList.collections.allows(access)) AdminLinkTile(icon: AloIcons.payments_rounded, label: l.officeCollectionsToday, route: '/admin/collections'),
     ];
     const rule = Divider(height: 1, indent: Space.screen, endIndent: Space.screen);
     return Scaffold(

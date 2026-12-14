@@ -413,12 +413,35 @@ class FakeAdmin {
 
   // ── Phase 2, operations (FR-M-099) ──
 
-  /// Collections in the office list; `conflict` rows also make up the conflicts list.
+  /// `GET /mf/collections` rows (MfCollection, contract 1.104.0) for the demo business day 2026-11-15, one of each
+  /// status the office view tells apart (verified / resolved_applied = posted, received = waiting, conflict = problem,
+  /// voided = not counted), plus yesterday's conflict.
   final collections = <Json>[
-    {'id': 'col-a1', 'customer': {'id': 'c-1001', 'name': {'bn': 'আব্দুল করিম', 'en': 'Abdul Karim'}, 'code': 'C-1001'}, 'collector': {'id': 'u-fs-021', 'name': 'সজীব আহমেদ'}, 'amountPoisha': 250000, 'method': 'cash', 'receiptNo': 'BRL01-FS021-000201', 'status': 'received', 'recordedAt': '2026-11-15T03:10:00Z', 'conflict': null, 'flags': <String>[]},
-    {'id': 'col-a2', 'customer': {'id': 'c-1003', 'name': {'bn': 'রহিমা খাতুন', 'en': 'Rahima Khatun'}, 'code': 'C-1003'}, 'collector': {'id': 'u-fs-022', 'name': 'মিতু আক্তার'}, 'amountPoisha': 180000, 'method': 'bkash', 'receiptNo': 'BRL01-FS022-000077', 'status': 'posted', 'recordedAt': '2026-11-15T02:40:00Z', 'conflict': null, 'flags': <String>[]},
-    {'id': 'col-c1', 'customer': {'id': 'c-1008', 'name': {'bn': 'জসিম উদ্দিন', 'en': 'Jasim Uddin'}, 'code': 'C-1008'}, 'collector': {'id': 'u-fs-021', 'name': 'সজীব আহমেদ'}, 'amountPoisha': 120000, 'method': 'cash', 'receiptNo': 'BRL01-FS021-000199', 'status': 'conflict', 'recordedAt': '2026-11-14T09:00:00Z', 'conflict': {'code': 'PLAN_SETTLED', 'message': {'bn': 'ঋণ অফিসে আগেই শোধ হয়েছে', 'en': 'The loan was already paid at the office'}, 'raisedAt': '2026-11-14T09:05:00Z'}, 'flags': <String>[]},
+    _col('col-a1', 'c-1001', 'আব্দুল করিম', 'Abdul Karim', _sajib, 250000, 'cash', 'BRL01-FS021-000201', 'received', '2026-11-15T03:10:00Z'),
+    _col('col-a2', 'c-1003', 'রহিমা খাতুন', 'Rahima Khatun', _mitu, 180000, 'bkash', 'BRL01-FS022-000077', 'verified', '2026-11-15T02:40:00Z'),
+    _col('col-a3', 'c-1005', 'নুরুল ইসলাম', 'Nurul Islam', _sajib, 320000, 'cash', 'BRL01-FS021-000202', 'verified', '2026-11-15T04:05:00Z'),
+    _col('col-a4', 'c-1007', 'আমেনা খাতুন', 'Amena Khatun', _mitu, 50000, 'cash', 'BRL01-FS022-000078', 'resolved_applied', '2026-11-15T04:20:00Z'),
+    _col('col-a5', 'c-1009', 'মোঃ রফিকুল হক', 'Md Rafiqul Haque', _sajib, 90000, 'cash', 'BRL01-FS021-000203', 'conflict', '2026-11-15T05:00:00Z', conflictCode: 'LOAN_CLOSED'),
+    _col('col-a6', 'c-1011', 'শাহনাজ পারভীন', 'Shahnaz Parvin', _mitu, 40000, 'cash', 'BRL01-FS022-000079', 'voided', '2026-11-15T05:30:00Z'),
+    _col('col-c1', 'c-1008', 'জসিম উদ্দিন', 'Jasim Uddin', _sajib, 120000, 'cash', 'BRL01-FS021-000199', 'conflict', '2026-11-14T09:00:00Z', conflictCode: 'LOAN_CLOSED'),
   ];
+
+  static const Json _sajib = {'id': 'u-fs-021', 'name': {'bn': 'সজীব আহমেদ', 'en': 'Sajib Ahmed'}, 'employeeCode': 'FS-021'};
+  static const Json _mitu = {'id': 'u-fs-022', 'name': {'bn': 'মিতু আক্তার', 'en': 'Mitu Akter'}, 'employeeCode': 'FS-022'};
+
+  static Json _col(String id, String cid, String bn, String en, Json collector, int poisha, String method, String receiptNo, String status, String at, {String? conflictCode}) {
+    final day = DateTime.parse(at).add(const Duration(hours: 6));
+    String two(int n) => n.toString().padLeft(2, '0');
+    return {
+      'id': id, 'clientId': 'cl-$id', 'customerId': cid, 'loanId': 'ln-$cid', 'branchId': 'b-brl01',
+      'customer': {'id': cid, 'name': {'bn': bn, 'en': en}, 'code': cid.replaceFirst('c-', 'C-')},
+      'collector': collector, 'amountPoisha': poisha, 'method': method, 'receiptNo': receiptNo,
+      'recordedAt': at, 'deviceTime': at, 'receivedAt': at, 'businessDate': '${day.year}-${two(day.month)}-${two(day.day)}',
+      'status': status, 'counted': status == 'verified' || status == 'received' || status == 'resolved_applied',
+      'conflictCode': ?conflictCode, 'flags': <String>[], 'outstandingAfterPoisha': 0,
+      if (status == 'voided') 'void': {'by': {'id': 'u-bm-01', 'name': {'bn': 'শাখা ব্যবস্থাপক', 'en': 'Branch manager'}, 'employeeCode': 'BM-01'}, 'at': at, 'reason': 'ভুল গ্রাহকে লেখা হয়েছিল'},
+    };
+  }
 
   final leave = <Json>[
     {'id': 'lv-1', 'userId': 'u-fs-022', 'userName': 'মিতু আক্তার', 'type': 'sick', 'from': '2026-11-17', 'to': '2026-11-18', 'days': 2, 'reason': 'জ্বর', 'status': 'pending'},
@@ -436,7 +459,7 @@ class FakeAdmin {
   ];
   final inbox = <Json>[
     {
-      'id': 'ib-1', 'type': 'collection.conflict', 'severity': 'high', 'summary': {'bn': 'জসিম উদ্দিনের ৳1,200 কালেকশন ERP নেয়নি', 'en': 'ERP refused ৳1,200 from Jasim Uddin'}, //
+      'id': 'ib-1', 'type': 'collection.conflict', 'severity': 'high', 'summary': {'bn': 'জসিম উদ্দিনের ৳1,200 আদায় দ্বন্দ্বে আছে', 'en': '৳1,200 from Jasim Uddin is in conflict'}, //
       'status': 'open', 'createdAt': '2026-11-14T09:05:00Z', 'link': '/collections/col-c1', 'typeLabel': {'bn': 'কালেকশনে গরমিল', 'en': 'Collection conflict'},
       'context': {'staff': {'id': 'u-fs-021', 'name': {'bn': 'সজীব আহমেদ', 'en': 'Sajib Ahmed'}, 'branchCode': 'BRL01'}, 'customer': {'id': 'c-1008', 'name': {'bn': 'জসিম উদ্দিন', 'en': 'Jasim Uddin'}, 'code': 'C-1008'}, 'amountPoisha': 120000},
     },
@@ -495,7 +518,13 @@ class FakeAdmin {
       case ('GET', '/collections'):
         final status = q['status'] as String?;
         final from = q['from'] as String?;
-        return (200, {'items': [for (final c in collections) if ((status == null || c['status'] == status) && (from == null || _dhakaDay(c['recordedAt'] as String) == from)) c], 'nextCursor': null});
+        final to = q['to'] as String?;
+        // MF: from / to are business dates (Dhaka), inclusive.
+        bool inRange(Json c) {
+          final d = c['businessDate'] as String? ?? _dhakaDay(c['recordedAt'] as String);
+          return (from == null || d.compareTo(from) >= 0) && (to == null || d.compareTo(to) <= 0);
+        }
+        return (200, {'items': [for (final c in collections) if ((status == null || c['status'] == status) && inRange(c)) c], 'nextCursor': null});
       case ('GET', '/collections/conflicts'):
         return (200, {'items': [for (final c in collections) if (c['status'] == 'conflict' || c['status'] == 'posting_failed') c], 'nextCursor': null});
       case ('GET', '/cash/positions'):

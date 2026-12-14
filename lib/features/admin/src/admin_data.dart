@@ -39,6 +39,20 @@ class AdminService {
   Future<AdminResult<List<Json>>> inbox() => _run(_api.adminInbox);
   Future<AdminResult<Json>> resolveInbox(String id) => _run(() => _api.adminInboxResolve(id));
   Future<AdminResult<List<Json>>> onDuty() => _run(_api.adminOnDuty);
+
+  /// FR-MF-329: every collection of business day [date] that reached the office (`GET /mf/collections`, from = to =
+  /// [date]), all pages (at most 20 × 100 rows).
+  Future<AdminResult<List<Json>>> collectionsOn(String date) => _run(() async {
+        final out = <Json>[];
+        String? cursor;
+        for (var page = 0; page < 20; page++) {
+          final r = await _api.listCollections(from: date, to: date, cursor: cursor, limit: 100);
+          out.addAll(((r['items'] as List?) ?? const []).cast<Json>());
+          cursor = r['nextCursor'] as String?;
+          if (cursor == null) break;
+        }
+        return out;
+      });
   Future<AdminResult<List<Json>>> brokenPromises() => _run(_api.adminBrokenPromises);
   Future<AdminResult<List<Json>>> pendingPins() => _run(_api.adminPendingPins);
   /// `GET /mf/collections/conflicts` (`mf.collection.resolve`): the first page, enough for one branch's queue.

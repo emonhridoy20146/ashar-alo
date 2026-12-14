@@ -2345,6 +2345,80 @@ class AppLocalizationsEn extends AppLocalizations {
   String get officeConflictOther => 'Held for the office';
 
   @override
+  String get officeOnDutyMap => 'Show on map';
+
+  @override
+  String get officeOnDutyMapTitle => 'Staff on duty · map';
+
+  @override
+  String officeMapNoFix(String count) {
+    return '$count without a location yet';
+  }
+
+  @override
+  String officeFixAt(String time, String minutes) {
+    return 'Last location $time · $minutes min ago';
+  }
+
+  @override
+  String get officeOnBreak => 'On a break';
+
+  @override
+  String get officeFresh => 'Up to date';
+
+  @override
+  String get officeStale => 'Old location';
+
+  @override
+  String get officeLost => 'Location lost';
+
+  @override
+  String get officeMock => 'A fake-location app was on';
+
+  @override
+  String officeMapStaffA11y(String name, String state) {
+    return '$name, $state';
+  }
+
+  @override
+  String get officeCollectionsToday => 'Today\'s collections';
+
+  @override
+  String get officeCollectionsEmpty =>
+      'No collection has reached the office today';
+
+  @override
+  String get officeCollectionsNote =>
+      'Only collections that have reached the office. Collections still on phones come here after they sync. Each group has its own total; there is no single total.';
+
+  @override
+  String get officeColPosted => 'Posted';
+
+  @override
+  String get officeColWaiting => 'Waiting for check';
+
+  @override
+  String get officeColProblem => 'Problem';
+
+  @override
+  String get officeColVoided => 'Voided or refunded · not counted';
+
+  @override
+  String officeColSum(String amount, String count) {
+    return '$amount · $count';
+  }
+
+  @override
+  String officeColMeta(String time, String who, String receipt) {
+    return '$time · $who · receipt $receipt';
+  }
+
+  @override
+  String officeColVoidReason(String reason) {
+    return 'Void reason: $reason';
+  }
+
+  @override
   String get pageNotFoundTitle => 'Page not found';
 
   @override

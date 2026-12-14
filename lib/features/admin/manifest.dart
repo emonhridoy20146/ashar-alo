@@ -18,6 +18,8 @@ final FeatureManifest adminManifest = FeatureManifest(
   routes: [
     GoRoute(path: '/admin/inbox', builder: (_, _) => const AdminInboxScreen()),
     GoRoute(path: '/admin/on-duty', builder: (_, _) => const AdminOnDutyScreen()),
+    GoRoute(path: '/admin/on-duty/map', builder: (_, _) => const AdminOnDutyMapScreen()),
+    GoRoute(path: '/admin/collections', builder: (_, _) => const AdminCollectionsTodayScreen()),
     GoRoute(path: '/admin/broken-promises', builder: (_, _) => const AdminBrokenPromisesScreen()),
     GoRoute(path: '/admin/pins', builder: (_, _) => const AdminPinsScreen()),
     GoRoute(path: '/admin/conflicts', builder: (_, _) => const AdminConflictsScreen()),

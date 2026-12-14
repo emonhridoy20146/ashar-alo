@@ -125,6 +125,9 @@ class FakeFieldApi implements HttpClientAdapter {
   void Function(RequestOptions o)? onRequest;
   bool upgradeRequired = false;
 
+  /// An ISO time [sec] seconds before the demo clock's now (office answers).
+  String _ago(int sec) => clock.nowUtc().subtract(Duration(seconds: sec)).toIso8601String();
+
   /// `GET /mf/maps/config?client=app` (contract 1.104.0): the demo office keeps OpenStreetMap and does not allow
   /// saving areas (bulk downloads are against OSM's tile policy). Null: an older field-api without the route (404).
   Json? mapConfigAnswer = demoMapConfig;
@@ -1672,8 +1675,10 @@ class FakeFieldApi implements HttpClientAdapter {
           }
           if (o.method == 'GET' && path == '/location/latest') {
             return _json(200, {'items': [
-              {'userId': 'u-fs-021', 'name': {'bn': 'সজীব আহমেদ', 'en': 'Sajib Ahmed'}, 'employeeCode': 'FS-021', 'lat': 22.34, 'lng': 90.28, 'ageSec': 240, 'battery': 71},
-              {'userId': 'u-fs-022', 'name': {'bn': 'মিতু আক্তার', 'en': 'Mitu Akter'}, 'employeeCode': 'FS-022', 'at': null},
+              // MF shape (field-api `latest`): only staff on duty; last point with accuracy, age, freshness, break.
+              {'userId': 'u-fs-021', 'name': {'bn': 'সজীব আহমেদ', 'en': 'Sajib Ahmed'}, 'employeeCode': 'FS-021', 'branchCode': 'BRL01', 'lat': 22.7131, 'lng': 90.3528, 'accuracyM': 12, 'at': _ago(240), 'recordedAt': _ago(240), 'ageSec': 240, 'freshness': 'fresh', 'mock': false, 'activity': 'walking', 'battery': 71, 'onBreak': false, 'todayVisits': 6, 'todayCollectedPoisha': 570000},
+              {'userId': 'u-fs-014', 'name': {'bn': 'রাকিব হাসান', 'en': 'Rakib Hasan'}, 'employeeCode': 'FS-014', 'branchCode': 'BRL01', 'lat': 22.7052, 'lng': 90.3461, 'accuracyM': 140, 'at': _ago(1500), 'recordedAt': _ago(1500), 'ageSec': 1500, 'freshness': 'stale', 'mock': false, 'activity': 'still', 'battery': 38, 'onBreak': true, 'todayVisits': 3, 'todayCollectedPoisha': 550000},
+              {'userId': 'u-fs-022', 'name': {'bn': 'মিতু আক্তার', 'en': 'Mitu Akter'}, 'employeeCode': 'FS-022', 'branchCode': 'BRL01', 'at': null, 'freshness': 'lost', 'mock': false, 'battery': null, 'onBreak': false, 'todayVisits': 0, 'todayCollectedPoisha': 0},
             ]});
           }
           if (o.method == 'GET' && path == '/pin-proposals') return _json(200, {'items': adminPins.where((p) => p['status'] == 'pending').toList(), 'nextCursor': null});

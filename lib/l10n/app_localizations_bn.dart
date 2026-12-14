@@ -2340,6 +2340,79 @@ class AppLocalizationsBn extends AppLocalizations {
   String get officeConflictOther => 'অফিসের সিদ্ধান্তের অপেক্ষায়';
 
   @override
+  String get officeOnDutyMap => 'ম্যাপে দেখুন';
+
+  @override
+  String get officeOnDutyMapTitle => 'ডিউটিতে কর্মী · ম্যাপ';
+
+  @override
+  String officeMapNoFix(String count) {
+    return '$count জনের এখনো অবস্থান নেই';
+  }
+
+  @override
+  String officeFixAt(String time, String minutes) {
+    return 'শেষ অবস্থান $time · $minutes মিনিট আগে';
+  }
+
+  @override
+  String get officeOnBreak => 'বিরতিতে';
+
+  @override
+  String get officeFresh => 'হালনাগাদ';
+
+  @override
+  String get officeStale => 'পুরনো অবস্থান';
+
+  @override
+  String get officeLost => 'অবস্থান পাওয়া যাচ্ছে না';
+
+  @override
+  String get officeMock => 'নকল লোকেশন অ্যাপ চালু ছিল';
+
+  @override
+  String officeMapStaffA11y(String name, String state) {
+    return '$name, $state';
+  }
+
+  @override
+  String get officeCollectionsToday => 'আজকের আদায়';
+
+  @override
+  String get officeCollectionsEmpty => 'আজ এখনো কোনো আদায় অফিসে আসেনি';
+
+  @override
+  String get officeCollectionsNote =>
+      'শুধু অফিসে পৌঁছানো আদায়। ফোনে থাকা আদায় সিঙ্কের পরে এখানে আসে। প্রতিটি ভাগ আলাদা যোগফল; সব মিলিয়ে একটি যোগফল নেই।';
+
+  @override
+  String get officeColPosted => 'জমা হয়েছে';
+
+  @override
+  String get officeColWaiting => 'যাচাইয়ের অপেক্ষায়';
+
+  @override
+  String get officeColProblem => 'সমস্যা';
+
+  @override
+  String get officeColVoided => 'বাতিল বা ফেরত · হিসাবে নেই';
+
+  @override
+  String officeColSum(String amount, String count) {
+    return '$amount · $countটি';
+  }
+
+  @override
+  String officeColMeta(String time, String who, String receipt) {
+    return '$time · $who · রসিদ $receipt';
+  }
+
+  @override
+  String officeColVoidReason(String reason) {
+    return 'বাতিলের কারণ: $reason';
+  }
+
+  @override
   String get pageNotFoundTitle => 'পাতাটি পাওয়া যায়নি';
 
   @override
