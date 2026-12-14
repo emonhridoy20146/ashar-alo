@@ -104,11 +104,21 @@ class FakeLocationEngine implements LocationEngine {
 
   static GeoFix demoFix() => GeoFix(lat: 22.7105, lng: 90.3495, accuracyM: 12, fixAt: DateTime.now().toUtc());
 
-  @override
-  Future<GeoFix?> currentFix({Duration timeout = const Duration(seconds: 20)}) async => noFix ? null : (fix ?? demoFix());
+  /// Tests: how many times each read was asked for (a page that must not read the GPS off duty, FR-MF-327).
+  int currentFixCalls = 0;
+  int lastKnownCalls = 0;
 
   @override
-  Future<GeoFix?> lastKnown() async => fix ?? demoFix();
+  Future<GeoFix?> currentFix({Duration timeout = const Duration(seconds: 20)}) async {
+    currentFixCalls++;
+    return noFix ? null : (fix ?? demoFix());
+  }
+
+  @override
+  Future<GeoFix?> lastKnown() async {
+    lastKnownCalls++;
+    return fix ?? demoFix();
+  }
 }
 
 /// Haversine distance in metres.

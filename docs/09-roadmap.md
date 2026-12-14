@@ -140,6 +140,11 @@ The app must not resemble the Howlader staff-app. Shipped in steps; every step k
 | R3 | More tab, settings, sync centre, attendance, leave, notices, notifications, promises, visits, notes, map, places, office screens, onboarding/PIN/consent | ☑ |
 | R4 | Phone-only features: collection sheet by samity ☑, arrears list ☑, instalment planner (no interest) ☑, day summary (Ledger tab) ☑; passbook statement on the member page ☐ | ◐ |
 | R5 | Launcher icon ☑; one shared page kit (`core/ui/paper.dart`) ☑; ERP / invoice words removed ☑; goldens for every screen; device pass | ◐ |
+| R6 | Day's route sheet (FR-MF-327) ☑; offline area map download, hidden until field-api allows it (FR-MF-328) ☑ — device checks below | ◐ |
+
+**Device checks (R6, route sheet / offline area — cannot be run in tests):**
+- [ ] Route on a real phone on duty: the first stop is the nearest due member, the fix grade matches the GPS (indoors "দুর্বল"), "পথ দেখুন" opens Google Maps / the maps app at the pin; off duty the GPS icon never lights up while the page is open.
+- [ ] Offline area (needs field-api `GET /mf/maps/config` with `offline.allowed: true`): download ~2,000 tiles on Wi-Fi at ≤ 16 tiles/s, then flight mode → the map shows the area's roads at zooms 10…`maxZoom`; Stop halts within a second; a second download says "আগেই ছিল" for every tile; the 300 MB cap still evicts the oldest tiles.
 
 Waiting for the owner (asked through the coordinator 2026-12-12): savings, server-side cash handover, disbursement tracking, an interest method for the calculator; field-api / admin-web changes need push access in the app session.
 

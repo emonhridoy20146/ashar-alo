@@ -21,6 +21,7 @@ import '../../../core/ui/status_badge.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../customers/customers.dart';
 import '../../../core/map/map_tiles.dart';
+import 'offline_area_screen.dart' show offlineMapAllowedProvider;
 
 /// Map of my customers, pins tinted by status (FR-M-006). Tiles need the
 /// network; pins and the preview card work offline.
@@ -246,6 +247,19 @@ class _CustomerMapScreenState extends ConsumerState<CustomerMapScreen> {
             right: Space.s12,
             bottom: bottomRoom,
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
+              // FR-MF-328: save the part in view for offline use, only when the office allows area downloads.
+              if (ref.watch(offlineMapAllowedProvider)) ...[
+                Padding(
+                  padding: const EdgeInsets.only(right: Space.s8),
+                  child: PaperRoundButton(
+                    key: const Key('map-offline'),
+                    icon: AloIcons.cloud_download_rounded,
+                    tooltip: l.offlineMapTitle,
+                    onPressed: () => context.push('/map/offline', extra: _ready ? _map.camera.visibleBounds : null),
+                  ),
+                ),
+                const SizedBox(height: Space.s12),
+              ],
               Padding(
                 padding: const EdgeInsets.only(right: Space.s8),
                 child: PaperRoundButton(icon: AloIcons.my_location_rounded, tooltip: l.mapMyLocation, busy: _locating, onPressed: _locating ? null : () => _locate(bringHere: true)),

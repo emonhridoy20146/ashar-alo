@@ -8014,4 +8014,181 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get pinPlaceOnMapHint =>
       'ম্যাপ টেনে পিনটা গ্রাহকের দরজার উপর আনুন, অথবা ম্যাপে সেই জায়গায় চাপ দিন। তারপর নিচের বোতাম চাপুন।';
+
+  @override
+  String get routeTitle => 'আজকের রুট';
+
+  @override
+  String get routeFigDue => 'আজ কিস্তি';
+
+  @override
+  String get routeFigPinned => 'পিন আছে';
+
+  @override
+  String get routeFigTotal => 'মোট পথ (সোজা)';
+
+  @override
+  String get routeSortedNearest => 'আপনার অবস্থান থেকে কাছের জন আগে';
+
+  @override
+  String get routeOffDuty => 'ডিউটি শুরু করলে দূরত্ব অনুযায়ী সাজানো হবে';
+
+  @override
+  String get routeOffDutyBody =>
+      'ডিউটির বাইরে অ্যাপ আপনার অবস্থান দেখে না, তাই তালিকা সাধারণ ক্রমে (সমিতি, তারপর নাম)।';
+
+  @override
+  String get routeOnBreak =>
+      'বিরতি — লোকেশন বন্ধ। বিরতি শেষ হলে দূরত্ব অনুযায়ী সাজানো হবে';
+
+  @override
+  String get routeLocating => 'আপনার অবস্থান খোঁজা হচ্ছে…';
+
+  @override
+  String get routeNoFix => 'অবস্থান পাওয়া যায়নি';
+
+  @override
+  String get routeNoFixBody =>
+      'তালিকা সাধারণ ক্রমে দেখানো হচ্ছে। খোলা জায়গায় গিয়ে আবার চেষ্টা করুন।';
+
+  @override
+  String get routeRelocate => 'আবার অবস্থান নিন';
+
+  @override
+  String routeStopNo(String no) {
+    return '$no নং';
+  }
+
+  @override
+  String routeFromYou(String d) {
+    return 'আপনার থেকে $d';
+  }
+
+  @override
+  String routeFromPrevious(String d) {
+    return 'আগের জন থেকে $d';
+  }
+
+  @override
+  String routeNoPin(String count) {
+    return 'পিন নেই ($count)';
+  }
+
+  @override
+  String get routeNoPinHint => 'এদের লোকেশন পিন নেই, তাই রুটে সাজানো যায়নি।';
+
+  @override
+  String get routeEmpty => 'আজ কারো কিস্তি নেই';
+
+  @override
+  String get routeEmptyBody => 'যাদের কিস্তি আজ পড়ে, তারা এখানে দেখাবে।';
+
+  @override
+  String get routeInstalment => 'কিস্তি';
+
+  @override
+  String routePaidToday(String amount) {
+    return 'আজ আদায় $amount';
+  }
+
+  @override
+  String routeNavigateA11y(String name) {
+    return '$name: পথ দেখুন';
+  }
+
+  @override
+  String routeCollectA11y(String name) {
+    return '$name: আদায়';
+  }
+
+  @override
+  String get offlineMapTitle => 'এলাকার ম্যাপ নামিয়ে রাখুন';
+
+  @override
+  String get offlineMapHint => 'ইন্টারনেট ছাড়াও এলাকার রাস্তা দেখতে';
+
+  @override
+  String offlineMapBody(String days) {
+    return 'এই এলাকার ম্যাপ ফোনে রাখা হবে; ইন্টারনেট না থাকলেও ম্যাপে রাস্তা দেখা যাবে ($days দিন পর্যন্ত)।';
+  }
+
+  @override
+  String get offlineAreaVisible => 'ম্যাপে দেখা অংশ';
+
+  @override
+  String get offlineAreaPins => 'শাখার সদস্যদের পিন ঘিরে';
+
+  @override
+  String get offlineFigArea => 'আয়তন';
+
+  @override
+  String get offlineFigZoom => 'জুম';
+
+  @override
+  String get offlineFigTiles => 'টাইল';
+
+  @override
+  String offlineKm2(String n) {
+    return '$n বর্গকিমি';
+  }
+
+  @override
+  String offlineWifiHint(String mb) {
+    return 'Wi-Fi তে নামানো ভালো: প্রায় $mb MB ডেটা লাগতে পারে।';
+  }
+
+  @override
+  String offlineZoomCut(String cap, String zoom) {
+    return '$capটির বেশি টাইল হয়ে যেত, তাই জুম $zoom পর্যন্ত নামানো হবে।';
+  }
+
+  @override
+  String offlineTooLarge(String area, String max) {
+    return 'এলাকা অনেক বড় ($area)। অফিস সর্বোচ্চ $max নামানোর অনুমতি দিয়েছে। ম্যাপ আরও কাছে এনে আবার চেষ্টা করুন।';
+  }
+
+  @override
+  String offlineTooManyTiles(String cap) {
+    return 'এই এলাকায় $capটির বেশি টাইল লাগে। ম্যাপ আরও কাছে এনে আবার চেষ্টা করুন।';
+  }
+
+  @override
+  String get offlineNoArea =>
+      'নামানোর মতো এলাকা নেই: শাখার কোনো সদস্যের পিন নেই।';
+
+  @override
+  String get offlineNotAllowed => 'অফিস এখনো ম্যাপ নামানোর অনুমতি দেয়নি।';
+
+  @override
+  String get offlineStart => 'নামানো শুরু করুন';
+
+  @override
+  String get offlineAgain => 'আবার নামান';
+
+  @override
+  String get offlineCancel => 'বন্ধ করুন';
+
+  @override
+  String get offlineStayHint =>
+      'এই পাতা ছেড়ে গেলে নামানো থেমে যাবে; যা নামানো হয়েছে তা থাকবে।';
+
+  @override
+  String offlineProgress(String done, String total) {
+    return '$done / $total টাইল';
+  }
+
+  @override
+  String get offlineDone => 'ম্যাপ নামানো শেষ';
+
+  @override
+  String get offlineCancelled => 'নামানো বন্ধ করা হয়েছে';
+
+  @override
+  String offlineResult(String fetched, String kept, String failed) {
+    return 'নতুন $fetchedটি · আগেই ছিল $keptটি · পাওয়া যায়নি $failedটি';
+  }
+
+  @override
+  String get offlineFailedHint =>
+      'কিছু টাইল পাওয়া যায়নি — ইন্টারনেট দেখে আবার চেষ্টা করুন।';
 }

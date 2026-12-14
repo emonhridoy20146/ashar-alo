@@ -220,23 +220,30 @@ class AloTileLayer extends StatelessWidget {
   const AloTileLayer({super.key, required this.config});
   final MapProviderConfig config;
 
-  static TileProvider? _provider;
+  static NetworkTileProvider? _provider;
 
-  /// One provider (and one cache) for every map of the app.
-  static TileProvider get provider => _provider ??= NetworkTileProvider(
+  /// One provider (and one cache) for every map of the app. The offline area download (FR-MF-328) fetches through
+  /// it too, so what it saves is what the maps read.
+  static NetworkTileProvider get provider => _provider ??= NetworkTileProvider(
     cachingProvider: BuiltInMapCachingProvider.getOrCreateInstance(maxCacheSize: tileCacheBytes, overrideFreshAge: tileFreshAge),
   );
 
   @override
-  Widget build(BuildContext context) => TileLayer(
-    urlTemplate: config.urlTemplate,
-    fallbackUrl: config.effectiveFallback,
-    subdomains: config.subdomains,
-    maxNativeZoom: config.maxZoom,
-    userAgentPackageName: 'bd.asharalo.field',
-    tileProvider: provider,
-  );
+  Widget build(BuildContext context) => aloTileOptions(config);
 }
+
+/// The app's tile layer for [config]: the one definition of tile URLs, fallback, zoom and User-Agent. The maps draw
+/// it; the offline area download builds the same one (never mounted) to ask the provider for each tile, so a
+/// downloaded tile has the very URL (the cache key) a map will look up.
+TileLayer aloTileOptions(MapProviderConfig config, {Key? key}) => TileLayer(
+  key: key,
+  urlTemplate: config.urlTemplate,
+  fallbackUrl: config.effectiveFallback,
+  subdomains: config.subdomains,
+  maxNativeZoom: config.maxZoom,
+  userAgentPackageName: 'bd.asharalo.field',
+  tileProvider: AloTileLayer.provider,
+);
 
 /// The provider's attribution in a corner of a map (OSM's licence asks for it on every map that draws its tiles).
 class AloAttribution extends StatelessWidget {
