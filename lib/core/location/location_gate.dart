@@ -10,6 +10,7 @@ import '../theme/status_colors.dart';
 import '../theme/tokens.dart';
 import 'action_location.dart';
 import 'gps_status.dart';
+import '../ui/path_text.dart';
 
 /// What must still be done before the app (and duty) can be used (FR-M-090). Duty needs location permission
 /// "Allow all the time" (so the native service keeps sending while the screen is off or the app is closed),
@@ -245,7 +246,7 @@ class _GateStepTile extends StatelessWidget {
                   Text(title, style: t.titleMedium),
                   if (!done) ...[
                     const SizedBox(height: Space.s4),
-                    Text(hint, style: t.bodyLarge!.copyWith(color: cs.onSurfaceVariant)),
+                    PathText(hint, style: t.bodyLarge!.copyWith(color: cs.onSurfaceVariant)),
                   ],
                 ]),
               ),
