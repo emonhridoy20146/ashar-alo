@@ -13,19 +13,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appName => 'Ashar Alo';
 
   @override
-  String get appTagline => 'Field collection & visits';
-
-  @override
   String get navToday => 'Today';
 
   @override
   String get navCustomers => 'Customers';
-
-  @override
-  String get navMap => 'Map';
-
-  @override
-  String get navMe => 'Me';
 
   @override
   String get actionCollect => 'Collect';
@@ -40,13 +31,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get actionNote => 'Note';
 
   @override
-  String get actionCall => 'Call';
-
-  @override
   String get actionNavigate => 'Navigate';
-
-  @override
-  String get actionDetails => 'Details';
 
   @override
   String get actionSave => 'Save';
@@ -70,21 +55,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get actionSyncNow => 'Sync now';
 
   @override
-  String get actionAccept => 'Accept';
-
-  @override
-  String get actionReject => 'Reject';
-
-  @override
-  String get actionUndo => 'Undo';
-
-  @override
-  String get actionChange => 'Change';
-
-  @override
-  String get actionSeeAll => 'See all';
-
-  @override
   String get actionReceiptPdf => 'Receipt as PDF (print or save)';
 
   @override
@@ -92,9 +62,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionNewPromise => 'New promise';
-
-  @override
-  String get loginTitle => 'Sign in';
 
   @override
   String get loginSubtitle =>
@@ -279,10 +246,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get primerTitle => 'Allow these on your phone';
 
   @override
-  String get primerBody =>
-      'The app needs a few permissions to work in the field.';
-
-  @override
   String get primerLocation => 'Location';
 
   @override
@@ -317,18 +280,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get primerAllowed => 'Allowed';
 
   @override
-  String get primerLater => 'Later';
-
-  @override
   String get bootstrapTitle => 'Getting your customers';
 
   @override
   String get bootstrapBody =>
       'Downloading your assigned customers so you can work offline.';
-
-  @override
-  String get bootstrapFailed =>
-      'Could not download. Check internet and try again.';
 
   @override
   String greetingMorning(String name) {
@@ -480,11 +436,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String todayHandoverBanner(String name) {
-    return '$name is handing customers to you';
-  }
-
-  @override
   String get todayPromisedSection => 'Promised today';
 
   @override
@@ -567,9 +518,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get filterNotPaidThisMonth => 'Not paid this month';
-
-  @override
-  String get sortBy => 'Sort';
 
   @override
   String get sortDistance => 'Nearest';
@@ -672,12 +620,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusRejected => 'Not accepted';
 
   @override
-  String get statusDeleted => 'Deleted by office';
-
-  @override
-  String get statusResolved => 'Resolved';
-
-  @override
   String get statusVoided => 'Voided';
 
   @override
@@ -721,25 +663,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get detailSchedule => 'Schedule';
-
-  @override
   String get detailTimeline => 'Timeline';
 
   @override
-  String get detailNotes => 'Notes';
-
-  @override
-  String get detailVisits => 'Visits';
-
-  @override
-  String get detailPromises => 'Promises';
-
-  @override
   String get detailGuarantor => 'Guarantor';
-
-  @override
-  String get detailNoPin => 'No map pin for this customer';
 
   @override
   String get detailBadSuggestion => 'Possibly bad customer';
@@ -914,10 +841,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Cash on hand is over your limit. Deposit cash before collecting more.';
 
   @override
-  String get collectNoReceipts =>
-      'No receipt numbers left. Connect to the internet once.';
-
-  @override
   String get collectOfflineReceipt =>
       'Offline receipt number used. It will be reviewed.';
 
@@ -976,9 +899,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get visitRetake => 'Retake';
 
   @override
-  String get visitPhotoAdded => 'Photo added';
-
-  @override
   String get visitCameraOnly => 'Camera only. The gallery cannot be used.';
 
   @override
@@ -1026,9 +946,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noteHint => 'Write what happened…';
 
   @override
-  String get noteCategory => 'Type';
-
-  @override
   String get noteCatGeneral => 'General';
 
   @override
@@ -1044,43 +961,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noteSaved => 'Note saved';
 
   @override
-  String get tagTitle => 'Tag as bad customer';
-
-  @override
-  String get untagTitle => 'Remove tag';
-
-  @override
   String get tagReason => 'Reason';
 
   @override
-  String get tagReasonLongOverdue => 'Long overdue';
-
-  @override
-  String get tagReasonAbsconded => 'Absconded';
-
-  @override
-  String get tagReasonRefuses => 'Refuses to pay';
-
-  @override
-  String get tagReasonOther => 'Other';
-
-  @override
-  String get tagReasonHint => 'Explain (at least 10 characters)';
-
-  @override
-  String get tagSaved => 'Tag saved · manager will review';
-
-  @override
-  String get meTitle => 'Me';
-
-  @override
   String get meAttendance => 'Attendance';
-
-  @override
-  String get meCash => 'Cash';
-
-  @override
-  String get meHandovers => 'Handovers';
 
   @override
   String get meSyncCentre => 'Sync centre';
@@ -1102,44 +986,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String meLate(String minutes) {
-    return 'Late $minutes';
-  }
-
-  @override
   String get cashOnHand => 'On hand';
-
-  @override
-  String cashLimit(String amount) {
-    return 'Limit $amount';
-  }
-
-  @override
-  String get cashDeposit => 'Deposit everything';
-
-  @override
-  String get cashDepositTitle => 'Deposit everything in hand';
-
-  @override
-  String get cashDepositTo => 'Deposited to';
-
-  @override
-  String get cashDestCashier => 'Branch cashier';
-
-  @override
-  String get cashDestBank => 'Bank';
-
-  @override
-  String get cashDestManager => 'Manager';
-
-  @override
-  String get cashReference => 'Reference / slip no.';
-
-  @override
-  String get cashDeposits => 'Deposits';
-
-  @override
-  String get cashNoDeposits => 'No deposits yet';
 
   @override
   String get cashTodayCash => 'Cash today';
@@ -1231,9 +1078,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncEntityOther => 'Other';
 
   @override
-  String get syncDetails => 'Details';
-
-  @override
   String get settingsTitle => 'Settings';
 
   @override
@@ -1278,48 +1122,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logoutConfirm => 'All data on this phone will be removed.';
 
   @override
-  String get handoverTitle => 'Handover';
-
-  @override
-  String handoverFrom(String name) {
-    return 'From $name';
-  }
-
-  @override
-  String get handoverCustomers => 'Customers';
-
-  @override
-  String get handoverOutstanding => 'Outstanding';
-
-  @override
-  String get handoverOverdue => 'Overdue';
-
-  @override
-  String get handoverOpenPromises => 'Open promises';
-
-  @override
-  String handoverExpires(String time) {
-    return 'Respond by $time';
-  }
-
-  @override
-  String get handoverNeedsInternet => 'Internet is needed to accept or reject';
-
-  @override
-  String get handoverAccepted => 'Handover accepted';
-
-  @override
-  String get handoverRejected => 'Handover rejected';
-
-  @override
-  String get handoverNone => 'No handovers';
-
-  @override
   String get workInTitle => 'Start your day';
-
-  @override
-  String get workInBody =>
-      'Your location is recorded from now until you end work.';
 
   @override
   String get workOutTitle => 'End of day';
@@ -1339,12 +1142,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get workOutMobile => 'Mobile';
 
   @override
-  String get workOutVisits => 'Visits';
-
-  @override
-  String get workOutPromises => 'Promises made';
-
-  @override
   String get attHubTitle => 'Attendance';
 
   @override
@@ -1352,11 +1149,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get attHubWorkTime => 'Work time';
-
-  @override
-  String attHubLateWarning(String minutes) {
-    return 'Late by $minutes';
-  }
 
   @override
   String attHubOverBreak(String minutes) {
@@ -1416,61 +1208,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorGeneric => 'Something went wrong';
 
   @override
-  String get errorNeedsInternet => 'Internet required';
-
-  @override
-  String get offlineSaved => 'No internet — saved on phone';
-
-  @override
   String get demoBanner => 'Demo mode · sample data';
 
   @override
   String get required => 'Required';
 
   @override
-  String get actionTag => 'Tag';
-
-  @override
-  String get actionUntag => 'Remove tag';
-
-  @override
   String get tagSeverity => 'Level';
-
-  @override
-  String get tagSeverityWatch => 'Watch';
 
   @override
   String get tagSeverityBad => 'Bad';
 
   @override
   String get tagSeverityLegal => 'Legal action';
-
-  @override
-  String get tagReasonBrokenPromise => 'Broke promises again and again';
-
-  @override
-  String get tagReasonFraud => 'Fraud suspected';
-
-  @override
-  String get tagReasonCleared => 'Has paid up';
-
-  @override
-  String get tagReasonMistake => 'Tagged by mistake';
-
-  @override
-  String get tagReasonTooShort => 'Write at least 10 characters';
-
-  @override
-  String get untagSaved => 'Tag removal sent · manager will review';
-
-  @override
-  String get tagPendingReview => 'Waiting for manager review';
-
-  @override
-  String get promiseCancel => 'Cancel promise';
-
-  @override
-  String get promiseCancelled => 'Promise cancelled';
 
   @override
   String get promiseNote => 'Note (optional)';
@@ -1513,30 +1263,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get handoverReasonHint =>
-      'Why are you rejecting? (at least 10 characters)';
-
-  @override
-  String handoverReason(String reason) {
-    return 'Reason: $reason';
-  }
-
-  @override
-  String get handoverStatusPending => 'Waiting for you';
-
-  @override
-  String get handoverStatusAccepted => 'Accepted';
-
-  @override
-  String get handoverStatusRejected => 'Rejected';
-
-  @override
-  String get handoverStatusOther => 'Closed';
-
-  @override
-  String get handoverOpenConflicts => 'Open problems';
-
-  @override
   String syncProblemRejected(String reason) {
     return 'Not accepted: $reason';
   }
@@ -1547,20 +1273,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String syncWaitingSince(String count, String time) {
-    return '$count items · since $time';
-  }
-
-  @override
   String get syncMediaTitle => 'Photos waiting';
 
   @override
   String syncMediaCount(String count) {
     return '$count photos';
   }
-
-  @override
-  String get syncRetryAll => 'Retry problems';
 
   @override
   String get syncBlockedUpgrade => 'Update the app to continue syncing';
@@ -1577,18 +1295,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String meBranch(String branch) {
-    return '$branch branch';
-  }
-
-  @override
   String get logoutButton => 'Sign out and remove data';
 
   @override
   String get mapNoPins => 'No customers with a map pin';
-
-  @override
-  String get mapTilesOffline => 'Map needs internet · pins still shown';
 
   @override
   String get mapMyLocation => 'My location';
@@ -1597,15 +1307,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String mapPinsCount(String count) {
     return '$count on map';
   }
-
-  @override
-  String get mapAttribution => 'Map data © OpenStreetMap contributors';
-
-  @override
-  String get todayNotifications => 'Notifications';
-
-  @override
-  String get todayProgressTitle => 'Today\'s progress';
 
   @override
   String get todayNoTarget => 'No target set';
@@ -2027,167 +1728,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'No GPS yet · distances appear when the phone finds you';
 
   @override
-  String get coworkTitle => 'Co-work';
-
-  @override
   String coworkInviteFrom(String name) {
     return '$name wants to work with you today';
-  }
-
-  @override
-  String coworkWith(String names) {
-    return 'With: $names';
-  }
-
-  @override
-  String get coworkActiveTitle => 'Working together today';
-
-  @override
-  String coworkYou(String name) {
-    return '$name (you)';
-  }
-
-  @override
-  String get coworkWaiting => 'Waiting';
-
-  @override
-  String get coworkNoPartnerYet =>
-      'Visits count as co-work once someone accepts';
-
-  @override
-  String coworkVisitsToday(String n) {
-    return '$n co-work visits';
-  }
-
-  @override
-  String get coworkAdd => 'Ask more';
-
-  @override
-  String get coworkLeave => 'Leave group';
-
-  @override
-  String get coworkLeaveConfirm =>
-      'After you leave, your next visits count as single visits. Earlier co-work visits stay as they are.';
-
-  @override
-  String get coworkLeaveEndsConfirm =>
-      'Only two of you are in the group, so it ends when you leave. Earlier co-work visits stay as they are.';
-
-  @override
-  String get coworkCancelRequest => 'Cancel request';
-
-  @override
-  String get coworkCancelConfirm =>
-      'Nobody has accepted yet. The request is withdrawn for everyone you asked.';
-
-  @override
-  String get coworkCancelled => 'Request cancelled';
-
-  @override
-  String get coworkStartTitle => 'Work with a colleague';
-
-  @override
-  String get coworkStartBody => 'Visits made together count for everyone';
-
-  @override
-  String get coworkNeedsInternet => 'Sending and answering need internet';
-
-  @override
-  String get coworkInviteSection => 'Whom to ask?';
-
-  @override
-  String coworkSeatsLeft(String n) {
-    return 'You can ask $n more';
-  }
-
-  @override
-  String get coworkFull => 'The group is full';
-
-  @override
-  String get coworkOnDuty => 'On duty';
-
-  @override
-  String get coworkOffDuty => 'Not on duty';
-
-  @override
-  String get coworkInOtherGroup => 'In another group';
-
-  @override
-  String get coworkInThisGroup => 'In this group';
-
-  @override
-  String get coworkNoteHint => 'e.g. which area you will cover';
-
-  @override
-  String coworkSend(String n) {
-    return 'Send request ($n)';
-  }
-
-  @override
-  String get coworkSent => 'Request sent';
-
-  @override
-  String get coworkJoined => 'You joined the group';
-
-  @override
-  String get coworkDeclined => 'You declined';
-
-  @override
-  String get coworkLeft => 'You left the group';
-
-  @override
-  String get coworkOffline => 'No internet. Try again when connected.';
-
-  @override
-  String get coworkErrAlreadyIn =>
-      'You are already in another group today. Leave it first.';
-
-  @override
-  String get coworkErrEnded => 'This group has ended';
-
-  @override
-  String get coworkErrNotInvited => 'This invitation is no longer open';
-
-  @override
-  String get coworkErrTooMany => 'The group has reached its member limit';
-
-  @override
-  String get coworkErrInvitee => 'This colleague can\'t be asked';
-
-  @override
-  String get coworkNoColleagues => 'No colleagues in your branch to ask';
-
-  @override
-  String get coworkVisitToggle => 'Co-work visit';
-
-  @override
-  String coworkVisitWith(String names) {
-    return 'With $names · counts for everyone';
-  }
-
-  @override
-  String get coworkVisitSingle => 'Off: a single visit, yours only';
-
-  @override
-  String get coworkBadge => 'Co-work';
-
-  @override
-  String timelineCoworkWith(String names) {
-    return 'with $names';
-  }
-
-  @override
-  String timelineRecordedBy(String name) {
-    return 'recorded by $name';
   }
 
   @override
   String todayVisitsJoint(String n) {
     return '$n co-work';
   }
-
-  @override
-  String get coworkAsked => 'Asked';
 
   @override
   String get todayTargetMet => 'Target met';
@@ -2451,21 +1999,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get perfCollected => 'Collected this month';
 
   @override
-  String perfTargetToDate(String toDate, String month) {
-    return 'Target to date $toDate · whole month $month';
-  }
-
-  @override
   String get perfPendingErp => 'Pending at the office';
-
-  @override
-  String get perfVisitCredit => 'Visit credit (against target to date)';
-
-  @override
-  String get perfSoloVisits => 'Single visits';
-
-  @override
-  String get perfCoWorkVisits => 'Co-work visits';
 
   @override
   String get perfPromisesKept => 'Promises kept';
@@ -2485,78 +2019,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportNotAllowed => 'You are not allowed to see this report.';
 
   @override
-  String perfOf(String a, String b) {
-    return '$a/$b';
-  }
-
-  @override
   String get perfPresentDays => 'Days present';
 
   @override
   String get perfLateDays => 'Late days';
 
   @override
-  String perfRank(String rank, String of) {
-    return 'Your place in the branch: $rank of $of';
-  }
-
-  @override
-  String get perfRankBy => 'By collections · see leaderboard';
-
-  @override
-  String get perfDaily => 'Collections by day';
-
-  @override
-  String get perfLegendCollected => 'Collected';
-
-  @override
-  String get perfLegendMet => 'Target met';
-
-  @override
-  String get perfLegendTarget => 'Target';
-
-  @override
-  String perfDailySemantics(String total) {
-    return 'Daily collections chart for this month, total $total';
-  }
-
-  @override
   String get reportOffline => 'Needs internet. Try again when connected.';
-
-  @override
-  String get leaderboardTitle => 'Leaderboard';
-
-  @override
-  String get leaderboardHidden => 'The leaderboard is off';
-
-  @override
-  String get leaderboardHiddenBody =>
-      'It shows here when the office turns it on';
-
-  @override
-  String get leaderToday => 'Today';
-
-  @override
-  String get leaderMonth => 'This month';
-
-  @override
-  String get leaderMetricCollected => 'Collected';
-
-  @override
-  String get leaderMetricVisits => 'Visit credit';
-
-  @override
-  String get leaderMetricPromises => 'Promises kept';
-
-  @override
-  String get leaderMetricTarget => 'Target achieved';
-
-  @override
-  String get leaderNotRanked => 'Not ranked (too few days present)';
-
-  @override
-  String get leaderNotRankedMe =>
-      'You have too few days present in this period to be ranked';
 
   @override
   String get noticesTitle => 'Notices';
@@ -3016,139 +2485,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get receiptNotOnPhone => 'This receipt is not on this phone';
 
   @override
-  String get cashInHandOpen => 'Which collections is this cash from?';
-
-  @override
-  String get cashInHandTitle => 'Cash on hand, by collection';
-
-  @override
-  String cashInHandPartOf(String amount) {
-    return 'left of $amount';
-  }
-
-  @override
-  String cashInHandPendingDeposits(String amount) {
-    return '$amount handed in by earlier deposits';
-  }
-
-  @override
-  String get cashInHandUnsent =>
-      'Some collections on this phone have not reached the server yet; they are counted in your cash on hand and will go when there is a network.';
-
-  @override
-  String get cashInHandEmpty => 'No cash on hand.';
-
-  @override
-  String cashInHandMore(String n) {
-    return '$n older collections are not listed; the total above includes them.';
-  }
-
-  @override
-  String get cashActionEdit => 'Change';
-
-  @override
-  String get cashActionDelete => 'Delete';
-
-  @override
-  String get cashEditTitle => 'Change this collection';
-
-  @override
-  String get cashEditAmount => 'Amount (৳)';
-
-  @override
-  String get cashEditNote => 'Note';
-
-  @override
-  String get cashEditPayer => 'Paid by';
-
-  @override
-  String get cashEditSave => 'Save';
-
-  @override
-  String get cashDeleteTitle => 'Delete this collection?';
-
-  @override
-  String cashDeleteBody(String amount, String customer) {
-    return '$amount from $customer will be removed from your cash in hand. The receipt number stays used and the line stays in the history as deleted.';
-  }
-
-  @override
-  String get cashDeleteReason => 'Reason (optional)';
-
-  @override
-  String get cashDeleteConfirm => 'Delete';
-
-  @override
-  String get cashActionDone => 'Done';
-
-  @override
-  String get cashActionOffline =>
-      'This needs internet. Try again when you are online.';
-
-  @override
-  String get cashActionCovered =>
-      'This collection is already deposited, so it cannot be changed or deleted.';
-
-  @override
-  String get cashActionNotAllowed => 'You cannot change this collection.';
-
-  @override
-  String get cashActionFailed => 'Could not do it. Try again.';
-
-  @override
   String collectionEditedWas(String amount) {
     return 'edited · was $amount';
   }
 
   @override
   String get collectionDeletedTag => 'deleted';
-
-  @override
-  String get cashInHandOffline =>
-      'No internet — showing what this phone holds. A deposit needs the internet.';
-
-  @override
-  String get cashInHandServerFailed =>
-      'Could not get the server\'s list — showing what this phone holds.';
-
-  @override
-  String get boardTabCollection => 'Collection board';
-
-  @override
-  String get boardTabBranch => 'Branch ranking';
-
-  @override
-  String get boardAllTime => 'All time';
-
-  @override
-  String boardMyRank(String rank, String of, String amount) {
-    return 'You are $rank of $of · verified $amount';
-  }
-
-  @override
-  String get boardNotRankedMe =>
-      'Nothing of yours is verified in this period yet.';
-
-  @override
-  String boardCount(String n) {
-    return '$n collections';
-  }
-
-  @override
-  String get boardRoleManager => 'Manager';
-
-  @override
-  String get boardRoleAdmin => 'Admin';
-
-  @override
-  String get boardRoleOffice => 'Office';
-
-  @override
-  String get boardEmpty =>
-      'Nobody has a verified collection in this period yet.';
-
-  @override
-  String get boardCrown => 'First place';
 
   @override
   String get alertsTitle => 'Notifications';
@@ -3166,24 +2508,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String alertNewTask(String title) {
-    return 'New task: $title';
-  }
-
-  @override
-  String alertCoworkInvite(String name) {
-    return '$name asks you to work together';
-  }
-
-  @override
   String get alertNoticeUnread => 'Notice from the office, not read yet';
 
   @override
   String get alertNoticeMustRead =>
       'Notice from the office: please confirm you read it';
-
-  @override
-  String get alertHandoverWaiting => 'Handover waiting for your answer';
 
   @override
   String get filterAllBranches => 'All branches';
@@ -3204,9 +2533,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get attTileDone => 'Given';
-
-  @override
-  String get perfWorkHistory => 'Work of each day';
 
   @override
   String get workPosted => 'Posted by the office';
@@ -3248,11 +2574,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workPin => 'Map pin sent';
-
-  @override
-  String workTaskDone(String title) {
-    return 'Reported done: $title';
-  }
 
   @override
   String get marksVisitToday => 'Visited today';
@@ -3389,162 +2710,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tasksTitle => 'My tasks';
-
-  @override
-  String get taskTitle => 'Task';
-
-  @override
-  String get tasksEmpty => 'No tasks';
-
-  @override
-  String get tasksEmptyBody => 'Tasks the office gives you show here';
-
-  @override
-  String get tasksSectionActive => 'To do';
-
-  @override
-  String get tasksSectionWaiting => 'Waiting for the office';
-
-  @override
-  String get tasksSectionClosed => 'Finished';
-
-  @override
-  String get taskStatusOpen => 'To do';
-
-  @override
-  String get taskStatusQueued => 'Will be sent';
-
-  @override
-  String get taskStatusWaiting => 'Office is checking';
-
-  @override
-  String get taskStatusResolved => 'Done';
-
-  @override
-  String get taskStatusCancelled => 'Cancelled';
-
-  @override
-  String get taskStatusOverdue => 'Overdue';
-
-  @override
-  String get taskNew => 'New';
-
-  @override
-  String taskDue(String date) {
-    return 'Due $date';
-  }
-
-  @override
-  String get taskNoDue => 'No due date';
-
-  @override
-  String taskFrom(String name) {
-    return 'From $name';
-  }
-
-  @override
-  String get taskNoteNone => 'No note';
-
-  @override
-  String get taskMarkDone => 'The work is done';
-
-  @override
-  String get taskDoneTitle => 'Tell the office it is done';
-
-  @override
-  String get taskDoneBody => 'The office checks it and then marks it resolved.';
-
-  @override
-  String get taskDoneNoteHint => 'What did you do? (optional)';
-
-  @override
-  String get taskDoneSend => 'Send to the office';
-
-  @override
-  String get taskDoneSent => 'Saved. The office will check it';
-
-  @override
-  String taskQueuedBanner(String time) {
-    return 'Saved on this phone at $time. It goes to the office when there is a network.';
-  }
-
-  @override
-  String taskWaitingBanner(String time) {
-    return 'Sent at $time. The office will check it.';
-  }
-
-  @override
-  String taskResolvedBanner(String time) {
-    return 'The office marked it done at $time';
-  }
-
-  @override
-  String get taskCancelledBanner => 'The office cancelled this task';
-
-  @override
-  String taskRejectedBanner(String reason) {
-    return 'The office sent it back: $reason';
-  }
-
-  @override
-  String get taskFailedBanner =>
-      'Your last request was not accepted. You can send it again.';
-
-  @override
-  String get taskMyNote => 'Your note';
-
-  @override
-  String get taskOfficeNote => 'Office note';
-
-  @override
-  String get taskDetails => 'Details';
-
-  @override
-  String get taskHistory => 'History';
-
-  @override
-  String get taskEventCreated => 'Task given';
-
-  @override
-  String get taskEventEdited => 'Changed';
-
-  @override
-  String get taskEventResolveRequested => 'Marked as done';
-
-  @override
-  String get taskEventVerified => 'Office verified';
-
-  @override
-  String get taskEventRejected => 'Sent back';
-
-  @override
-  String get taskEventCancelled => 'Cancelled';
-
-  @override
-  String todayTasksOverdue(String n) {
-    return 'Overdue tasks: $n';
-  }
-
-  @override
-  String todayTasksNew(String n) {
-    return 'New tasks from the office: $n';
-  }
-
-  @override
-  String todayTasksOpen(String n) {
-    return 'Tasks to do: $n';
-  }
-
-  @override
-  String tasksOpenCount(String n) {
-    return '$n to do';
-  }
-
-  @override
-  String get tasksNothingOpen => 'Nothing to do';
-
-  @override
   String get exitAppTitle => 'Close the app?';
 
   @override
@@ -3589,20 +2754,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'You blocked this permission. Open phone settings to allow it.';
 
   @override
-  String get locationGateTitle => 'Turn on location';
-
-  @override
-  String get locationGateBody =>
-      'Location must be on to use this app. Your manager needs to see where you are during work hours.';
-
-  @override
   String get locationGatePermission => 'Allow location permission';
-
-  @override
-  String get locationGateService => 'Turn on GPS / location';
-
-  @override
-  String get locationGateOpenSettings => 'Open location settings';
 
   @override
   String get locationGateRetry => 'Check again';
@@ -3612,20 +2764,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Location is required to record attendance. Turn on GPS and try again.';
 
   @override
-  String get locationGateBackground =>
-      'Allow \"All the time\" location so tracking works even when the screen is off.';
-
-  @override
-  String get locationGateBackgroundSettings => 'Open permission settings';
-
-  @override
   String get gpsStatusOn => 'GPS is on';
 
   @override
   String get gpsStatusOff => 'GPS is off';
-
-  @override
-  String get gpsStatusMock => 'Fake GPS detected!';
 
   @override
   String get gpsTurnOn => 'Turn on GPS';
@@ -3635,116 +2777,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Fake/mock location is not allowed. Disable mock locations to continue.';
 
   @override
-  String get gpsRequiredForAttendance =>
-      'GPS must be turned on to record attendance.';
-
-  @override
-  String get gpsRequiredForBreak =>
-      'GPS must be turned on to start or end break.';
-
-  @override
-  String get gpsRequiredForWorkOut => 'GPS must be turned on to end work.';
-
-  @override
   String get statusDeposited => 'Deposited';
-
-  @override
-  String get statusDepositFailed => 'Not deposited';
-
-  @override
-  String get cashDepositCash => 'Cash (all you hold)';
-
-  @override
-  String get cashDepositNonCash => 'Mobile / bank';
-
-  @override
-  String cashDepositNonCashCount(String count) {
-    return '$count collections';
-  }
-
-  @override
-  String cashDepositTotalCount(String count) {
-    return '$count collections in all';
-  }
-
-  @override
-  String get cashDepositNothing => 'Nothing in hand to deposit.';
-
-  @override
-  String get cashDepositSubmit => 'Deposit';
-
-  @override
-  String get cashDepositConfirmTitle => 'Confirm the deposit';
-
-  @override
-  String get cashDepositChanged =>
-      'The money in hand just changed. Check it and deposit again.';
-
-  @override
-  String cashDepositLine(String count, String amount) {
-    return '$count collections · mobile/bank $amount';
-  }
-
-  @override
-  String get cashDepositWaitingLock =>
-      'A deposit is still waiting to be sent, so nothing in hand can be changed or deleted now.';
-
-  @override
-  String get cashSlipTitle => 'Bank deposit slip';
-
-  @override
-  String get cashSlipNeeded =>
-      'A bank deposit needs a photo of the deposit slip. Camera only.';
-
-  @override
-  String get cashSlipTake => 'Take a photo of the slip';
-
-  @override
-  String get cashSlipRetake => 'Retake';
-
-  @override
-  String get cashSlipUploading =>
-      'The deposit is sent once its slip photo is uploaded.';
-
-  @override
-  String get cashInHandNonCashTitle =>
-      'Mobile / bank collections (go with the deposit)';
-
-  @override
-  String get cashInHandNotSent =>
-      'Not sent yet; it can be changed once it is sent';
-
-  @override
-  String get depositFailedMustBeAll =>
-      'Not deposited: the server says you hold more cash than this deposit (something changed meanwhile). A deposit must take all of it.';
-
-  @override
-  String get depositFailedExceeds =>
-      'Not deposited: the server says you hold less cash than this deposit (a collection was left out or changed).';
-
-  @override
-  String get depositFailedNothing =>
-      'Not deposited: there was nothing in hand to deposit.';
-
-  @override
-  String get depositFailedSlip =>
-      'Not deposited: the server got no slip photo for this bank deposit. Deposit again and take a photo of the slip, or deposit to the branch cashier or the manager.';
-
-  @override
-  String get depositFailedChanged =>
-      'Not deposited: a collection was changed or cancelled while it was being deposited.';
-
-  @override
-  String depositFailedOther(String code) {
-    return 'Not deposited ($code).';
-  }
-
-  @override
-  String get depositFailedBack =>
-      'The collections are back in your hand and can be changed. Deposit again.';
-
-  @override
-  String get depositAgain => 'Deposit again';
 
   @override
   String get collectWhichInvoice => 'Which loan';
@@ -3931,10 +2964,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get placeMoveReason => 'Why? (optional)';
 
   @override
-  String get placeMoveSent =>
-      'Sent to the office. The marker moves when they approve.';
-
-  @override
   String get placeMoveDragFirst => 'Move the map first';
 
   @override
@@ -3956,15 +2985,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncEntityPlace => 'Map place';
-
-  @override
-  String placeProblem(String name, String reason) {
-    return '$name: $reason';
-  }
-
-  @override
-  String get placeProblemMoveBack =>
-      'The move was refused, so the marker is back where the server has it.';
 
   @override
   String get placeErrMoveNeedsManage =>
@@ -4130,9 +3150,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your account does not give attendance. There is nothing to do here.';
 
   @override
-  String get leaderboardMeSubtitle => 'Who collected the most this month';
-
-  @override
   String get promiseFollowUpAction => 'New promise (follow-up)';
 
   @override
@@ -4152,452 +3169,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String todayBrokenRow(String amount, String date) {
     return '$amount · was due $date';
   }
-
-  @override
-  String get prospectsTitle => 'Possible customers';
-
-  @override
-  String get prospectsMeSubtitle =>
-      'People who may buy: note them, the office follows up';
-
-  @override
-  String get prospectAdd => 'Add';
-
-  @override
-  String get prospectsEmpty => 'No possible customers yet';
-
-  @override
-  String get prospectsEmptyBody =>
-      'Met someone who may buy? Add them here, even without internet.';
-
-  @override
-  String get prospectStatusNew => 'New';
-
-  @override
-  String get prospectStatusContacted => 'Contacted';
-
-  @override
-  String get prospectStatusConverted => 'Became a customer';
-
-  @override
-  String get prospectStatusClosed => 'Dropped';
-
-  @override
-  String get prospectByMe => 'you';
-
-  @override
-  String prospectAddedBy(String name, String time) {
-    return 'Added by $name · $time';
-  }
-
-  @override
-  String get prospectHasLocation => 'Location saved';
-
-  @override
-  String get prospectWaiting => 'Waiting to be sent';
-
-  @override
-  String prospectRefused(String code) {
-    return 'Not accepted by the server: $code';
-  }
-
-  @override
-  String get prospectEdit => 'Change';
-
-  @override
-  String get prospectNewTitle => 'New possible customer';
-
-  @override
-  String get prospectEditTitle => 'Change possible customer';
-
-  @override
-  String get prospectName => 'Name';
-
-  @override
-  String get prospectPhone => 'Mobile number';
-
-  @override
-  String get prospectPhoneMore => 'Another mobile number (optional)';
-
-  @override
-  String get prospectAddPhone => 'Add a number';
-
-  @override
-  String get prospectAddress => 'Address (optional)';
-
-  @override
-  String get prospectNote => 'Note (optional)';
-
-  @override
-  String get prospectLocation => 'Save where I am now';
-
-  @override
-  String get prospectLocationHint => 'Only if you are with the person now';
-
-  @override
-  String get prospectLocationOffDuty =>
-      'Location is used only while you are on duty';
-
-  @override
-  String get prospectSaved =>
-      'Saved. It goes to the office when there is internet.';
-
-  @override
-  String get prospectOfflineHint =>
-      'Works without internet. You can change it until it is sent.';
-
-  @override
-  String get prospectErrName => 'Write a name';
-
-  @override
-  String get prospectErrNameLong =>
-      'The name is too long (at most 120 letters)';
-
-  @override
-  String get prospectErrPhone => 'Write at least one mobile number';
-
-  @override
-  String get prospectErrPhoneInvalid =>
-      'A mobile number is not valid (01XXXXXXXXX)';
-
-  @override
-  String get prospectErrPhoneRepeated => 'The same number is written twice';
-
-  @override
-  String get prospectErrAddressLong =>
-      'The address is too long (at most 500 letters)';
-
-  @override
-  String get prospectErrNoteLong =>
-      'The note is too long (at most 1000 letters)';
-
-  @override
-  String get prospectErrNotEditable =>
-      'It has been sent; only the office can change it now';
-
-  @override
-  String get prospectRefusedInvalid =>
-      'The server did not accept the name or a number';
-
-  @override
-  String get prospectRefusedNotAllowed =>
-      'Your account may not add possible customers';
-
-  @override
-  String get requestsTitle => 'My requests';
-
-  @override
-  String get requestsMeSubtitle => 'Report, inform or ask the office';
-
-  @override
-  String get requestNew => 'New request';
-
-  @override
-  String get requestNewTitle => 'New request or report';
-
-  @override
-  String get requestDetailTitle => 'Request';
-
-  @override
-  String get requestTypeLabel => 'What kind';
-
-  @override
-  String get requestTypeRequest => 'Request';
-
-  @override
-  String get requestTypeReport => 'Report';
-
-  @override
-  String get requestTypeInform => 'Information';
-
-  @override
-  String get requestTypeComplaint => 'Complaint';
-
-  @override
-  String get requestSendTo => 'Send to';
-
-  @override
-  String get requestToAreaManager => 'To the area manager';
-
-  @override
-  String get requestToAreaManagerHint => 'Regular matters';
-
-  @override
-  String get requestToSuperAdmin => 'To the super admin — very important';
-
-  @override
-  String get requestToSuperAdminHint => 'Only for very important matters';
-
-  @override
-  String get requestPriorityNormalShort => 'Area manager';
-
-  @override
-  String get requestPriorityImportantShort => 'Super admin · very important';
-
-  @override
-  String get requestTitleField => 'Subject';
-
-  @override
-  String get requestDetailsField => 'Details';
-
-  @override
-  String get requestCustomer => 'Customer';
-
-  @override
-  String get requestCustomerRemove => 'Remove the customer';
-
-  @override
-  String get requestCustomerAction => 'Tell the office';
-
-  @override
-  String requestPhotos(String max) {
-    return 'Photos (optional, at most $max)';
-  }
-
-  @override
-  String get requestPhotosShort => 'Photos';
-
-  @override
-  String get requestAddPhoto => 'Take a photo';
-
-  @override
-  String get requestRemovePhoto => 'Remove photo';
-
-  @override
-  String get requestSend => 'Send';
-
-  @override
-  String get requestSaved => 'Saved. It goes to the office when online.';
-
-  @override
-  String get requestOfflineHint =>
-      'Works without internet: it is kept on the phone and goes by itself when online.';
-
-  @override
-  String get requestErrTitle => 'Write a subject';
-
-  @override
-  String get requestErrTitleLong =>
-      'The subject is too long (at most 160 letters)';
-
-  @override
-  String get requestErrDetails => 'Write the details';
-
-  @override
-  String get requestErrDetailsLong =>
-      'The details are too long (at most 4000 letters)';
-
-  @override
-  String get requestErrPhotos => 'At most 5 photos';
-
-  @override
-  String get requestErrComment => 'Write a comment';
-
-  @override
-  String get requestErrCommentLong =>
-      'The comment is too long (at most 2000 letters)';
-
-  @override
-  String get requestErrNotOpen => 'This request takes no more comments';
-
-  @override
-  String requestRefused(String code) {
-    return 'The server did not accept it: $code';
-  }
-
-  @override
-  String get requestRefusedInvalid =>
-      'The server did not accept the subject or details';
-
-  @override
-  String get requestRefusedNotAllowed => 'Your account may not send requests';
-
-  @override
-  String get requestFilterOpen => 'Open';
-
-  @override
-  String get requestFilterResolved => 'Resolved';
-
-  @override
-  String get requestsAssignedToMe => 'Assigned to me';
-
-  @override
-  String get requestsMine => 'Sent by me';
-
-  @override
-  String get requestsEmpty => 'No requests';
-
-  @override
-  String get requestsEmptyBody =>
-      'Tap \"New request\" to tell or ask the office something';
-
-  @override
-  String get requestStatusOpen => 'Open';
-
-  @override
-  String get requestStatusForwarded => 'Forwarded';
-
-  @override
-  String get requestStatusAssigned => 'Assigned';
-
-  @override
-  String get requestStatusInProgress => 'In progress';
-
-  @override
-  String get requestStatusResolved => 'Resolved';
-
-  @override
-  String get requestStatusClosed => 'Closed';
-
-  @override
-  String get requestStatusReopened => 'Reopened';
-
-  @override
-  String get requestStatusQueued => 'Waiting to send';
-
-  @override
-  String get requestStatusRefused => 'Not accepted';
-
-  @override
-  String requestFrom(String name) {
-    return 'From $name';
-  }
-
-  @override
-  String get requestNewsMark => 'New update';
-
-  @override
-  String get requestHolder => 'Now with';
-
-  @override
-  String get requestSentBy => 'Sent by';
-
-  @override
-  String get requestCreatedAt => 'Sent at';
-
-  @override
-  String get requestPhotosWaiting =>
-      'Waiting for the photos to upload; then it is sent';
-
-  @override
-  String get requestTimeline => 'History';
-
-  @override
-  String get requestByMe => 'Me';
-
-  @override
-  String get requestEventCreated => 'Sent';
-
-  @override
-  String requestEventForwarded(String name) {
-    return 'Forwarded to $name';
-  }
-
-  @override
-  String get requestEventForwardedNoName => 'Forwarded';
-
-  @override
-  String requestEventAssigned(String name) {
-    return 'Assigned to $name';
-  }
-
-  @override
-  String get requestEventAssignedNoName => 'Assigned';
-
-  @override
-  String get requestEventComment => 'Comment';
-
-  @override
-  String get requestEventResolved => 'Resolved';
-
-  @override
-  String get requestEventReopened => 'Reopened';
-
-  @override
-  String get requestCommentHint => 'Write a comment';
-
-  @override
-  String get requestCommentSend => 'Send comment';
-
-  @override
-  String get requestCommentSaved => 'Comment saved. It goes when online.';
-
-  @override
-  String get requestCommentPending => 'Waiting to send';
-
-  @override
-  String get requestCommentFailed => 'The server did not accept this comment';
-
-  @override
-  String get requestClosedNoComment => 'This is closed. Reopen it to comment.';
-
-  @override
-  String alertRequestChanged(String title) {
-    return 'Update on your request: $title';
-  }
-
-  @override
-  String alertRequestAssigned(String title) {
-    return 'Assigned to you: $title';
-  }
-
-  @override
-  String alertRequestResolved(String title) {
-    return 'Resolved: $title';
-  }
-
-  @override
-  String alertRequestComment(String title) {
-    return 'New comment: $title';
-  }
-
-  @override
-  String get requestQueueAreaManager => 'Area manager';
-
-  @override
-  String get requestQueueSuperAdmin => 'Super admin';
-
-  @override
-  String requestEventStatusChanged(String status) {
-    return 'Status changed: $status';
-  }
-
-  @override
-  String get requestEventClosed => 'Closed';
-
-  @override
-  String get requestResolution => 'Resolution';
-
-  @override
-  String get requestReopen => 'Reopen';
-
-  @override
-  String get requestReopenTitle => 'Reopen this request?';
-
-  @override
-  String get requestReopenBody =>
-      'Say why you reopen it. This needs the internet.';
-
-  @override
-  String get requestReopenNoteHint => 'Reason';
-
-  @override
-  String get requestReopenDone => 'Reopened';
-
-  @override
-  String get requestReopenOffline => 'No internet. Try again when online.';
-
-  @override
-  String requestReopenFailed(String code) {
-    return 'Could not reopen: $code';
-  }
-
-  @override
-  String get requestErrNote => 'Write the reason';
-
-  @override
-  String get requestErrNoteLong =>
-      'The reason is too long (at most 1000 letters)';
 
   @override
   String get tagKindAbsconded => 'Runaway';
@@ -4631,13 +3202,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tagRowPreview => 'How the customer\'s row will look';
-
-  @override
-  String get tagWatchPreview =>
-      'Watch only: the list shows \"Tagged\", without a coloured frame.';
-
-  @override
   String detailRunawayVisit(String when) {
     return 'The last visit says runaway · $when';
   }
@@ -4656,9 +3220,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeFiltersA11y => 'Work list filters';
-
-  @override
-  String get quickCash => 'Cash in hand';
 
   @override
   String get quickActionsA11y => 'Shortcuts';
@@ -4797,9 +3358,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lateBig => 'Big late';
 
   @override
-  String get lateHalfDay => 'Half duty';
-
-  @override
   String lateToday(String time) {
     return '$time late today';
   }
@@ -4886,9 +3444,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get attMonthTitle => 'My month';
-
-  @override
-  String get monthOpen => 'My month';
 
   @override
   String get monthPrev => 'Previous month';
@@ -5195,10 +3750,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your location is not found yet. Stand in the open for a moment and save again.';
 
   @override
-  String get prospectLocationRequired =>
-      'Your location is saved with it (office rule).';
-
-  @override
   String get trackingAlertGpsOffTitle => 'GPS is off — turn it on now';
 
   @override
@@ -5224,9 +3775,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hrErpDown => 'The ERP is not answering right now.';
-
-  @override
-  String get attOverrideBadge => 'Changed by admin';
 
   @override
   String attOverrideStatus(String status) {
@@ -5330,966 +3878,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginHeroTitle => 'Sign in';
 
   @override
-  String get navAdmin => 'Admin';
-
-  @override
-  String get adminTitle => 'Admin';
-
-  @override
-  String get adminOfflineNoData =>
-      'No internet. Connect and pull down to load.';
-
-  @override
-  String adminOfflineShowingLast(String time) {
-    return 'No internet — showing what was loaded at $time.';
-  }
-
-  @override
-  String get adminOfflineAction =>
-      'No internet. Nothing was saved — try again when online.';
-
-  @override
   String get adminForbidden => 'You do not have permission for this.';
 
   @override
-  String get adminNotFound => 'Not found in your area.';
-
-  @override
-  String get adminFailed => 'Could not load. Try again.';
-
-  @override
-  String adminAsOf(String time) {
-    return 'As of $time';
-  }
-
-  @override
-  String get adminDashboardTitle => 'Dashboard';
-
-  @override
-  String get adminDashboardHint =>
-      'Today\'s collection, attendance, visits and cash';
-
-  @override
-  String get adminLiveTitle => 'Live staff';
-
-  @override
-  String get adminLiveHint => 'Last locations and GPS status';
-
-  @override
-  String get adminBoardTitle => 'Attendance today';
-
-  @override
-  String get adminBoardHint =>
-      'On duty, late, absent, on leave — and change a day';
-
-  @override
-  String get adminCollectedToday => 'Collected today';
-
-  @override
-  String adminReceipts(String count) {
-    return '$count receipts';
-  }
-
-  @override
-  String adminTargetOf(String value) {
-    return 'Target $value';
-  }
-
-  @override
-  String get adminThisMonth => 'This month';
-
-  @override
-  String get adminWorkToday => 'Work today';
-
-  @override
-  String get adminVisitsToday => 'Visits today';
-
-  @override
-  String get adminPromisesDue => 'Promises due today';
-
-  @override
-  String get adminOverdue => 'Overdue customers';
-
-  @override
-  String get adminPinApprovals => 'Pins to approve';
-
-  @override
-  String get adminCashTitle => 'Cash';
-
-  @override
-  String get adminCashInHand => 'Cash with staff';
-
-  @override
-  String adminStaffCount(String count) {
-    return '$count staff';
-  }
-
-  @override
-  String get adminPendingDeposits => 'Deposits to verify';
-
-  @override
-  String get adminOverLimit => 'Over cash limit';
-
-  @override
-  String get adminPresent => 'Present';
-
-  @override
-  String get adminLate => 'Late';
-
-  @override
-  String get adminAbsent => 'Absent';
-
-  @override
-  String get adminOnLeave => 'On leave';
-
-  @override
-  String get adminOnDutyNow => 'On duty now';
-
-  @override
-  String adminHalfDayCount(String count) {
-    return '$count half day';
-  }
-
-  @override
-  String adminAbsentLate(String absent, String late) {
-    return '$absent absent · $late late';
-  }
-
-  @override
-  String get adminTrackingTitle => 'Tracking (on duty now)';
-
-  @override
-  String get adminTrackingAllOk => 'Everyone on duty is sending location.';
-
-  @override
-  String get adminNoOneOnDuty => 'No one is on duty now.';
-
-  @override
-  String get adminTrackOk => 'Sending location';
-
-  @override
-  String get adminTrackGpsOff => 'GPS off';
-
-  @override
-  String get adminTrackPermission => 'Location permission denied';
-
-  @override
-  String get adminTrackLost => 'No signal';
-
-  @override
-  String get adminTrackBattery => 'Battery saving blocks tracking';
-
-  @override
-  String get adminTrackOldApp => 'Old app version';
-
-  @override
-  String adminSince(String time) {
-    return 'since $time';
-  }
-
-  @override
-  String adminLastSignal(String time) {
-    return 'last signal $time';
-  }
-
-  @override
-  String get adminLocationsTitle => 'Last locations';
-
-  @override
-  String get adminLiveMapEmpty => 'No positions yet today.';
-
-  @override
-  String adminMapLabel(String count) {
-    return 'Map of $count staff positions';
-  }
-
-  @override
-  String get adminFresh => 'Live';
-
-  @override
-  String get adminStale => 'Old';
-
-  @override
-  String get adminLost => 'Lost';
-
-  @override
-  String adminBattery(String pct) {
-    return 'battery $pct';
-  }
-
-  @override
-  String get adminMock => 'Fake GPS';
-
-  @override
-  String get adminApprox => 'approximate';
-
-  @override
-  String get adminFromAttendance => 'from attendance';
-
-  @override
-  String adminTodayWork(String visits, String amount) {
-    return '$visits visits · $amount';
-  }
-
-  @override
-  String get adminPrevDay => 'Previous day';
-
-  @override
-  String get adminNextDay => 'Next day';
-
-  @override
-  String adminTodayDate(String date) {
-    return 'Today, $date';
-  }
-
-  @override
-  String get adminBoardEmpty => 'No attendance on this date.';
-
-  @override
-  String get adminGroupNotStarted => 'Not started';
-
-  @override
-  String get adminGroupOff => 'Weekly off / holiday';
-
-  @override
-  String get adminGroupDone => 'Day finished';
-
-  @override
-  String adminFirstIn(String time) {
-    return 'in $time';
-  }
-
-  @override
-  String adminLastOut(String time) {
-    return 'out $time';
-  }
-
-  @override
-  String adminLateBy(String duration) {
-    return 'late $duration';
-  }
-
-  @override
-  String get adminDayStatus => 'Status';
-
-  @override
-  String get adminFirstInLabel => 'Work in';
-
-  @override
-  String get adminLastOutLabel => 'Work out';
-
-  @override
-  String get adminDutyTime => 'On duty';
-
-  @override
-  String get adminBreakTime => 'Break';
-
-  @override
-  String get adminOvertime => 'Overtime';
-
-  @override
-  String get adminOverrideTitle => 'Change this day';
-
-  @override
-  String get adminOverrideHint =>
-      'Choose the day\'s status and write why. The punches and photos stay as they are; the staff member is told.';
-
-  @override
-  String get adminOverrideReason => 'Reason (at least 5 letters)';
-
-  @override
-  String get adminOverrideReasonError =>
-      'Write a reason of at least 5 letters.';
-
-  @override
-  String get adminOverrideRemove => 'Remove the change';
-
-  @override
-  String get adminOverrideSave => 'Save change';
-
-  @override
-  String adminOverrideConfirmTitle(String name, String date) {
-    return 'Change $name\'s day, $date?';
-  }
-
-  @override
-  String adminOverrideConfirmBody(String status, String reason) {
-    return 'New status: $status\nReason: $reason\nIt is saved on the server at once and the staff member is told.';
-  }
-
-  @override
-  String get adminOverrideSaved => 'Day changed.';
-
-  @override
-  String get adminOverrideRemoved =>
-      'Change removed. The day follows its punches again.';
-
-  @override
-  String get adminOverrideHistory => 'Changes';
-
-  @override
-  String get adminRuleFutureDate => 'A day after today cannot be changed.';
-
-  @override
-  String get adminRuleOwnDay => 'You cannot change your own attendance.';
-
-  @override
-  String get adminInboxTitle => 'Needs attention';
-
-  @override
-  String get adminInboxHint => 'Conflicts, tracking and other problems';
-
-  @override
-  String get adminInboxEmpty => 'Nothing needs attention.';
-
-  @override
   String get adminInboxResolve => 'Mark handled';
-
-  @override
-  String get adminInboxResolved => 'Marked handled.';
-
-  @override
-  String get adminCollectionsTitle => 'Collections';
-
-  @override
-  String get adminCashHint => 'Cash with each staff member and deposits';
-
-  @override
-  String get adminPromisesTitle => 'Promises';
-
-  @override
-  String get adminPromisesHint => 'Due today and broken without follow-up';
-
-  @override
-  String get adminLookupTitle => 'Find';
-
-  @override
-  String get adminLookupHint => 'Customer, staff, phone or code';
-
-  @override
-  String get adminLookupHelp => 'Type at least 2 letters and search.';
-
-  @override
-  String get adminApprovalsTitle => 'Approvals';
-
-  @override
-  String get adminApprovalsHint => 'Leave, pins, tags and new phones';
-
-  @override
-  String get adminStaffTitle => 'Staff';
-
-  @override
-  String get adminStaffHint => 'Everyone in your area, with their phone';
-
-  @override
-  String get adminTargetsTitle => 'Targets';
-
-  @override
-  String get adminTargetsHint => 'Today\'s daily target of each staff member';
-
-  @override
-  String get adminFilterToday => 'Today';
-
-  @override
-  String get adminNothingHere => 'Nothing to show.';
-
-  @override
-  String get adminNothingWaiting => 'Nothing waiting.';
-
-  @override
-  String adminRowsTotal(String count, String amount) {
-    return '$count · $amount';
-  }
-
-  @override
-  String get adminStatusConflict => 'Conflict';
-
-  @override
-  String get adminStatusVoided => 'Voided';
-
-  @override
-  String get adminStatusRefunded => 'Refunded';
-
-  @override
-  String get adminMethodCash => 'Cash';
-
-  @override
-  String get adminMethodBank => 'Bank';
-
-  @override
-  String get adminReceiptNo => 'Receipt';
-
-  @override
-  String get adminCollector => 'Collected by';
-
-  @override
-  String get adminMethod => 'Method';
-
-  @override
-  String get adminRecordedAt => 'Recorded';
-
-  @override
-  String get adminVoidTitle => 'Void this collection';
-
-  @override
-  String get adminVoidConfirm => 'Void';
-
-  @override
-  String get adminVoidDone => 'Collection voided.';
-
-  @override
-  String adminMoneyLine(String amount, String customer) {
-    return '$amount from $customer';
-  }
-
-  @override
-  String adminReceiptLine(String receipt, String collector) {
-    return 'Receipt $receipt · $collector';
-  }
-
-  @override
-  String get adminResolveAdvance => 'Post as advance';
-
-  @override
-  String get adminResolveRefund => 'Refund to the customer';
-
-  @override
-  String get adminResolveDone => 'Decision saved.';
-
-  @override
-  String adminCashLimit(String amount) {
-    return 'limit $amount';
-  }
-
-  @override
-  String get adminDepositsTitle => 'Latest deposits';
-
-  @override
-  String adminNonCash(String amount) {
-    return 'non-cash $amount';
-  }
-
-  @override
-  String get adminBrokenNoFollowUp => 'Broken, not followed up';
-
-  @override
-  String adminPaidTowards(String amount) {
-    return 'paid $amount';
-  }
-
-  @override
-  String adminAttempt(String n) {
-    return 'attempt $n';
-  }
-
-  @override
-  String get adminApprove => 'Approve';
-
-  @override
-  String get adminApproved => 'Approved.';
-
-  @override
-  String get adminRejected => 'Rejected.';
-
-  @override
-  String get adminLeaveTitle => 'Leave requests';
-
-  @override
-  String adminLeaveDates(String from, String to, String days) {
-    return '$from – $to ($days days)';
-  }
-
-  @override
-  String get adminLeaveCasual => 'Casual';
-
-  @override
-  String get adminLeaveSick => 'Sick';
-
-  @override
-  String get adminLeaveOther => 'Other';
-
-  @override
-  String adminPinDistance(String distance) {
-    return 'picked $distance away';
-  }
-
-  @override
-  String get adminPinFirst => 'first pin';
-
-  @override
-  String get adminTagsTitle => 'Customer tags';
-
-  @override
-  String get adminTagCleared => 'Balance cleared — remove the tag?';
-
-  @override
-  String adminTagAsked(String name) {
-    return 'tagged by $name';
-  }
-
-  @override
-  String adminOutstanding(String amount) {
-    return 'owes $amount';
-  }
-
-  @override
-  String get adminDevicesTitle => 'Phones';
-
-  @override
-  String get adminDeviceReinstall => 'likely a reinstall';
-
-  @override
-  String get adminDeviceUnsafe => 'rooted or emulator';
-
-  @override
-  String get adminDeviceApproveNote =>
-      'An older phone of this person may be signed out.';
-
-  @override
-  String get adminDevicePending => 'Waiting for approval';
-
-  @override
-  String get adminDeviceUnbound => 'Unbound';
-
-  @override
-  String get adminStaffFilterHint => 'Filter by name, phone or code';
-
-  @override
-  String get adminInactive => 'inactive';
-
-  @override
-  String get adminActive => 'Active';
-
-  @override
-  String get adminRole => 'Role';
-
-  @override
-  String get adminRoleSuperAdmin => 'Super admin';
-
-  @override
-  String get adminRoleAreaManager => 'Area manager';
-
-  @override
-  String get adminRoleBranchManager => 'Branch manager';
-
-  @override
-  String get adminRoleFieldStaff => 'Field staff';
-
-  @override
-  String get adminRoleViewer => 'Viewer';
-
-  @override
-  String get adminEmployeeCode => 'Employee code';
-
-  @override
-  String get adminPhone => 'Phone';
-
-  @override
-  String get adminCashLimitLabel => 'Cash limit';
-
-  @override
-  String get adminLastLogin => 'Last login';
-
-  @override
-  String get adminPhoneHealth => 'Their phone';
-
-  @override
-  String get adminAppVersion => 'App version';
-
-  @override
-  String get adminLastSync => 'Last sync';
-
-  @override
-  String get adminWaitingOnPhone => 'Waiting on the phone';
-
-  @override
-  String adminWaitingCounts(String items, String photos) {
-    return '$items items · $photos photos';
-  }
-
-  @override
-  String get adminPhotosFailed => 'Photos failed';
-
-  @override
-  String get adminOn => 'On';
-
-  @override
-  String get adminLocationPermission => 'Location permission';
-
-  @override
-  String get adminTargetsNote =>
-      'The app\'s daily targets for today; working days only.';
-
-  @override
-  String get adminDayOff => 'Day off';
-
-  @override
-  String adminVisitsTarget(String visits) {
-    return '$visits visits';
-  }
-
-  @override
-  String get adminTargetPersonal => 'personal';
-
-  @override
-  String get adminTargetBranch => 'branch default';
-
-  @override
-  String get adminRuleAlreadyDecided => 'Someone already decided this.';
-
-  @override
-  String get adminRuleOwnLeave => 'You cannot decide your own leave.';
-
-  @override
-  String adminRuleRefused(String reason) {
-    return 'The server refused: $reason';
-  }
-
-  @override
-  String get adminSectionOffice => 'Office';
-
-  @override
-  String get adminPrevMonth => 'Previous month';
-
-  @override
-  String get adminNextMonth => 'Next month';
-
-  @override
-  String get adminNoticesTitle => 'Notices';
-
-  @override
-  String get adminNoticesHint => 'Send a notice and see who read it';
-
-  @override
-  String get adminNoticeNew => 'New notice';
-
-  @override
-  String adminNoticeRead(String read, String total) {
-    return '$read of $total read';
-  }
-
-  @override
-  String adminNoticeReadAt(String time) {
-    return 'read $time';
-  }
-
-  @override
-  String get adminNoticeNotRead => 'not read yet';
-
-  @override
-  String get adminNoticeTitleBn => 'Title (Bangla)';
-
-  @override
-  String get adminNoticeBodyBn => 'Message (Bangla)';
-
-  @override
-  String get adminNoticeTitleEn => 'Title (English, optional)';
-
-  @override
-  String get adminNoticeBodyEn => 'Message (English, optional)';
-
-  @override
-  String get adminNoticeRequired => 'Required';
-
-  @override
-  String get adminNoticeAck => 'Ask everyone to confirm they read it';
-
-  @override
-  String get adminNoticeEveryone => 'It goes to everyone in your area.';
-
-  @override
-  String get adminNoticeSend => 'Send';
-
-  @override
-  String get adminNoticeSendTitle => 'Send this notice?';
-
-  @override
-  String get adminNoticeSent => 'Notice sent.';
-
-  @override
-  String get adminAuditTitle => 'Audit log';
-
-  @override
-  String get adminAuditHint => 'Who changed what, day by day';
-
-  @override
-  String get adminSaved => 'Saved.';
-
-  @override
-  String get adminSettingsTitle => 'Settings';
-
-  @override
-  String get adminSettingsHint => 'Duty hours, rules and limits (view)';
-
-  @override
-  String get adminSettingsReadOnly =>
-      'Read only here. Change settings in admin-web, where each has its own form.';
-
-  @override
-  String get adminPhonesSync => 'Phones';
-
-  @override
-  String adminPendingItems(String count) {
-    return '$count waiting';
-  }
-
-  @override
-  String get adminAccountTitle => 'Account';
-
-  @override
-  String get adminResetPassword => 'Reset password';
-
-  @override
-  String get adminResetNote =>
-      'A temporary password is made; they must change it at the next login.';
-
-  @override
-  String get adminTempPassword => 'Temporary password';
-
-  @override
-  String get adminCopy => 'Copy';
-
-  @override
-  String get adminDeactivate => 'Deactivate';
-
-  @override
-  String get adminDeactivateNote =>
-      'They are signed out and cannot log in. Their saved work stays.';
-
-  @override
-  String get adminActivate => 'Activate';
-
-  @override
-  String get adminUnbind => 'Unbind phone';
-
-  @override
-  String get adminUnbindNote =>
-      'The phone is signed out; it needs approval to be used again.';
-
-  @override
-  String get adminSectionToday => 'Today';
-
-  @override
-  String get adminSectionMoney => 'Money';
-
-  @override
-  String get adminSectionTechnical => 'Office · technical';
-
-  @override
-  String get adminNoInternet => 'No internet';
-
-  @override
-  String get adminNoInternetBanner =>
-      'No internet. Admin screens show the last loaded data until the phone is online again.';
-
-  @override
-  String get adminServerTitle => 'Server problem';
-
-  @override
-  String adminAsOfUpdating(String time) {
-    return 'As of $time · updating…';
-  }
-
-  @override
-  String adminAsOfUpdatingProgress(
-    String time,
-    String done,
-    String total,
-    String pct,
-  ) {
-    return 'As of $time · updating $done/$total · $pct';
-  }
-
-  @override
-  String adminLoadingProgress(String done, String total, String pct) {
-    return 'Loading $done/$total · $pct';
-  }
-
-  @override
-  String get adminPinReviewTitle => 'Pin correction';
-
-  @override
-  String get adminPinCurrent => 'Current pin';
-
-  @override
-  String get adminPinProposed => 'Proposed';
-
-  @override
-  String adminPinMove(String distance) {
-    return 'Moves $distance';
-  }
-
-  @override
-  String get adminPinMoveLabel => 'Pin moves';
-
-  @override
-  String adminPinAccuracy(String distance) {
-    return 'accuracy ±$distance';
-  }
-
-  @override
-  String get adminPinAccuracyLabel => 'GPS accuracy';
-
-  @override
-  String get adminPinPhoneAway => 'Phone was away';
-
-  @override
-  String get adminPinMethodGps => 'GPS at the door';
-
-  @override
-  String get adminPinMethodMap => 'Picked on the map';
-
-  @override
-  String get adminPinHasPhoto => 'photo';
-
-  @override
-  String get adminPinPhoto => 'Photo';
-
-  @override
-  String get adminPinPhotoFailed => 'The photo could not be loaded.';
-
-  @override
-  String get adminPinMockWarn =>
-      'The phone reported a fake location when this pin was picked. Check before approving.';
-
-  @override
-  String get adminPinAutoApplied => 'Already applied: the customer had no pin.';
-
-  @override
-  String get adminPinOpenCustomer => 'Open customer';
-
-  @override
-  String get adminPinNoPoint => 'No position was sent with this correction.';
-
-  @override
-  String get adminPinBy => 'Proposed by';
-
-  @override
-  String get adminPinDecided => 'This correction has been decided.';
-
-  @override
-  String get adminLiveAutoRefresh =>
-      'Updates every minute while this screen is open.';
-
-  @override
-  String get adminLiveShowAll => 'Show everyone';
-
-  @override
-  String adminLiveCluster(String count) {
-    return '$count staff here — tap to zoom in';
-  }
-
-  @override
-  String adminLastSeen(String time) {
-    return 'seen $time';
-  }
-
-  @override
-  String get adminBatteryLabel => 'Battery';
-
-  @override
-  String get adminLiveMockWarn => 'This phone reports a fake location.';
-
-  @override
-  String get adminCall => 'Call';
-
-  @override
-  String get adminRouteToday => 'Today\'s route';
-
-  @override
-  String get adminRouteEmpty => 'No route on this day.';
-
-  @override
-  String get adminRouteStops => 'Stops';
-
-  @override
-  String get adminRouteStopUnknown => 'No customer nearby';
-
-  @override
-  String adminRouteFromPin(String distance) {
-    return '$distance from the pin';
-  }
-
-  @override
-  String get adminRouteVisited => 'visit recorded';
-
-  @override
-  String get adminMonthTitle => 'Attendance by month';
-
-  @override
-  String get adminWdSat => 'Sat';
-
-  @override
-  String get adminWdSun => 'Sun';
-
-  @override
-  String get adminWdMon => 'Mon';
-
-  @override
-  String get adminWdTue => 'Tue';
-
-  @override
-  String get adminWdWed => 'Wed';
-
-  @override
-  String get adminWdThu => 'Thu';
-
-  @override
-  String get adminWdFri => 'Fri';
-
-  @override
-  String get adminCalPresent => 'Present';
-
-  @override
-  String get adminCalLate => 'Late';
-
-  @override
-  String get adminCalHalfDay => 'Half day';
-
-  @override
-  String get adminCalAbsent => 'Absent';
-
-  @override
-  String get adminCalLeave => 'Leave';
-
-  @override
-  String get adminCalOff => 'Off / holiday';
-
-  @override
-  String get adminCalOpen => 'Today, still open';
-
-  @override
-  String get adminCalNoRecord => 'No record';
-
-  @override
-  String get adminCalOverridden => 'Changed by admin';
-
-  @override
-  String adminCalDay(String date, String status) {
-    return '$date: $status';
-  }
-
-  @override
-  String get adminCalTapHint => 'Tap a day to see it or change it.';
-
-  @override
-  String get adminMonthLog => 'Admin changes this month';
-
-  @override
-  String get adminMonthLogEmpty => 'No admin changes this month.';
-
-  @override
-  String adminMonthLogLine(String date, String from, String to) {
-    return '$date: $from → $to';
-  }
-
-  @override
-  String get adminOverrideMissing =>
-      'You can see this day, but changing it needs the \"attendance.override\" permission. Ask the owner to add it to your role on admin-web.';
-
-  @override
-  String get adminOverrideAnyDay =>
-      'Any earlier day can be changed with the arrows above; a later day cannot.';
 
   @override
   String attOverrideSentence(
@@ -6303,104 +3895,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get attOverrideAnAdmin => 'an admin';
-
-  @override
-  String get adminOverrideAsRecorded => 'As recorded';
-
-  @override
-  String get actionClear => 'Clear';
-
-  @override
-  String get adminYes => 'Yes';
-
-  @override
-  String get adminNo => 'No';
-
-  @override
-  String get adminReasonLabel => 'Reason';
-
-  @override
-  String get adminSettingsSearch => 'Search settings';
-
-  @override
-  String get adminSettingsChangedOnly => 'Changed from default only';
-
-  @override
-  String get adminSettingDefault => 'Default';
-
-  @override
-  String get adminSettingGlobal => 'All branches';
-
-  @override
-  String get adminSettingBranch => 'This branch';
-
-  @override
-  String get adminSettingDeprecated => 'Not used any more';
-
-  @override
-  String get adminSettingDeprecatedNote =>
-      'The server no longer reads this setting; it is kept for older apps.';
-
-  @override
-  String adminSettingBetween(String min, String max) {
-    return '$min to $max';
-  }
-
-  @override
-  String adminSettingAtLeast(String min) {
-    return 'At least $min';
-  }
-
-  @override
-  String adminSettingAtMost(String max) {
-    return 'At most $max';
-  }
-
-  @override
-  String get adminSettingNow => 'Now';
-
-  @override
-  String get adminSettingFrom => 'Set for';
-
-  @override
-  String get adminSettingDefaultValue => 'Default value';
-
-  @override
-  String get adminSettingAllowed => 'Allowed';
-
-  @override
-  String get adminSettingOptions => 'Options';
-
-  @override
-  String get adminSettingPerBranch => 'Can differ by branch';
-
-  @override
-  String get adminSettingUpdated => 'Last changed';
-
-  @override
-  String get adminAuditAll => 'All';
-
-  @override
-  String adminAuditWhoTarget(String actor, String target) {
-    return '$actor → $target';
-  }
-
-  @override
-  String get adminAuditBy => 'By';
-
-  @override
-  String get adminAuditAbout => 'About';
-
-  @override
-  String get adminAuditWhen => 'When';
-
-  @override
-  String get adminAuditChanges => 'What changed';
-
-  @override
-  String adminAuditDiffLine(String field, String before, String after) {
-    return '$field: $before to $after';
-  }
 
   @override
   String get bootstrapFailedOffline =>
@@ -6433,119 +3927,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String snapshotStopped(String count) {
     return 'Download paused · $count so far';
   }
-
-  @override
-  String get adminInboxOpen => 'Open';
-
-  @override
-  String get adminInboxSnoozed => 'Snoozed';
-
-  @override
-  String get adminInboxNoneSnoozed => 'Nothing is snoozed.';
-
-  @override
-  String adminInboxDue(String amount, String date) {
-    return '$amount due $date';
-  }
-
-  @override
-  String adminBrokeTimes(String n) {
-    return 'broke $n times';
-  }
-
-  @override
-  String get adminSeverity => 'Priority';
-
-  @override
-  String get adminSeverityCritical => 'Critical';
-
-  @override
-  String get adminSeverityHigh => 'High';
-
-  @override
-  String get adminSeverityMedium => 'Medium';
-
-  @override
-  String get adminSeverityLow => 'Low';
-
-  @override
-  String get adminCustomer => 'Customer';
-
-  @override
-  String get adminPromisedAmount => 'Promised';
-
-  @override
-  String get adminPromisedDate => 'Promised for';
-
-  @override
-  String get adminBreakCount => 'Broken promises';
-
-  @override
-  String get adminRaisedAt => 'Raised';
-
-  @override
-  String get adminOpenCustomer => 'Open customer';
-
-  @override
-  String get adminOpenStaff => 'Open staff';
-
-  @override
-  String get adminOpenItem => 'Open';
-
-  @override
-  String get adminSnooze => 'Snooze';
-
-  @override
-  String get adminSnoozeHour => '1 hour';
-
-  @override
-  String get adminSnoozeTomorrow => 'Tomorrow 9 AM';
-
-  @override
-  String get adminSnoozeThreeDays => '3 days';
-
-  @override
-  String adminInboxSnoozedUntil(String time) {
-    return 'Snoozed until $time.';
-  }
-
-  @override
-  String get adminPromisesToday => 'Today';
-
-  @override
-  String get adminPromisesByCustomer => 'By customer';
-
-  @override
-  String adminBrokenPeriod(String from, String to) {
-    return 'Broken promises, $from – $to';
-  }
-
-  @override
-  String adminBrokenTotals(String customers, String broken, String partial) {
-    return '$customers customers · $broken broken · $partial partly kept';
-  }
-
-  @override
-  String get adminBrokenNotBalance =>
-      'Amounts are what the promises said, not a balance.';
-
-  @override
-  String adminBrokenCounts(String broken, String partial) {
-    return '$broken broken, $partial partly';
-  }
-
-  @override
-  String adminBrokenAllTime(String n) {
-    return '$n in all';
-  }
-
-  @override
-  String adminLastPromise(String date) {
-    return 'last $date';
-  }
-
-  @override
-  String get adminBrokenTruncated => 'Only the 500 largest are shown.';
 
   @override
   String get promiseByMe => 'Me';
@@ -6587,200 +3968,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get promisePendingInErp => 'waiting to be posted';
 
   @override
-  String get adminTargetsDaily => 'Daily (field)';
-
-  @override
-  String get adminPaceAhead => 'Ahead';
-
-  @override
-  String get adminPaceOn => 'On pace';
-
-  @override
-  String get adminPaceBehind => 'Behind';
-
-  @override
-  String get adminPaceNoTarget => 'No target';
-
-  @override
-  String adminTargetProgress(String done, String target, String pct) {
-    return '$done of $target · $pct';
-  }
-
-  @override
-  String adminTargetNone(String done) {
-    return '$done, no target set';
-  }
-
-  @override
-  String adminTargetsExpected(String pct) {
-    return 'By today about $pct% of the month is gone (the line on each bar).';
-  }
-
-  @override
-  String get adminTargetEdit => 'Set target';
-
-  @override
-  String get adminTargetNotes => 'Note (optional)';
-
-  @override
-  String get adminTargetAmountError => 'Enter at least one amount in taka.';
-
-  @override
-  String get adminTargetSetTitle => 'Set this target?';
-
-  @override
-  String get adminTargetRemoveTitle => 'Remove this target?';
-
-  @override
-  String get adminTargetRemove => 'Remove target';
-
-  @override
-  String get adminTargetRemoved => 'Target removed.';
-
-  @override
-  String get adminFieldMonthToDate => 'Field, month to date';
-
-  @override
   String attOverrideStatusErp(String status) {
     return 'Corrected by the office: $status';
   }
-
-  @override
-  String get adminStatsTitle => 'Work and ranking';
-
-  @override
-  String get adminStatsDay => 'Day';
-
-  @override
-  String get adminStatsMonth => 'Month';
-
-  @override
-  String get adminStatsNone =>
-      'No work recorded for this person in this period.';
-
-  @override
-  String adminStatsPlace(String what, String place, String count) {
-    return '$what: $place of $count';
-  }
-
-  @override
-  String get adminStatsVisits => 'Visits';
-
-  @override
-  String get adminStatsVisitsCount => 'Visits';
-
-  @override
-  String get adminStatsUnique => 'Customers visited';
-
-  @override
-  String get adminStatsCowork => 'Joint visits';
-
-  @override
-  String get adminStatsDistance => 'Distance';
-
-  @override
-  String adminStatsKm(String km) {
-    return '$km km';
-  }
-
-  @override
-  String get adminStatsCollections => 'Collections';
-
-  @override
-  String adminStatsCollected(String count) {
-    return 'Collected ($count)';
-  }
-
-  @override
-  String get adminStatsPromises => 'Promises';
-
-  @override
-  String get adminStatsMade => 'Made';
-
-  @override
-  String get adminStatsKept => 'Kept';
-
-  @override
-  String get adminStatsBroken => 'Broken';
-
-  @override
-  String get adminStatsPartial => 'Partly kept';
-
-  @override
-  String adminStatsRepeat(String count) {
-    return 'Promised again and again: $count customers';
-  }
-
-  @override
-  String adminStatsRepeatLine(String count, String broken) {
-    return '$count promises · $broken broken';
-  }
-
-  @override
-  String get adminStatsRepeatTitle => 'Promised again and again';
-
-  @override
-  String get adminStatsSeeAll => 'See all';
-
-  @override
-  String get adminStatsFieldWork => 'Field work';
-
-  @override
-  String get adminStatsPins => 'Pins';
-
-  @override
-  String adminStatsPinsLine(
-    String approved,
-    String rejected,
-    String pending,
-    String set,
-  ) {
-    return '$approved approved · $rejected rejected · $pending waiting · $set set directly';
-  }
-
-  @override
-  String get adminStatsPlaces => 'Places created';
-
-  @override
-  String get adminStatsPhones => 'Phone numbers';
-
-  @override
-  String adminStatsPhonesLine(String added, String removed) {
-    return '$added added · $removed removed';
-  }
-
-  @override
-  String get adminStatsTags => 'Tag requests';
-
-  @override
-  String get adminStatsNotes => 'Notes';
-
-  @override
-  String get adminStatsAttendance => 'Attendance';
-
-  @override
-  String get adminStatsPresent => 'Present days';
-
-  @override
-  String get adminStatsLate => 'Late days';
-
-  @override
-  String get adminStatsRanking => 'Ranking';
-
-  @override
-  String get adminStatsPinPending => 'Waiting';
-
-  @override
-  String get adminStatsPinApproved => 'Approved';
-
-  @override
-  String get adminStatsPinRejected => 'Rejected';
-
-  @override
-  String get adminStatsPinAuto => 'Applied automatically';
-
-  @override
-  String get adminStatsPinSet => 'Set directly';
 
   @override
   String get addrErpLabel => 'Main';
@@ -6833,18 +4023,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get addrOfflineConflictShort =>
       'Added offline while another address existed';
-
-  @override
-  String get addrAdd => 'Add address';
-
-  @override
-  String get addrRequestEdit => 'Ask to change';
-
-  @override
-  String get addrRequestRemove => 'Ask to remove';
-
-  @override
-  String get addrEditDirect => 'Edit';
 
   @override
   String get addrRemoveDirect => 'Remove';
@@ -6969,18 +4147,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get adminAddressTitle => 'Address requests';
-
-  @override
-  String adminAddressNow(String text) {
-    return 'Now: $text';
-  }
-
-  @override
   String get syncEntityAddress => 'Second address';
-
-  @override
-  String get addrDecidedNotice => 'Your address request was decided';
 
   @override
   String get payStateMaturedUnpaid => 'Matured unpaid';
@@ -7194,9 +4361,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String khataArrearsKicker(String n, String amount) {
     return '$n members · $amount in total';
   }
-
-  @override
-  String get khataBucketMatured => 'Matured unpaid';
 
   @override
   String get khataArrearsNone => 'Nobody is in arrears';
