@@ -2,7 +2,7 @@
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (1.104.0).
 ### Removed — 830 unused strings (2026-12-14)
-- 830 keys with zero references in `lib/`, `test/` and `tool/` were removed from `app_bn.arb` and `app_en.arb` (now 1,311 keys each). Same proof as #48: whole-identifier search of every `.dart` file outside the generated localizations; no dynamic lookups; the open PR #53 uses none. Mostly Howlader staff-app leftovers (co-work, tasks, prospects, requests, tags, leaderboard, ERP cash / handover). The full list: `docs/removed-strings-2026-12-14.md`. No screen or feature changed.
+- 830 keys with zero references in `lib/`, `test/` and `tool/` were removed from `app_bn.arb` and `app_en.arb` (1,331 keys each after this and #53). Same proof as #48: whole-identifier search of every `.dart` file outside the generated localizations; no dynamic lookups; the open PR #53 uses none. Mostly Howlader staff-app leftovers (co-work, tasks, prospects, requests, tags, leaderboard, ERP cash / handover). The full list: `docs/removed-strings-2026-12-14.md`. No screen or feature changed.
 
 ### Added — office: staff on a map, today's collections (FR-MF-329, FR-MF-330, M7, 2026-12-14)
 - **ডিউটিতে কর্মী · ম্যাপ** (`/admin/on-duty/map`, "ম্যাপে দেখুন" on the on-duty list): the staff `GET /mf/location/latest` answers (on duty only) as marks at their last point. A tap shows the fix's clock time and age, its grade (±m, FR-MF-176), break / old / lost and a fake-location warning. The on-duty list shows the grade and the state words too. Gated by `mf.location.view` + `module.location`; online, nothing stored.
