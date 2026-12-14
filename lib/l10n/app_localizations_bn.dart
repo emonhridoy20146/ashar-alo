@@ -2185,16 +2185,16 @@ class AppLocalizationsBn extends AppLocalizations {
   String get coworkAsked => 'ডাকা হয়েছে';
 
   @override
-  String get todayTargetMet => 'টার্গেট পূরণ';
+  String get todayTargetMet => 'লক্ষ্য পূরণ';
 
   @override
-  String get todayTargetPersonal => 'আমার টার্গেট';
+  String get todayTargetPersonal => 'আমার লক্ষ্য';
 
   @override
-  String get todayOffDay => 'আজ ছুটির দিন, টার্গেট নেই';
+  String get todayOffDay => 'আজ ছুটির দিন, লক্ষ্য নেই';
 
   @override
-  String get todayVisitTarget => 'ভিজিট টার্গেট';
+  String get todayVisitTarget => 'ভিজিটের লক্ষ্য';
 
   @override
   String todayVisitTargetOf(String done, String target) {
@@ -4038,7 +4038,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String promiseFollowUpOf(String amount, String date) {
-    return '$date তারিখের $amount এর ভাঙা প্রতিশ্রুতির ফলো-আপ';
+    return '$date তারিখে $amount দেওয়ার কথা রাখেননি — ফলো-আপ';
   }
 
   @override
@@ -4047,7 +4047,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get todayBrokenTitle => 'ভাঙা প্রতিশ্রুতি: ফলো-আপ করুন';
+  String get todayBrokenTitle => 'কথা রাখেননি: ফলো-আপ করুন';
 
   @override
   String todayBrokenRow(String amount, String date) {
@@ -4537,7 +4537,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get homeFilterBroken => 'ভাঙা প্রতিশ্রুতি';
+  String get homeFilterBroken => 'কথা রাখেননি';
 
   @override
   String get homeFilterEmpty => 'এই তালিকায় কেউ নেই';
@@ -4850,7 +4850,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get promiseMarkOpenNoDate => 'প্রতিশ্রুতি খোলা';
 
   @override
-  String get homeKpiBroken => 'ভাঙা প্রতিশ্রুতি';
+  String get homeKpiBroken => 'কথা রাখেননি';
 
   @override
   String get quickPromises => 'প্রতিশ্রুতি';
@@ -4859,7 +4859,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get promiseScreenTitle => 'প্রতিশ্রুতি';
 
   @override
-  String get promiseTabBroken => 'ভাঙা';
+  String get promiseTabBroken => 'কথা রাখেননি';
 
   @override
   String get promiseTabToday => 'আজ';
@@ -4879,7 +4879,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get promiseTabEmpty => 'এখানে কোনো প্রতিশ্রুতি নেই';
 
   @override
-  String get promiseBrokenEmpty => 'কোনো ভাঙা প্রতিশ্রুতি নেই';
+  String get promiseBrokenEmpty => 'কথা রাখেননি এমন কেউ নেই';
 
   @override
   String get promiseBrokenEmptyBody =>
@@ -5543,7 +5543,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get adminPromisesTitle => 'প্রতিশ্রুতি';
 
   @override
-  String get adminPromisesHint => 'আজকের ও ফলো-আপ ছাড়া ভাঙা প্রতিশ্রুতি';
+  String get adminPromisesHint =>
+      'আজ কথা রাখেননি, আর ফলো-আপ হয়নি এমন প্রতিশ্রুতি';
 
   @override
   String get adminLookupTitle => 'খুঁজুন';

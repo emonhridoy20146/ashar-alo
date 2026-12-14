@@ -74,7 +74,7 @@ class FakeFieldApi implements HttpClientAdapter {
   /// The notification centre of the demo / tests (MF `GET /notifications`): ids that were marked read.
   final Set<String> notificationsRead = {};
   final List<Json> notificationRows = [
-    {'id': 'n-2', 'type': 'promise.reminder', 'title': 'আজ ২টি ওয়াদার দিন', 'body': 'সন্ধ্যার আগে দেখা করুন', 'link': '/promises', 'createdAt': '2026-11-17T04:00:00.000Z'},
+    {'id': 'n-2', 'type': 'promise.reminder', 'title': 'আজ ২টি প্রতিশ্রুতির দিন', 'body': 'সন্ধ্যার আগে দেখা করুন', 'link': '/promises', 'createdAt': '2026-11-17T04:00:00.000Z'},
     {'id': 'n-1', 'type': 'notice', 'title': 'নতুন নোটিশ এসেছে', 'link': '/notices', 'createdAt': '2026-11-16T05:30:00.000Z'},
   ];
 
@@ -1986,7 +1986,7 @@ class FakeFieldApi implements HttpClientAdapter {
           'status': 'conflict',
           'conflict': {
             'code': 'PLAN_CLOSED',
-            'message': {'bn': 'এই ইনভয়েস আর খোলা নেই', 'en': 'This invoice is no longer open'},
+            'message': {'bn': 'এই ঋণ আর খোলা নেই', 'en': 'This loan is no longer open'},
           },
         };
       } else if (entity == 'collection' && payload['customerId'] == 'c-1008') {

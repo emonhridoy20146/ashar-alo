@@ -1,6 +1,20 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (1.104.0).
+### Fixed — officer audit round 3 (2026-12-14)
+- **Every officer page is now tested:** `test/flows/officer_routes_test.dart` opens all 33 pages a field officer can reach (Today, customers, member page, pin, collect, khata books, statement, route, map, promises, visit, attendance pages, leave, notices, notifications, performance, settings, sync, battery guide, password) on the demo data, on duty, on a 360 dp phone in bn at font scale 1.0 and 1.3 and in en at 1.3. It fails on any crash, error box, layout overflow or "page not found".
+- **Layout fixes it found:**
+  - On আজকের রুট the "পথ দেখুন" and "আদায়" buttons overflowed by 39 dp at font scale 1.3; they now wrap.
+  - On the set-pin sheet the coordinates line overflowed by 82 dp at 1.3; it now shrinks.
+  - On the holiday calendar the year switch overflowed a 360 dp phone by 1.7 dp; its right padding is now 4 instead of 12.
+- **Wording (glossary §7):**
+  - Broken promise is "কথা রাখেননি" on Today, the home filter and figure, the promises tab, the empty list, the follow-up line and the office hint (was "ভাঙা প্রতিশ্রুতি").
+  - Target is "লক্ষ্য" everywhere on Today (was sometimes "টার্গেট"); added to the glossary.
+- **Demo data:**
+  - The promise reminder said "ওয়াদা"; it now says "প্রতিশ্রুতি".
+  - A conflict said "ইনভয়েস"; it now says "ঋণ" / "loan".
+- Goldens updated for these: Today, home, promises, tags (home filter) and the work calendar.
+
 ### Fixed — settings-path arrows; screenshot 23 (2026-12-14)
 - **"→" in settings paths** (location gate steps, phone-brand battery guide, the planner's hint): the app's fonts (Anek Bangla, Hind Siliguri) have no "→" glyph, so it depended on a system fallback font and showed as a box where there is none. New `PathText` (`lib/core/ui/path_text.dart`) draws each "→" as the AloIcons arrow, sized and coloured with the text; TalkBack reads the steps as words. Test: `test/core/path_text_test.dart`.
 - **Screenshot 23** pointed at `/leaderboard`, a route v1 does not have (it showed the not-found page). It now shows my performance in English, dark (`23-performance-en-dark`); the test is kept, not removed. Goldens updated: `33-location-gate-precise`, `khata/khata-en-dark`.

@@ -208,6 +208,7 @@ Follow admin-web §3–§7 exactly (DataTable, Drawer, ReasonDialog, StatusBadge
 | Promise to pay | প্রতিশ্রুতি | Promise | |
 | Broken promise | কথা রাখেননি | Promise broken | |
 | Visit | ভিজিট | Visit | |
+| Target (day / month) | লক্ষ্য | Target | never "টার্গেট" |
 | Location pin | লোকেশন পিন | Location pin | |
 | Branch | শাখা | Branch | |
 | Samity (cluster of members under a branch) | সমিতি | Samity | label "কোড · নাম" (e.g. "S-01 · উত্তর পাড়া") |

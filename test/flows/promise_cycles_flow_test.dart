@@ -53,7 +53,7 @@ void main() {
     await settle(t);
     final lists = h.read(promiseListsProvider).value!;
     expect([lists.broken.length, lists.today.length], [2, 5]);
-    expect(find.text('ভাঙা 2'), findsOneWidget);
+    expect(find.text('কথা রাখেননি 2'), findsOneWidget);
     expect(find.text('আজ 5'), findsOneWidget);
     expect(lists.all.length, 7);
     expect(find.text('সব 7'), findsOneWidget);

@@ -332,8 +332,10 @@ class _StopRow extends ConsumerWidget {
                     ],
                   ],
                 ),
-              Row(
-                mainAxisSize: MainAxisSize.min,
+              // A Wrap, not a Row: at font scale 1.3 on a 360 dp phone both buttons do not fit on one line.
+              Wrap(
+                spacing: Space.s8,
+                runSpacing: Space.s8,
                 children: [
                   if (customer.hasPin)
                     Semantics(
@@ -348,7 +350,6 @@ class _StopRow extends ConsumerWidget {
                         label: Text(l.actionNavigate, maxLines: 1),
                       ),
                     ),
-                  if (customer.hasPin && canCollect) const SizedBox(width: Space.s8),
                   if (canCollect)
                     Semantics(
                       label: l.routeCollectA11y(name),
