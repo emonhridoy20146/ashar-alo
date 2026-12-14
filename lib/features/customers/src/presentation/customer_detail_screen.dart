@@ -1279,7 +1279,8 @@ class _ErpRiskChip extends StatelessWidget {
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Icon(AloIcons.speed_rounded, size: 16, color: fg),
           const SizedBox(width: Space.s4),
-          Text(shown, style: t.labelMedium!.copyWith(color: fg, fontWeight: FontWeight.w600)),
+          // Flexible: a long label (high risk with its words, or font scale 1.3) wraps instead of overflowing.
+          Flexible(child: Text(shown, style: t.labelMedium!.copyWith(color: fg, fontWeight: FontWeight.w600))),
         ]),
       ),
     );
