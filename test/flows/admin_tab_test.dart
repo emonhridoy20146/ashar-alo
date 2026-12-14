@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ashar_alo/core/permissions/permission_service.dart';
 import 'package:ashar_alo/features/admin/admin.dart';
 import 'package:ashar_alo/features/admin/src/admin_data.dart';
+import 'package:ashar_alo/features/customers/customers.dart';
 
 import 'helpers.dart';
 
@@ -55,5 +56,27 @@ void main() {
     expect((await s.inbox()).error, AdminError.forbidden);
     h.api.adminForbidden = false;
     expect((await s.pendingPins()).data, hasLength(1));
+  });
+
+  test('an item decided elsewhere answers 404 and is told apart as gone, not as a failure', () async {
+    await h.signIn();
+    final s = h.read(adminServiceProvider);
+    expect((await s.decidePin('pp-1', approve: true)).error, isNull);
+    expect((await s.decidePin('pp-1', approve: false, reason: 'x')).error, AdminError.notFound);
+    expect((await s.resolveInbox('ib-1')).error, isNull);
+    expect((await s.resolveInbox('ib-1')).error, AdminError.notFound);
+    expect(h.api.adminPins.single['status'], 'approved', reason: 'the late reject changed nothing');
+  });
+
+  test('the demo office rows point at members that are on the phone', () async {
+    await h.signIn();
+    final s = h.read(adminServiceProvider);
+    final ids = {
+      for (final p in (await s.pendingPins()).data!) p['customerId'],
+      for (final p in (await s.brokenPromises()).data!) p['customerId'],
+    };
+    for (final id in ids) {
+      expect(await h.read(customerRepositoryProvider).getOne(id as String), isNotNull, reason: id);
+    }
   });
 }

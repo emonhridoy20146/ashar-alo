@@ -4,7 +4,9 @@ import '../../../core/api/api_models.dart';
 import '../../../core/api/field_api.dart';
 import '../../../core/providers.dart';
 
-enum AdminError { offline, forbidden, failed }
+/// Why an office read or decision gave nothing: no network, not allowed (403), gone or out of scope (404: decided
+/// by someone else, or a member outside the user's branches), or any other failure.
+enum AdminError { offline, forbidden, notFound, failed }
 
 /// The answer of one online read: the rows, or why there are none. Never cached (ADR-MF-011).
 class AdminResult<T> {
@@ -24,7 +26,12 @@ class AdminService {
     try {
       return AdminResult.ok(await f());
     } on ApiException catch (e) {
-      return AdminResult.err(e.isNetwork ? AdminError.offline : (e.statusCode == 403 ? AdminError.forbidden : AdminError.failed));
+      return AdminResult.err(switch (e) {
+        _ when e.isNetwork => AdminError.offline,
+        _ when e.statusCode == 403 => AdminError.forbidden,
+        _ when e.statusCode == 404 => AdminError.notFound,
+        _ => AdminError.failed,
+      });
     }
   }
 

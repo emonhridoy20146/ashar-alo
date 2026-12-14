@@ -41,12 +41,16 @@ class FakeFieldApi implements HttpClientAdapter {
 
   /// Admin tab (MF office routes): the inbox rows still open, the pin proposals still pending, a role switch for 403.
   bool adminForbidden = false;
+  // Demo rows name real seed members (c-1006, c-1013) and the demo branch's staff (FakeAdmin.staff), so every
+  // "open customer" in the office lands on a member page rather than "not found".
   final List<Json> adminInbox = [
-    {'id': 'ib-1', 'type': 'promise_broken', 'severity': 'warning', 'status': 'open', 'title': 'ভাঙা ওয়াদা', 'link': '/promises', 'createdAt': '2026-11-17T04:00:00.000Z'},
+    {'id': 'ib-1', 'type': 'promise_broken', 'severity': 'warning', 'status': 'open', 'title': 'কথা রাখেননি', 'link': '/customers/c-1006', 'createdAt': '2026-11-17T04:00:00.000Z'},
     {'id': 'ib-2', 'type': 'tracking_gps_off', 'severity': 'critical', 'status': 'open', 'title': 'কর্মীর GPS বন্ধ', 'createdAt': '2026-11-17T05:00:00.000Z'},
   ];
+  /// Every `POST /pin-proposals/{id}/decision` by id, in order (a second tap must not send a second one).
+  final List<String> adminPinDecisions = [];
   final List<Json> adminPins = [
-    {'id': 'pp-1', 'customerId': 'c-1', 'status': 'pending', 'method': 'at_customer', 'distanceM': 180, 'proposedBy': {'id': 'u-fs-021', 'name': {'bn': 'রফিক'}}},
+    {'id': 'pp-1', 'customerId': 'c-1013', 'status': 'pending', 'method': 'gps', 'distanceM': 180, 'proposedBy': {'id': 'u-fs-021', 'name': {'bn': 'সজীব আহমেদ', 'en': 'Sajib Ahmed'}}},
   ];
 
   /// The notification centre of the demo / tests (MF `GET /notifications`): ids that were marked read.
@@ -1606,7 +1610,7 @@ class FakeFieldApi implements HttpClientAdapter {
           if (adminForbidden) return _json(403, _problem(403, 'FORBIDDEN', 'No permission'));
           if (path == '/dashboard/overview') {
             return _json(200, {
-              'date': '2026-11-17',
+              'date': clock.businessDate(),
               'collections': {'todayPoisha': 1250000, 'count': 9, 'link': '/collections'},
               'portfolio': {'outstandingPoisha': 98000000, 'loans': 412, 'link': '/loans'},
               'promises': {'brokenCount': 3, 'link': '/promises'},
@@ -1617,6 +1621,8 @@ class FakeFieldApi implements HttpClientAdapter {
           if (o.method == 'GET' && path == '/inbox') return _json(200, {'items': adminInbox.where((i) => i['status'] == 'open').toList(), 'nextCursor': null});
           if (o.method == 'POST' && path.endsWith('/resolve')) {
             final id = path.split('/')[2];
+            // Already resolved (by someone else) or never there: 404, as the server answers.
+            if (!adminInbox.any((i) => i['id'] == id && i['status'] == 'open')) return _json(404, _problem(404, 'NOT_FOUND', 'Not found'));
             for (final i in adminInbox) {
               if (i['id'] == id) i['status'] = 'resolved';
             }
@@ -1624,14 +1630,17 @@ class FakeFieldApi implements HttpClientAdapter {
           }
           if (o.method == 'GET' && path == '/location/latest') {
             return _json(200, {'items': [
-              {'userId': 'u-fs-021', 'name': {'bn': 'রফিক'}, 'employeeCode': 'FS-021', 'lat': 22.34, 'lng': 90.28, 'ageSec': 240, 'battery': 71},
-              {'userId': 'u-fs-022', 'name': {'bn': 'সালমা'}, 'employeeCode': 'FS-022', 'at': null},
+              {'userId': 'u-fs-021', 'name': {'bn': 'সজীব আহমেদ', 'en': 'Sajib Ahmed'}, 'employeeCode': 'FS-021', 'lat': 22.34, 'lng': 90.28, 'ageSec': 240, 'battery': 71},
+              {'userId': 'u-fs-022', 'name': {'bn': 'মিতু আক্তার', 'en': 'Mitu Akter'}, 'employeeCode': 'FS-022', 'at': null},
             ]});
           }
           if (o.method == 'GET' && path == '/pin-proposals') return _json(200, {'items': adminPins.where((p) => p['status'] == 'pending').toList(), 'nextCursor': null});
           if (o.method == 'POST' && path.endsWith('/decision')) {
             final id = path.split('/')[2];
             final decision = (body as Json)['decision'];
+            adminPinDecisions.add(id);
+            // Already decided (by another manager) or never there: 404, as the server answers.
+            if (!adminPins.any((p) => p['id'] == id && p['status'] == 'pending')) return _json(404, _problem(404, 'NOT_FOUND', 'Not found'));
             for (final p in adminPins) {
               if (p['id'] == id) p['status'] = decision == 'approve' ? 'approved' : 'rejected';
             }
@@ -1641,7 +1650,7 @@ class FakeFieldApi implements HttpClientAdapter {
         if (o.method == 'GET' && path == '/promises' && o.queryParameters['status'] == 'broken') {
           if (adminForbidden) return _json(403, _problem(403, 'FORBIDDEN', 'No permission'));
           return _json(200, {'items': [
-            {'id': 'pr-9', 'customerId': 'c-1', 'status': 'broken', 'promisedDate': '2026-11-15', 'promisedAmountPoisha': 50000, 'createdBy': {'id': 'u-fs-021', 'name': {'bn': 'রফিক'}}},
+            {'id': 'pr-9', 'customerId': 'c-1006', 'status': 'broken', 'promisedDate': '2026-11-12', 'promisedAmountPoisha': 300000, 'createdBy': {'id': 'u-fs-021', 'name': {'bn': 'সজীব আহমেদ', 'en': 'Sajib Ahmed'}}},
           ], 'nextCursor': null});
         }
         if (admin.handle(o.method, path, o.queryParameters, body) case final r?) return _json(r.$1, r.$2);

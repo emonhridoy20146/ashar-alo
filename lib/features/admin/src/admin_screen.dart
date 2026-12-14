@@ -7,6 +7,7 @@ import '../../../core/permissions/permission_service.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/tokens.dart';
+import '../../../core/ui/common.dart';
 import '../../../core/ui/money_text.dart';
 import '../../../core/ui/paper.dart';
 import '../../../core/settings/ui_prefs.dart';
@@ -99,17 +100,22 @@ class _AdminScreenState extends ConsumerState<AdminScreen> {
                   Container(height: 1, color: cs.outlineVariant),
                 ]),
               ),
-              _CountRow(label: l.officeBrokenPromises, count: f.num(n((o['promises'] as Map?)?['brokenCount'])), route: '/admin/broken-promises'),
+              // A count opens its list only for a holder of that list's key (the list would only say "not allowed").
+              _CountRow(label: l.officeBrokenPromises, count: f.num(n((o['promises'] as Map?)?['brokenCount'])), route: access.can(Perm.promiseView) ? '/admin/broken-promises' : null),
               rule,
-              _CountRow(label: l.officePinsWaiting, count: f.num(n(o['pinsWaiting'])), route: '/admin/pins'),
+              _CountRow(label: l.officePinsWaiting, count: f.num(n(o['pinsWaiting'])), route: access.can(Perm.customerLocationApprove) ? '/admin/pins' : null),
               rule,
               _CountRow(label: l.officeConflicts, count: f.num(n(o['conflicts']))),
               rule,
-              Padding(
-                padding: const EdgeInsets.fromLTRB(Space.screen, Space.s8, Space.screen, 0),
-                child: Text(l.officeAsOf(f.date('${o['date']}')), style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
-              ),
+              // `date` is not in the contract's MfDashboardOverview: the line only when the server sends one.
+              if (o['date'] case final String date when RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(date))
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(Space.screen, Space.s8, Space.screen, 0),
+                  child: Text(l.officeAsOf(f.date(date)), style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
+                ),
             ],
+            // An office key that opens nothing here (e.g. only attendance): say so rather than leave a blank page.
+            if (!access.can(Perm.reportView) && links.isEmpty) EmptyState(icon: AloIcons.lock_outline_rounded, title: l.officeNothingYet, body: ''),
             if (links.isNotEmpty) ...[
               const SizedBox(height: Space.s24),
               Padding(padding: const EdgeInsets.symmetric(horizontal: Space.screen), child: Container(height: 1.5, color: cs.onSurface)),

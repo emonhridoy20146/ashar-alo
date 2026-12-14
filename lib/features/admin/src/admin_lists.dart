@@ -13,6 +13,7 @@ import '../../../core/ui/common.dart';
 import '../../../core/ui/money_text.dart';
 import '../../../core/ui/paper.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../customers/customers.dart' show customerProvider;
 import 'admin_data.dart';
 import 'admin_widgets.dart';
 
@@ -100,7 +101,35 @@ class _Mark extends StatelessWidget {
 /// An ISO date of the office answer in the user's format; anything else as it came.
 String _date(Fmt f, Object? d) => d is String && RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(d) ? f.date(d) : '${d ?? ''}';
 
-String _name(Object? ref) => (((ref as Map?)?['name'] as Map?)?['bn'] as String?) ?? '';
+/// A person's name from an office answer (`{name: {bn, en}}`) in the app's language, Bangla when there is no other.
+String _name(BuildContext context, Object? ref) {
+  final n = (ref as Map?)?['name'] as Map?;
+  final en = Localizations.localeOf(context).languageCode == 'en' ? (n?['en'] as String?) : null;
+  return en ?? (n?['bn'] as String?) ?? '';
+}
+
+/// The member's name from the phone's own list (the office answers carry only the id); empty while it is not there.
+String _customerName(BuildContext context, WidgetRef ref, String? id) {
+  if (id == null) return '';
+  return ref.watch(customerProvider(id)).value?.nameOf(Localizations.localeOf(context).languageCode) ?? '';
+}
+
+/// Whether [link] opens a page of this app; an inbox link the app has no page for is not offered as a tap.
+bool _opensInApp(BuildContext context, String? link) {
+  if (link == null || !link.startsWith('/') || link.startsWith('/mf')) return false;
+  final m = GoRouter.of(context).configuration.findMatch(Uri.parse(link));
+  return !m.isError && m.isNotEmpty;
+}
+
+/// Sends one office decision: a busy row cannot send it twice; the answer is told in a snack bar, and the list is read
+/// again when it went through or when the item is gone (decided by someone else).
+Future<void> _decide(BuildContext context, Future<AdminResult<Object?>> Function() send, {required String done, required Future<void> Function() reload}) async {
+  final l = AppLocalizations.of(context);
+  final res = await send();
+  if (!context.mounted) return;
+  showAppSnack(context, res.error == null ? done : adminErrorText(l, res.error!));
+  if (res.error == null || res.error == AdminError.notFound) await reload();
+}
 
 /// `/admin/inbox`: open items; "নিষ্পত্তি" resolves one.
 class AdminInboxScreen extends StatelessWidget {
@@ -114,29 +143,49 @@ class AdminInboxScreen extends StatelessWidget {
       load: (s) => s.inbox(),
       emptyIcon: AloIcons.inbox_rounded,
       emptyText: l.officeInboxEmpty,
-      row: (context, ref, r, reload) {
-        final link = r['link'] as String?;
-        final critical = r['severity'] == 'critical';
-        final sem = context.semanticColors;
-        return ListTile(
-          minTileHeight: Sizes.row2,
-          contentPadding: const EdgeInsetsDirectional.only(start: Space.screen, end: Space.s8),
-          onTap: link != null && link.startsWith('/') && !link.startsWith('/mf') ? () => context.push(link) : null,
-          leading: _Mark(critical ? AloIcons.error_rounded : AloIcons.warning_amber_rounded, critical ? sem.danger : sem.warning),
-          title: Text((r['title'] as String?) ?? (r['type'] as String? ?? '')),
-          trailing: TextButton(
-            onPressed: () async {
-              final res = await ref.read(adminServiceProvider).resolveInbox(r['id'] as String);
-              if (res.error == null) {
-                await reload();
-              } else if (context.mounted) {
-                showAppSnack(context, res.error == AdminError.offline ? l.reportOffline : l.errorGeneric);
-              }
-            },
-            child: Text(l.officeResolve),
-          ),
-        );
-      },
+      row: (context, ref, r, reload) => _InboxRow(r: r, reload: reload),
+    );
+  }
+}
+
+/// One open inbox item: its mark and title (a tap opens the page it points to, when the app has one), and
+/// "নিষ্পত্তি", which turns into a small wait mark while it is sent.
+class _InboxRow extends ConsumerStatefulWidget {
+  const _InboxRow({required this.r, required this.reload});
+  final Json r;
+  final Future<void> Function() reload;
+  @override
+  ConsumerState<_InboxRow> createState() => _InboxRowState();
+}
+
+class _InboxRowState extends ConsumerState<_InboxRow> {
+  bool _busy = false;
+
+  Future<void> _resolve() async {
+    setState(() => _busy = true);
+    final l = AppLocalizations.of(context);
+    await _decide(context, () => ref.read(adminServiceProvider).resolveInbox(widget.r['id'] as String), done: l.officeResolved, reload: widget.reload);
+    if (mounted) setState(() => _busy = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final r = widget.r;
+    final link = r['link'] as String?;
+    final critical = r['severity'] == 'critical';
+    final sem = context.semanticColors;
+    return ListTile(
+      minTileHeight: Sizes.row2,
+      contentPadding: const EdgeInsetsDirectional.only(start: Space.screen, end: Space.s8),
+      onTap: _opensInApp(context, link) ? () => context.push(link!) : null,
+      leading: _Mark(critical ? AloIcons.error_rounded : AloIcons.warning_amber_rounded, critical ? sem.danger : sem.warning),
+      title: Text((r['title'] as String?) ?? (r['type'] as String? ?? '')),
+      trailing: TextButton(
+        style: TextButton.styleFrom(minimumSize: const Size(Sizes.minTarget, Sizes.minTarget)),
+        onPressed: _busy ? null : _resolve,
+        child: _busy ? const SizedBox.square(dimension: Space.s20, child: CircularProgressIndicator(strokeWidth: 2)) : Text(l.officeResolve),
+      ),
     );
   }
 }
@@ -163,11 +212,15 @@ class AdminOnDutyScreen extends StatelessWidget {
         return ListTile(
           minTileHeight: Sizes.row2,
           leading: _Mark(AloIcons.person_pin_circle_rounded, age == null ? StatusStyle(fg: cs.onSurfaceVariant, bg: cs.surfaceContainerHigh) : sem.success),
-          title: Text('${_name(r)} ${r['employeeCode'] ?? ''}'.trim()),
+          title: Text('${_name(context, r)} ${r['employeeCode'] ?? ''}'.trim()),
           subtitle: Text(age == null ? l.officeNoFix : l.officeSeenAgo(f.num((age / 60).round()))),
+          // The battery as a bare figure on the screen; TalkBack says what it is.
           trailing: bat == null
               ? null
-              : Text('${f.num(bat.toInt())}%', style: AppTheme.tabular(t.titleSmall!).copyWith(color: cs.onSurface)),
+              : Semantics(
+                  label: l.officeBattery('${f.num(bat.toInt())}%'),
+                  child: ExcludeSemantics(child: Text('${f.num(bat.toInt())}%', style: AppTheme.tabular(t.titleSmall!).copyWith(color: cs.onSurface))),
+                ),
         );
       },
     );
@@ -191,16 +244,20 @@ class AdminBrokenPromisesScreen extends StatelessWidget {
         final cid = r['customerId'] as String?;
         final t = Theme.of(context).textTheme;
         final cs = Theme.of(context).colorScheme;
-        final who = _name(r['createdBy']);
+        final member = _customerName(context, ref, cid);
+        final who = _name(context, r['createdBy']);
         final date = _date(f, r['promisedDate']);
-        // Who took the promise and for which day on the left, the amount in its column on the right.
+        // The member on the left (from the phone's list; the answer has only the id), with the day and who took the
+        // promise under it; the amount in its column on the right.
+        final meta = [date, who].where((x) => x.isNotEmpty).join(' · ');
+        final title = member.isNotEmpty ? member : (who.isNotEmpty ? who : date);
         return ListTile(
           minTileHeight: Sizes.row2,
           contentPadding: const EdgeInsetsDirectional.only(start: Space.screen, end: Space.s12),
           onTap: cid == null ? null : () => context.push('/customers/$cid'),
           leading: _Mark(AloIcons.heart_broken_rounded, context.semanticColors.danger),
-          title: Text(who.isEmpty ? date : who, maxLines: 1, overflow: TextOverflow.ellipsis),
-          subtitle: who.isEmpty || date.isEmpty ? null : Text(date),
+          title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
+          subtitle: member.isEmpty ? (who.isEmpty || date.isEmpty ? null : Text(date)) : (meta.isEmpty ? null : Text(meta, maxLines: 2, overflow: TextOverflow.ellipsis)),
           trailing: Row(mainAxisSize: MainAxisSize.min, children: [
             MoneyText(((r['promisedAmountPoisha'] as num?) ?? 0).toInt(), style: t.titleMedium),
             Icon(AloIcons.chevron_right_rounded, size: 20, color: cid == null ? Colors.transparent : cs.onSurfaceVariant),
@@ -223,54 +280,80 @@ class AdminPinsScreen extends StatelessWidget {
       load: (s) => s.pendingPins(),
       emptyIcon: AloIcons.pin_drop_rounded,
       emptyText: l.officePinsEmpty,
-      row: (context, ref, r, reload) {
-        final f = ref.watch(fmtProvider);
-        final d = (r['distanceM'] as num?)?.round();
-        Future<void> decide(bool approve) async {
-          final res = await ref.read(adminServiceProvider).decidePin(r['id'] as String, approve: approve, reason: approve ? null : l.officePinRejectReason);
-          if (res.error == null) {
-            await reload();
-          } else if (context.mounted) {
-            showAppSnack(context, res.error == AdminError.offline ? l.reportOffline : l.errorGeneric);
-          }
-        }
+      row: (context, ref, r, reload) => _PinRow(r: r, reload: reload),
+    );
+  }
+}
 
-        final t = Theme.of(context).textTheme;
-        final cs = Theme.of(context).colorScheme;
-        // One ledger row: who asked and how far the pin moves, the member as a row link, then the two decisions as
-        // pills side by side (reject on the left, approve as the filled one).
-        return Padding(
-          padding: const EdgeInsets.fromLTRB(Space.screen, Space.s12, Space.screen, Space.s16),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              _Mark(AloIcons.pin_drop_rounded, context.semanticColors.info),
-              const SizedBox(width: Space.s12),
-              Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(_name(r['proposedBy']), style: t.bodyLarge!.copyWith(fontWeight: FontWeight.w600)),
-                  if (d != null) Text(l.officePinDistance(f.num(d)), style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
-                ]),
-              ),
+/// One pending pin move as a ledger row: the member and who asked, how far the pin moves, the member page as a row
+/// link, then the two decisions as pills side by side (reject on the left, approve as the filled one). While one is
+/// sent both wait, so a second tap cannot decide twice.
+class _PinRow extends ConsumerStatefulWidget {
+  const _PinRow({required this.r, required this.reload});
+  final Json r;
+  final Future<void> Function() reload;
+  @override
+  ConsumerState<_PinRow> createState() => _PinRowState();
+}
+
+class _PinRowState extends ConsumerState<_PinRow> {
+  bool _busy = false;
+
+  Future<void> _decidePin(bool approve) async {
+    setState(() => _busy = true);
+    final l = AppLocalizations.of(context);
+    await _decide(
+      context,
+      () => ref.read(adminServiceProvider).decidePin(widget.r['id'] as String, approve: approve, reason: approve ? null : l.officePinRejectReason),
+      done: approve ? l.officePinApproved : l.officePinRejected,
+      reload: widget.reload,
+    );
+    if (mounted) setState(() => _busy = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final f = ref.watch(fmtProvider);
+    final r = widget.r;
+    final cid = r['customerId'] as String?;
+    final d = (r['distanceM'] as num?)?.round();
+    final member = _customerName(context, ref, cid);
+    final who = _name(context, r['proposedBy']);
+    final t = Theme.of(context).textTheme;
+    final cs = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(Space.screen, Space.s12, Space.screen, Space.s16),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          _Mark(AloIcons.pin_drop_rounded, context.semanticColors.info),
+          const SizedBox(width: Space.s12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(member.isNotEmpty ? member : who, style: t.bodyLarge!.copyWith(fontWeight: FontWeight.w600)),
+              if (member.isNotEmpty && who.isNotEmpty) Text(who, style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
+              if (d != null) Text(l.officePinDistance(f.num(d)), style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
             ]),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TextButton.icon(
-                style: TextButton.styleFrom(padding: const EdgeInsetsDirectional.only(start: Space.s40 + Space.s12, end: Space.s12)),
-                onPressed: () => context.push('/customers/${r['customerId']}'),
-                icon: const Icon(AloIcons.arrow_forward_rounded, size: 18),
-                iconAlignment: IconAlignment.end,
-                label: Text(l.officeOpenCustomer),
-              ),
+          ),
+        ]),
+        if (cid != null)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              style: TextButton.styleFrom(minimumSize: const Size(Sizes.minTarget, Sizes.minTarget), padding: const EdgeInsetsDirectional.only(start: Space.s40 + Space.s12, end: Space.s12)),
+              onPressed: () => context.push('/customers/$cid'),
+              icon: const Icon(AloIcons.arrow_forward_rounded, size: 18),
+              iconAlignment: IconAlignment.end,
+              label: Text(l.officeOpenCustomer),
             ),
-            const SizedBox(height: Space.s4),
-            Row(children: [
-              Expanded(child: OutlinedButton(style: OutlinedButton.styleFrom(minimumSize: const Size(0, Sizes.minTarget)), onPressed: () => decide(false), child: Text(l.officeReject))),
-              const SizedBox(width: Space.s12),
-              Expanded(child: FilledButton(style: FilledButton.styleFrom(minimumSize: const Size(0, Sizes.minTarget)), onPressed: () => decide(true), child: Text(l.officeApprove))),
-            ]),
-          ]),
-        );
-      },
+          ),
+        const SizedBox(height: Space.s4),
+        Row(children: [
+          Expanded(child: OutlinedButton(key: const Key('pin-reject'), style: OutlinedButton.styleFrom(minimumSize: const Size(0, Sizes.minTarget)), onPressed: _busy ? null : () => _decidePin(false), child: Text(l.officeReject))),
+          const SizedBox(width: Space.s12),
+          Expanded(child: FilledButton(key: const Key('pin-approve'), style: FilledButton.styleFrom(minimumSize: const Size(0, Sizes.minTarget)), onPressed: _busy ? null : () => _decidePin(true), child: Text(l.officeApprove))),
+        ]),
+      ]),
     );
   }
 }

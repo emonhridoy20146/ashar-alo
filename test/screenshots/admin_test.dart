@@ -25,7 +25,7 @@ void main() {
     await takeShot(t, h, name, go: route);
   }
 
-  for (final (name, route) in [('hub', '/admin'), ('inbox', '/admin/inbox'), ('on-duty', '/admin/on-duty'), ('broken', '/admin/broken-প্রতিশ্রুতিs'), ('pins', '/admin/pins')]) {
+  for (final (name, route) in [('hub', '/admin'), ('inbox', '/admin/inbox'), ('on-duty', '/admin/on-duty'), ('broken', '/admin/broken-promises'), ('pins', '/admin/pins')]) {
     testWidgets('office $name bn light', (t) => shot(t, 'admin/$name-bn-light', route));
     testWidgets('office $name en dark', (t) => shot(t, 'admin/$name-en-dark', route, lang: 'en', dark: true));
     testWidgets('office $name bn 360 text 1.3', (t) => shot(t, 'admin/$name-bn-360-scale130', route, textScale: 1.3, width: 360, height: 1200));
@@ -38,4 +38,8 @@ void main() {
     });
     await takeShot(t, h, 'admin/hub-offline-bn-light', go: '/admin');
   });
+
+  // A link with no page (manager audit 2026-12-14: the broken-promises shots drew go_router's English
+  // "Page Not Found" because of a mistyped route): the app's own Bangla page with the way home.
+  testWidgets('page not found bn light', (t) => shot(t, 'admin/not-found-bn-light', '/admin/no-such-list'));
 }

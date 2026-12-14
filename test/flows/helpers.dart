@@ -69,13 +69,14 @@ class Harness {
   T read<T>(ProviderListenable<T> p) => container.read(p);
 
   /// Full first-run: login → new password → PIN → consent → primer → bootstrap.
-  Future<void> signIn() async {
+  /// [phone] `FakeFieldApi.demoManagerPhone` signs in the demo branch manager (office keys) instead of the officer.
+  Future<void> signIn({String phone = '01712345678'}) async {
     await container
         .read(uiPrefsProvider.notifier)
         .update(const UiPrefs(language: 'bn'));
     final s = container.read(sessionProvider.notifier);
     await s.restore();
-    await s.login('01712345678', 'demo1234');
+    await s.login(phone, 'demo1234');
     await s.changePassword('demo1234', 'newpass123');
     await s.setPin('2580');
     await s.acceptConsent();
