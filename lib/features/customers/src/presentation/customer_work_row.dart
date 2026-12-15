@@ -12,7 +12,6 @@ import '../customer_providers.dart';
 import '../domain/customer.dart';
 import '../domain/promise_cycle.dart';
 import 'bad_tag_frame.dart';
-import 'invoice_kind_label.dart';
 import 'promise_cycle_mark.dart';
 import 'work_marks_row.dart';
 import 'samity_ui.dart';
@@ -76,12 +75,11 @@ class CustomerWorkRow extends ConsumerWidget {
                 MoneyText(customer.outstanding, key: const Key('work-row-amount'), style: AppTheme.tabular(t.titleMedium!)),
               ],
             ),
-            if (listDetails && (!customer.kinds.isEmpty || where.isNotEmpty || customer.distanceM != null)) ...[
+            if (listDetails && (where.isNotEmpty || customer.distanceM != null)) ...[
               const SizedBox(height: Space.s4),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  if (!customer.kinds.isEmpty) ...[InvoiceKindLabel(kinds: customer.kinds), const SizedBox(width: Space.s8)],
                   Expanded(
                     child: Text(
                       [...where, if (customer.distanceM != null) f.distance(customer.distanceM!)].join(' · '),

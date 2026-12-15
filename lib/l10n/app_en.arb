@@ -425,19 +425,6 @@
   "scheduleOverdue": "Overdue",
   "scheduleUpcoming": "Upcoming",
   "schedulePartial": "Partly paid",
-  "timelineErpPayment": "Paid {amount} at {source}",
-  "@timelineErpPayment": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      },
-      "source": {
-        "type": "String"
-      }
-    }
-  },
-  "timelineOffice": "office",
-  "timelineField": "field",
   "timelineCollection": "Collected {amount}",
   "@timelineCollection": {
     "placeholders": {
@@ -1325,7 +1312,6 @@
   "guarantorCall": "Call the guarantor",
   "guarantorCallShort": "Call",
   "guarantorNoPhone": "No phone number",
-  "planCreditSale": "Credit sale",
   "planPayBy": "Pay by {date}",
   "@planPayBy": {
     "placeholders": {
@@ -1528,17 +1514,6 @@
   },
   "detailDirections": "Directions",
   "detailNoAddress": "No address",
-  "erpRiskBadge": "Risk grade {grade}",
-  "@erpRiskBadge": {
-    "placeholders": {
-      "grade": {
-        "type": "String"
-      }
-    }
-  },
-  "erpRiskLow": "low risk",
-  "erpRiskMedium": "medium risk",
-  "erpRiskHigh": "high risk",
   "timelineCollector": "by {name}",
   "@timelineCollector": {
     "placeholders": {
@@ -1562,8 +1537,6 @@
   "timelinePinSet": "Customer pin set",
   "timelinePinPending": "Customer pin proposed · waiting for approval",
   "timelinePinRejected": "Customer pin not approved",
-  "timelineAdvance": "advance",
-  "timelineRemoved": "removed by the office",
   "collectSameDayWarning": "This loan already has a collection today. The office may need to decide on this one.",
   "customerAssignedToMe": "Your customer",
   "customerUnassigned": "Not assigned to anyone",
@@ -1739,7 +1712,6 @@
   "@kindCashCount": {
     "placeholders": { "n": { "type": "String" } }
   },
-  "planCashSale": "Cash sale",
   "monthOffice": "office",
   "monthMore": "+{n}",
   "@monthMore": {

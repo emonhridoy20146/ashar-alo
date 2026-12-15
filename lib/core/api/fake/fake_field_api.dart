@@ -925,15 +925,6 @@ class FakeFieldApi implements HttpClientAdapter {
   /// The customer as the server has it now (latest change).
   Json? _customer(String id) => _log.lastWhere((c) => c.entity == 'customer' && c.id == id, orElse: () => _Change('customer', id, 'upsert', null)).data;
 
-  /// Tests / demo: the ERP adds an invoice to a customer (a copy of its first one under [erpPlanId] and
-  /// [invoiceNo]), sent on the change feed like any customer change.
-  void addInvoice(String customerId, String erpPlanId, String invoiceNo) {
-    final c = _customer(customerId);
-    final plans = ((c?['plans'] as List?) ?? const []).cast<Json>();
-    if (c == null || plans.isEmpty) return;
-    serverChange('customer', customerId, {...c, 'plans': [...plans, {...plans.first, 'erpPlanId': erpPlanId, 'invoiceNo': invoiceNo}]});
-  }
-
   // ---- Secondary address (contract 1.65.0, FR-CUS-025) ----
 
   /// Every change row (`SecondaryAddressChange`), oldest first; the approvals list and the history read it.
@@ -1907,9 +1898,7 @@ class FakeFieldApi implements HttpClientAdapter {
     for (final c in [...cash, ...other]) {
       c['depositId'] = id;
       c['depositedAt'] = at;
-      // ERP posting is on in the demo: it goes at once.
       c['status'] = 'posted';
-      c['erpReceiptNo'] = 'ERP-${c['receiptNo']}';
       _collectionChanged(c);
     }
     _cashOnHand = 0;

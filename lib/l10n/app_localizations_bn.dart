@@ -705,17 +705,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get schedulePartial => 'আংশিক';
 
   @override
-  String timelineErpPayment(String amount, String source) {
-    return '$source-এ $amount জমা';
-  }
-
-  @override
-  String get timelineOffice => 'অফিস';
-
-  @override
-  String get timelineField => 'মাঠ';
-
-  @override
   String timelineCollection(String amount) {
     return '$amount আদায়';
   }
@@ -2292,9 +2281,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get guarantorNoPhone => 'ফোন নম্বর নেই';
 
   @override
-  String get planCreditSale => 'বাকিতে বিক্রি';
-
-  @override
   String planPayBy(String date) {
     return '$date এর মধ্যে পরিশোধ';
   }
@@ -2621,20 +2607,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get detailNoAddress => 'ঠিকানা নেই';
 
   @override
-  String erpRiskBadge(String grade) {
-    return 'ঝুঁকি গ্রেড $grade';
-  }
-
-  @override
-  String get erpRiskLow => 'কম ঝুঁকি';
-
-  @override
-  String get erpRiskMedium => 'মাঝারি ঝুঁকি';
-
-  @override
-  String get erpRiskHigh => 'বেশি ঝুঁকি';
-
-  @override
   String timelineCollector(String name) {
     return 'আদায়: $name';
   }
@@ -2663,12 +2635,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get timelinePinRejected => 'গ্রাহকের পিন অনুমোদিত হয়নি';
-
-  @override
-  String get timelineAdvance => 'অগ্রিম';
-
-  @override
-  String get timelineRemoved => 'অফিস থেকে মুছে ফেলা';
 
   @override
   String get collectSameDayWarning =>
@@ -3023,9 +2989,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String kindCashCount(String n) {
     return '$n নগদ';
   }
-
-  @override
-  String get planCashSale => 'নগদ বিক্রি';
 
   @override
   String get monthOffice => 'অফিস';
