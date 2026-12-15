@@ -39,7 +39,6 @@ import '../domain/work_marks.dart';
 import '../phone_numbers.dart';
 import 'passbook.dart';
 import 'bad_tag_frame.dart';
-import 'invoice_kind_label.dart';
 import 'secondary_address_ui.dart';
 import '../../../../core/ui/paper.dart';
 
@@ -371,7 +370,6 @@ class _Header extends ConsumerWidget {
     final stamps = [
       for (final b in badges)
         StatusBadge(b, label: b == AppStatus.overdue ? l.statusOverdueDays(f.daySpan(customer.row.daysOverdue)) : null),
-      if (customer.erpRisk != null) _ErpRiskChip(risk: customer.erpRisk!),
     ];
     final body = Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -381,13 +379,6 @@ class _Header extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(child: Semantics(header: true, child: Text(customer.row.nameBn, style: t.headlineMedium))),
-              if (!customer.kinds.isEmpty) ...[
-                const SizedBox(width: Space.s8),
-                Padding(
-                  padding: const EdgeInsets.only(top: Space.s8),
-                  child: InvoiceKindLabel(key: const Key('header-kinds'), kinds: customer.kinds, counted: true),
-                ),
-              ],
             ],
           ),
           if (customer.row.nameEn != null) Text(customer.row.nameEn!, style: t.bodyMedium!.copyWith(color: cs.onSurfaceVariant)),
@@ -903,7 +894,7 @@ class _Plans extends ConsumerWidget {
                     const SizedBox(height: Space.s2),
                     Text(
                       [
-                        if (p.cash) l.planCashSale else if (p.credit) l.planCreditSale else l.detailInstallments(f.num(p.paidCount), f.num(p.shownCount)),
+                        l.detailInstallments(f.num(p.paidCount), f.num(p.shownCount)),
                         ?_frequency(l, f, p),
                       ].join(' · '),
                       style: t.bodySmall!.copyWith(color: cs.onSurfaceVariant),
@@ -1119,29 +1110,9 @@ class _TimelineState extends ConsumerState<_Timeline> {
     final t = Theme.of(context).textTheme;
     final cs = Theme.of(context).colorScheme;
     final f = ref.watch(fmtProvider);
-    final payments = ref.watch(customerPaymentsProvider(widget.customerId)).value ?? const <ErpPaymentRow>[];
     final amounts = <TimelineEntry, int>{};
     final entries = <TimelineEntry>[
-      // A payment the old Howlader data marked as returned is not shown (owner 2026-12-14: no returned products in Ashar Alo).
-      for (final p in payments)
-        if (!p.returned)
-        _paid(
-          amounts,
-          p.amountPoisha,
-          TimelineEntry(
-          at: DateTime.parse('${p.date}T06:00:00Z'),
-          icon: AloIcons.receipt_long_rounded,
-          title: l.timelineErpPayment(f.money(p.amountPoisha), p.source == 'office' ? l.timelineOffice : l.timelineField),
-          subtitle: [
-            f.date(p.date, withYear: true),
-            if (p.receiptNo != null) p.receiptNo!,
-            if (p.methodLabel != null) p.methodLabel!,
-            if (p.collectorName != null) l.timelineCollector(p.collectorName!),
-            if (p.advance) l.timelineAdvance,
-            if (p.reversed) l.timelineRemoved,
-          ].join(' · '),
-        ),
-        ),
+      // The Howlader ERP payment rows (`erp_payments`) are not listed (owner 2026-12-14); the data stays on the phone.
       for (final v in _sources.values) ...v,
     ]..sort((a, b) => b.at.compareTo(a.at));
 
@@ -1199,12 +1170,6 @@ class _TimelineState extends ConsumerState<_Timeline> {
   }
 }
 
-/// Remembers the money of a payment entry so the list can set it in the amount column.
-TimelineEntry _paid(Map<TimelineEntry, int> amounts, int poisha, TimelineEntry e) {
-  amounts[e] = poisha;
-  return e;
-}
-
 /// Collectable plans first (newest final due first); returned and cancelled ones last.
 List<PlanWithSchedule> sortedPlans(List<PlanWithSchedule> plans) => [...plans]
   ..sort((a, b) {
@@ -1245,43 +1210,6 @@ class _PlanFacts extends ConsumerWidget {
             Text([if (g.name.isNotEmpty) g.name, if (g.phone.isNotEmpty) f.num(g.phone)].join(' · '), style: t.bodyMedium),
           ],
         ],
-      ),
-    );
-  }
-}
-
-/// The ERP's own risk grade, read only, next to the status badges.
-class _ErpRiskChip extends StatelessWidget {
-  const _ErpRiskChip({required this.risk});
-  final ErpRisk risk;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final t = Theme.of(context).textTheme;
-    final cs = Theme.of(context).colorScheme;
-    final sem = context.semanticColors;
-    final (fg, bg, level) = switch (risk.levelKey) {
-      'high' => (sem.danger.fg, sem.danger.bg, l.erpRiskHigh),
-      'medium' => (sem.warning.fg, sem.warning.bg, l.erpRiskMedium),
-      'low' => (cs.onSurfaceVariant, cs.surfaceContainerHighest, l.erpRiskLow),
-      _ => (cs.onSurfaceVariant, cs.surfaceContainerHighest, null),
-    };
-    final label = l.erpRiskBadge(risk.grade);
-    // Medium and high risk say so in words too (colour + icon + label); low risk shows the grade only.
-    final shown = risk.levelKey == 'medium' || risk.levelKey == 'high' ? '$label · $level' : label;
-    return Semantics(
-      label: [label, ?level].join(', '),
-      excludeSemantics: true,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: Space.s8, vertical: Space.s4),
-        decoration: BoxDecoration(color: bg, borderRadius: Radii.brSm),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(AloIcons.speed_rounded, size: 16, color: fg),
-          const SizedBox(width: Space.s4),
-          // Flexible: a long label (high risk with its words, or font scale 1.3) wraps instead of overflowing.
-          Flexible(child: Text(shown, style: t.labelMedium!.copyWith(color: fg, fontWeight: FontWeight.w600))),
-        ]),
       ),
     );
   }

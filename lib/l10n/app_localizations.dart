@@ -1310,24 +1310,6 @@ abstract class AppLocalizations {
   /// **'Partly paid'**
   String get schedulePartial;
 
-  /// No description provided for @timelineErpPayment.
-  ///
-  /// In en, this message translates to:
-  /// **'Paid {amount} at {source}'**
-  String timelineErpPayment(String amount, String source);
-
-  /// No description provided for @timelineOffice.
-  ///
-  /// In en, this message translates to:
-  /// **'office'**
-  String get timelineOffice;
-
-  /// No description provided for @timelineField.
-  ///
-  /// In en, this message translates to:
-  /// **'field'**
-  String get timelineField;
-
   /// No description provided for @timelineCollection.
   ///
   /// In en, this message translates to:
@@ -4088,12 +4070,6 @@ abstract class AppLocalizations {
   /// **'No phone number'**
   String get guarantorNoPhone;
 
-  /// No description provided for @planCreditSale.
-  ///
-  /// In en, this message translates to:
-  /// **'Credit sale'**
-  String get planCreditSale;
-
   /// No description provided for @planPayBy.
   ///
   /// In en, this message translates to:
@@ -4646,30 +4622,6 @@ abstract class AppLocalizations {
   /// **'No address'**
   String get detailNoAddress;
 
-  /// No description provided for @erpRiskBadge.
-  ///
-  /// In en, this message translates to:
-  /// **'Risk grade {grade}'**
-  String erpRiskBadge(String grade);
-
-  /// No description provided for @erpRiskLow.
-  ///
-  /// In en, this message translates to:
-  /// **'low risk'**
-  String get erpRiskLow;
-
-  /// No description provided for @erpRiskMedium.
-  ///
-  /// In en, this message translates to:
-  /// **'medium risk'**
-  String get erpRiskMedium;
-
-  /// No description provided for @erpRiskHigh.
-  ///
-  /// In en, this message translates to:
-  /// **'high risk'**
-  String get erpRiskHigh;
-
   /// No description provided for @timelineCollector.
   ///
   /// In en, this message translates to:
@@ -4711,18 +4663,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Customer pin not approved'**
   String get timelinePinRejected;
-
-  /// No description provided for @timelineAdvance.
-  ///
-  /// In en, this message translates to:
-  /// **'advance'**
-  String get timelineAdvance;
-
-  /// No description provided for @timelineRemoved.
-  ///
-  /// In en, this message translates to:
-  /// **'removed by the office'**
-  String get timelineRemoved;
 
   /// No description provided for @collectSameDayWarning.
   ///
@@ -5317,12 +5257,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n} cash'**
   String kindCashCount(String n);
-
-  /// No description provided for @planCashSale.
-  ///
-  /// In en, this message translates to:
-  /// **'Cash sale'**
-  String get planCashSale;
 
   /// No description provided for @monthOffice.
   ///

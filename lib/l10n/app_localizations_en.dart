@@ -705,17 +705,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get schedulePartial => 'Partly paid';
 
   @override
-  String timelineErpPayment(String amount, String source) {
-    return 'Paid $amount at $source';
-  }
-
-  @override
-  String get timelineOffice => 'office';
-
-  @override
-  String get timelineField => 'field';
-
-  @override
   String timelineCollection(String amount) {
     return 'Collected $amount';
   }
@@ -2298,9 +2287,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guarantorNoPhone => 'No phone number';
 
   @override
-  String get planCreditSale => 'Credit sale';
-
-  @override
   String planPayBy(String date) {
     return 'Pay by $date';
   }
@@ -2629,20 +2615,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailNoAddress => 'No address';
 
   @override
-  String erpRiskBadge(String grade) {
-    return 'Risk grade $grade';
-  }
-
-  @override
-  String get erpRiskLow => 'low risk';
-
-  @override
-  String get erpRiskMedium => 'medium risk';
-
-  @override
-  String get erpRiskHigh => 'high risk';
-
-  @override
   String timelineCollector(String name) {
     return 'by $name';
   }
@@ -2671,12 +2643,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get timelinePinRejected => 'Customer pin not approved';
-
-  @override
-  String get timelineAdvance => 'advance';
-
-  @override
-  String get timelineRemoved => 'removed by the office';
 
   @override
   String get collectSameDayWarning =>
@@ -3036,9 +3002,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String kindCashCount(String n) {
     return '$n cash';
   }
-
-  @override
-  String get planCashSale => 'Cash sale';
 
   @override
   String get monthOffice => 'office';

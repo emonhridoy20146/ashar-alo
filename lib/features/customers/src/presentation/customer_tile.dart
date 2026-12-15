@@ -12,7 +12,6 @@ import '../customer_providers.dart';
 import '../../../../core/theme/tag_colors.dart';
 import '../domain/customer.dart';
 import 'bad_tag_frame.dart';
-import 'invoice_kind_label.dart';
 import 'samity_ui.dart';
 import 'secondary_address_ui.dart';
 import 'work_marks_row.dart';
@@ -84,15 +83,13 @@ class CustomerTile extends ConsumerWidget {
                     // FR-M-038: what was done with the customer this month, in every filter.
                     const SizedBox(height: Space.s4 + 2),
                     WorkMarksRow(customer: customer),
-                    if (badges.isNotEmpty || !customer.kinds.isEmpty) ...[
+                    if (badges.isNotEmpty) ...[
                       const SizedBox(height: Space.s4 + 2),
                       Wrap(
                         spacing: Space.s4 + 2,
                         runSpacing: Space.s4,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          // FR-M-066: "কিস্তি" / "বাকি", or the count of each when there are several invoices.
-                          if (!customer.kinds.isEmpty) InvoiceKindLabel(kinds: customer.kinds),
                           for (final b in badges)
                             StatusBadge(
                               b,

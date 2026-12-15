@@ -1,6 +1,21 @@
 # Changelog — ashar-alo
 
 All notable changes. Format: Keep a Changelog. Contract version = field-api `docs/openapi.yaml` `info.version` used by the app (1.104.0).
+### Removed — Howlader-only leftovers (owner 2026-12-14; follows ADR-MF-024)
+- **Removed from the screens:**
+  - "নগদ বিক্রি / বাকিতে বিক্রি" on loan plans (an MF loan has no sale type);
+  - the ERP payment rows in the member timeline (`erp_payments`; MF sends no payment list; the app's own collections and visits stay);
+  - the ERP risk-grade chip on the member header (MF sends no risk grade).
+- **Code and strings removed:** `_ErpRiskChip`, the timeline `_paid` helper, the demo server's `addInvoice` and its ERP receipt number on deposit, and 11 strings (`planCashSale`, `planCreditSale`, `erpRisk*` ×4, `timelineErpPayment`, `timelineOffice`, `timelineField`, `timelineAdvance`, `timelineRemoved`).
+- **Kept, with the reason:**
+  - The loan numbers on the member header: `InvoiceNoChip` reads "ঋণ {no}" and shows MF loan numbers.
+  - The per-invoice kind label: its file stays, but it was already hidden (`showInvoiceKinds = false`) and its call sites are gone. Its unit test still covers the text.
+  - The "closed" plan logic, which is MF loan status.
+  - The "আপডেট এইমাত্র" line under Today's greeting: it says "server" (no ERP word) and shows only when the server reports a sync time.
+  - Stored plan items and serials, and the `erp_payments` / `erp_risk_json` data (never dropped; no migration).
+  - The demo HR routes, because the app still calls `/hr/me/off-day-plans`.
+  - `hrErpDown` is also the name of a demo-server field, so it is not provably unused.
+
 ### Changed — wording: "promise" and "হাজিরা" (owner 2026-12-14)
 - **Promise:** "প্রতিশ্রুতি" is now "promise" in Latin letters, the staff-app form. It is "Promise" at the start of a text or sentence, and takes a hyphen before a suffix ("promise-এর"). 56 Bangla strings changed.
 - **Attendance:** "উপস্থিতি" is now "হাজিরা" (4 strings).
